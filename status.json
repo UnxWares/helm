@@ -2846,7 +2846,7 @@
  ],
  "cve_watch": {
   "commit": "cb4cc31179415ebae741045550344f659a830d88",
-  "date": "2026-11-28T07:49:34Z",
+  "date": "2026-11-28T20:04:09Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3113,11 +3113,11 @@
     "severity": {
      "CRITICAL": 8,
      "HIGH": 289,
-     "LOW": 184,
+     "LOW": 188,
      "MEDIUM": 316,
      "UNKNOWN": 23
     },
-    "total": 820
+    "total": 824
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3138,11 +3138,11 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 158,
-     "LOW": 165,
+     "LOW": 169,
      "MEDIUM": 225,
      "UNKNOWN": 23
     },
-    "total": 571
+    "total": 575
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
@@ -3234,11 +3234,11 @@
     "severity": {
      "CRITICAL": 3,
      "HIGH": 122,
-     "LOW": 170,
+     "LOW": 174,
      "MEDIUM": 185,
      "UNKNOWN": 18
     },
-    "total": 498
+    "total": 502
    },
    "docker.io/taigaio/taiga-back:6.10.2": {
     "charts": [
@@ -3259,11 +3259,11 @@
     "severity": {
      "CRITICAL": 11,
      "HIGH": 284,
-     "LOW": 147,
+     "LOW": 151,
      "MEDIUM": 277,
      "UNKNOWN": 18
     },
-    "total": 737
+    "total": 741
    },
    "docker.io/taigaio/taiga-events:6.10.0": {
     "charts": [
@@ -3334,11 +3334,11 @@
     "severity": {
      "CRITICAL": 3,
      "HIGH": 120,
-     "LOW": 146,
+     "LOW": 150,
      "MEDIUM": 212,
      "UNKNOWN": 18
     },
-    "total": 499
+    "total": 503
    },
    "docker.io/valkey/valkey:9.1.3-alpine": {
     "charts": [
@@ -4528,8 +4528,8 @@
     "total": 14
    }
   },
-  "run_id": 46122831832,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/46122831832",
+  "run_id": 46184167666,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/46184167666",
   "source": "report"
  },
  "files": [
@@ -5262,7 +5262,7 @@
    "upstream": "`docker.io/internetsystemsconsortium/bind9`"
   }
  ],
- "latest_result": "2026-11-28T07:49:34Z",
+ "latest_result": "2026-11-28T20:04:09Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
