@@ -2846,7 +2846,7 @@
  ],
  "cve_watch": {
   "commit": "cb4cc31179415ebae741045550344f659a830d88",
-  "date": "2026-11-28T20:04:09Z",
+  "date": "2026-11-29T07:28:39Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -4528,8 +4528,8 @@
     "total": 14
    }
   },
-  "run_id": 46184167666,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/46184167666",
+  "run_id": 46237997918,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/46237997918",
   "source": "report"
  },
  "files": [
@@ -5262,7 +5262,7 @@
    "upstream": "`docker.io/internetsystemsconsortium/bind9`"
   }
  ],
- "latest_result": "2026-11-28T20:15:30Z",
+ "latest_result": "2026-11-29T07:28:39Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
