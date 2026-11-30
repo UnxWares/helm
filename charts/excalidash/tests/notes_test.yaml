@@ -5,12 +5,12 @@ release:
   name: excalidash
   namespace: excalidash
 chart:
-  appVersion: 0.6.7
+  appVersion: 0.7.0
 tests:
   - it: gives the URL and the port-forward command without an Ingress or HTTPRoute
     asserts:
       - matchRegexRaw:
-          pattern: 'ExcaliDash 0\.6\.7 is deployed\.\n\nURL: https://excalidash\.example\.com'
+          pattern: 'ExcaliDash 0\.7\.0 is deployed\.\n\nURL: https://excalidash\.example\.com'
       - matchRegexRaw:
           pattern: 'kubectl --namespace excalidash port-forward svc/excalidash-frontend 8080:80'
 
@@ -19,15 +19,30 @@ tests:
       - matchRegexRaw:
           pattern: 'kubectl --namespace excalidash logs deploy/excalidash-backend \| grep -i setup'
 
-  - it: tells that the first OIDC login becomes administrator, and that hybrid mode prints no setup code
+  - it: tells that the first OIDC login becomes administrator, and that hybrid mode also prints a setup code
     set:
       backend.auth.mode: hybrid
       backend.auth.oidc.providerName: Keycloak
+      backend.auth.oidc.issuerUrl: https://sso.example.com/realms/main
+      backend.auth.oidc.clientId: excalidash
     asserts:
       - matchRegexRaw:
           pattern: 'the first user to log in through Keycloak becomes administrator'
       - matchRegexRaw:
-          pattern: 'In hybrid mode ExcaliDash 0\.6\.7 prints no local setup code on a new database'
+          pattern: 'In hybrid mode the first administrator can also register locally, with the one-time setup code'
+      - matchRegexRaw:
+          pattern: 'kubectl --namespace excalidash logs deploy/excalidash-backend \| grep -i setup'
+
+  - it: gives no setup code command in oidc_enforced mode
+    set:
+      backend.auth.mode: oidc_enforced
+      backend.auth.oidc.issuerUrl: https://sso.example.com/realms/main
+      backend.auth.oidc.clientId: excalidash
+    asserts:
+      - matchRegexRaw:
+          pattern: 'the first user to log in through SSO becomes administrator'
+      - notMatchRegexRaw:
+          pattern: 'grep -i setup'
 
   - it: warns that the disabled mode has no login at all
     set:

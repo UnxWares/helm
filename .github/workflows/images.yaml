@@ -60,6 +60,7 @@ jobs:
                     - { name: bind-exporter, context: images/bind-exporter, suffix: "" }
                     - { name: bind9, context: images/bind9, suffix: "" }
                     - { name: kener, context: images/kener, suffix: "" }
+                    - { name: excalidash-frontend, context: images/excalidash-frontend, suffix: "" }
                 platform:
                     - { arch: amd64, runner: ubuntu-24.04, trivy: Linux-64bit }
                     - { arch: arm64, runner: ubuntu-24.04-arm, trivy: Linux-ARM64 }
@@ -147,6 +148,7 @@ jobs:
                     - { name: bind-exporter, context: images/bind-exporter, suffix: "" }
                     - { name: bind9, context: images/bind9, suffix: "" }
                     - { name: kener, context: images/kener, suffix: "" }
+                    - { name: excalidash-frontend, context: images/excalidash-frontend, suffix: "" }
         runs-on: ubuntu-24.04
         permissions:
             contents: read

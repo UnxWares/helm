@@ -7,25 +7,50 @@ release:
   name: excalidash
   namespace: excalidash
 chart:
-  appVersion: 0.6.7
+  appVersion: 0.7.0
 tests:
-  - it: defaults to the upstream images tagged with the chart appVersion, the same for the init container
+  - it: defaults to the UnxWares frontend and the official backend, tagged with the chart appVersion, the same for the init container and the test pod
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/zimengxiong/excalidash-frontend:0.6.7
+          value: ghcr.io/unxwares/excalidash-frontend:0.7.0
         template: frontend/deployment.yaml
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/zimengxiong/excalidash-backend:0.6.7
+          value: docker.io/zimengxiong/excalidash-backend:0.7.0
         template: backend/deployment.yaml
       - equal:
           path: spec.template.spec.initContainers[0].image
-          value: docker.io/zimengxiong/excalidash-backend:0.6.7
+          value: docker.io/zimengxiong/excalidash-backend:0.7.0
+        template: backend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: ghcr.io/unxwares/excalidash-frontend:0.7.0
+        template: tests/test-health.yaml
+      - equal:
+          path: spec.template.spec.containers[0].imagePullPolicy
+          value: IfNotPresent
         template: backend/deployment.yaml
       - equal:
           path: spec.template.spec.containers[0].imagePullPolicy
           value: IfNotPresent
+        template: frontend/deployment.yaml
+
+  - it: runs the official frontend image with imageProvider upstream, the test pod too
+    set:
+      imageProvider: upstream
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend:0.7.0
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend:0.7.0
+        template: tests/test-health.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-backend:0.7.0
         template: backend/deployment.yaml
 
   - it: follows the chart appVersion when the tags are empty
@@ -34,15 +59,29 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/zimengxiong/excalidash-frontend:9.8.7
+          value: ghcr.io/unxwares/excalidash-frontend:9.8.7
         template: frontend/deployment.yaml
       - equal:
           path: spec.template.spec.containers[0].image
           value: docker.io/zimengxiong/excalidash-backend:9.8.7
         template: backend/deployment.yaml
 
-  - it: lets an explicit repository and tag override the defaults
+  - it: keeps the official frontend repository when the values set it in full (the previous default)
     set:
+      frontend.image.repository: docker.io/zimengxiong/excalidash-frontend
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend:0.7.0
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend:0.7.0
+        template: tests/test-health.yaml
+
+  - it: keeps an explicit repository and tag whatever imageProvider says
+    set:
+      imageProvider: upstream
       frontend.image.repository: registry.example.com/mirror/excalidash-frontend
       frontend.image.tag: 0.6.6
       backend.image.repository: registry.example.com/mirror/excalidash-backend
@@ -60,6 +99,19 @@ tests:
           path: spec.template.spec.initContainers[0].image
           value: registry.example.com/mirror/excalidash-backend:0.6.6
         template: backend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: registry.example.com/mirror/excalidash-frontend:0.6.6
+        template: tests/test-health.yaml
+
+  - it: keeps an explicit frontend tag on the image of the provider
+    set:
+      frontend.image.tag: 0.7.0-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/excalidash-frontend:0.7.0-20261201
+        template: frontend/deployment.yaml
 
   - it: prefers the digest over the tag
     set:
@@ -69,7 +121,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/zimengxiong/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          value: ghcr.io/unxwares/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
         template: frontend/deployment.yaml
       - equal:
           path: spec.template.spec.containers[0].image
@@ -79,6 +131,24 @@ tests:
           path: spec.template.spec.initContainers[0].image
           value: docker.io/zimengxiong/excalidash-backend@sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210
         template: backend/deployment.yaml
+
+  - it: applies the digest to the official frontend image with imageProvider upstream
+    set:
+      imageProvider: upstream
+      frontend.image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        template: frontend/deployment.yaml
+
+  - it: rejects an unknown image provider through the values schema
+    template: frontend/deployment.yaml
+    set:
+      imageProvider: dockerhub
+    asserts:
+      - failedTemplate:
+          errorPattern: imageProvider
 
   - it: applies each pull policy, to the init container too
     set:
@@ -159,7 +229,7 @@ tests:
     asserts:
       - equal:
           path: spec.containers[0].image
-          value: docker.io/zimengxiong/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          value: ghcr.io/unxwares/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
       - equal:
           path: spec.containers[0].imagePullPolicy
           value: Always
