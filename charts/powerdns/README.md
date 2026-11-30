@@ -1,6 +1,6 @@
 # PowerDNS Helm Chart
 
-![Version: 2026.11.7](https://img.shields.io/badge/Version-2026.11.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 5.1.7](https://img.shields.io/badge/AppVersion-5.1.7-informational?style=flat-square)
+![Version: 2026.11.8](https://img.shields.io/badge/Version-2026.11.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 5.1.7](https://img.shields.io/badge/AppVersion-5.1.7-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [PowerDNS Authoritative Server](https://doc.powerdns.com/authoritative/) serves DNS zones stored in a database and
@@ -82,8 +82,8 @@ stored in a ConfigMap, and how the recursor learns the address of the authoritat
 | PostgreSQL client of the gpgsql schema init | `ghcr.io/unxwares/postgresql-client:18` | `docker.io/library/postgres:18.6-alpine` |
 | MySQL client of the gmysql schema init | `ghcr.io/unxwares/mysql-client:8.4` | `docker.io/library/mysql:8.4.13` |
 
-Tags: the authoritative server follows the chart `appVersion` (`image.tag`), the recursor `recursor.image.tag`
-(`5.4.9`, required unless `recursor.image.digest` is set); the client images are whole references
+Tags: the authoritative server follows the chart `appVersion` (`image.tag`), the recursor the PowerDNS Recursor
+release of the chart (`5.4.9`, `recursor.image.tag`); the client images are whole references
 (`backend.schemaInit.postgresImage`, `backend.schemaInit.mysqlImage`). The UnxWares client images hold the client
 alone, not a database server: `18` and `8.4` take the latest client of the series at each rebuild. The `helm test` pod
 uses the authoritative server image, or `tests.image`.
@@ -98,6 +98,10 @@ They are built for `linux/amd64` and `linux/arm64`. Sources:
 `imageProvider` only fills the values left empty: `image.repository`, `recursor.image.repository`,
 `backend.schemaInit.postgresImage` and `backend.schemaInit.mysqlImage` override it for one component.
 
+**Set the repository with every tag or digest you pin.** A tag or digest set without its repository follows
+`imageProvider` in this release, so it selects the UnxWares image by default. This is deprecated: chart releases
+published from 2026-12-30 on select the official image for it (see [Deprecations](#deprecations)).
+
 ```yaml
 imageProvider: upstream
 ```
@@ -107,9 +111,11 @@ value accepts a digest, which takes precedence over the tag.
 
 ```yaml
 image:
+  repository: ghcr.io/unxwares/pdns-auth
   tag: "5.1.7-20261203"   # one dated build, from the tags of ghcr.io/unxwares/pdns-auth
 recursor:
   image:
+    repository: ghcr.io/unxwares/pdns-recursor
     digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef   # your digest
 backend:
   schemaInit:
@@ -874,11 +880,52 @@ kubectl exec -n dns deploy/dns-powerdns-recursor -c recursor -- \
   rec_control --socket-dir=/run/pdns-recursor wipe-cache 'example.com$'
 ```
 
+## Deprecations
+
+These still work, but are deprecated. A deprecated item is removed or changed at the earliest 30 days after the
+release that deprecated it, in a release that says so in its changes and in [Upgrading](#upgrading); the list is
+also in `deprecations.yaml`.
+
+| Deprecated | Replacement | Deprecated since | Changed not before |
+|------------|-------------|------------------|--------------------|
+| A tag or digest set without a repository selects the image of `imageProvider` (the UnxWares image by default): `image.tag` or `image.digest` without `image.repository`, `recursor.image.tag` or `recursor.image.digest` without `recursor.image.repository` (with `recursor.enabled`) | Set the repository with the tag or digest | 2026.11.8 (2026-11-30) | 2026-12-30 |
+
+Chart releases published from 2026-12-30 on make a tag or digest without a repository select the official image:
+`docker.io/powerdns/pdns-auth-51` for the authoritative server, `docker.io/powerdns/pdns-recursor-54` for the
+recursor. These were the default repositories up to 2026.10.4, and the values that pin a tag or digest alone were
+written for them. With `imageProvider: upstream`, nothing changes. Until then, the release notes print a `WARNING`
+for each such pin; set the repository now (see [To 2026.11.8](#to-2026118)).
+
 ## Upgrading
 
 The schema init only creates a missing schema. When a new PowerDNS version changes the database schema, apply the
 upgrade SQL given in the [PowerDNS upgrade notes](https://doc.powerdns.com/authoritative/upgrading.html) before
 upgrading the chart.
+
+### To 2026.11.8
+
+Nothing changes in what is deployed:
+
+- **Pins without a repository**: if you pin `image.tag` or `image.digest` without `image.repository` (or
+  `recursor.image.tag` or `recursor.image.digest` without `recursor.image.repository`) with `imageProvider: unxwares`
+  (the default), the release notes print a `WARNING`: that meaning is deprecated (see [Deprecations](#deprecations)).
+  Set the repository of the image you run now, so that the change of 2026-12-30 changes nothing for you:
+  - a UnxWares build (`5.1.7`, `5.1.7-<YYYYMMDD>`, or a digest of it): `image.repository: ghcr.io/unxwares/pdns-auth`,
+    and `recursor.image.repository: ghcr.io/unxwares/pdns-recursor` for the recursor;
+  - an official tag or digest that the UnxWares repositories do not have (`image.tag: 5.1.4`, a digest of the
+    official image): such a pin runs into `ImagePullBackOff` since 2026.10.5. Fix it by setting
+    `image.repository: docker.io/powerdns/pdns-auth-51` or `recursor.image.repository: docker.io/powerdns/pdns-recursor-54`.
+
+  ```yaml
+  image:
+    repository: ghcr.io/unxwares/pdns-auth
+    tag: "5.1.7-20261203"
+  ```
+
+- **`recursor.image.tag`** is now empty by default, and an empty tag is the PowerDNS Recursor release of the chart
+  (`5.4.9`): the recursor runs the same image. If your values set `recursor.image.tag: "5.4.9"` (for example a copy
+  of the default values), it now counts as a pin: set `recursor.image.repository` with it, or remove it to follow the
+  chart.
 
 ### To 2026.11.6
 
@@ -886,7 +933,7 @@ upgrading the chart.
   never published): the security fixes of
   [PowerDNS Security Advisory 2026-14](https://doc.powerdns.com/authoritative/security-advisories/powerdns-advisory-2026-14.html),
   nothing else. No database schema or configuration change: nothing to do. To stay on the previous release, set
-  `image.tag: "5.1.5"` (not recommended).
+  `image.tag: "5.1.5"` with `image.repository: ghcr.io/unxwares/pdns-auth` (not recommended).
 
 ### To 2026.11.3
 
@@ -958,7 +1005,8 @@ kubectl get configmap -n dns dns-powerdns -o jsonpath='{.data.pdns\.conf}'
 - **`gmysql Connection failed ... TLS/SSL error: self-signed certificate`**: `backend.gmysql.verifyServerCertificate`
   is `true` and the MySQL server certificate is not from a public CA. Set it to `false`.
 - **`ImagePullBackOff` on `ghcr.io/unxwares/...`**: the cluster cannot reach GHCR. Mirror the images and set the
-  repositories, or use `imageProvider: upstream`.
+  repositories, or use `imageProvider: upstream`. Or a tag or digest set without its repository names an official
+  image that the UnxWares repository does not have: set the repository (see [To 2026.11.8](#to-2026118)).
 
 ## Uninstalling
 
@@ -1032,10 +1080,10 @@ kubectl delete secret -n dns dns-powerdns
 | extraVolumeMounts | list | `[]` | Extra volume mounts of the server container, and of the schema init container (gpgsql, gmysql). |
 | extraVolumes | list | `[]` | Extra volumes. |
 | fullnameOverride | string | `""` | Override the full resource names. |
-| image.digest | string | `""` | Image digest (`sha256:...`). When set, it takes precedence over the tag. |
+| image.digest | string | `""` | Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| image.repository | string | `""` | Authoritative server image repository. Empty: `ghcr.io/unxwares/pdns-auth` or `docker.io/powerdns/pdns-auth-51`, from `imageProvider`. |
-| image.tag | string | `""` | Image tag (defaults to the chart appVersion). |
+| image.repository | string | `""` | Authoritative server image repository. Empty: `ghcr.io/unxwares/pdns-auth` or `docker.io/powerdns/pdns-auth-51`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the official image in chart releases published from 2026-12-30 on (see Deprecations in the README). |
+| image.tag | string | `""` | Image tag (defaults to the chart appVersion). Set `repository` with it. |
 | imageProvider | string | `"unxwares"` | Images used when `image.repository`, `recursor.image.repository`, `backend.schemaInit.postgresImage` or `backend.schemaInit.mysqlImage` are empty. `unxwares`: `ghcr.io/unxwares` images, PowerDNS built from the release tarballs on current Alpine bases and the database clients alone, rebuilt twice a week (https://github.com/UnxWares/helm/tree/main/images). `upstream`: the official `docker.io/powerdns` images (Debian), `docker.io/library/postgres` and `docker.io/library/mysql`. Both run as the same `pdns` user with the same paths and startup script. |
 | imagePullSecrets | list | `[]` | Secrets for pulling images from a private registry. |
 | livenessProbe | object | `{"failureThreshold":4,"periodSeconds":15,"tcpSocket":{"port":"dns-tcp"},"timeoutSeconds":3}` | Liveness probe. |
@@ -1078,10 +1126,10 @@ kubectl delete secret -n dns dns-powerdns
 | recursor.extraVolumes | list | `[]` | Extra volumes. |
 | recursor.forwardZones | list | `[]` | Other forward zones (`zone` + `forwarders` IP:port list, IPv6 addresses in brackets: `[2001:db8::53]:53`). |
 | recursor.forwardZonesRecurse | list | `[]` | Forward everything else to these resolvers instead of recursing from the root (e.g. `["9.9.9.9:53"]`). |
-| recursor.image.digest | string | `""` | Image digest (takes precedence over the tag). |
+| recursor.image.digest | string | `""` | Image digest (takes precedence over the tag). Set `repository` with it. |
 | recursor.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| recursor.image.repository | string | `""` | Recursor image repository. Empty: `ghcr.io/unxwares/pdns-recursor` or `docker.io/powerdns/pdns-recursor-54`, from `imageProvider`. |
-| recursor.image.tag | string | `"5.4.9"` | Recursor image tag (required unless `digest` is set). |
+| recursor.image.repository | string | `""` | Recursor image repository. Empty: `ghcr.io/unxwares/pdns-recursor` or `docker.io/powerdns/pdns-recursor-54`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the official image in chart releases published from 2026-12-30 on (see Deprecations in the README). |
+| recursor.image.tag | string | `""` | Recursor image tag. Empty: `5.4.9`, the PowerDNS Recursor release of this chart version. Set `repository` with it. |
 | recursor.listenAddresses | list | `["0.0.0.0","::"]` | Addresses to bind (the port is `recursor.containerPort`). |
 | recursor.livenessProbe | object | `{"failureThreshold":4,"periodSeconds":15,"tcpSocket":{"port":"dns-tcp"},"timeoutSeconds":3}` | Liveness probe. |
 | recursor.metrics.serviceMonitor.enabled | bool | `false` | Create a ServiceMonitor for the recursor. |

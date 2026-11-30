@@ -1,6 +1,6 @@
 # Cloudreve Helm Chart
 
-![Version: 2026.11.4](https://img.shields.io/badge/Version-2026.11.4-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.19.1](https://img.shields.io/badge/AppVersion-4.19.1-informational?style=flat-square)
+![Version: 2026.11.5](https://img.shields.io/badge/Version-2026.11.5-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.19.1](https://img.shields.io/badge/AppVersion-4.19.1-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [Cloudreve](https://cloudreve.org/) is a self-hosted file management and sharing system: personal and shared files,
@@ -49,10 +49,16 @@ Sources, build details and the cosign verification command are in
 [images/](https://github.com/UnxWares/helm/tree/main/images). The known vulnerabilities of both images are tracked
 daily in the [CVE watch](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch) issue.
 
-Set `image.repository` and `image.tag` to use your own build, and `image.digest` to pin an image by digest:
+Set `image.repository` and `image.tag` to use your own build, and `image.digest` to pin an image by digest. Each
+rebuild of the UnxWares image also gets a dated tag (`4.19.1-<YYYYMMDD>`) that never moves.
+
+**Set the repository with every tag or digest you pin.** A tag or digest set without its repository follows
+`imageProvider` in this release, so it selects the UnxWares image by default. This is deprecated: chart releases
+published from 2026-12-30 on select the official image for it (see [Deprecations](#deprecations)).
 
 ```yaml
 image:
+  repository: ghcr.io/unxwares/cloudreve
   digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 ```
 
@@ -329,7 +335,40 @@ probes, persistence, Service, Ingress and HTTPRoute, and the two examples of thi
 - **Rendered configuration**: `kubectl --namespace storage exec deploy/my-storage-cloudreve -- cat
   /etc/cloudreve/conf.ini` (it contains secrets).
 
+## Deprecations
+
+These still work, but are deprecated. A deprecated item is removed or changed at the earliest 30 days after the
+release that deprecated it, in a release that says so in its changes and in [Upgrading](#upgrading); the list is
+also in `deprecations.yaml`.
+
+| Deprecated | Replacement | Deprecated since | Changed not before |
+|------------|-------------|------------------|--------------------|
+| A tag or digest set without a repository selects the image of `imageProvider` (the UnxWares image by default): `image.tag` or `image.digest` without `image.repository` | Set the repository with the tag or digest | 2026.11.5 (2026-11-30) | 2026-12-30 |
+
+Chart releases published from 2026-12-30 on make a tag or digest without a repository select the official image,
+`docker.io/cloudreve/cloudreve`. It was the default repository up to 2026.10.1, and the values that pin a tag or
+digest alone were written for it. With `imageProvider: upstream`, nothing changes. Until then, the release notes print
+a `WARNING` for such a pin; set the repository now (see [To 2026.11.5](#to-2026115)).
+
 ## Upgrading
+
+### To 2026.11.5
+
+Nothing changes in what is deployed. If you pin `image.tag` or `image.digest` without `image.repository` with
+`imageProvider: unxwares` (the default), the release notes print a `WARNING`: that meaning is deprecated (see
+[Deprecations](#deprecations)). Set the repository of the image you run now, so that the change of 2026-12-30 changes
+nothing for you:
+
+- a UnxWares build (`4.19.1`, `4.19.1-<YYYYMMDD>`, or a digest of it): `image.repository: ghcr.io/unxwares/cloudreve`;
+- an official tag or digest that the UnxWares repository does not have (a release older than the UnxWares image, a
+  digest of the official image): such a pin runs into `ImagePullBackOff` since 2026.11.1. Fix it by setting
+  `image.repository: docker.io/cloudreve/cloudreve`.
+
+```yaml
+image:
+  repository: ghcr.io/unxwares/cloudreve
+  tag: 4.19.1-20261201
+```
 
 ### To 2026.11.1
 
@@ -370,6 +409,9 @@ Value changes: `confini.fromSecret` + `confini.secretName` → `confini.existing
   `cloudreve.existingSecret` or `cloudreve.sessionSecret`.
 - **Thumbnails are missing for videos or office files**: watch the pod memory while they are generated, and raise
   `resources.limits.memory` if it is OOM-killed.
+- **`ImagePullBackOff`**: the tag or digest does not exist in the repository in use. A tag or digest set without
+  `image.repository` follows `imageProvider` (the UnxWares image by default): set the repository with it (see
+  [To 2026.11.5](#to-2026115)).
 
 ## Uninstalling
 
@@ -419,10 +461,10 @@ Kubernetes: `>=1.27.0-0`
 | httpRoute.hostnames | list | `["chart-example.local"]` | Hostnames. |
 | httpRoute.parentRefs | list | `[{"name":"gateway","sectionName":"http"}]` | Gateways this route is attached to. |
 | httpRoute.rules | list | `[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]` | Rules (every rule is sent to the Cloudreve service). |
-| image.digest | string | `""` | Image digest (`sha256:...`). When set, it takes precedence over the tag. |
+| image.digest | string | `""` | Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| image.repository | string | `""` | Cloudreve image repository. Empty: `ghcr.io/unxwares/cloudreve` or `docker.io/cloudreve/cloudreve`, from `imageProvider`. |
-| image.tag | string | `""` | Image tag (defaults to the chart appVersion). |
+| image.repository | string | `""` | Cloudreve image repository. Empty: `ghcr.io/unxwares/cloudreve` or `docker.io/cloudreve/cloudreve`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the official image in chart releases published from 2026-12-30 on (see Deprecations in the README). |
+| image.tag | string | `""` | Image tag (defaults to the chart appVersion). Set `repository` with it. |
 | imageProvider | string | `"unxwares"` | Image provider. `unxwares`: `ghcr.io/unxwares/cloudreve`, Cloudreve built from its release sources with current Go modules on a current Alpine, rebuilt twice a week, signed (https://github.com/UnxWares/helm/tree/main/images). `upstream`: the official `docker.io/cloudreve/cloudreve` image. |
 | imagePullSecrets | list | `[]` | Secrets for pulling images from a private registry. |
 | ingress.annotations | object | `{}` | Ingress annotations. Raise the body size limit of your controller for uploads (e.g. `nginx.ingress.kubernetes.io/proxy-body-size: "0"`). |

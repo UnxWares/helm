@@ -79,14 +79,13 @@ tests:
     asserts:
       - notFailedTemplate: {}
 
-  - it: requires the recursor image tag or digest instead of rendering an image reference without tag
+  - it: accepts an empty recursor image tag (the recursor release of the chart)
     values:
       - values/recursor.yaml
     set:
       recursor.image.tag: ""
     asserts:
-      - failedTemplate:
-          errorMessage: recursor.image.tag or recursor.image.digest is required with the recursor (recursor.enabled)
+      - notFailedTemplate: {}
 
   - it: accepts an empty recursor image tag with a digest
     values:

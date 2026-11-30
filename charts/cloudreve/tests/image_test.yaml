@@ -96,6 +96,27 @@ tests:
           path: spec.template.spec.containers[0].image
           value: registry.example.com/mirror/cloudreve:4.19.0
 
+  # Deprecated meaning (deprecations.yaml, image-pin-without-repository): until a chart release published from
+  # 2026-12-30 on, a tag or digest set without a repository follows imageProvider.
+  - it: keeps a tag set without a repository on the UnxWares image in this release (deprecated)
+    template: deployment.yaml
+    set:
+      image.tag: 4.19.1-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/cloudreve:4.19.1-20261201
+
+  - it: pins a UnxWares build with its repository and tag
+    template: deployment.yaml
+    set:
+      image.repository: ghcr.io/unxwares/cloudreve
+      image.tag: 4.19.1-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/cloudreve:4.19.1-20261201
+
   - it: prefers the digest over the tag
     template: deployment.yaml
     set:

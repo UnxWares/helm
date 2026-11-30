@@ -259,7 +259,7 @@
             "type": "object",
             "properties": {
                 "digest": {
-                    "description": "Image digest (`sha256:...`). When set, it takes precedence over the tag.",
+                    "description": "Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it.",
                     "type": "string"
                 },
                 "pullPolicy": {
@@ -272,11 +272,11 @@
                     ]
                 },
                 "repository": {
-                    "description": "Authoritative server image repository. Empty: `ghcr.io/unxwares/pdns-auth` or `docker.io/powerdns/pdns-auth-51`, from `imageProvider`.",
+                    "description": "Authoritative server image repository. Empty: `ghcr.io/unxwares/pdns-auth` or `docker.io/powerdns/pdns-auth-51`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the official image in chart releases published from 2026-12-30 on (see Deprecations in the README).",
                     "type": "string"
                 },
                 "tag": {
-                    "description": "Image tag (defaults to the chart appVersion).",
+                    "description": "Image tag (defaults to the chart appVersion). Set `repository` with it.",
                     "type": "string"
                 }
             }
@@ -508,7 +508,7 @@
                     "type": "object",
                     "properties": {
                         "digest": {
-                            "description": "Image digest (takes precedence over the tag).",
+                            "description": "Image digest (takes precedence over the tag). Set `repository` with it.",
                             "type": "string"
                         },
                         "pullPolicy": {
@@ -521,11 +521,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "Recursor image repository. Empty: `ghcr.io/unxwares/pdns-recursor` or `docker.io/powerdns/pdns-recursor-54`, from `imageProvider`.",
+                            "description": "Recursor image repository. Empty: `ghcr.io/unxwares/pdns-recursor` or `docker.io/powerdns/pdns-recursor-54`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the official image in chart releases published from 2026-12-30 on (see Deprecations in the README).",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Recursor image tag (required unless `digest` is set).",
+                            "description": "Recursor image tag. Empty: `5.4.9`, the PowerDNS Recursor release of this chart version. Set `repository` with it.",
                             "type": "string"
                         }
                     }

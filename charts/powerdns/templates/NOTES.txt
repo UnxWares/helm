@@ -21,7 +21,7 @@ other replicas serve it after their next zone cache refresh):
 {{- end }}
 {{- if .Values.recursor.enabled }}
 
-Recursor: {{ include "powerdns.recursor.fullname" . }}.{{ .Release.Namespace }}.svc ({{ .Values.recursor.service.type }}, port {{ .Values.recursor.service.port }}, {{ include "powerdns.image" (dict "ctx" . "name" "pdns-recursor" "image" .Values.recursor.image "default" .Values.recursor.image.tag) }})
+Recursor: {{ include "powerdns.recursor.fullname" . }}.{{ .Release.Namespace }}.svc ({{ .Values.recursor.service.type }}, port {{ .Values.recursor.service.port }}, {{ include "powerdns.recursor.image" . }})
 {{- if .Values.recursor.webserver.enabled }}
 Recursor webserver (API, /metrics): http://{{ include "powerdns.recursor.fullname" . }}-api.{{ .Release.Namespace }}.svc:{{ .Values.recursor.webserver.port }}
 {{- end }}
@@ -34,4 +34,18 @@ WARNING: persistence is disabled, zones are lost when the pod restarts.
 
 NOTE: the API key was generated. With GitOps tools that render offline (Argo CD, Flux with
 post-renderers...), set api.key or api.existingSecret so it does not change on every sync.
+{{- end }}
+{{- /* Deprecated meaning (deprecations.yaml, image-pin-without-repository): a tag or digest without a repository
+follows imageProvider. Chart releases published from 2026-12-30 on give it the official image. */}}
+{{- if and (eq .Values.imageProvider "unxwares") (not .Values.image.repository) (or .Values.image.tag .Values.image.digest) }}
+
+WARNING: image.{{ ternary "digest" "tag" (not (empty .Values.image.digest)) }} is set without image.repository: it selects {{ include "powerdns.image" (dict "ctx" . "name" "pdns-auth" "image" .Values.image "default" .Chart.AppVersion) }} today,
+and the official docker.io/powerdns/pdns-auth-51 in chart releases published from 2026-12-30 on. Set image.repository
+to the repository of the image you want (see Deprecations in the chart README).
+{{- end }}
+{{- if and .Values.recursor.enabled (eq .Values.imageProvider "unxwares") (not .Values.recursor.image.repository) (or .Values.recursor.image.tag .Values.recursor.image.digest) }}
+
+WARNING: recursor.image.{{ ternary "digest" "tag" (not (empty .Values.recursor.image.digest)) }} is set without recursor.image.repository: it selects {{ include "powerdns.recursor.image" . }}
+today, and the official docker.io/powerdns/pdns-recursor-54 in chart releases published from 2026-12-30 on. Set
+recursor.image.repository to the repository of the image you want (see Deprecations in the chart README).
 {{- end }}

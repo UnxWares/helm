@@ -70,6 +70,27 @@ tests:
           path: spec.template.spec.containers[0].image
           value: ghcr.io/unxwares/bind9@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 
+  # Deprecated meaning (deprecations.yaml, image-pin-without-repository): until a chart release published from
+  # 2026-12-30 on, a tag or digest set without a repository follows imageProvider.
+  - it: keeps a named tag set without a repository on the UnxWares image in this release (deprecated)
+    template: deployment.yaml
+    set:
+      image.tag: 9.20.31-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/bind9:9.20.31-20261201
+
+  - it: pins a UnxWares build with its repository and tag
+    template: deployment.yaml
+    set:
+      image.repository: ghcr.io/unxwares/bind9
+      image.tag: 9.20.31-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/bind9:9.20.31-20261201
+
   - it: lets an explicit repository override the provider, tagged with the appVersion
     template: deployment.yaml
     set:
@@ -132,6 +153,18 @@ tests:
       - equal:
           path: spec.template.spec.containers[1].image
           value: docker.io/prometheuscommunity/bind-exporter:master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf
+
+  - it: keeps an exporter tag set without a repository on the UnxWares exporter in this release (deprecated)
+    template: deployment.yaml
+    set:
+      metrics:
+        enabled: true
+        image:
+          tag: 0.8.0-62-gbafd56f
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[1].image
+          value: ghcr.io/unxwares/bind-exporter:0.8.0-62-gbafd56f
 
   - it: keeps the provider repository with an explicit exporter tag
     template: deployment.yaml

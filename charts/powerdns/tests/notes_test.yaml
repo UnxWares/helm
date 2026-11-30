@@ -49,3 +49,93 @@ tests:
     asserts:
       - matchRegexRaw:
           pattern: "WARNING: persistence is disabled, zones are lost when the pod restarts\\."
+
+  # Deprecated meaning (deprecations.yaml, image-pin-without-repository): a tag or digest set without a repository
+  # follows imageProvider until a release published from 2026-12-30 on selects the official image for it.
+  - it: prints no image pin warning with the default values, recursor included
+    set:
+      recursor.enabled: true
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without (recursor\.)?image\.repository'
+
+  - it: warns that a server tag set without a repository selects the UnxWares image until 2026-12-30
+    set:
+      image.tag: 5.1.4
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: image\.tag is set without image\.repository: it selects ghcr\.io/unxwares/pdns-auth:5\.1\.4 today,\nand the official docker\.io/powerdns/pdns-auth-51 in chart releases published from 2026-12-30 on\. Set image\.repository\nto the repository of the image you want \(see Deprecations in the chart README\)\.'
+
+  - it: warns for a server digest set without a repository
+    set:
+      image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: image\.digest is set without image\.repository: it selects ghcr\.io/unxwares/pdns-auth@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef today,'
+
+  - it: prints no server pin warning when the repository is set
+    set:
+      image.repository: ghcr.io/unxwares/pdns-auth
+      image.tag: 5.1.7-20261203
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without image\.repository'
+
+  - it: prints no server pin warning with imageProvider upstream (a tag alone already selects the official image)
+    set:
+      imageProvider: upstream
+      image.tag: 5.1.4
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without image\.repository'
+
+  - it: warns that a recursor tag set without a repository selects the UnxWares image until 2026-12-30
+    set:
+      recursor.enabled: true
+      recursor.image.tag: 5.4.7
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: recursor\.image\.tag is set without recursor\.image\.repository: it selects ghcr\.io/unxwares/pdns-recursor:5\.4\.7\ntoday, and the official docker\.io/powerdns/pdns-recursor-54 in chart releases published from 2026-12-30 on\. Set\nrecursor\.image\.repository to the repository of the image you want \(see Deprecations in the chart README\)\.'
+      - notMatchRegexRaw:
+          pattern: 'WARNING: image\.tag'
+
+  - it: warns for the recursor release of the chart set explicitly without a repository (a copy of the default values)
+    set:
+      recursor.enabled: true
+      recursor.image.tag: 5.4.9
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: recursor\.image\.tag is set without recursor\.image\.repository: it selects ghcr\.io/unxwares/pdns-recursor:5\.4\.9\n'
+
+  - it: warns for a recursor digest set without a repository
+    set:
+      recursor.enabled: true
+      recursor.image.digest: sha256:1111111111111111111111111111111111111111111111111111111111111111
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: recursor\.image\.digest is set without recursor\.image\.repository: it selects ghcr\.io/unxwares/pdns-recursor@sha256:1111111111111111111111111111111111111111111111111111111111111111\ntoday'
+
+  - it: prints no recursor pin warning while the recursor is disabled
+    set:
+      recursor.image.tag: 5.4.7
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'recursor\.image\.repository'
+
+  - it: prints no recursor pin warning when the repository is set
+    set:
+      recursor.enabled: true
+      recursor.image.repository: docker.io/powerdns/pdns-recursor-54
+      recursor.image.tag: 5.4.7
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without recursor\.image\.repository'
+
+  - it: prints no recursor pin warning with imageProvider upstream
+    set:
+      imageProvider: upstream
+      recursor.enabled: true
+      recursor.image.tag: 5.4.7
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without recursor\.image\.repository'

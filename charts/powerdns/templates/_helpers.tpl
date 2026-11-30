@@ -105,6 +105,14 @@ Render an image reference from {repository, tag, digest}; an empty repository fo
 {{- end }}
 
 {{/*
+Recursor image. An empty recursor.image.tag is the PowerDNS Recursor release of this chart version, which both
+providers publish under that tag.
+*/}}
+{{- define "powerdns.recursor.image" -}}
+{{- include "powerdns.image" (dict "ctx" . "name" "pdns-recursor" "image" .Values.recursor.image "default" "5.4.9") -}}
+{{- end }}
+
+{{/*
 PostgreSQL client image of the gpgsql schema init container.
 */}}
 {{- define "powerdns.postgresImage" -}}
@@ -271,8 +279,5 @@ Validate values that would otherwise produce a broken deployment.
 {{- end }}
 {{- if and .Values.api.enabled (not .Values.webserver.enabled) }}
 {{- fail "api.enabled requires webserver.enabled" }}
-{{- end }}
-{{- if and .Values.recursor.enabled (not (or .Values.recursor.image.tag .Values.recursor.image.digest)) }}
-{{- fail "recursor.image.tag or recursor.image.digest is required with the recursor (recursor.enabled)" }}
 {{- end }}
 {{- end }}

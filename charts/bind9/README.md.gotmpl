@@ -71,6 +71,10 @@ your own build). An empty `image.tag` follows the image: the chart `appVersion` 
 the UnxWares image, its branch (`9.20`) for the ISC image (any repository ending in
 `internetsystemsconsortium/bind9`).
 
+**Set the repository with every tag or digest you pin.** A tag or digest set without its repository follows
+`imageProvider` in this release, so it selects the UnxWares image by default. This is deprecated: chart releases
+published from 2026-12-30 on select the official image for it (see [Deprecations](#deprecations)).
+
 - `imageProvider: unxwares` (default):
   - named: BIND built by UnxWares from the ISC release tarball, checked against its SHA-256 and the OpenPGP signature
     of an ISC code-signing key. It has the base (Alpine 3.24), the build options (DNS over TLS and HTTPS, GeoIP2,
@@ -101,12 +105,19 @@ docker buildx imagetools inspect ghcr.io/unxwares/bind9:9.20.31   # prints "Dige
 ```
 
 ```yaml
-imageProvider: upstream
 image:
+  repository: docker.io/internetsystemsconsortium/bind9
   digest: sha256:978201d91548ec63c3b1c1befd5e6a3c9fa127f79f9058fd82d8e3493fe90ce1   # ISC 9.20 on 2026-11-18 (9.20.31)
 ```
 
-The UnxWares tags also exist per build (`9.20.31-<YYYYMMDD>`): `image.tag` set to one of them pins that build.
+The UnxWares tags also exist per build (`9.20.31-<YYYYMMDD>`): set one of them with the UnxWares repository to pin
+that build.
+
+```yaml
+image:
+  repository: ghcr.io/unxwares/bind9
+  tag: 9.20.31-20261201
+```
 
 Known vulnerabilities of the images the charts of this repository can deploy are tracked in the
 [CVE watch issue](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch).
@@ -612,8 +623,8 @@ Caveats:
 - `adminService.type: LoadBalancer` or `NodePort` publishes the metrics and rndc ports: restrict them with the
   NetworkPolicy and named's `controls` statement.
 - The default tags move: the UnxWares tag (`9.20.31`) to each rebuild on current Alpine packages, the ISC tag
-  (`9.20`) to each patch release. Pin `image.digest`, or the tag of one UnxWares build, if you need reproducible
-  deployments.
+  (`9.20`) to each patch release. Pin `image.digest`, or the tag of one UnxWares build, with `image.repository`, if
+  you need reproducible deployments.
 
 ## Testing
 
@@ -689,16 +700,55 @@ kubectl get pods,svc,endpointslices -n dns-system -l app.kubernetes.io/instance=
 kubectl exec -n dns-system deploy/my-dns-bind9 -c bind9 -- cat /etc/bind/named.conf
 ```
 
+## Deprecations
+
+These still work, but are deprecated. A deprecated item is removed or changed at the earliest 30 days after the
+release that deprecated it, in a release that says so in its changes and in [Upgrading](#upgrading); the list is
+also in `deprecations.yaml`.
+
+| Deprecated | Replacement | Deprecated since | Changed not before |
+|------------|-------------|------------------|--------------------|
+| A tag or digest set without a repository selects the image of `imageProvider` (the UnxWares image by default): `image.tag` or `image.digest` without `image.repository`, `metrics.image.tag` or `metrics.image.digest` without `metrics.image.repository` (with `metrics.enabled`) | Set the repository with the tag or digest | 2026.11.7 (2026-11-30) | 2026-12-30 |
+
+Chart releases published from 2026-12-30 on make a tag or digest without a repository select the official image:
+`docker.io/internetsystemsconsortium/bind9` for named, `docker.io/prometheuscommunity/bind-exporter` for the exporter.
+These were the default repositories up to 2026.11.4 (named) and 2026.11.1 (exporter), and the values that pin a tag
+or digest alone were written for them. With `imageProvider: upstream`, nothing changes. Until then, the release notes
+print a `WARNING` for each such pin; set the repository now (see [To 2026.11.7](#to-2026117)).
+
 ## Upgrading
+
+### To 2026.11.7
+
+Nothing changes in what is deployed. If you pin `image.tag` or `image.digest` without `image.repository` (or
+`metrics.image.tag` or `metrics.image.digest` without `metrics.image.repository`) with `imageProvider: unxwares` (the
+default), the release notes print a `WARNING`: that meaning is deprecated (see [Deprecations](#deprecations)). Set the
+repository of the image you run now, so that the change of 2026-12-30 changes nothing for you:
+
+- a UnxWares build (`9.20.31`, `9.20.31-<YYYYMMDD>`, or a digest of it): `image.repository: ghcr.io/unxwares/bind9`;
+  for the exporter (`0.8.0-67-g2a8cb35`...), `metrics.image.repository: ghcr.io/unxwares/bind-exporter`;
+- an official tag or digest (`image.tag: "9.20"`, a digest of the ISC image; `metrics.image.tag: v0.8.0`): these do
+  not exist in the UnxWares repositories, so such a pin runs into `ImagePullBackOff` since 2026.11.5 (named) or
+  2026.11.2 (exporter). Fix it by setting `image.repository: docker.io/internetsystemsconsortium/bind9` (the chart
+  then keeps the pods on amd64 nodes, see [Scheduling](#scheduling)) or
+  `metrics.image.repository: docker.io/prometheuscommunity/bind-exporter`.
+
+```yaml
+image:
+  repository: ghcr.io/unxwares/bind9
+  tag: 9.20.31-20261201
+```
 
 ### To 2026.11.6
 
 - **BIND 9.20.31** (`appVersion`, default image `ghcr.io/unxwares/bind9:9.20.31`): bug fixes, no CVE, no change to the
   configuration, paths or user. named now logs a deprecation warning for `nxdomain-redirect` and `type redirect`
   zones, and for a `dnssec-policy` whose `nsec3param` sets a non-zero `salt-length`; with `minimal-any yes;`, ANY
-  answers over TCP are now minimized as over UDP. To stay on the previous release, set `image.tag: "9.20.30"`.
+  answers over TCP are now minimized as over UDP. To stay on the previous release, set `image.tag: "9.20.30"` with
+  `image.repository: ghcr.io/unxwares/bind9`.
 - **Exporter**: `ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35` (master at `2a8cb35`). The metrics, flags and
-  port are unchanged. `metrics.image.tag: 0.8.0-62-gbafd56f` keeps the previous build.
+  port are unchanged. `metrics.image.tag: 0.8.0-62-gbafd56f` with
+  `metrics.image.repository: ghcr.io/unxwares/bind-exporter` keeps the previous build.
 
 ### To 2026.11.5
 

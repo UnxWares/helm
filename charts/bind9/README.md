@@ -1,6 +1,6 @@
 # Bind9 Helm Chart
 
-![Version: 2026.11.6](https://img.shields.io/badge/Version-2026.11.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 9.20.31](https://img.shields.io/badge/AppVersion-9.20.31-informational?style=flat-square)
+![Version: 2026.11.7](https://img.shields.io/badge/Version-2026.11.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 9.20.31](https://img.shields.io/badge/AppVersion-9.20.31-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [ISC BIND 9](https://www.isc.org/bind/) is the reference implementation of the DNS protocol: it serves as an
@@ -71,6 +71,10 @@ your own build). An empty `image.tag` follows the image: the chart `appVersion` 
 the UnxWares image, its branch (`9.20`) for the ISC image (any repository ending in
 `internetsystemsconsortium/bind9`).
 
+**Set the repository with every tag or digest you pin.** A tag or digest set without its repository follows
+`imageProvider` in this release, so it selects the UnxWares image by default. This is deprecated: chart releases
+published from 2026-12-30 on select the official image for it (see [Deprecations](#deprecations)).
+
 - `imageProvider: unxwares` (default):
   - named: BIND built by UnxWares from the ISC release tarball, checked against its SHA-256 and the OpenPGP signature
     of an ISC code-signing key. It has the base (Alpine 3.24), the build options (DNS over TLS and HTTPS, GeoIP2,
@@ -101,12 +105,19 @@ docker buildx imagetools inspect ghcr.io/unxwares/bind9:9.20.31   # prints "Dige
 ```
 
 ```yaml
-imageProvider: upstream
 image:
+  repository: docker.io/internetsystemsconsortium/bind9
   digest: sha256:978201d91548ec63c3b1c1befd5e6a3c9fa127f79f9058fd82d8e3493fe90ce1   # ISC 9.20 on 2026-11-18 (9.20.31)
 ```
 
-The UnxWares tags also exist per build (`9.20.31-<YYYYMMDD>`): `image.tag` set to one of them pins that build.
+The UnxWares tags also exist per build (`9.20.31-<YYYYMMDD>`): set one of them with the UnxWares repository to pin
+that build.
+
+```yaml
+image:
+  repository: ghcr.io/unxwares/bind9
+  tag: 9.20.31-20261201
+```
 
 Known vulnerabilities of the images the charts of this repository can deploy are tracked in the
 [CVE watch issue](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch).
@@ -614,8 +625,8 @@ Caveats:
 - `adminService.type: LoadBalancer` or `NodePort` publishes the metrics and rndc ports: restrict them with the
   NetworkPolicy and named's `controls` statement.
 - The default tags move: the UnxWares tag (`9.20.31`) to each rebuild on current Alpine packages, the ISC tag
-  (`9.20`) to each patch release. Pin `image.digest`, or the tag of one UnxWares build, if you need reproducible
-  deployments.
+  (`9.20`) to each patch release. Pin `image.digest`, or the tag of one UnxWares build, with `image.repository`, if
+  you need reproducible deployments.
 
 ## Testing
 
@@ -691,16 +702,55 @@ kubectl get pods,svc,endpointslices -n dns-system -l app.kubernetes.io/instance=
 kubectl exec -n dns-system deploy/my-dns-bind9 -c bind9 -- cat /etc/bind/named.conf
 ```
 
+## Deprecations
+
+These still work, but are deprecated. A deprecated item is removed or changed at the earliest 30 days after the
+release that deprecated it, in a release that says so in its changes and in [Upgrading](#upgrading); the list is
+also in `deprecations.yaml`.
+
+| Deprecated | Replacement | Deprecated since | Changed not before |
+|------------|-------------|------------------|--------------------|
+| A tag or digest set without a repository selects the image of `imageProvider` (the UnxWares image by default): `image.tag` or `image.digest` without `image.repository`, `metrics.image.tag` or `metrics.image.digest` without `metrics.image.repository` (with `metrics.enabled`) | Set the repository with the tag or digest | 2026.11.7 (2026-11-30) | 2026-12-30 |
+
+Chart releases published from 2026-12-30 on make a tag or digest without a repository select the official image:
+`docker.io/internetsystemsconsortium/bind9` for named, `docker.io/prometheuscommunity/bind-exporter` for the exporter.
+These were the default repositories up to 2026.11.4 (named) and 2026.11.1 (exporter), and the values that pin a tag
+or digest alone were written for them. With `imageProvider: upstream`, nothing changes. Until then, the release notes
+print a `WARNING` for each such pin; set the repository now (see [To 2026.11.7](#to-2026117)).
+
 ## Upgrading
+
+### To 2026.11.7
+
+Nothing changes in what is deployed. If you pin `image.tag` or `image.digest` without `image.repository` (or
+`metrics.image.tag` or `metrics.image.digest` without `metrics.image.repository`) with `imageProvider: unxwares` (the
+default), the release notes print a `WARNING`: that meaning is deprecated (see [Deprecations](#deprecations)). Set the
+repository of the image you run now, so that the change of 2026-12-30 changes nothing for you:
+
+- a UnxWares build (`9.20.31`, `9.20.31-<YYYYMMDD>`, or a digest of it): `image.repository: ghcr.io/unxwares/bind9`;
+  for the exporter (`0.8.0-67-g2a8cb35`...), `metrics.image.repository: ghcr.io/unxwares/bind-exporter`;
+- an official tag or digest (`image.tag: "9.20"`, a digest of the ISC image; `metrics.image.tag: v0.8.0`): these do
+  not exist in the UnxWares repositories, so such a pin runs into `ImagePullBackOff` since 2026.11.5 (named) or
+  2026.11.2 (exporter). Fix it by setting `image.repository: docker.io/internetsystemsconsortium/bind9` (the chart
+  then keeps the pods on amd64 nodes, see [Scheduling](#scheduling)) or
+  `metrics.image.repository: docker.io/prometheuscommunity/bind-exporter`.
+
+```yaml
+image:
+  repository: ghcr.io/unxwares/bind9
+  tag: 9.20.31-20261201
+```
 
 ### To 2026.11.6
 
 - **BIND 9.20.31** (`appVersion`, default image `ghcr.io/unxwares/bind9:9.20.31`): bug fixes, no CVE, no change to the
   configuration, paths or user. named now logs a deprecation warning for `nxdomain-redirect` and `type redirect`
   zones, and for a `dnssec-policy` whose `nsec3param` sets a non-zero `salt-length`; with `minimal-any yes;`, ANY
-  answers over TCP are now minimized as over UDP. To stay on the previous release, set `image.tag: "9.20.30"`.
+  answers over TCP are now minimized as over UDP. To stay on the previous release, set `image.tag: "9.20.30"` with
+  `image.repository: ghcr.io/unxwares/bind9`.
 - **Exporter**: `ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35` (master at `2a8cb35`). The metrics, flags and
-  port are unchanged. `metrics.image.tag: 0.8.0-62-gbafd56f` keeps the previous build.
+  port are unchanged. `metrics.image.tag: 0.8.0-62-gbafd56f` with
+  `metrics.image.repository: ghcr.io/unxwares/bind-exporter` keeps the previous build.
 
 ### To 2026.11.5
 
@@ -828,18 +878,18 @@ kubectl delete pvc -n dns-system my-dns-bind9-pvc
 | bind.namedConf | string | `"options {\n  directory \"/var/cache/bind\";\n  listen-on { any; };\n  listen-on-v6 { any; };\n  // Authoritative only: no recursion, no zone transfers unless allowed per zone.\n  recursion no;\n  allow-transfer { none; };\n  // Do not reveal the version in CH TXT version.bind queries.\n  version none;\n};\n# zone \"example.com\" {\n#   type primary;\n#   file \"/etc/bind/example-com.zone\";\n# };\n"` | named.conf content. The default is a minimal authoritative-only server: add your zones (see `bind.zones`). Keep `directory "/var/cache/bind";`: it is the only writable working directory. https://bind9.readthedocs.io/en/stable/reference.html |
 | bind.zones | object | `{}` | Zone files, mounted as `/etc/bind/<key>.zone`. |
 | fullnameOverride | string | `""` | Override the full resource names. |
-| image.digest | string | `""` | Image digest (`sha256:...`). When set, it takes precedence over the tag. |
+| image.digest | string | `""` | Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| image.repository | string | `""` | Bind9 image repository. Empty: `ghcr.io/unxwares/bind9` or `docker.io/internetsystemsconsortium/bind9`, from `imageProvider`. |
-| image.tag | string | `""` | Image tag. Empty: the chart appVersion (`9.20.31`, the BIND release) for the UnxWares image, its branch (`9.20`, which ISC moves to each patch release) for the ISC image (a repository ending in `internetsystemsconsortium/bind9`). `9.21` is ISC's development branch. |
+| image.repository | string | `""` | Bind9 image repository. Empty: `ghcr.io/unxwares/bind9` or `docker.io/internetsystemsconsortium/bind9`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the ISC image in chart releases published from 2026-12-30 on (see Deprecations in the README). |
+| image.tag | string | `""` | Image tag. Empty: the chart appVersion (`9.20.31`, the BIND release) for the UnxWares image, its branch (`9.20`, which ISC moves to each patch release) for the ISC image (a repository ending in `internetsystemsconsortium/bind9`). `9.21` is ISC's development branch. Set `repository` with it. |
 | imageProvider | string | `"unxwares"` | Images used when `image.repository` and `metrics.image.repository` are empty. `unxwares`: `ghcr.io/unxwares/bind9`, BIND built by UnxWares from the signed ISC release tarball with the build options, paths and user (`bind`, uid 53) of the official image, and `ghcr.io/unxwares/bind-exporter`, bind_exporter built from its sources (master branch, current Go toolchain and golang.org/x modules) on a distroless base, both rebuilt twice a week on current bases and published for amd64 and arm64 (https://github.com/UnxWares/helm/tree/main/images). `upstream`: the official ISC image `docker.io/internetsystemsconsortium/bind9` (linux/amd64 only, see `nodeSelector`) and the Prometheus community image `docker.io/prometheuscommunity/bind-exporter`. |
 | imagePullSecrets | list | `[]` | Secrets for pulling images from a private registry. |
 | livenessProbe | object | `{"exec":{"command":["dig","+time=2","+tries=1","@127.0.0.1","version.bind","txt","chaos"]},"initialDelaySeconds":10,"periodSeconds":15,"timeoutSeconds":5}` | Liveness probe (dig exits 0 as soon as the server answers, whatever the answer). |
 | metrics.enabled | bool | `false` | Run the Prometheus bind_exporter sidecar (reads the statistics channel on 127.0.0.1:8053). |
-| metrics.image.digest | string | `""` | Exporter image digest (takes precedence over the tag). |
+| metrics.image.digest | string | `""` | Exporter image digest (takes precedence over the tag). Set `repository` with it. |
 | metrics.image.pullPolicy | string | `"IfNotPresent"` | Exporter image pull policy. |
-| metrics.image.repository | string | `""` | Exporter image repository. Empty: `ghcr.io/unxwares/bind-exporter` or `docker.io/prometheuscommunity/bind-exporter`, from `imageProvider`. |
-| metrics.image.tag | string | `""` | Exporter image tag. Empty: `0.8.0-67-g2a8cb35` (unxwares: the master commit 2a8cb35, 67 commits after v0.8.0) or `master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf` (upstream: the master build of 2026-10-14, pinned by digest). v0.8.0, the latest release (November 2024), was built with an old Go toolchain. |
+| metrics.image.repository | string | `""` | Exporter image repository. Empty: `ghcr.io/unxwares/bind-exporter` or `docker.io/prometheuscommunity/bind-exporter`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the Prometheus community image in chart releases published from 2026-12-30 on (see Deprecations in the README). |
+| metrics.image.tag | string | `""` | Exporter image tag. Empty: `0.8.0-67-g2a8cb35` (unxwares: the master commit 2a8cb35, 67 commits after v0.8.0) or `master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf` (upstream: the master build of 2026-10-14, pinned by digest). v0.8.0, the latest release (November 2024), was built with an old Go toolchain. Set `repository` with it. |
 | metrics.livenessProbe | object | `{"failureThreshold":3,"httpGet":{"path":"/","port":"metrics","scheme":"HTTP"},"periodSeconds":10,"successThreshold":1,"timeoutSeconds":1}` | Exporter liveness probe. |
 | metrics.readinessProbe | object | `{"failureThreshold":3,"httpGet":{"path":"/","port":"metrics","scheme":"HTTP"},"periodSeconds":10,"successThreshold":1,"timeoutSeconds":1}` | Exporter readiness probe. |
 | metrics.resources | object | `{"limits":{"memory":"128Mi"},"requests":{"cpu":"10m","memory":"32Mi"}}` | Exporter resources. |

@@ -21,11 +21,12 @@ imageProvider: unxwares  # @schema enum:[unxwares, upstream]
 ## https://doc.powerdns.com/authoritative/
 image:
   # -- Authoritative server image repository. Empty: `ghcr.io/unxwares/pdns-auth` or `docker.io/powerdns/pdns-auth-51`,
-  # from `imageProvider`.
+  # from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and
+  # select the official image in chart releases published from 2026-12-30 on (see Deprecations in the README).
   repository: ""
-  # -- Image tag (defaults to the chart appVersion).
+  # -- Image tag (defaults to the chart appVersion). Set `repository` with it.
   tag: ""
-  # -- Image digest (`sha256:...`). When set, it takes precedence over the tag.
+  # -- Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it.
   digest: ""
   # -- Image pull policy.
   pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
@@ -342,11 +343,13 @@ recursor:
   replicaCount: 1
   image:
     # -- Recursor image repository. Empty: `ghcr.io/unxwares/pdns-recursor` or `docker.io/powerdns/pdns-recursor-54`,
-    # from `imageProvider`.
+    # from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and
+    # select the official image in chart releases published from 2026-12-30 on (see Deprecations in the README).
     repository: ""
-    # -- Recursor image tag (required unless `digest` is set).
-    tag: "5.4.9"
-    # -- Image digest (takes precedence over the tag).
+    # -- Recursor image tag. Empty: `5.4.9`, the PowerDNS Recursor release of this chart version. Set `repository` with
+    # it.
+    tag: ""
+    # -- Image digest (takes precedence over the tag). Set `repository` with it.
     digest: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]

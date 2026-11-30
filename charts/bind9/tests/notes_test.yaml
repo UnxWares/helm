@@ -53,3 +53,85 @@ tests:
     asserts:
       - matchRegexRaw:
           pattern: "NOTE: metrics.serviceMonitor.enabled has no effect while metrics.enabled is false."
+
+  # Deprecated meaning (deprecations.yaml, image-pin-without-repository): a tag or digest set without a repository
+  # follows imageProvider until a release published from 2026-12-30 on selects the official image for it.
+  - it: prints no image pin warning with the default values, metrics included
+    set:
+      metrics.enabled: true
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without (metrics\.)?image\.repository'
+
+  - it: warns that a named tag set without a repository selects the UnxWares image until 2026-12-30
+    set:
+      image.tag: "9.20"
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: image\.tag is set without image\.repository: it selects ghcr\.io/unxwares/bind9:9\.20 today,\nand the official docker\.io/internetsystemsconsortium/bind9 in chart releases published from 2026-12-30 on\. Set\nimage\.repository to the repository of the image you want \(see Deprecations in the chart README\)\.'
+
+  - it: warns for a named digest set without a repository
+    set:
+      image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: image\.digest is set without image\.repository: it selects ghcr\.io/unxwares/bind9@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef today,'
+
+  - it: prints no named pin warning when the repository is set
+    set:
+      image.repository: ghcr.io/unxwares/bind9
+      image.tag: 9.20.31-20261201
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without image\.repository'
+
+  - it: prints no named pin warning with imageProvider upstream (a tag alone already selects the ISC image)
+    set:
+      imageProvider: upstream
+      image.tag: "9.20"
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without image\.repository'
+
+  - it: warns that an exporter tag set without a repository selects the UnxWares exporter until 2026-12-30
+    set:
+      metrics.enabled: true
+      metrics.image.tag: v0.8.0
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: metrics\.image\.tag is set without metrics\.image\.repository: it selects ghcr\.io/unxwares/bind-exporter:v0\.8\.0\ntoday, and the official docker\.io/prometheuscommunity/bind-exporter in chart releases published from 2026-12-30 on\.\nSet metrics\.image\.repository to the repository of the image you want \(see Deprecations in the chart README\)\.'
+      - notMatchRegexRaw:
+          pattern: 'image\.tag is set without image\.repository'
+
+  - it: warns for an exporter digest set without a repository
+    set:
+      metrics.enabled: true
+      metrics.image.digest: sha256:1111111111111111111111111111111111111111111111111111111111111111
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: metrics\.image\.digest is set without metrics\.image\.repository: it selects ghcr\.io/unxwares/bind-exporter@sha256:1111111111111111111111111111111111111111111111111111111111111111\ntoday'
+
+  - it: prints no exporter pin warning while the exporter is disabled
+    set:
+      metrics.image.tag: v0.8.0
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'metrics\.image\.repository'
+
+  - it: prints no exporter pin warning when the repository is set
+    set:
+      metrics.enabled: true
+      metrics.image.repository: docker.io/prometheuscommunity/bind-exporter
+      metrics.image.tag: v0.8.0
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without metrics\.image\.repository'
+
+  - it: prints no exporter pin warning with imageProvider upstream
+    set:
+      imageProvider: upstream
+      metrics.enabled: true
+      metrics.image.tag: v0.8.0
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without metrics\.image\.repository'

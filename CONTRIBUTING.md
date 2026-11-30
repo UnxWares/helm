@@ -288,6 +288,17 @@ Add unit tests showing that the deprecated value still works. A deprecation anno
 be recorded with its original `deprecatedIn` and dates, as long as the published `values.yaml` already marks the value
 `DEPRECATED`.
 
+A meaning is deprecated the same way as a key, when the values stay but what they select changes. Record it in
+`deprecations.yaml` with `values: []` and a `what` that does not start with a value path, so that the check treats no
+key as deprecated. The release that deprecates it keeps the old meaning, and its NOTES print a `WARNING` when a values
+file relies on it; a release published on or after `removeNotBefore` switches to the new meaning and sets `removedIn`.
+For example, the charts that moved their default image to a UnxWares image before the rule of
+[Default changes](#default-changes) existed send a tag or digest set without a repository to the UnxWares image.
+Sending it to the official image instead changes what such values mean, so these charts deprecate the current meaning
+(`what`: "A tag or digest set without a repository selects the UnxWares image (`imageProvider`)", `values: []`), warn
+when a tag or digest is set without its repository, and switch to the official image in a release published from
+`removeNotBefore` on.
+
 ### Removing
 
 A deprecated item is removed only in a chart version published **at least 30 days after the version that deprecated
