@@ -31,7 +31,15 @@ NOTE: rbac.serviceAccountName=default is ignored: the Jobs run as the dedicated 
 {{- end }}
 {{- if .Values.securityContext }}
 
-DEPRECATED: securityContext is merged into the pod security context; move it to podSecurityContext.
+WARNING: securityContext is deprecated since 2026.10.1 and removed not before 2026-11-19: it is merged into the pod
+security context; move it to podSecurityContext.
+{{- end }}
+{{- if include "openeverest-database-tools.kubectlLegacyDefault" . }}
+
+NOTE: image.kubectl sets a tag or a digest without a repository: the wait containers keep the official
+{{ include "openeverest-database-tools.kubectlImage" . }}, the default of the releases before 2026.11.7. Set
+image.kubectl.repository to registry.k8s.io/kubectl to keep it explicitly, or remove the tag and digest to run
+ghcr.io/unxwares/kubectl.
 {{- end }}
 {{- if and (not .Values.rbac.create) .Values.global.waitForCluster }}
 

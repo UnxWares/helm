@@ -155,11 +155,11 @@
                             "type": "string"
                         },
                         "repository": {
-                            "description": "kubectl image repository (distroless, used by the wait init containers).",
+                            "description": "kubectl image repository (wait init containers). Empty: `ghcr.io/unxwares/kubectl`, kubectl built from the Kubernetes release sources with current Go modules (distroless, non-root, rebuilt twice a week); but when `tag` or `digest` is set, the official `registry.k8s.io/kubectl`, the default of the releases before 2026.11.7, for which such values were written. Set `registry.k8s.io/kubectl` to run the official image.",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "kubectl image tag.",
+                            "description": "kubectl image tag. Empty: `v1.37.3`, the Kubernetes release the chart is tested with (both images use the Kubernetes release tags).",
                             "type": "string"
                         }
                     }
@@ -281,7 +281,7 @@
             "type": "object"
         },
         "securityContext": {
-            "description": "DEPRECATED, use `podSecurityContext`. Still merged into the pod security context for backward compatibility.",
+            "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `podSecurityContext`. Still merged into the pod security context.",
             "type": "object"
         },
         "tolerations": {

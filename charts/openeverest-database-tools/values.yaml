@@ -91,9 +91,10 @@ databases:
   #   initScripts:
   #     - 'db.users.createIndex({ email: 1 }, { unique: true });'
 
-## Client images. Each one is a {repository, tag, digest} object (digest takes precedence over tag).
-## The clients are part of the images: nothing is installed at runtime. The defaults are the UnxWares client images
-## (ghcr.io/unxwares, rebuilt every week, signed): the client alone instead of a whole database server image.
+## Client and kubectl images. Each one is a {repository, tag, digest} object (digest takes precedence over tag) or a
+## full reference string. The clients are part of the images: nothing is installed at runtime. The defaults are the
+## UnxWares images (ghcr.io/unxwares, rebuilt twice a week, signed): the client alone instead of a whole database
+## server image, and kubectl built with current Go modules.
 image:
   postgresql:  # @schema type:[object, string]
     # -- PostgreSQL client image repository (psql). `docker.io/library/postgres` with an `-alpine` tag also works.
@@ -113,14 +114,18 @@ image:
     # -- MongoDB client image repository (mongosh). `docker.io/library/mongo` also works.
     repository: ghcr.io/unxwares/mongosh
     # -- MongoDB client image tag (mongosh version).
-    tag: 2.14.2
+    tag: 2.14.3
     # -- MongoDB client image digest (`sha256:...`).
     digest: ""
   kubectl:  # @schema type:[object, string]
-    # -- kubectl image repository (distroless, used by the wait init containers).
-    repository: registry.k8s.io/kubectl
-    # -- kubectl image tag.
-    tag: v1.37.2
+    # -- kubectl image repository (wait init containers). Empty: `ghcr.io/unxwares/kubectl`, kubectl built from the
+    # Kubernetes release sources with current Go modules (distroless, non-root, rebuilt twice a week); but when `tag`
+    # or `digest` is set, the official `registry.k8s.io/kubectl`, the default of the releases before 2026.11.7, for
+    # which such values were written. Set `registry.k8s.io/kubectl` to run the official image.
+    repository: ""
+    # -- kubectl image tag. Empty: `v1.37.3`, the Kubernetes release the chart is tested with (both images use the
+    # Kubernetes release tags).
+    tag: ""
     # -- kubectl image digest (`sha256:...`).
     digest: ""
   # -- Image pull policy of every container.
@@ -167,7 +172,8 @@ containerSecurityContext:  # @schema skipProperties:true
     drop:
       - ALL
 
-# -- DEPRECATED, use `podSecurityContext`. Still merged into the pod security context for backward compatibility.
+# -- DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `podSecurityContext`. Still merged
+# into the pod security context.
 securityContext: {}
 
 # -- Priority class of the Job pods.
