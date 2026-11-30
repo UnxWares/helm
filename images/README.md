@@ -12,8 +12,8 @@ the upstream images instead (see its README).
 | `taiga-front:6.10.3` | `docker.io/taigaio/taiga-front` | `docker.io/nginx/nginx-unprivileged` slim (latest nginx 1.30.x at each rebuild), non-root, port 8080, read-only root filesystem, OIDC plugin built in |
 | `taiga-events:6.10.0` | `docker.io/taigaio/taiga-events` | Node.js 24, current dependencies, no npm, non-root, read-only root filesystem |
 | `taiga-protected:6.10.1` | `docker.io/taigaio/taiga-protected` | Python 3.12 Alpine, current gunicorn and Werkzeug, non-root, read-only root filesystem |
-| `pdns-auth:5.1.7` | `docker.io/powerdns/pdns-auth-51` | Alpine, built from the release tarball with the backends the chart uses (bind, gsqlite3, gpgsql, gmysql), no vim or curl |
-| `pdns-recursor:5.4.9` | `docker.io/powerdns/pdns-recursor-54` | Alpine, built from the release tarball |
+| `pdns-auth:5.1.7` | `docker.io/powerdns/pdns-auth-51` | Alpine, built from the release tarball (checked against its SHA-256 and the OpenPGP signature of a PowerDNS release key) with the backends the chart uses (bind, gsqlite3, gpgsql, gmysql), no vim or curl |
+| `pdns-recursor:5.4.9` | `docker.io/powerdns/pdns-recursor-54` | Alpine, built from the release tarball, checked against its SHA-256 and the OpenPGP signature of a PowerDNS release key |
 | `postgresql-client:18` | `docker.io/library/postgres` (its `psql`) | The PostgreSQL client only, from Alpine packages, instead of a whole server image; latest 18.x at each rebuild, never older than `MIN_VERSION` (18.7) |
 | `mysql-client:8.4` | `docker.io/library/mysql` (its `mysql`) | The MySQL client only, from the signed packages of the official MySQL repository on Oracle Linux 9 slim; latest 8.4.x at each rebuild, never older than `MIN_VERSION` (8.4.13) |
 | `mongosh:2.14.3` | `docker.io/library/mongo` (its `mongosh`) | The official mongosh release, checked against its SHA-256, on a distroless base; its SBOM stays in the image so that scanners see the bundled dependencies |
@@ -84,6 +84,11 @@ cosign verify ghcr.io/unxwares/taiga-back:6.10.2 \
 - `bind9` also checks the OpenPGP signature of the BIND tarball against the ISC code-signing keys of
   `bind9/isc-keyblock.asc` (from <https://www.isc.org/pgpkey/>); the build fails on a bad signature or on
   a key that is not in this file. Update the file when ISC publishes a new key.
+- `pdns-auth` and `pdns-recursor` also check the OpenPGP signature of the PowerDNS tarball against the release
+  keys of `pdns-auth/powerdns-keyblock.asc` and `pdns-recursor/powerdns-keyblock.asc` (the same file, from
+  <https://powerdns.com/powerdns-keyblock.asc>, with the fingerprints listed in "Compiling PowerDNS" of the
+  PowerDNS documentation); the build fails on a bad signature or on a key that is not in this file. Update both
+  copies when PowerDNS publishes a new release key.
 - `mongosh` checks the release archives against the SHA-256 in its Dockerfile, taken from archives verified with the
   Mongosh Release Signing Key (`ED58 1728 F2A4 69C9 4D18 BB58 CEED 0419 D361 CB16`). That key expires on
   2026-12-20; on 2026-11-30, <https://pgp.mongodb.com/mongosh.asc> still served it without a later expiry date. The

@@ -1,7 +1,9 @@
-# PowerDNS Authoritative Server on Alpine, built from the release tarball, with the bind, gsqlite3, gpgsql and
-# gmysql backends. Same paths (/usr/local, /etc/powerdns), user (pdns, uid 953), ports, startup script (Jinja2
-# templates of /etc/powerdns/templates.d rendered into /etc/powerdns/pdns.d) and SQLite schema as
-# powerdns/pdns-auth-51, without vim, curl or the unused backends.
+# PowerDNS Authoritative Server on Alpine, built from the release tarball, checked against its SHA-256 and against
+# the OpenPGP signature of a PowerDNS release key (powerdns-keyblock.asc, the keys listed in
+# https://doc.powerdns.com/authoritative/appendices/compiling.html), with the bind, gsqlite3, gpgsql and gmysql
+# backends. Same paths (/usr/local, /etc/powerdns), user (pdns, uid 953), ports, startup script (Jinja2 templates of
+# /etc/powerdns/templates.d rendered into /etc/powerdns/pdns.d) and SQLite schema as powerdns/pdns-auth-51, without
+# vim, curl or the unused backends.
 FROM docker.io/library/alpine:3.24 AS build
 
 ARG VERSION=5.1.7
@@ -12,13 +14,19 @@ ARG STARTUP_SHA256=17869813e5b375f9732c65fd3941d3101be1641b4837970486230c7951ad8
 ARG CONF_SHA256=db9af47999b764fa516c72ae38ffc6795b4249a0e7f7374033d0f7e479a6c0ec
 ARG MAKE_JOBS=""
 
-RUN apk add --no-cache build-base boost-dev curl-dev libpq-dev libsodium-dev luajit-dev \
+RUN apk add --no-cache build-base boost-dev curl-dev gpgv libpq-dev libsodium-dev luajit-dev \
         mariadb-connector-c-dev openssl-dev sqlite-dev
 
 WORKDIR /build
+COPY powerdns-keyblock.asc /build/powerdns-keyblock.asc
+# gpgv checks the signature against these keys only, without a keyring daemon (gpg would start keyboxd, which keeps
+# the build step from ending). It takes a binary keyring: the armored keyblock without its header and checksum.
 RUN set -eux; \
     wget -q -O pdns.tar.bz2 "https://downloads.powerdns.com/releases/pdns-${VERSION}.tar.bz2"; \
+    wget -q -O pdns.tar.bz2.asc "https://downloads.powerdns.com/releases/pdns-${VERSION}.tar.bz2.asc"; \
     echo "${SOURCE_SHA256}  pdns.tar.bz2" | sha256sum -c -; \
+    sed -e '1,/^$/d' -e '/^=/,$d' powerdns-keyblock.asc | base64 -d > powerdns-keyring.gpg; \
+    gpgv --keyring /build/powerdns-keyring.gpg pdns.tar.bz2.asc pdns.tar.bz2; \
     tar -xjf pdns.tar.bz2; \
     wget -q -O startup.py "https://raw.githubusercontent.com/PowerDNS/pdns/${DOCKERDATA_REF}/dockerdata/startup.py"; \
     echo "${STARTUP_SHA256}  startup.py" | sha256sum -c -; \
@@ -45,7 +53,7 @@ FROM docker.io/library/alpine:3.24
 
 ARG VERSION=5.1.7
 LABEL org.opencontainers.image.title="pdns-auth" \
-      org.opencontainers.image.description="PowerDNS Authoritative Server on Alpine, rebuilt weekly by UnxWares" \
+      org.opencontainers.image.description="PowerDNS Authoritative Server on Alpine, built from the signed release tarball, rebuilt twice a week by UnxWares" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.licenses="GPL-2.0-only" \
       org.opencontainers.image.vendor="UnxWares" \
