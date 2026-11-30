@@ -21,6 +21,7 @@ the upstream images instead (see its README).
 | `fossflow:1.0.6` | `docker.io/abrar74774/fossflow` | Built from the upstream sources (commit `b06baad`, release v1.0.6) without the unused `uuid` dependency of the backend (`patches/`), current Alpine, no npm, su-exec or openssl; nginx on port 8080 and the backend run as uid 1000 with a read-only root filesystem, the backend listens on 127.0.0.1 only and its CORS headers (any origin) are dropped |
 | `bind-exporter:0.8.0-62-gbafd56f` | `docker.io/prometheuscommunity/bind-exporter` | Built from the sources of the master branch (commit `bafd56f`, 62 commits after v0.8.0) with Go 1.27 and the `golang.org/x` module updates of `patches/` (prometheus-community/bind_exporter#301), static binary on distroless, same path, flags, port and user (`nobody`) |
 | `bind9:9.20.30` | `docker.io/internetsystemsconsortium/bind9` | Built from the release tarball, checked against its SHA-256 and the OpenPGP signature of an ISC code-signing key, with the base (Alpine 3.24), build options, paths, ports and user (`bind`, uid 53) of the official image; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per BIND release); starts as `bind` instead of root, logs to stderr, no procps, headers or static libraries |
+| `kener:4.2.2` | `docker.io/rajnandan1/kener` (`-alpine` tags) | Built from the release tarball with the steps of the upstream Dockerfile (Alpine variant, root base path, no documentation), with `@sveltejs/kit` 2.70.4 and `fast-xml-parser` 5.12.0 in the lockfile (`patches/`), current Alpine; no npm, npx, corepack or Yarn at runtime (their bundled dependencies carry the known vulnerabilities of the upstream image), application files owned by root, `ping` without its setuid bit; same paths, port, environment, entrypoint and user (`node`, uid 1000) |
 
 The images keep the upstream ports, paths, users and environment variables (PowerDNS: the same `pdns` user,
 startup script and Jinja2 templates), except `taiga-front`, which listens on 8080 instead of 80, and `cloudreve`,
@@ -47,11 +48,12 @@ The images of `cloudreve`, `fossflow` and `openeverest-database-tools` are also 
 (`.github/workflows/e2e.yaml`), which run the chart on them in kind and check what the application does, so a change
 to one of these images is tested before it is published.
 The `taiga-back`, `taiga-front`, `taiga-events`, `taiga-protected` and `postgres` (17) images are built by the `taiga`
-end-to-end test in the same way, `bind9` and `bind-exporter` by the `bind9` one, and `pdns-auth`, `pdns-recursor`,
-`postgresql-client` and `mysql-client` by the `powerdns` one.
+end-to-end test in the same way, `bind9` and `bind-exporter` by the `bind9` one, `pdns-auth`, `pdns-recursor`,
+`postgresql-client` and `mysql-client` by the `powerdns` one, and `kener` by the `kener` one.
 Pull requests fail on a fixable CRITICAL or HIGH vulnerability, unless the image's `.trivyignore` says why it
 is accepted (for `taiga-back`: the Django 3.2 vulnerabilities fixed by the Debian backports or not reachable in
-Taiga, each one documented; for `mongosh`: an FTP client it only uses for proxy auto-configuration files).
+Taiga, each one documented; for `mongosh`: an FTP client it only uses for proxy auto-configuration files; for
+`kener`: the SvelteKit vulnerabilities only fixed in SvelteKit 3, all in features Kener does not use).
 The CVE watch shows the vulnerabilities these files list as accepted; the one of `cloudreve` is a medium one of its
 captcha module, whose fixed versions no longer have the API Cloudreve calls, and whose vulnerable function the
 version in use does not have.
@@ -85,5 +87,10 @@ cosign verify ghcr.io/unxwares/taiga-back:6.10.2 \
   `patches/0001-backend-unused-uuid.patch` is ours, not an upstream commit: it removes `uuid` from the backend's
   `package.json` and lockfile entry, since the backend never imports it (the web app keeps it), so that its known
   vulnerability stays out of the image.
+- `kener` builds with the upstream lockfile and `npm ci`, as its own Dockerfile does.
+  `patches/0001-kit-2.70.4-fast-xml-parser-5.12.0.patch` is ours: it moves `@sveltejs/kit` (compiled into the server
+  bundle) to 2.70.4 and `fast-xml-parser` to 5.12.0 (with `is-unsafe` 2.0.3, which it requires) in the lockfile,
+  releases within the ranges of `package.json` that fix known vulnerabilities; the build checks both versions. Drop
+  it when a Kener release has them.
 - To move to a new upstream version: update `ARG VERSION` and the source checksums, regenerate the locks,
   build locally (`docker build images/<image>`), then bump the chart.
