@@ -7,9 +7,9 @@ the upstream images instead (see its README).
 
 | Image | Upstream | Changes from upstream |
 |-------|----------|-----------------------|
-| `postgres:17.11-alpine`, `postgres:18.6-alpine` | `docker.io/library/postgres` | Alpine packages upgraded, `su-exec` instead of `gosu` (built with an old Go toolchain) |
+| `postgres:17.12-alpine`, `postgres:18.7-alpine` | `docker.io/library/postgres` | Alpine packages upgraded, `su-exec` instead of `gosu` (built with an old Go toolchain) |
 | `taiga-back:6.10.2` | `docker.io/taigaio/taiga-back` | Alpine, non-root (uid 999), dependencies bumped for known vulnerabilities, upstream security fixes not released yet (`patches/`), Django 3.2 security fixes backported by Debian (`django-patches/`), OIDC plugin built in |
-| `taiga-front:6.10.3` | `docker.io/taigaio/taiga-front` | nginx-unprivileged slim, non-root, port 8080, read-only root filesystem, OIDC plugin built in |
+| `taiga-front:6.10.3` | `docker.io/taigaio/taiga-front` | `docker.io/nginx/nginx-unprivileged` slim (latest nginx 1.30.x at each rebuild), non-root, port 8080, read-only root filesystem, OIDC plugin built in |
 | `taiga-events:6.10.0` | `docker.io/taigaio/taiga-events` | Node.js 24, current dependencies, no npm, non-root, read-only root filesystem |
 | `taiga-protected:6.10.1` | `docker.io/taigaio/taiga-protected` | Python 3.12 Alpine, current gunicorn and Werkzeug, non-root, read-only root filesystem |
 | `pdns-auth:5.1.7` | `docker.io/powerdns/pdns-auth-51` | Alpine, built from the release tarball with the backends the chart uses (bind, gsqlite3, gpgsql, gmysql), no vim or curl |

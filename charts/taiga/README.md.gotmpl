@@ -16,8 +16,8 @@ a bundled PostgreSQL. It is maintained by [UnxWares](https://github.com/UnxWares
   with `global.imageProvider: upstream` (see [Images](#images))
 - **Generated secrets** (Django key, database and broker passwords) kept across upgrades, or your own Secrets;
   passwords reach containers through `secretKeyRef` only, broker URLs are assembled with Kubernetes `$(VAR)` expansion
-- **Supported versions**: PostgreSQL 17, RabbitMQ 4.4, nginx 1.30 (the previous release shipped PostgreSQL 12.3,
-  RabbitMQ 3.8 and nginx 1.19, all end-of-life)
+- **Supported versions**: PostgreSQL 17 (18 opt-in), RabbitMQ 4.4, nginx 1.30 (the chart shipped PostgreSQL 12.3,
+  RabbitMQ 3.8 and nginx 1.19, all end-of-life, before 2026.10.1)
 - **Hardened**: with the UnxWares images every pod runs as non-root with a read-only root filesystem and no
   capability; seccomp `RuntimeDefault`, no service account token; optional NetworkPolicies that leave the gateway as
   the only entry point
@@ -58,7 +58,7 @@ taiga-events               -> taiga-events-rabbitmq
 | `gateway` | Deployment (`gateway.replicaCount`) | `taiga-gateway` (80, to 8080) | nginx reverse proxy, the only entry point. Init container `copy-static` copies the Django static files from the backend image | nginx config (ConfigMap), static files (emptyDir), media (read-only), `/tmp` |
 | `async-rabbitmq` | StatefulSet (1 replica) | `taiga-async-rabbitmq` (5672, management 15672) | Celery broker | claim `data-taiga-async-rabbitmq-0` (sub-path `rabbitmq-4`), `/tmp` |
 | `events-rabbitmq` | StatefulSet (1 replica) | `taiga-events-rabbitmq` (5672, management 15672) | events broker | claim `data-taiga-events-rabbitmq-0` (sub-path `rabbitmq-4`), `/tmp` |
-| `db` (optional, `db.enabled`) | Deployment (1 replica, `Recreate`) | `taiga-db` (5432) | PostgreSQL 17 | claim `taiga-db` (`PGDATA=/var/lib/postgresql/data/pgdata`), `/var/run/postgresql`, `/tmp` |
+| `db` (optional, `db.enabled`) | Deployment (1 replica, `Recreate`) | `taiga-db` (5432) | PostgreSQL 17 (18 opt-in) | claim `taiga-db` (`PGDATA=/var/lib/postgresql/data/pgdata`), `/var/run/postgresql`, `/tmp` |
 
 Other objects:
 
@@ -88,8 +88,8 @@ the workers run.
 | front | `frontend.image` | `ghcr.io/unxwares/taiga-front:6.10.3` (port 8080) | `docker.io/taigaio/taiga-front:6.10.3` (port 80) |
 | events | `events.image` | `ghcr.io/unxwares/taiga-events:6.10.0` | `docker.io/taigaio/taiga-events:6.10.0` |
 | protected | `protected.image` | `ghcr.io/unxwares/taiga-protected:6.10.1` | `docker.io/taigaio/taiga-protected:6.10.1` |
-| bundled PostgreSQL (`db.enabled`) | `db.image` | `ghcr.io/unxwares/postgres:17.11-alpine` | `docker.io/library/postgres:17.11-alpine` |
-| brokers | `asyncRabbitmq.image`, `eventsRabbitmq.image` | `docker.io/library/rabbitmq:4.4.0-management-alpine` | same |
+| bundled PostgreSQL (`db.enabled`) | `db.image` | `ghcr.io/unxwares/postgres:17.12-alpine` | `docker.io/library/postgres:17.12-alpine` |
+| brokers | `asyncRabbitmq.image`, `eventsRabbitmq.image` | `docker.io/library/rabbitmq:4.4.1-management-alpine` | same |
 | gateway | `gateway.image` | `docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim` | same |
 
 The UnxWares images are the same Taiga versions, rebuilt every Monday and Thursday from the upstream release sources
@@ -144,8 +144,8 @@ the fixes need changes in Taiga itself. The current state of every image is trac
 
 - Helm 3 or 4.
 - A PostgreSQL database: an external one (the default, `externalDatabase.enabled: true`) or the bundled PostgreSQL 17
-  (`db.enabled: true` with `externalDatabase.enabled: false`). Taiga creates its tables at the first start: the
-  database user needs the right to create tables in its database.
+  (`db.enabled: true` with `externalDatabase.enabled: false`; PostgreSQL 18 is opt-in). Taiga creates its tables at
+  the first start: the database user needs the right to create tables in its database.
 - A default StorageClass, or `storageClass` values, for the claims: media (5Gi, ReadWriteOnce), the two brokers (5Gi
   each) and the bundled database (8Gi). A ReadWriteMany class is needed only to spread backend, async and gateway over
   several nodes.
@@ -279,6 +279,25 @@ db:
     storageClass: fast-ssd
     size: 20Gi
 ```
+
+**PostgreSQL 18** is opt-in: the bundled database stays on PostgreSQL 17 by default, because a major version cannot
+start on the data directory of the previous one. A new release can start on PostgreSQL 18 directly, with the same
+data path (`PGDATA=/var/lib/postgresql/data/pgdata` in the `taiga-db` claim):
+
+```yaml
+externalDatabase:
+  enabled: false
+db:
+  enabled: true
+  image:
+    tag: 18.7-alpine   # ghcr.io/unxwares/postgres, or docker.io/library/postgres with global.imageProvider: upstream
+```
+
+An existing PostgreSQL 17 database moves to 18 with a dump and a restore: see
+[PostgreSQL 17 to 18](#postgresql-17-to-18-bundled-database-opt-in). On a PostgreSQL 17 data directory, the 18 image
+does not start (`database files are incompatible with server`) and changes nothing: setting the 17 tag back starts
+the database again. A tag in your values replaces the chart default, so update it yourself for each PostgreSQL 18
+patch release.
 
 ### Brokers
 
@@ -861,15 +880,17 @@ On every pull request, the repository CI runs (the chart-testing steps only for 
 changes):
 
 - `helm lint --strict` with Helm 3.22 and Helm 4.3, on the default values and on each `ci/*-values.yaml`
-  (`ci/default-values.yaml`: UnxWares images, bundled PostgreSQL and the NetworkPolicies; `ci/upstream-values.yaml`:
-  the same stack on the official images, without NetworkPolicies). With the default values the chart refuses to
-  render (no database password), which `helm lint` only reports as information.
+  (`ci/default-values.yaml`: UnxWares images, bundled PostgreSQL and the NetworkPolicies; `ci/postgres18-values.yaml`:
+  the same on PostgreSQL 18, the opt-in major version; `ci/upstream-values.yaml`: the same stack on the official
+  images, without NetworkPolicies). With the default values the chart refuses to render (no database password),
+  which `helm lint` only reports as information.
 - kubeconform (strict, Kubernetes 1.31.0 and 1.34.0) on the manifests rendered from each `ci/*-values.yaml` (the
   default values are skipped because they need user input).
 - `ct lint` (chart-testing: version increment, `Chart.yaml` schema, YAML lint, `helm lint`) and `ct install` on a kind
   cluster, once per `ci/*-values.yaml`: the whole stack is installed and must become ready within 600 seconds,
   backend migrations included, then `helm test` runs (below). kind enforces the NetworkPolicies, so the default
-  values check that they let Taiga work.
+  values check that they let Taiga work. When the pull request changes the `postgres` images, they are built and
+  loaded into kind first, so that the new PostgreSQL versions are installed before they are published.
 - `ah lint` (Artifact Hub metadata) and a check that `README.md` and `values.schema.json` match what
   `generate-schemas.sh` produces.
 
@@ -893,6 +914,9 @@ port and vhost than the defaults. After `helm test`, through the gateway as a br
   broker, taiga-events and gateway together);
 - an attachment is uploaded, then downloaded back unchanged through its signed URL, and refused (403) without the
   token or with a forged one;
+- a project export written by a worker is downloaded through the gateway;
+- an e-mail address is invited to the project: the invitation token is a random (version 4) UUID, the invitation
+  answers with it, and refuses it (404) once it has expired (upstream fixes of the `taiga-back` image);
 - the beat pod sends the periodic tasks, and the two workers receive at most one per period (a scheduler in each
   worker would send more);
 - from a pod outside the release, the gateway answers and every other Service port (front, backend, protected,
@@ -902,7 +926,8 @@ Then the release is uninstalled and installed again: the kept Secret, database a
 (the projects of the first pass are still there), and `helm test` and the same checks pass again.
 
 Not tested: external PostgreSQL, OIDC, SMTP, Ingress and HTTPRoute, `global.subPath`, autoscaling, the upstream images
-beyond the chart-testing install, and upgrades from previous chart versions.
+beyond the chart-testing install, PostgreSQL 18 beyond the chart-testing install, the move of a database from
+PostgreSQL 17 to 18, and upgrades from previous chart versions.
 
 The UnxWares images are built and scanned with Trivy by a separate workflow (see
 [images/](https://github.com/UnxWares/helm/tree/main/images)).
@@ -975,6 +1000,33 @@ helm upgrade taiga unxwares/taiga --namespace taiga -f values.yaml
 Read the notes of every version between yours and the target, and back up first. Database migrations run when the new
 backend pod starts. Generated secrets are kept (see [Secrets](#secrets)).
 
+### To 2026.11.6 (PostgreSQL 17.12, invitation tokens, nginx 1.30.8)
+
+- **PostgreSQL 17.11 → 17.12** (bundled `db`): a minor release, which starts on the existing data, without dump and
+  restore. Its release notes list bugs that could leave wrong entries in GIN indexes (VACUUM, page deletion after an
+  incomplete split), which Taiga uses for its text search. Rebuild the indexes once the new database pod runs; this
+  does not block Taiga:
+
+  ```bash
+  kubectl exec -n taiga deploy/taiga-db -- reindexdb -U taiga --concurrently taiga
+  ```
+
+  Do the same on an external database when you update it to 17.12 or 18.7. If you take incremental backups
+  (`pg_basebackup --incremental`), take a new full backup after the update: the release notes say that the older
+  incremental ones cannot be trusted.
+- **Invitations** (UnxWares `taiga-back` image, upstream fixes not released yet): project invitation tokens are now
+  random, valid one week and accepted once. Invitations sent before the upgrade have no expiry date and are refused:
+  resend the pending ones (project admin, Members). The backend adds the nullable column
+  `projects_membership.token_expires_at` (migration `projects.0069_membership_token_expires_at`, the one of
+  taiga-back main); the official 6.10 images ignore it.
+- **Same image tags**: the security fixes of the `taiga-back` and `taiga-front` images (Django backports, nginx 1.30.8)
+  are published under the same tags (`6.10.2`, `6.10.3`), and as `<version>-<YYYYMMDD>` tags of the builds. A node
+  that already has the image keeps its copy with `pullPolicy: IfNotPresent`: set the dated tag of a build published
+  after this release, or `pullPolicy: Always` and restart the pods.
+- **RabbitMQ 4.4.0 → 4.4.1**: a maintenance release; the brokers restart on their volumes.
+- **PostgreSQL 18** can be chosen for the bundled database (see
+  [PostgreSQL 17 to 18](#postgresql-17-to-18-bundled-database-opt-in)); the default stays 17.
+
 ### To 2026.11.2 (Celery beat in its own pod, Secret kept)
 
 - The Celery beat scheduler moves to a new Deployment, `taiga-async-beat` (one replica, about 120 MiB of memory), and
@@ -1034,6 +1086,44 @@ Back up the database and the media volume first.
   access mode.
 - **Gateway**: it listens on 8080 as uid 101. A custom `gateway.configMapName` must listen on 8080 too.
 - **Telemetry** is now disabled by default (`global.telemetry.enabled`).
+
+### PostgreSQL 17 to 18 (bundled database, opt-in)
+
+PostgreSQL 18 cannot start on a PostgreSQL 17 data directory: the database moves with a dump and a restore, into a new
+claim, so that the PostgreSQL 17 data stays as it was until you delete it. Writes made after the dump are lost: do it
+when nobody uses Taiga. Names below assume a release `taiga` with the default `db.auth` user and database.
+
+```bash
+# 1. Dump the database and keep a copy of the chart Secret.
+kubectl exec -n taiga deploy/taiga-db -- pg_dump -U taiga -Fc taiga > taiga.dump
+kubectl get secret -n taiga taiga -o yaml > taiga-secret.yaml
+
+# 2. A new claim for PostgreSQL 18 (add storageClassName if you set db.persistence.storageClass).
+kubectl apply -n taiga -f - <<'EOF'
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: taiga-db-18
+spec:
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 8Gi
+EOF
+
+# 3. Upgrade with db.image.tag: 18.7-alpine and db.persistence.existingClaim: taiga-db-18 in your values. The new
+#    database pod initializes an empty PostgreSQL 18 database with the same user and password.
+helm upgrade taiga unxwares/taiga --namespace taiga -f values.yaml
+kubectl rollout status -n taiga deploy/taiga-db
+
+# 4. Restore, then restart the pods that use the database.
+kubectl exec -i -n taiga deploy/taiga-db -- pg_restore -U taiga -d taiga --clean --if-exists --no-owner < taiga.dump
+kubectl rollout restart -n taiga deploy/taiga-backend deploy/taiga-async deploy/taiga-async-beat
+```
+
+To go back, remove both values and upgrade again: the database starts on the `taiga-db` claim, which still holds the
+PostgreSQL 17 data of the dump. Once you no longer need it, delete that claim yourself
+(`kubectl delete pvc -n taiga taiga-db`): the chart keeps it (`helm.sh/resource-policy: keep`).
 
 ## Troubleshooting
 

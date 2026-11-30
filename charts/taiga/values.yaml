@@ -201,8 +201,9 @@ db:
     # -- PostgreSQL image. Empty: `ghcr.io/unxwares/postgres` or `docker.io/library/postgres`, from
     # `global.imageProvider`.
     repository: ""
-    # -- Image tag.
-    tag: "17.11-alpine"
+    # -- Image tag (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or the migration of the
+    # README (a major version cannot start on the data directory of the previous one).
+    tag: "17.12-alpine"
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -452,7 +453,7 @@ asyncRabbitmq:
     # -- RabbitMQ image.
     repository: docker.io/library/rabbitmq
     # -- Image tag.
-    tag: "4.4.0-management-alpine"
+    tag: "4.4.1-management-alpine"
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -532,7 +533,7 @@ eventsRabbitmq:
     # -- RabbitMQ image.
     repository: docker.io/library/rabbitmq
     # -- Image tag.
-    tag: "4.4.0-management-alpine"
+    tag: "4.4.1-management-alpine"
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 

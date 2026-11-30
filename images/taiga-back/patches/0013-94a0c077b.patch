@@ -1,0 +1,206 @@
+From 94a0c077bdb852077910d815b7b1962e1c8ffb90 Mon Sep 17 00:00:00 2001
+From: seralot <56048614+seralot@users.noreply.github.com>
+Date: Thu, 29 Oct 2026 17:39:47 +0100
+Subject: [PATCH] fix: expire invitation tokens after one week
+
+Invitation tokens never expired, so old invitation links stayed
+usable forever. Add token_expires_at to the issuance and to the
+validation of invitation tokens, with the same 7 days validity
+used by project transfer tokens.
+
+All token issuers now use a shared helper that returns the token
+and its expiration date together, so they can never be issued
+out of sync. Resending an invitation rotates the token and
+refreshes its expiration, which also invalidates old links.
+
+Tokens issued before this change have no expiration date and are
+treated as expired.
+---
+ taiga/export_import/services/store.py  |  5 ++++-
+ taiga/projects/api.py                  | 20 ++++++++++++++++++--
+ taiga/projects/services/invitations.py | 20 +++++++++++++++++++-
+ taiga/projects/services/members.py     |  5 ++++-
+ tests/factories.py                     |  6 ++++++
+ 5 files changed, 51 insertions(+), 5 deletions(-)
+
+diff --git a/taiga/export_import/services/store.py b/taiga/export_import/services/store.py
+index fd778b430..0c1125d66 100644
+--- a/taiga/export_import/services/store.py
++++ b/taiga/export_import/services/store.py
+@@ -25,6 +25,7 @@
+ from taiga.projects.references import models as refs
+ from taiga.projects.userstories.models import RolePoints
+ from taiga.projects.services import find_invited_user
++from taiga.projects.services.invitations import generate_invitation_token
+ from taiga.timeline.service import build_project_namespace
+ 
+ from .. import exceptions as err
+@@ -191,7 +192,9 @@ def _store_membership(project, membership):
+     if validator.is_valid():
+         validator.object.project = project
+         validator.object._importing = True
+-        validator.object.token = str(uuid.uuid1())
++        token, token_expires_at = generate_invitation_token()
++        validator.object.token = token
++        validator.object.token_expires_at = token_expires_at
+         validator.object.user = find_invited_user(validator.object.email,
+                                                   default=validator.object.user)
+         try:
+diff --git a/taiga/projects/api.py b/taiga/projects/api.py
+index 1d1f9d59f..7edf65a13 100644
+--- a/taiga/projects/api.py
++++ b/taiga/projects/api.py
+@@ -53,6 +53,7 @@
+ from . import serializers
+ from . import validators
+ from . import services
++from .services import invitations
+ from . import utils as project_utils
+ from . import throttling
+ 
+@@ -1093,6 +1094,13 @@ def resend_invitation(self, request, **kwargs):
+         self.check_permissions(request, 'resend_invitation', invitation.project)
+         self.pre_conditions_on_save(invitation)
+ 
++        # Rotate the token so old links become invalid and the
++        # invitation gets a fresh expiration date
++        token, token_expires_at = invitations.generate_invitation_token()
++        invitation.token = token
++        invitation.token_expires_at = token_expires_at
++        invitation.save(update_fields=["token", "token_expires_at"])
++
+         services.send_invitation(invitation=invitation)
+         return response.NoContent()
+ 
+@@ -1156,7 +1164,9 @@ def pre_save(self, obj):
+         obj.user = services.find_invited_user(obj.email, default=obj.user)
+ 
+         if not obj.token and not obj.user:
+-            obj.token = str(uuid.uuid1())
++            token, token_expires_at = invitations.generate_invitation_token()
++            obj.token = token
++            obj.token_expires_at = token_expires_at
+ 
+         super().pre_save(obj)
+ 
+@@ -1174,10 +1184,16 @@ class InvitationViewSet(ModelListViewSet):
+     """
+     Only used by front for get invitation by it token.
+     """
+-    queryset = models.Membership.objects.filter(user__isnull=True)
+     serializer_class = serializers.MembershipSerializer
+     lookup_field = "token"
+     permission_classes = (AllowAnyPermission,)
+ 
++    def get_queryset(self):
++        # Same validity period as the invitation token
++        return models.Membership.objects.filter(
++            user__isnull=True,
++            token_expires_at__gt=timezone.now(),
++        )
++
+     def list(self, *args, **kwargs):
+         raise exc.PermissionDenied(_("You don't have permissions to see that."))
+diff --git a/taiga/projects/services/invitations.py b/taiga/projects/services/invitations.py
+index f6f3f0866..cbca4aec7 100644
+--- a/taiga/projects/services/invitations.py
++++ b/taiga/projects/services/invitations.py
+@@ -5,17 +5,32 @@
+ #
+ # Copyright (c) 2021-present Kaleidos INC
+ 
++import datetime
++import uuid
++
+ from django.apps import apps
+ from django.conf import settings
+ from django.contrib.auth import get_user_model
+ from django.db import transaction as tx
+ from django.db import IntegrityError
++from django.utils import timezone
+ from django.utils.translation import gettext as _
+ 
+ from taiga.base import exceptions as exc
+ 
+ from taiga.base.mails import mail_builder
+ 
++INVITATION_VALID_PERIOD = datetime.timedelta(days=7)
++
++
++def generate_invitation_token():
++    """Returns (token, expires_at) for a new invitation.
++
++    Every issuer must use this helper so the token and its
++    expiration date are always issued together.
++    """
++    return str(uuid.uuid1()), timezone.now() + INVITATION_VALID_PERIOD
++
+ 
+ def send_invitation(invitation):
+     """Send an invitation email"""
+@@ -59,7 +74,10 @@ def get_membership_by_token(token:str):
+     is raised.
+     """
+     membership_model = apps.get_model("projects", "Membership")
+-    qs = membership_model.objects.filter(token=token)
++    qs = membership_model.objects.filter(
++        token=token,
++        token_expires_at__gt=timezone.now(),
++    )
+     if len(qs) == 0:
+         raise exc.NotFound(_("Token does not match any valid invitation."))
+     return qs[0]
+diff --git a/taiga/projects/services/members.py b/taiga/projects/services/members.py
+index cdf769b57..7267a0f00 100644
+--- a/taiga/projects/services/members.py
++++ b/taiga/projects/services/members.py
+@@ -17,6 +17,7 @@
+ from django.utils.translation import gettext as _
+ 
+ from .. import models
++from .invitations import generate_invitation_token
+ 
+ 
+ def get_members_from_bulk(bulk_data, **additional_fields):
+@@ -46,7 +47,9 @@ def get_members_from_bulk(bulk_data, **additional_fields):
+                 raise WrongArguments(_("Malformed email adress."))
+ 
+             if "token" not in data_copy.keys():
+-                data_copy["token"] = str(uuid.uuid1())
++                token, token_expires_at = generate_invitation_token()
++                data_copy["token"] = token
++                data_copy["token_expires_at"] = token_expires_at
+ 
+         data_copy.update(additional_fields)
+ 
+diff --git a/tests/factories.py b/tests/factories.py
+index c64df66ba..1e68325b4 100644
+--- a/tests/factories.py
++++ b/tests/factories.py
+@@ -9,6 +9,8 @@
+ import threading
+ from datetime import date, timedelta
+ 
++from django.utils import timezone
++
+ from django.conf import settings
+ 
+ from .utils import DUMMY_BMP_DATA
+@@ -204,6 +206,8 @@ class Meta:
+         strategy = factory.CREATE_STRATEGY
+ 
+     token = factory.LazyAttribute(lambda obj: str(uuid.uuid1()))
++    token_expires_at = factory.LazyAttribute(
++        lambda obj: timezone.now() + timedelta(days=7))
+     project = factory.SubFactory("tests.factories.ProjectFactory")
+     role = factory.SubFactory("tests.factories.RoleFactory")
+     user = factory.SubFactory("tests.factories.UserFactory")
+@@ -215,6 +219,8 @@ class Meta:
+         strategy = factory.CREATE_STRATEGY
+ 
+     token = factory.LazyAttribute(lambda obj: str(uuid.uuid1()))
++    token_expires_at = factory.LazyAttribute(
++        lambda obj: timezone.now() + timedelta(days=7))
+     project = factory.SubFactory("tests.factories.ProjectFactory")
+     role = factory.SubFactory("tests.factories.RoleFactory")
+     email = factory.Sequence(lambda n: "user{}@email.com".format(n))

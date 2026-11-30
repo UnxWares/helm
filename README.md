@@ -113,8 +113,9 @@ The end-to-end tests:
   outside it through `..`.
 - **taiga**: a superuser created with `manage.py` logs in through the gateway, creates a project and a user story
   and reads them back, receives the change on the events websocket, uploads an attachment and downloads it through
-  its signed URL (refused without it); the periodic tasks are sent once with two workers; a pod outside the release
-  only reaches the gateway (NetworkPolicies); a reinstall starts on the kept Secret and volumes.
+  its signed URL (refused without it), invites an e-mail address with a random token that is refused once expired;
+  the periodic tasks are sent once with two workers; a pod outside the release only reaches the gateway
+  (NetworkPolicies); a reinstall starts on the kept Secret and volumes.
 - **kener**: the first account signs up (a second one is refused) and logs in, creates an API key, creates a monitor
   and a status page through the REST API; the monitor runs and the status page shows it operational. Custom monitor
   eval code runs in the Kener sandbox inside the hardened pod, and evals that read the environment or loop forever
