@@ -2846,7 +2846,7 @@
  ],
  "cve_watch": {
   "commit": "cb4cc31179415ebae741045550344f659a830d88",
-  "date": "2026-11-29T20:32:41Z",
+  "date": "2026-11-30T08:23:19Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -2884,8 +2884,8 @@
      "CRITICAL": 16,
      "HIGH": 284,
      "LOW": 98,
-     "MEDIUM": 239,
-     "UNKNOWN": 43
+     "MEDIUM": 241,
+     "UNKNOWN": 40
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
     "os": "alpine 3.23.3",
@@ -2894,10 +2894,10 @@
      "CRITICAL": 16,
      "HIGH": 284,
      "LOW": 98,
-     "MEDIUM": 239,
-     "UNKNOWN": 43
+     "MEDIUM": 241,
+     "UNKNOWN": 40
     },
-    "total": 680
+    "total": 679
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3114,8 +3114,8 @@
      "CRITICAL": 8,
      "HIGH": 289,
      "LOW": 188,
-     "MEDIUM": 316,
-     "UNKNOWN": 23
+     "MEDIUM": 319,
+     "UNKNOWN": 20
     },
     "total": 824
    },
@@ -3139,8 +3139,8 @@
      "CRITICAL": 0,
      "HIGH": 158,
      "LOW": 169,
-     "MEDIUM": 225,
-     "UNKNOWN": 25
+     "MEDIUM": 228,
+     "UNKNOWN": 22
     },
     "total": 577
    },
@@ -3235,8 +3235,8 @@
      "CRITICAL": 3,
      "HIGH": 122,
      "LOW": 174,
-     "MEDIUM": 185,
-     "UNKNOWN": 18
+     "MEDIUM": 188,
+     "UNKNOWN": 15
     },
     "total": 502
    },
@@ -4528,8 +4528,8 @@
     "total": 14
    }
   },
-  "run_id": 46306831594,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/46306831594",
+  "run_id": 46380877726,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/46380877726",
   "source": "report"
  },
  "files": [
@@ -5262,7 +5262,7 @@
    "upstream": "`docker.io/internetsystemsconsortium/bind9`"
   }
  ],
- "latest_result": "2026-11-29T20:43:37Z",
+ "latest_result": "2026-11-30T08:23:19Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
