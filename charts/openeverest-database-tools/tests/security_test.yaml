@@ -299,29 +299,31 @@ tests:
           path: spec.template.spec.containers[0].command[2]
           pattern: '(-p\s*"?\$|--password)'
 
-  - it: merges the deprecated securityContext into the pod security context
+  - it: ignores securityContext, removed in 2026.11.8, without failing the render
     documentSelector:
       path: kind
       value: Job
       matchMany: true
-    template: templates/postgresql-jobs.yaml
+    templates:
+      - templates/postgresql-jobs.yaml
+      - templates/mysql-jobs.yaml
+      - templates/mongodb-jobs.yaml
     set:
       securityContext:
         runAsUser: 1000
         fsGroup: 1000
     asserts:
+      - notFailedTemplate: {}
       - equal:
-          path: spec.template.spec.securityContext.runAsUser
-          value: 1000
-      - equal:
-          path: spec.template.spec.securityContext.fsGroup
-          value: 1000
-      - equal:
-          path: spec.template.spec.securityContext.runAsGroup
-          value: 65532
-      - equal:
-          path: spec.template.spec.securityContext.seccompProfile.type
-          value: RuntimeDefault
+          path: spec.template.spec.securityContext
+          value:
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+            fsGroup: 65532
+            fsGroupChangePolicy: OnRootMismatch
+            seccompProfile:
+              type: RuntimeDefault
 
   - it: merges podSecurityContext and containerSecurityContext overrides into the defaults of every container
     documentSelector:

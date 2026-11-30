@@ -383,7 +383,6 @@ Usage: include "openeverest-database-tools.job" (dict "root" $ "db" $db "engine"
 {{- end }}
 {{- $annotations := merge (dict) ($db.annotations | default dict) ($root.Values.annotations | default dict) $argocd ($root.Values.global.annotations | default dict) }}
 {{- $podAnnotations := merge (dict "kubectl.kubernetes.io/default-container" $engine.container) ($db.podAnnotations | default dict) ($root.Values.podAnnotations | default dict) }}
-{{- $podSecurityContext := mergeOverwrite (deepCopy ($root.Values.podSecurityContext | default dict)) (deepCopy ($root.Values.securityContext | default dict)) }}
 {{- $resources := $db.resources | default $root.Values.resources }}
 {{- $image := include "openeverest-database-tools.image" (dict "image" $db.image "default" (index $root.Values.image .engine)) }}
 ---
@@ -436,7 +435,7 @@ spec:
       {{- with $root.Values.priorityClassName }}
       priorityClassName: {{ . }}
       {{- end }}
-      {{- with $podSecurityContext }}
+      {{- with $root.Values.podSecurityContext }}
       securityContext:
         {{- toYaml . | nindent 8 }}
       {{- end }}

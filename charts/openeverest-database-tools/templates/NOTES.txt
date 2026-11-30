@@ -29,11 +29,6 @@ No database configured: add entries under databases.postgresql, databases.mysql 
 NOTE: rbac.serviceAccountName=default is ignored: the Jobs run as the dedicated ServiceAccount
 {{ include "openeverest-database-tools.serviceAccountName" . }}. Remove the value from your overrides.
 {{- end }}
-{{- if .Values.securityContext }}
-
-WARNING: securityContext is deprecated since 2026.10.1 and removed not before 2026-11-19: it is merged into the pod
-security context; move it to podSecurityContext.
-{{- end }}
 {{- if include "openeverest-database-tools.kubectlLegacyDefault" . }}
 
 NOTE: image.kubectl sets a tag or a digest without a repository: the wait containers keep the official

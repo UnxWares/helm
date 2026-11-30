@@ -172,10 +172,6 @@ containerSecurityContext:  # @schema skipProperties:true
     drop:
       - ALL
 
-# -- DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `podSecurityContext`. Still merged
-# into the pod security context.
-securityContext: {}
-
 # -- Priority class of the Job pods.
 priorityClassName: ""
 # -- Node selector.
