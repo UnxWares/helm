@@ -4,8 +4,8 @@
 # CI fails when the committed files differ from what this script produces.
 #
 # usage: ./generate-schemas.sh [chart ...]
-# needs: helm-values-schema-json v2.6.0
-#          helm plugin install https://github.com/losisin/helm-values-schema-json.git --version v2.6.0
+# needs: helm-values-schema-json v2.6.1
+#          helm plugin install https://github.com/losisin/helm-values-schema-json.git --version v2.6.1
 #        helm-docs v1.14.2 (https://github.com/norwoodj/helm-docs/releases/tag/v1.14.2)
 # env:   SCHEMA (default: "helm schema"), HELM_DOCS (default: helm-docs)
 set -euo pipefail

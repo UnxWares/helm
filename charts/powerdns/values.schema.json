@@ -116,7 +116,7 @@
                             "type": "string"
                         },
                         "verifyServerCertificate": {
-                            "description": "Check the certificate of the MySQL server. `false`: the connection is encrypted when the server offers TLS, use a self-signed certificate unless configured otherwise. `true`: the MariaDB client library of the UnxWares image checks it against the system CAs and fails on a self-signed or private certificate; the official image does not check it either way.",
+                            "description": "Check the certificate of the MySQL server. `false`: the connection is encrypted when the server offers TLS, without checking the certificate, like the default of the MySQL client (`--ssl-mode=PREFERRED`): MySQL servers use a self-signed certificate unless configured otherwise. `true`: the MariaDB client library of the UnxWares image checks it against the system CAs and fails on a self-signed or private certificate; the official image does not check it either way.",
                             "type": "boolean"
                         }
                     }

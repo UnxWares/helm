@@ -85,7 +85,7 @@ Before contributing, ensure you have:
 - [Git](https://git-scm.com/) installed
 - [Helm](https://helm.sh/) 3.18+ or 4 (CI tests both)
 - [helm-docs](https://github.com/norwoodj/helm-docs) 1.14.2 and the
-  [helm-values-schema-json](https://github.com/losisin/helm-values-schema-json) plugin 2.6.0, to regenerate READMEs and schemas
+  [helm-values-schema-json](https://github.com/losisin/helm-values-schema-json) plugin 2.6.1, to regenerate READMEs and schemas
 - [kubeconform](https://github.com/yannh/kubeconform) to validate rendered manifests
 - Optionally [chart-testing](https://github.com/helm/chart-testing) and [kind](https://kind.sigs.k8s.io/) to run the CI install tests locally
 - Basic understanding of Helm charts and Kubernetes
