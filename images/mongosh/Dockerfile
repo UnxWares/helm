@@ -1,15 +1,15 @@
 # MongoDB shell (mongosh) for the openeverest-database-tools Jobs: the official release build that links the
 # system OpenSSL 3, on a distroless base (glibc, OpenSSL 3, zlib, no shell), instead of a whole MongoDB server
 # image. The SBOM shipped with the release stays in the image, so that scanners see the bundled dependencies.
-ARG VERSION=2.14.2
+ARG VERSION=2.14.3
 FROM docker.io/library/alpine:3.24 AS download
 
 ARG VERSION
 ARG TARGETARCH
 # Release archives of https://github.com/mongodb-js/mongosh/releases, signed by the Mongosh Release Signing Key
 # (ED58 1728 F2A4 69C9 4D18 BB58 CEED 0419 D361 CB16); the checksums were taken from verified archives.
-ARG MONGOSH_SHA256_AMD64=b63ebd577f73e0d5c6634650082f5c3db41633c00f456f240cfbc1b7917e5612
-ARG MONGOSH_SHA256_ARM64=29e7cd5184e4517a60ca6e10d217079eb12e62d21d8bc52728e9a16b5cfeb9af
+ARG MONGOSH_SHA256_AMD64=def63b72a7f3af042f0fb9f4cfa28669efc933ea5d718fd8210d7eba519706c0
+ARG MONGOSH_SHA256_ARM64=0f9c8ea435f139911032ca2925934afb610a1e278bb0f09888f2de5e195fd321
 RUN set -eux; \
     case "$TARGETARCH" in \
         amd64) arch=x64; sha256=$MONGOSH_SHA256_AMD64 ;; \
