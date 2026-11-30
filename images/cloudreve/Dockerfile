@@ -1,7 +1,13 @@
-# Cloudreve built from the release sources, with the Go module updates of patches/ (reported upstream in
-# cloudreve/cloudreve#3618; 0002 adds golang.org/x/crypto v0.59.0, rardecode v2.2.0 with mholt/archives v0.1.5,
-# klauspost/compress v1.20.2 and brotli v1.2.7; base64Captcha keeps its 2019 version, see .trivyignore), on a
-# current Alpine. The runtime keeps the thumbnail and media tools of the upstream image (libvips, FFmpeg,
+# Cloudreve built from the release sources, with patches/ applied in order, on a current Alpine:
+# - 0001 to 0003, Go module updates (reported upstream in cloudreve/cloudreve#3618; 0002 adds golang.org/x/crypto
+#   v0.59.0, rardecode v2.2.0 with mholt/archives v0.1.5, klauspost/compress v1.20.2 and brotli v1.2.7; 0003 moves
+#   gorilla/websocket to the commit that fixes GO-2026-6278; base64Captcha keeps its 2019 version, see .trivyignore);
+# - 0004 to 0014, the security fixes of the master branch since 4.19.1, taken as is: WebDAV accounts scoped to a
+#   folder kept inside it (GHSA-w5fv-7x5q-g8qp) and read-only ones limited to reads, passkey challenges used once,
+#   single-file shares without the parent folder, remote download paths kept in the target folder, write scope for
+#   direct links, OAuth consent only from a first-party session, OSS callback bodies limited, activation links bound
+#   to the registration, emoji preset cache synchronized. Drop them with the release that contains them.
+# The runtime keeps the thumbnail and media tools of the upstream image (libvips, FFmpeg,
 # LibreOffice, libheif, libraw); aria2 and supervisord are left out (the chart starts the binary directly), and so is
 # the Asia/Shanghai default time zone (the chart sets TZ).
 ARG VERSION=4.19.1

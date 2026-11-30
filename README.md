@@ -78,7 +78,7 @@ default to our own builds, published on `ghcr.io/unxwares`:
 
 | Image | Used by | What differs from upstream |
 |-------|---------|----------------------------|
-| `cloudreve` | cloudreve | Built from the release sources with current Go modules, current Alpine, no aria2/supervisord |
+| `cloudreve` | cloudreve | Built from the release sources with current Go modules and the upstream security fixes not released yet, current Alpine, no aria2/supervisord |
 | `fossflow` | fossflow | Built from the upstream sources without the backend's unused `uuid` dependency, current Alpine, non-root, read-only root filesystem, backend on 127.0.0.1 only |
 | `pdns-auth`, `pdns-recursor` | powerdns | Alpine, built from the release tarballs with the backends the chart uses |
 | `postgres` 17, 18 | taiga | Alpine packages upgraded, `su-exec` instead of `gosu` |

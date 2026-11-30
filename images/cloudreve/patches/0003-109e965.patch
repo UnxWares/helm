@@ -1,0 +1,54 @@
+From 109e965b4e67d972495033ef3866e3f033283e57 Mon Sep 17 00:00:00 2001
+From: BaptGosse <baptiste.gosselin@unxwares.com>
+Date: Mon, 30 Nov 2026 14:00:00 +0100
+Subject: [PATCH] chore(deps): update github.com/gorilla/websocket to the
+ crypto/rand mask key fix
+
+github.com/gorilla/websocket v1.5.3 generates the client mask keys with
+math/rand again (GO-2026-6278, GHSA-w67g-5rqw-f597, medium): v1.5.3
+reverted the v1.5.1 change, and no release has the fix since. The Go
+vulnerability database lists v1.5.3 as affected and the fix in commit
+d67f41855da4 ("Use crypto/rand for mask key"). Cloudreve dials aria2
+with websocket.DefaultDialer (pkg/downloader/aria2/rpc), so it writes
+masked client frames.
+
+This moves the module to v1.5.4-0.20240701034025-d67f41855da4, the
+first commit with the fix. The API that Cloudreve uses (Dialer.Dial,
+Conn.ReadJSON, WriteJSON, WriteMessage, SetWriteDeadline, Close,
+FormatCloseMessage) is unchanged.
+---
+ go.mod | 2 +-
+ go.sum | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/go.mod b/go.mod
+index 5e7256b..1b3c7fa 100644
+--- a/go.mod
++++ b/go.mod
+@@ -35,7 +35,7 @@ require (
+ 	github.com/google/uuid v1.6.0
+ 	github.com/gorilla/securecookie v1.1.2
+ 	github.com/gorilla/sessions v1.2.2
+-	github.com/gorilla/websocket v1.5.3
++	github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4
+ 	github.com/huaweicloud/huaweicloud-sdk-go-obs v3.24.6+incompatible
+ 	github.com/jinzhu/gorm v1.9.11
+ 	github.com/jpillora/backoff v1.0.0
+diff --git a/go.sum b/go.sum
+index 1494786..ed7a667 100644
+--- a/go.sum
++++ b/go.sum
+@@ -505,8 +505,8 @@ github.com/gorilla/sessions v1.2.2/go.mod h1:ePLdVu+jbEgHH+KWw8I1z2wqd0BAdAQh/8L
+ github.com/gorilla/websocket v0.0.0-20170926233335-4201258b820c/go.mod h1:E7qHFY5m1UJ88s3WnNqhKjPHQ0heANvMoAMk2YaljkQ=
+ github.com/gorilla/websocket v1.4.0/go.mod h1:E7qHFY5m1UJ88s3WnNqhKjPHQ0heANvMoAMk2YaljkQ=
+ github.com/gorilla/websocket v1.4.2/go.mod h1:YR8l580nyteQvAITg2hZ9XVh4b55+EU/adAjf1fMHhE=
+-github.com/gorilla/websocket v1.5.3 h1:saDtZ6Pbx/0u+bgYQ3q96pZgCzfhKXGPqt7kZ72aNNg=
+-github.com/gorilla/websocket v1.5.3/go.mod h1:YR8l580nyteQvAITg2hZ9XVh4b55+EU/adAjf1fMHhE=
++github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4 h1:PYKzliEgITjLJoJqbV90S0YRaG8LNAsICH6fp6MApC0=
++github.com/gorilla/websocket v1.5.4-0.20240701034025-d67f41855da4/go.mod h1:r4w70xmWCQKmi1ONH4KIaBptdivuRPyosB9RmPlGEwA=
+ github.com/grafov/m3u8 v0.12.0/go.mod h1:nqzOkfBiZJENr52zTVd/Dcl03yzphIMbJqkXGu+u080=
+ github.com/grpc-ecosystem/go-grpc-middleware v1.0.0/go.mod h1:FiyG127CGDf3tlThmgyCl78X/SZQqEOJBCDaAfeWzPs=
+ github.com/grpc-ecosystem/go-grpc-middleware v1.0.1-0.20190118093823-f849b5445de4/go.mod h1:FiyG127CGDf3tlThmgyCl78X/SZQqEOJBCDaAfeWzPs=
+-- 
+2.56.1
+

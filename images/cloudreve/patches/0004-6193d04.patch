@@ -1,0 +1,34 @@
+From 6193d04f4a95a770c63fa2a29b7b335f09a6612e Mon Sep 17 00:00:00 2001
+From: Aaron Liu <abslant.liu@gmail.com>
+Date: Sat, 6 Jun 2026 11:06:10 +0800
+Subject: [PATCH] fix(webdav): parent folder constraint broken for malformed
+ path
+
+(cherry picked from commit 28df9aef4111da82808783497d25cde959f3571d)
+---
+ pkg/webdav/webdav.go | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
+
+diff --git a/pkg/webdav/webdav.go b/pkg/webdav/webdav.go
+index 744a724..158292b 100644
+--- a/pkg/webdav/webdav.go
++++ b/pkg/webdav/webdav.go
+@@ -47,8 +47,14 @@ func stripPrefix(p string, u *ent.User) (string, *fs.URI, int, error) {
+ 	prefix := davPrefix
+ 	if r := strings.TrimPrefix(p, prefix); len(r) < len(p) {
+ 		r = strings.TrimPrefix(r, fs.Separator)
+-		return r, base.JoinRaw(util.RemoveSlash(r)), http.StatusOK, nil
++		candidate := base.JoinRaw(util.RemoveSlash(r))
++		if !candidate.EqualOrIsDescendantOf(base, "") {
++			return "", nil, http.StatusForbidden, errPrefixMismatch
++		}
++
++		return r, candidate, http.StatusOK, nil
+ 	}
++
+ 	return "", nil, http.StatusNotFound, errPrefixMismatch
+ }
+ 
+-- 
+2.56.1
+
