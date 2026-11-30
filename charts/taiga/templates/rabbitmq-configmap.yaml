@@ -5,6 +5,13 @@ metadata:
   labels:
     {{- include "taiga.labels" . | nindent 4 }}
 data:
-  # Celery/kombu declare transient non-exclusive queues, denied by default since RabbitMQ 4.3.
+  # Two deprecated features that RabbitMQ denies by default since 4.3, both used by the Celery workers of Taiga 6.10
+  # (Celery 5.5, kombu 5.5):
+  # - transient non-exclusive queues, which Celery/kombu declare;
+  # - global QoS, a prefetch limit shared by the consumers of a channel. Celery raises it for each task it holds until
+  #   its ETA (Taiga: the deletion of a project export, 24 hours later). Denied, RabbitMQ applies the limit to each
+  #   consumer and never raises it, so a worker holding as many delayed tasks as its prefetch (16 by default) receives
+  #   no other task until the first one is due.
   20-taiga.conf: |
     deprecated_features.permit.transient_nonexcl_queues = true
+    deprecated_features.permit.global_qos = true

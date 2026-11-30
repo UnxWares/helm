@@ -420,7 +420,7 @@ tests:
             name: data
           any: true
 
-  - it: mounts the conf.d file that re-allows the queues of Celery in both brokers
+  - it: mounts the conf.d file that re-allows the queues and the global QoS of Celery in both brokers
     asserts:
       - contains:
           path: spec.template.spec.containers[0].volumeMounts
@@ -441,6 +441,7 @@ tests:
           path: data["20-taiga.conf"]
           value: |
             deprecated_features.permit.transient_nonexcl_queues = true
+            deprecated_features.permit.global_qos = true
         template: rabbitmq-configmap.yaml
 
   - it: sets the storage class, size and annotations of the broker claims, uses an existing claim or an emptyDir (README example)
