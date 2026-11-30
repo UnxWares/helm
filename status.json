@@ -49,8 +49,8 @@
    "name": "bind9",
    "results": {
     "e2e": {
-     "detail": "21 checks, all passed",
-     "note": "21 checks",
+     "detail": "23 checks, all passed",
+     "note": "23 checks",
      "result": {
       "checks": [
        {
@@ -118,6 +118,10 @@
         "runs": 1
        },
        {
+        "name": "named is the BIND release of appVersion (9.20.31)",
+        "runs": 1
+       },
+       {
         "name": "the DNS Service only carries DNS",
         "runs": 1
        },
@@ -134,17 +138,21 @@
         "runs": 1
        },
        {
+        "name": "the exporter reports the version it was built from (0.8.0-67-g2a8cb35)",
+        "runs": 1
+       },
+       {
         "name": "a pod outside networkPolicy.adminAllowedFrom cannot reach the metrics, and still gets DNS answers",
         "runs": 1
        }
       ],
-      "commit": "cb4cc31179415ebae741045550344f659a830d88",
-      "date": "2026-11-24T16:23:35Z",
-      "event": "schedule",
+      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "date": "2026-11-30T14:35:12Z",
+      "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/45431974780/job/138579596338",
-      "run_id": 45431974780,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/45431974780",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702147/job/141910774618",
+      "run_id": 46436702147,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702147",
       "status": "passed",
       "steps": [
        {
@@ -353,8 +361,8 @@
    "name": "cloudreve",
    "results": {
     "e2e": {
-     "detail": "5 checks, all passed",
-     "note": "5 checks",
+     "detail": "9 checks, all passed",
+     "note": "9 checks",
      "result": {
       "checks": [
        {
@@ -376,15 +384,31 @@
        {
         "name": "a thumbnail is generated for an uploaded image",
         "runs": 1
+       },
+       {
+        "name": "a read-only WebDAV account lists and reads files",
+        "runs": 1
+       },
+       {
+        "name": "a read-only WebDAV account cannot write, properties included",
+        "runs": 1
+       },
+       {
+        "name": "a scoped WebDAV account writes into its folder",
+        "runs": 1
+       },
+       {
+        "name": "a scoped WebDAV account cannot reach the files outside its folder",
+        "runs": 1
        }
       ],
-      "commit": "cb4cc31179415ebae741045550344f659a830d88",
-      "date": "2026-11-24T16:23:35Z",
-      "event": "schedule",
+      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "date": "2026-11-30T14:35:12Z",
+      "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/45431974780/job/138579596032",
-      "run_id": 45431974780,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/45431974780",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702147/job/141910774365",
+      "run_id": 46436702147,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702147",
       "status": "passed",
       "steps": [
        {
@@ -605,45 +629,45 @@
    "name": "excalidash",
    "results": {
     "e2e": {
-     "detail": "12 checks, all passed",
-     "note": "12 checks",
+     "detail": "18 checks, all passed",
+     "note": "18 checks",
      "result": {
       "checks": [
        {
         "name": "the frontend proxies /api/health to the backend, which reaches its database",
-        "runs": 2
+        "runs": 5
        },
        {
         "name": "authentication is turned on at onboarding",
-        "runs": 1
+        "runs": 2
        },
        {
         "name": "the backend logs a one-time setup code",
-        "runs": 1
+        "runs": 2
        },
        {
         "name": "the first administrator registers with the setup code, not without it",
-        "runs": 1
+        "runs": 3
        },
        {
         "name": "the administrator logs in",
-        "runs": 1
+        "runs": 3
        },
        {
         "name": "cookies are Secure behind a TLS proxy, and not over plain HTTP",
-        "runs": 1
+        "runs": 2
        },
        {
         "name": "an invalid drawing is refused, a valid one is created, listed and read back",
-        "runs": 1
+        "runs": 2
        },
        {
         "name": "the export is an .excalidash archive that the import check accepts (staged in /app/uploads)",
-        "runs": 1
+        "runs": 2
        },
        {
         "name": "another pod reaches the frontend but not the backend (NetworkPolicy)",
-        "runs": 1
+        "runs": 2
        },
        {
         "name": "the session from before the reinstall is still valid (JWT secret kept)",
@@ -651,20 +675,44 @@
        },
        {
         "name": "the administrator logs in again with the same password (database kept)",
-        "runs": 1
+        "runs": 2
        },
        {
         "name": "the drawing created before the reinstall is still there",
         "runs": 1
+       },
+       {
+        "name": "hybrid mode: OIDC on, no onboarding choice, the first administrator still to be created",
+        "runs": 1
+       },
+       {
+        "name": "the backend logs a one-time setup code at startup on the new database (ZimengXiong/ExcaliDash#330)",
+        "runs": 1
+       },
+       {
+        "name": "no setup code is required any more once the administrator exists",
+        "runs": 1
+       },
+       {
+        "name": "the upgraded backend applied its database migrations at startup (20261121000000_index_collection_drawings)",
+        "runs": 1
+       },
+       {
+        "name": "the session from before the upgrade is still valid (JWT secret kept)",
+        "runs": 1
+       },
+       {
+        "name": "the drawing created before the upgrade is still there",
+        "runs": 1
        }
       ],
-      "commit": "cb4cc31179415ebae741045550344f659a830d88",
-      "date": "2026-11-24T16:23:35Z",
-      "event": "schedule",
+      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "date": "2026-11-30T14:35:12Z",
+      "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/45431974780/job/138579595848",
-      "run_id": 45431974780,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/45431974780",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702147/job/141910774560",
+      "run_id": 46436702147,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702147",
       "status": "passed",
       "steps": [
        {
@@ -673,7 +721,15 @@
        },
        {
         "conclusion": "success",
+        "name": "Build the ExcaliDash frontend image"
+       },
+       {
+        "conclusion": "success",
         "name": "Create kind cluster"
+       },
+       {
+        "conclusion": "success",
+        "name": "Load the frontend image"
        },
        {
         "conclusion": "success",
@@ -702,6 +758,30 @@
        {
         "conclusion": "success",
         "name": "Check what the reinstall kept"
+       },
+       {
+        "conclusion": "success",
+        "name": "Install a release in hybrid mode"
+       },
+       {
+        "conclusion": "success",
+        "name": "Hybrid mode, first administrator with the setup code of the backend logs"
+       },
+       {
+        "conclusion": "success",
+        "name": "Install the previous chart version"
+       },
+       {
+        "conclusion": "success",
+        "name": "Data on the previous version"
+       },
+       {
+        "conclusion": "success",
+        "name": "Upgrade to this chart with the same values"
+       },
+       {
+        "conclusion": "success",
+        "name": "Check what the upgrade kept"
        },
        {
         "conclusion": "skipped",
@@ -953,13 +1033,13 @@
         "runs": 1
        }
       ],
-      "commit": "cb4cc31179415ebae741045550344f659a830d88",
-      "date": "2026-11-24T16:23:35Z",
-      "event": "schedule",
+      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "date": "2026-11-30T14:35:12Z",
+      "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/45431974780/job/138579595998",
-      "run_id": 45431974780,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/45431974780",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702147/job/141910774646",
+      "run_id": 46436702147,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702147",
       "status": "passed",
       "steps": [
        {
@@ -1250,12 +1330,16 @@
    "name": "kener",
    "results": {
     "e2e": {
-     "detail": "14 checks, all passed",
-     "note": "14 checks",
+     "detail": "16 checks, all passed",
+     "note": "16 checks",
      "result": {
       "checks": [
        {
         "name": "Kener answers and reaches its database and Redis ({\"status\":\"ok\",\"db\":true,\"redis\":true})",
+        "runs": 2
+       },
+       {
+        "name": "the container runs Kener 4.2.2, the release of the chart",
         "runs": 2
        },
        {
@@ -1287,6 +1371,10 @@
         "runs": 1
        },
        {
+        "name": "an incident that only affects a hidden monitor stays off the public events and pages, and shows once global",
+        "runs": 1
+       },
+       {
         "name": "custom eval code runs in the sandbox, without process, require, fetch or Buffer, and records its own status and latency",
         "runs": 1
        },
@@ -1311,13 +1399,13 @@
         "runs": 1
        }
       ],
-      "commit": "cb4cc31179415ebae741045550344f659a830d88",
-      "date": "2026-11-24T16:23:35Z",
-      "event": "schedule",
+      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "date": "2026-11-30T14:35:12Z",
+      "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/45431974780/job/138579596207",
-      "run_id": 45431974780,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/45431974780",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702147/job/141910774429",
+      "run_id": 46436702147,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702147",
       "status": "passed",
       "steps": [
        {
@@ -1326,7 +1414,15 @@
        },
        {
         "conclusion": "success",
+        "name": "Build the Kener image"
+       },
+       {
+        "conclusion": "success",
         "name": "Create kind cluster"
+       },
+       {
+        "conclusion": "success",
+        "name": "Load the Kener image"
        },
        {
         "conclusion": "success",
@@ -1539,12 +1635,12 @@
    "name": "laravel-generic",
    "results": {
     "e2e": {
-     "detail": "26 checks, all passed",
-     "note": "26 checks",
+     "detail": "27 checks, all passed",
+     "note": "27 checks",
      "result": {
       "checks": [
        {
-        "name": "Laravel 13.39.0 answers /up and its routes through the Service, PHP 8.5.12 (frankenphp)",
+        "name": "Laravel 13.44.1 answers /up and its routes through the Service, PHP 8.5.12 (frankenphp)",
         "runs": 2
        },
        {
@@ -1588,11 +1684,15 @@
         "runs": 1
        },
        {
-        "name": "Laravel 13.39.0 answers /up and its routes through the Service, PHP 8.5.12 (fpm-fcgi)",
+        "name": "Laravel 13.44.1 answers /up and its routes through the Service, PHP 8.5.12 (fpm-fcgi)",
         "runs": 2
        },
        {
         "name": "nginx passes PHP requests to PHP-FPM with the headers of the chart (X-Frame-Options, no version, no X-Powered-By)",
+        "runs": 2
+       },
+       {
+        "name": "the nginx sidecar runs nginx 1.30.8 from docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
         "runs": 2
        },
        {
@@ -1648,13 +1748,13 @@
         "runs": 1
        }
       ],
-      "commit": "cb4cc31179415ebae741045550344f659a830d88",
-      "date": "2026-11-24T16:23:35Z",
-      "event": "schedule",
+      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "date": "2026-11-30T14:35:12Z",
+      "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/45431974780/job/138579596165",
-      "run_id": 45431974780,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/45431974780",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702147/job/141910774582",
+      "run_id": 46436702147,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702147",
       "status": "passed",
       "steps": [
        {
@@ -1904,8 +2004,8 @@
    "name": "openeverest-database-tools",
    "results": {
     "e2e": {
-     "detail": "15 checks, all passed",
-     "note": "15 checks",
+     "detail": "23 checks, all passed",
+     "note": "23 checks",
      "result": {
       "checks": [
        {
@@ -1967,15 +2067,47 @@
        {
         "name": "MongoDB: appdb cannot read another database",
         "runs": 2
+       },
+       {
+        "name": "kubectl: app-mongo-collections-84716675 waited with local/kubectl:e2e",
+        "runs": 2
+       },
+       {
+        "name": "kubectl: app-mongo-collections-84716675 saw its DatabaseCluster ready",
+        "runs": 2
+       },
+       {
+        "name": "kubectl: app-mongo-users-798df9c3 waited with local/kubectl:e2e",
+        "runs": 2
+       },
+       {
+        "name": "kubectl: app-mongo-users-798df9c3 saw its DatabaseCluster ready",
+        "runs": 2
+       },
+       {
+        "name": "kubectl: app-mysql-init-b657dadb waited with local/kubectl:e2e",
+        "runs": 2
+       },
+       {
+        "name": "kubectl: app-mysql-init-b657dadb saw its DatabaseCluster ready",
+        "runs": 2
+       },
+       {
+        "name": "kubectl: app-pg-init-ad97d251 waited with local/kubectl:e2e",
+        "runs": 2
+       },
+       {
+        "name": "kubectl: app-pg-init-ad97d251 saw its DatabaseCluster ready",
+        "runs": 2
        }
       ],
-      "commit": "cb4cc31179415ebae741045550344f659a830d88",
-      "date": "2026-11-24T16:23:35Z",
-      "event": "schedule",
+      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "date": "2026-11-30T14:35:12Z",
+      "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/45431974780/job/138579596234",
-      "run_id": 45431974780,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/45431974780",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702147/job/141910774457",
+      "run_id": 46436702147,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702147",
       "status": "passed",
       "steps": [
        {
@@ -1984,7 +2116,7 @@
        },
        {
         "conclusion": "success",
-        "name": "Build the client images"
+        "name": "Build the client and kubectl images"
        },
        {
         "conclusion": "success",
@@ -1992,7 +2124,7 @@
        },
        {
         "conclusion": "success",
-        "name": "Load the client images"
+        "name": "Load the client and kubectl images"
        },
        {
         "conclusion": "success",
@@ -2207,12 +2339,16 @@
    "name": "powerdns",
    "results": {
     "e2e": {
-     "detail": "32 checks, all passed",
-     "note": "32 checks",
+     "detail": "33 checks, all passed",
+     "note": "33 checks",
      "result": {
       "checks": [
        {
         "name": "the API answers with the key",
+        "runs": 3
+       },
+       {
+        "name": "the server is the PowerDNS release of appVersion (5.1.7)",
         "runs": 3
        },
        {
@@ -2340,13 +2476,13 @@
         "runs": 3
        }
       ],
-      "commit": "cb4cc31179415ebae741045550344f659a830d88",
-      "date": "2026-11-24T16:23:35Z",
-      "event": "schedule",
+      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "date": "2026-11-30T14:35:12Z",
+      "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/45431974780/job/138579595968",
-      "run_id": 45431974780,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/45431974780",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702147/job/141910774625",
+      "run_id": 46436702147,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702147",
       "status": "passed",
       "steps": [
        {
@@ -2653,8 +2789,8 @@
    "name": "taiga",
    "results": {
     "e2e": {
-     "detail": "15 checks, all passed",
-     "note": "15 checks",
+     "detail": "16 checks, all passed",
+     "note": "16 checks",
      "result": {
       "checks": [
        {
@@ -2698,6 +2834,10 @@
         "runs": 2
        },
        {
+        "name": "an invitation gets a random token, answers with it, and refuses it once expired",
+        "runs": 2
+       },
+       {
         "name": "one beat scheduler, in its own pod, sends the periodic tasks: 1 received by 2 worker pod(s) in 1 period(s) of 120 s",
         "runs": 2
        },
@@ -2718,13 +2858,13 @@
         "runs": 1
        }
       ],
-      "commit": "cb4cc31179415ebae741045550344f659a830d88",
-      "date": "2026-11-24T16:23:35Z",
-      "event": "schedule",
+      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "date": "2026-11-30T14:35:12Z",
+      "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/45431974780/job/138579595938",
-      "run_id": 45431974780,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/45431974780",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702147/job/141910774480",
+      "run_id": 46436702147,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702147",
       "status": "passed",
       "steps": [
        {
@@ -5324,7 +5464,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-11-30T14:14:31Z",
+ "latest_result": "2026-11-30T14:35:12Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
