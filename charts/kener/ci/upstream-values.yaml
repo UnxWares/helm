@@ -1,0 +1,4 @@
+# The official Kener image (imageProvider: upstream), Alpine variant at the root base path, SQLite on a PVC.
+imageProvider: upstream
+kener:
+  origin: http://localhost

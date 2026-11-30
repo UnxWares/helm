@@ -66,7 +66,7 @@ jobs:
                   if matches "$common|^charts/taiga/|^images/(taiga-back|taiga-front|taiga-events|taiga-protected|postgres/17)/|^\.github/scripts/taiga-e2e\.sh$"; then
                       echo "taiga=true" >> "$GITHUB_OUTPUT"
                   fi
-                  if matches "$common|^charts/kener/|^\.github/scripts/kener-e2e\.sh$"; then
+                  if matches "$common|^charts/kener/|^images/kener/|^\.github/scripts/kener-e2e\.sh$"; then
                       echo "kener=true" >> "$GITHUB_OUTPUT"
                   fi
                   if matches "$common|^charts/excalidash/|^\.github/scripts/excalidash-e2e\.sh$"; then
@@ -331,8 +331,16 @@ jobs:
               with:
                   persist-credentials: false
 
+            # The image of this commit, so that a change to it is tested before it is published. Valkey is the
+            # official image, pulled by kind.
+            - name: Build the Kener image
+              run: docker build --tag local/kener:e2e images/kener
+
             - name: Create kind cluster
               uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+
+            - name: Load the Kener image
+              run: kind load docker-image local/kener:e2e --name chart-testing
 
             - name: Install Helm
               uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
@@ -342,7 +350,9 @@ jobs:
             - name: Install the chart
               run: &kener-install |
                   helm install "$RELEASE" "$CHART" --namespace "$RELEASE" --create-namespace \
-                      --values "$CHART/ci/default-values.yaml" --wait --timeout 10m
+                      --values "$CHART/ci/default-values.yaml" \
+                      --set image.repository=local/kener --set image.tag=e2e \
+                      --wait --timeout 10m
 
             - name: helm test
               run: helm test "$RELEASE" --namespace "$RELEASE"

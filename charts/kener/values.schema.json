@@ -41,6 +41,13 @@
         "database": {
             "type": "object",
             "properties": {
+                "enabled": {
+                    "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: leave `database.url` and `database.existingSecret` empty for SQLite. `false` forces SQLite; `true` (the previous default) and null change nothing.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
                 "existingSecret": {
                     "description": "Existing secret holding the database URL (`postgresql://` or `mysql://`). Takes precedence over `database.url`.",
                     "type": "string"
@@ -102,6 +109,10 @@
                             ]
                         }
                     }
+                },
+                "secretKeys": {
+                    "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `database.existingSecretKey`. `secretKeys.url` is the key of the URL in `database.existingSecret`, and wins over `database.existingSecretKey`.",
+                    "type": "object"
                 },
                 "url": {
                     "description": "External database URL: `postgresql://user:password@host:5432/kener` or `mysql://user:password@host:3306/kener` (stored in a Secret; percent-encode reserved characters of the password). Empty uses SQLite in `/app/database`.",
@@ -272,15 +283,15 @@
                     ]
                 },
                 "repository": {
-                    "description": "Kener image repository.",
+                    "description": "Kener image repository. Empty: `ghcr.io/unxwares/kener` or `docker.io/rajnandan1/kener`, from `imageProvider`, `kener.basePath` and `image.variant`.",
                     "type": "string"
                 },
                 "tag": {
-                    "description": "Image tag. Empty builds it from the chart appVersion, `kener.basePath` and `image.variant` (`4.2.1-alpine`, `4.2.1`, `4.2.1-status-alpine`...).",
+                    "description": "Image tag. Empty: the chart appVersion (`4.2.2`) for the UnxWares image (a repository ending in `unxwares/kener`); for any other repository, the official tag built from the appVersion, `kener.basePath` and `image.variant` (`4.2.2-alpine`, `4.2.2`, `4.2.2-status-alpine`...).",
                     "type": "string"
                 },
                 "variant": {
-                    "description": "Base of the published image when `image.tag` is empty: `alpine` (node:24-alpine, far fewer known CVEs) or `debian` (node:24-slim, the upstream default).",
+                    "description": "Base of the image when `image.tag` is empty: `alpine` (node:24-alpine, far fewer known CVEs; the UnxWares image) or `debian` (node:24-slim, the official image only, which it then selects).",
                     "type": "string",
                     "enum": [
                         "alpine",
@@ -288,6 +299,14 @@
                     ]
                 }
             }
+        },
+        "imageProvider": {
+            "description": "Kener image used when `image.repository` is empty. `unxwares`: `ghcr.io/unxwares/kener`, Kener built by UnxWares from the release sources as the upstream Alpine image (root base path), without npm and Yarn, rebuilt twice a week on current Alpine packages and published for amd64 and arm64 (https://github.com/UnxWares/helm/tree/main/images). It only exists for the root base path on Alpine: with `kener.basePath: /status` or `image.variant: debian`, the chart runs the official image. `upstream`: the official image `docker.io/rajnandan1/kener`.",
+            "type": "string",
+            "enum": [
+                "unxwares",
+                "upstream"
+            ]
         },
         "imagePullSecrets": {
             "description": "Secrets for pulling images from a private registry.",
@@ -362,6 +381,17 @@
                 "forceLocalLogin": {
                     "description": "Re-enable the email/password login when it is disabled in the OpenID Connect settings (`KENER_FORCE_LOCAL_LOGIN`). Emergency use only: turn it off once the identity provider works again.",
                     "type": "boolean"
+                },
+                "key": {
+                    "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `kener.secretKey`. The secret key as a value, as `kener.secretKey` (which wins when both are set).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "keyFrom": {
+                    "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `kener.existingSecret` and `kener.existingSecretKey`. `keyFrom.secretRef` names an existing Secret and `keyFrom.secretKey` its key; `kener.existingSecret`, when set, wins, with `kener.existingSecretKey`.",
+                    "type": "object"
                 },
                 "nodeEnv": {
                     "description": "`NODE_ENV` of the Kener process.",
@@ -676,7 +706,7 @@
             "type": "integer"
         },
         "resources": {
-            "description": "Resource requests and limits (Kener recommends 1 vCPU / 1 GiB for real workloads). Each check of an API, Ping, TCP or GameDig monitor runs its eval code (the built-in one when none is set) in a child process of the Kener container, up to 2 at a time, each about 70 MiB plus what the eval allocates. Kener 4.2.1 does not hold that process to its 256 MB eval limit: an eval that allocates without bound gets the container OOM-killed whatever the limit (see Monitor eval code in the README).",
+            "description": "Resource requests and limits (Kener recommends 1 vCPU / 1 GiB for real workloads). Each check of an API, Ping, TCP or GameDig monitor runs its eval code (the built-in one when none is set) in a child process of the Kener container, up to 2 at a time, each about 70 MiB plus what the eval allocates. Kener 4.2.2 does not hold that process to its 256 MB eval limit: an eval that allocates without bound gets the container OOM-killed whatever the limit (see Monitor eval code in the README).",
             "type": "object"
         },
         "securityContext": {
@@ -734,7 +764,7 @@
             "type": "object",
             "properties": {
                 "image": {
-                    "description": "Image used by `helm test` (defaults to the Kener image, which ships curl).",
+                    "description": "Image used by `helm test` (defaults to the Kener image, which ships curl, the UnxWares one included).",
                     "type": "string"
                 }
             }
@@ -750,6 +780,14 @@
         "updateStrategy": {
             "description": "Deployment update strategy. With SQLite and persistence the chart forces `Recreate`.",
             "type": "object"
+        },
+        "volumeMounts": {
+            "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `extraVolumeMounts`. Added to the Kener container after `extraVolumeMounts`.",
+            "type": "array"
+        },
+        "volumes": {
+            "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `extraVolumes`. Added to the Kener pod after `extraVolumes`.",
+            "type": "array"
         }
     }
 }

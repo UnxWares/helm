@@ -115,7 +115,7 @@ jobs:
               env:
                   BASE: ${{ github.event.pull_request.base.sha }}
               run: |
-                  for image in fossflow bind9 bind-exporter pdns-auth postgres/17 postgres/18; do
+                  for image in fossflow bind9 bind-exporter pdns-auth postgres/17 postgres/18 kener; do
                       git diff --quiet "${BASE:-origin/main}" HEAD -- "images/$image" && continue
                       # images/postgres/<major> is published as postgres:<version>-alpine, as in images.yaml.
                       case "$image" in postgres/*) suffix=-alpine ;; *) suffix="" ;; esac
