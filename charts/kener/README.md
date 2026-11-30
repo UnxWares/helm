@@ -1,6 +1,6 @@
 # Kener Helm Chart
 
-![Version: 2026.11.7](https://img.shields.io/badge/Version-2026.11.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.2.1](https://img.shields.io/badge/AppVersion-4.2.1-informational?style=flat-square)
+![Version: 2026.11.8](https://img.shields.io/badge/Version-2026.11.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.2.2](https://img.shields.io/badge/AppVersion-4.2.2-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [Kener](https://kener.ing) is an open source status page: monitors (HTTP, TCP, DNS, ping, SSL, SQL, gRPC,
@@ -20,8 +20,9 @@ its data in SQLite on a persistent volume, or in an external PostgreSQL or MySQL
   only reach the container through `secretKeyRef`.
 - **Hardened by default**: non-root (uid 1000), read-only root filesystem, every capability dropped, seccomp
   `RuntimeDefault`, no service account token. The default pods meet the Pod Security Standard `restricted`.
-- **Image choice**: Alpine variant by default (far fewer known CVEs than the Debian one), Debian on demand, and the
-  upstream `-status` images for a `/status` base path.
+- **Current image**: by default, Kener built by UnxWares from the release sources as the official Alpine image,
+  without npm and Yarn, rebuilt twice a week on current Alpine packages. The official images stay available: Alpine
+  (`imageProvider: upstream`), Debian, and the `-status` images for a `/status` base path.
 - **Probes on `/healthcheck`**: readiness uses `?strict=1`, so a pod leaves the Service while its database or Redis
   is unreachable.
 - **Validation**: the chart refuses values that would give a broken or insecure deployment (origin with a path,
@@ -67,48 +68,77 @@ for its eval code (see [Monitor eval code](#monitor-eval-code)).
 
 ## Images
 
-| Component | Default image | Values |
-|-----------|---------------|--------|
-| Kener | `docker.io/rajnandan1/kener:4.2.1-alpine` | `image.*` |
-| Valkey | `docker.io/valkey/valkey:9.1.3-alpine` | `redis.image.*` |
+| Component | `imageProvider: unxwares` (default) | `imageProvider: upstream` | Values |
+|-----------|-------------------------------------|---------------------------|--------|
+| Kener (and the `helm test` pod) | `ghcr.io/unxwares/kener:4.2.2` | `docker.io/rajnandan1/kener:4.2.2-alpine` | `image.*` |
+| Valkey | `docker.io/valkey/valkey:9.1.4-alpine` | `docker.io/valkey/valkey:9.1.4-alpine` | `redis.image.*` |
 
-When `image.tag` is empty, the chart builds the Kener tag from the chart `appVersion`, `kener.basePath` and
+- `imageProvider: unxwares` (default): Kener built by UnxWares from the release sources, with the steps of the
+  official Dockerfile for its Alpine variant. It has the paths (`/app`, `/app/database`), the port (3000), the
+  environment (`NODE_OPTIONS=--experimental-strip-types`, `TZ=UTC`...), the entrypoint, the tools (`curl`, `sqlite3`,
+  `ping`) and the user (`node`, uid 1000) of the official image, so the same values and volumes work with both. What
+  differs: npm, npx, corepack and Yarn are left out (the official image keeps those of `node:24-alpine`, whose bundled
+  dependencies carry most of its known vulnerabilities), the lockfile gets `@sveltejs/kit` 2.70.4 and
+  `fast-xml-parser` 5.12.0, the application files belong to root (Kener only writes to `/app/database` and `/tmp`),
+  and `ping` loses the setuid bit of the Alpine package (it keeps its `cap_net_raw` file capability, see
+  [Ping monitors](#ping-monitors)). The official image is rebuilt at each Kener release; this one twice a week on the
+  current Alpine packages, and sooner when the CVE watch finds a critical or high vulnerability that a rebuild fixes.
+  It is published for `linux/amd64` and `linux/arm64`, scanned and signed; see
+  [images/kener](https://github.com/UnxWares/helm/tree/main/images/kener).
+- `imageProvider: upstream`: the images published by the Kener project, for `linux/amd64` and `linux/arm64`.
+
+The UnxWares image only exists for the root base path on Alpine. With `kener.basePath: /status` or
+`image.variant: debian`, the chart runs the official image whatever `imageProvider` says, as before. An empty
+`image.tag` follows the image: the Kener release (`4.2.2`) for the UnxWares image (any repository ending in
+`unxwares/kener`), and for the official image a tag built from the chart `appVersion`, `kener.basePath` and
 `image.variant`, following the naming of the published images:
 
 | `kener.basePath` | `image.variant: alpine` (default) | `image.variant: debian` |
 |------------------|-----------------------------------|-------------------------|
-| `""` (default) | `4.2.1-alpine` | `4.2.1` |
-| `/status` | `4.2.1-status-alpine` | `4.2.1-status` |
+| `""` (default) | `ghcr.io/unxwares/kener:4.2.2`, or `docker.io/rajnandan1/kener:4.2.2-alpine` with `imageProvider: upstream` | `docker.io/rajnandan1/kener:4.2.2` |
+| `/status` | `docker.io/rajnandan1/kener:4.2.2-status-alpine` | `docker.io/rajnandan1/kener:4.2.2-status` |
 
 The Alpine variant (on `node:24-alpine`) carries far fewer known vulnerabilities than the Debian one (on
 `node:24-slim`, the upstream default). The base path is compiled into the image: any path other than `""` and
 `/status` needs your own build of Kener (`KENER_BASE_PATH` build argument) in `image.tag` or `image.digest`. The
 `helm test` pod uses the Kener image too, unless `tests.image` is set.
 
-This chart has no `imageProvider` value: it runs the images published by the Kener and Valkey projects, and does not
-use the UnxWares images (`ghcr.io/unxwares`, built from [images/](https://github.com/UnxWares/helm/tree/main/images)
-for other charts). These images are published for `linux/amd64` and `linux/arm64`.
+`image.repository` replaces the repository (a mirror, your own build) and keeps the tag logic above; the chart refuses
+the UnxWares repository with a base path or the Debian variant unless `image.tag` or `image.digest` is set. To keep
+the official image, set `imageProvider: upstream`, or `image.repository: docker.io/rajnandan1/kener` (the previous
+default, which keeps the official tag naming).
 
-To pin an image by digest, set `image.digest` and `redis.image.digest`: the digest takes precedence over the tag and
-the variant logic, so pin the digest of the tag that matches your `kener.basePath` (for example the
-`4.2.1-status-alpine` one for `/status`). `redis.image.tag` has no hidden default: with the bundled Valkey, keep a
-tag or set the digest, or the chart refuses to render. `docker buildx imagetools inspect docker.io/rajnandan1/kener:4.2.1-alpine`
-prints the digest of a tag.
+To pin an image, set `image.digest` and `redis.image.digest`: the digest takes precedence over the tag, so pin the
+digest of the image that your values select (for example `docker.io/rajnandan1/kener:4.2.2-status-alpine` for
+`/status`). The UnxWares tags also exist per build (`4.2.2-<YYYYMMDD>`): `image.tag` set to one of them pins that
+build. `redis.image.tag` has no hidden default: with the bundled Valkey, keep a tag or set the digest, or the chart
+refuses to render. `docker buildx imagetools inspect ghcr.io/unxwares/kener:4.2.2` prints the digest of a tag.
 
 ```yaml
 image:
-  digest: sha256:<digest of docker.io/rajnandan1/kener:4.2.1-alpine>
+  digest: sha256:<digest of ghcr.io/unxwares/kener:4.2.2>
 redis:
   image:
-    digest: sha256:<digest of docker.io/valkey/valkey:9.1.3-alpine>
+    digest: sha256:<digest of docker.io/valkey/valkey:9.1.4-alpine>
+```
+
+The UnxWares image is signed with cosign, keyless, by the workflow that publishes it:
+
+```bash
+cosign verify ghcr.io/unxwares/kener:4.2.2 \
+  --certificate-identity 'https://github.com/UnxWares/helm/.github/workflows/images.yaml@refs/heads/main' \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
 To pull from a mirror, change `image.repository` and `redis.image.repository` and list the pull secrets in
 `imagePullSecrets` (used by every pod of the chart, the test pod included).
 
+Valkey follows the 9.1 patch releases. Valkey 9.2 is a minor release with behaviour changes (score bounds of the
+sorted set range commands, B+tree sorted sets) that this chart does not test yet: set `redis.image.tag` to try it.
+
 The [CVE watch](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch) scans the default
-images and those of the `ci/` values files (`4.2.1-status` included) every day; chart releases that only bump an
-image for vulnerabilities are flagged `containsSecurityUpdates` on Artifact Hub.
+images and those of the `ci/` values files (the official `4.2.2-alpine` and `4.2.2-status` included) every 6 hours;
+chart releases that only bump an image for vulnerabilities are flagged `containsSecurityUpdates` on Artifact Hub.
 
 ## Requirements
 
@@ -178,7 +208,7 @@ network). To publish the page, see [Exposure](#exposure).
 | Value | Default | Effect |
 |-------|---------|--------|
 | `kener.origin` | `http://localhost:3000` | `ORIGIN`: public URL, validated (scheme + host + optional port). `https://` also turns on secure cookies. |
-| `kener.basePath` | `""` | `KENER_BASE_PATH`: serve Kener under a sub path such as `/status`. Selects the `-status` image (see [Images](#images)). |
+| `kener.basePath` | `""` | `KENER_BASE_PATH`: serve Kener under a sub path such as `/status`. Selects the official `-status` image (see [Images](#images)). |
 | `kener.bodySizeLimit` | `3M` | `BODY_SIZE_LIMIT`: maximum request body, raise it to upload larger images. |
 | `kener.nodeEnv` | `production` | `NODE_ENV`. |
 
@@ -432,8 +462,8 @@ permissions to people you would trust with the secrets themselves.
 
 ### Ping monitors
 
-Ping (ICMP) monitors run the image's `ping`, which carries a `cap_net_raw` file capability. With every capability
-dropped the kernel refuses to even start it. `pingMonitors.enabled: true`:
+Ping (ICMP) monitors run the image's `ping`, which carries a `cap_net_raw` file capability (in the UnxWares and the
+official images). With every capability dropped the kernel refuses to even start it. `pingMonitors.enabled: true`:
 
 - sets the safe sysctl `net.ipv4.ping_group_range=0 2147483647` on the pod, so `ping` can use unprivileged ICMP
   sockets;
@@ -468,12 +498,16 @@ of about 70 MiB plus what the eval allocates. In the end-to-end test, Kener itse
 process 65 to 75 MiB, and the container stayed under 230 MiB with the default `1Gi` limit.
 
 **The eval memory limit is not enforced.** Kener sets a 256 MB limit on the QuickJS engine of each eval, but Kener
-4.2.1 does not hold the eval process to it. In the end-to-end test of this chart, an eval that kept allocating 16 MiB
-typed arrays grew its process past 1.7 GiB, until the container reached its memory limit and was `OOMKilled`, with
-the default `1Gi` and with `2Gi` alike. Kubernetes restarts Kener, and the monitor runs again at its next check (see
-[Troubleshooting](#troubleshooting)). No memory limit absorbs this, so the chart keeps `1Gi`: anyone allowed to edit
-monitors can restart Kener this way (before 4.2, they could run any code inside Kener). Give that permission
-accordingly.
+4.2.1 and 4.2.2 do not hold the eval process to it. In the end-to-end test of this chart, an eval that kept
+allocating 16 MiB typed arrays grew its process past 1.7 GiB, until the container reached its memory limit and was
+`OOMKilled`, with the default `1Gi` and with `2Gi` alike. The cause is in the WebAssembly build of QuickJS that Kener
+uses (quickjs-emscripten 0.32): its allocator does not count the size of what it allocates, so the limit only
+refuses a single allocation larger than 256 MB, and the engine memory can grow to the 2 GiB maximum of its
+WebAssembly memory (reported in
+[justjake/quickjs-emscripten#275](https://github.com/justjake/quickjs-emscripten/issues/275)). Kubernetes restarts
+Kener, and the monitor runs again at its next check (see [Troubleshooting](#troubleshooting)). No memory limit
+absorbs this, so the chart keeps `1Gi`: anyone allowed to edit monitors can restart Kener this way (before 4.2, they
+could run any code inside Kener). Give that permission accordingly.
 
 `Date` in eval code uses the container time zone, `TZ` (`UTC` in the image, `extraEnv` can change it).
 
@@ -640,9 +674,9 @@ networkPolicy:
 
 ### Under `/status` with the Gateway API
 
-The base path is compiled into the Kener image: the chart picks the upstream `-status` image
-(`4.2.1-status-alpine`) when `kener.basePath` is `/status`. Any other path needs your own build
-(`KENER_BASE_PATH` build argument) in `image.tag`.
+The base path is compiled into the Kener image: the chart picks the official `-status` image
+(`docker.io/rajnandan1/kener:4.2.2-status-alpine`) when `kener.basePath` is `/status`, since the UnxWares image is
+built for the root path. Any other path needs your own build (`KENER_BASE_PATH` build argument) in `image.tag`.
 
 ```yaml
 kener:
@@ -741,7 +775,9 @@ Caveats:
 - The generated secrets live in the `status-kener` Secret, which `helm uninstall` keeps along with the database
   (see [Uninstalling](#uninstalling)): delete both deliberately when you remove Kener for good. With GitOps tools,
   use your own Secrets.
-- The chart runs the upstream images, whose known vulnerabilities are tracked in the
+- Valkey always, and Kener with `imageProvider: upstream`, a base path or the Debian variant, run the official
+  images, rebuilt by their projects at each release only. The known vulnerabilities of every image the chart can
+  deploy are tracked in the
   [CVE watch](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch).
 
 Report security problems as described in [SECURITY.md](https://github.com/UnxWares/helm/blob/main/SECURITY.md).
@@ -754,9 +790,11 @@ Every pull request of the [repository](https://github.com/UnxWares/helm) runs, f
 - kubeconform (strict) on the manifests rendered with the same values, for Kubernetes 1.31 and 1.34;
 - `ct lint` (chart-testing: `Chart.yaml` schema, YAML lint, `helm lint`, version increment);
 - `ct install` on a kind cluster, once per `ci/*-values.yaml`, which installs the chart and runs its `helm test`:
-  - `ci/default-values.yaml`: SQLite on a PVC, bundled Valkey, NetworkPolicies on, Alpine image;
-  - `ci/status-debian-values.yaml`: `/status` base path on the Debian image, persistent Valkey, ping monitors
-    enabled;
+  - `ci/default-values.yaml`: SQLite on a PVC, bundled Valkey, NetworkPolicies on, UnxWares image (built from
+    `images/kener` and loaded into kind when the pull request changes it);
+  - `ci/upstream-values.yaml`: the same on the official Alpine image (`imageProvider: upstream`);
+  - `ci/status-debian-values.yaml`: `/status` base path on the official Debian image, persistent Valkey, ping
+    monitors enabled;
 - the Artifact Hub lint (`ah lint`) and a check that `README.md` and `values.schema.json` match `values.yaml`.
 
 `ct lint` and `ct install` only run when the pull request changes the chart.
@@ -771,14 +809,19 @@ helm test status -n status --logs
 ```
 
 The end-to-end test (`.github/workflows/e2e.yaml`, script `.github/scripts/kener-e2e.sh`) runs on pull requests
-that change the chart, on every push to main and every week. It installs the chart in kind with
-`ci/default-values.yaml` and the upstream images, runs `helm test`, then, through the Service:
+that change the chart or its image, on every push to main and every week. It builds the Kener image of the commit
+(`images/kener`), installs the chart in kind with `ci/default-values.yaml` on that image and the official Valkey
+image, runs `helm test`, then, through the Service:
 
+- the container runs the Kener release of the chart (`appVersion`);
 - the first account signs up from the sign-in page, and a second sign-up is refused;
 - the account logs in (not with a wrong password) and creates an API key; the REST API refuses requests without a
   valid key, including through a percent-encoded path (the authentication bypass fixed in Kener 4.1.9);
 - an HTTP monitor and a status page are created through the REST API; the monitor runs from the queue (bundled
   Valkey) and records `UP`; the status page lists it as operational, its monitor page and its status badge answer;
+- an incident that is not global and only affects a hidden monitor (created in the dashboard) is not listed in the
+  public events and its page answers 404, without a session; made global, it is listed and its page answers (the
+  fix of Kener 4.2.2);
 - monitor eval code runs in the Kener sandbox inside the hardened pod: an HTTP monitor whose custom eval reads the
   health check answer, and finds none of `process`, `require`, `fetch` and `Buffer`, records the status and latency
   that the eval returns; evals that read `process.env` or loop forever record `DOWN` with the sandbox error
@@ -790,13 +833,14 @@ that change the chart, on every push to main and every week. It installs the cha
 - after `helm uninstall` and a new install, the account logs in with the same password and the API key created
   before still works (kept PVC and Secret).
 
-It does not test notifications (email, webhooks), ping monitors, the Debian or `/status` images (installed by
-`ct install` only), PostgreSQL or MySQL, an external Redis, or several replicas.
+It does not test notifications (email, webhooks), ping monitors, the official images (installed by `ct install`
+only), PostgreSQL or MySQL, an external Redis, or several replicas.
 
 Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittest/helm-unittest), run by
 `.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
 cluster and check the security contexts of Kener, Valkey and the test pod (with and without `pingMonitors.enabled`),
-the image tag built from the variant and the base path, the message of every required value, the chart Secret
+the image and tag of both providers (variant, base path, mirrors, explicit tags), the message of every required
+value, the chart Secret
 (generated values reused at upgrade, keep policy, keys left out for your own Secrets), secrets passed through
 `secretKeyRef` only, the probes, persistence, the Valkey configuration, the Services, Ingress, HTTPRoute,
 NetworkPolicies, HPA and PDB, the release notes and the four examples of this README.
@@ -865,6 +909,27 @@ Read the notes of every version between yours and the target, back up the databa
 helm repo update
 helm upgrade status unxwares/kener -n status -f values.yaml
 ```
+
+### To 2026.11.8 (Kener 4.2.2)
+
+Security release, no value to change:
+
+- Kener 4.2.2 fixes the disclosure of events of hidden monitors (GHSA-p3wv-2j35-3hq9): before, an incident or a
+  maintenance that was not global and affected only hidden monitors showed its title, description and comments on
+  the events page, in `/rss.xml` and on its own page. If you used hidden monitors, follow the steps of the
+  [4.2.2 changelog](https://kener.ing/docs/v4/changelogs/v4.2.2): find these events and treat any private detail they
+  named as public. Nothing else changes in Kener (no migration, same variables).
+- Kener now runs on the UnxWares image, `ghcr.io/unxwares/kener:4.2.2` (see [Images](#images)): the same Kener
+  release, paths, port, user and variables as the official Alpine image, so the SQLite volume and your values are
+  used as they are. The nodes must be able to pull from `ghcr.io` (or mirror the image with `image.repository`). To
+  keep the official image, set `imageProvider: upstream`. Values that set `image.repository` or `image.tag` keep
+  exactly what they set: with `image.repository: docker.io/rajnandan1/kener` (the previous default), nothing changes.
+- `kener.basePath: /status` and `image.variant: debian` keep the official images: the UnxWares image only exists for
+  the root path on Alpine.
+- The UnxWares image has no npm, npx, corepack or Yarn. Kener does not use them; if you ran them in the pod by hand,
+  use the official image.
+- Valkey 9.1.4 (from 9.1.3), a patch release.
+- The eval memory limit is still not enforced (see [Monitor eval code](#monitor-eval-code)).
 
 ### To 2026.11.7 (Kener 4.2.1)
 
@@ -964,6 +1029,10 @@ a PodDisruptionBudget with SQLite or with `minAvailable` not lower than the repl
 **Login and every form fail** (SvelteKit answers `Cross-site POST form submissions are forbidden`): `kener.origin`
 does not match the URL in the browser (scheme, host and port). NOTES warn when an Ingress or HTTPRoute is enabled
 while the origin is still `localhost`.
+
+**The Kener pod stays in `ImagePullBackOff` after the upgrade to 2026.11.8**: the nodes cannot pull
+`ghcr.io/unxwares/kener` (a registry allow list, a proxy, an air-gapped cluster). Mirror the image and set
+`image.repository` (the tag follows), or set `imageProvider: upstream` to keep the official image.
 
 **The pod is running but not ready**: the strict health check reports which dependency is down:
 
@@ -1081,9 +1150,10 @@ kubectl -n status delete secret status-kener
 | httpRoute.rules | list | `[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]` | Rules (`matches`, `filters`); each one is sent to the Kener service. With `kener.basePath`, match that path instead of `/`. |
 | image.digest | string | `""` | Image digest (`sha256:...`). When set, it takes precedence over the tag. |
 | image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| image.repository | string | `"docker.io/rajnandan1/kener"` | Kener image repository. |
-| image.tag | string | `""` | Image tag. Empty builds it from the chart appVersion, `kener.basePath` and `image.variant` (`4.2.1-alpine`, `4.2.1`, `4.2.1-status-alpine`...). |
-| image.variant | string | `"alpine"` | Base of the published image when `image.tag` is empty: `alpine` (node:24-alpine, far fewer known CVEs) or `debian` (node:24-slim, the upstream default). |
+| image.repository | string | `""` | Kener image repository. Empty: `ghcr.io/unxwares/kener` or `docker.io/rajnandan1/kener`, from `imageProvider`, `kener.basePath` and `image.variant`. |
+| image.tag | string | `""` | Image tag. Empty: the chart appVersion (`4.2.2`) for the UnxWares image (a repository ending in `unxwares/kener`); for any other repository, the official tag built from the appVersion, `kener.basePath` and `image.variant` (`4.2.2-alpine`, `4.2.2`, `4.2.2-status-alpine`...). |
+| image.variant | string | `"alpine"` | Base of the image when `image.tag` is empty: `alpine` (node:24-alpine, far fewer known CVEs; the UnxWares image) or `debian` (node:24-slim, the official image only, which it then selects). |
+| imageProvider | string | `"unxwares"` | Kener image used when `image.repository` is empty. `unxwares`: `ghcr.io/unxwares/kener`, Kener built by UnxWares from the release sources as the upstream Alpine image (root base path), without npm and Yarn, rebuilt twice a week on current Alpine packages and published for amd64 and arm64 (https://github.com/UnxWares/helm/tree/main/images). It only exists for the root base path on Alpine: with `kener.basePath: /status` or `image.variant: debian`, the chart runs the official image. `upstream`: the official image `docker.io/rajnandan1/kener`. |
 | imagePullSecrets | list | `[]` | Secrets for pulling images from a private registry. |
 | ingress.annotations | object | `{}` | Ingress annotations. |
 | ingress.className | string | `""` | Ingress class name. |
@@ -1136,7 +1206,7 @@ kubectl -n status delete secret status-kener
 | redis.image.digest | string | `""` | Image digest (takes precedence over the tag). |
 | redis.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
 | redis.image.repository | string | `"docker.io/valkey/valkey"` | Valkey image repository. |
-| redis.image.tag | string | `"9.1.3-alpine"` | Valkey image tag (required unless `digest` is set). |
+| redis.image.tag | string | `"9.1.4-alpine"` | Valkey image tag (required unless `digest` is set). |
 | redis.livenessProbe | object | `{"failureThreshold":4,"periodSeconds":15,"tcpSocket":{"port":"redis"},"timeoutSeconds":3}` | Valkey liveness probe. |
 | redis.nodeSelector | object | `{}` | Node selector. |
 | redis.persistence.accessModes | list | `["ReadWriteOnce"]` | Access modes. |
@@ -1155,7 +1225,7 @@ kubectl -n status delete secret status-kener
 | redis.service.port | int | `6379` | Valkey service port. |
 | redis.tolerations | list | `[]` | Tolerations. |
 | replicaCount | int | `1` | Number of Kener replicas. Must stay at 1 with SQLite. PostgreSQL/MySQL with a shared Redis can run more (not tested upstream). |
-| resources | object | `{"limits":{"memory":"1Gi"},"requests":{"cpu":"100m","memory":"256Mi"}}` | Resource requests and limits (Kener recommends 1 vCPU / 1 GiB for real workloads). Each check of an API, Ping, TCP or GameDig monitor runs its eval code (the built-in one when none is set) in a child process of the Kener container, up to 2 at a time, each about 70 MiB plus what the eval allocates. Kener 4.2.1 does not hold that process to its 256 MB eval limit: an eval that allocates without bound gets the container OOM-killed whatever the limit (see Monitor eval code in the README). |
+| resources | object | `{"limits":{"memory":"1Gi"},"requests":{"cpu":"100m","memory":"256Mi"}}` | Resource requests and limits (Kener recommends 1 vCPU / 1 GiB for real workloads). Each check of an API, Ping, TCP or GameDig monitor runs its eval code (the built-in one when none is set) in a child process of the Kener container, up to 2 at a time, each about 70 MiB plus what the eval allocates. Kener 4.2.2 does not hold that process to its 256 MB eval limit: an eval that allocates without bound gets the container OOM-killed whatever the limit (see Monitor eval code in the README). |
 | securityContext | object | `{"allowPrivilegeEscalation":false,"capabilities":{"drop":["ALL"]},"readOnlyRootFilesystem":true}` | Container security context. |
 | service.annotations | object | `{}` | Service annotations. |
 | service.port | int | `3000` | Service port (the container always listens on 3000). |
@@ -1165,7 +1235,7 @@ kubectl -n status delete secret status-kener
 | serviceAccount.create | bool | `true` | Create a dedicated service account. |
 | serviceAccount.name | string | `""` | Service account name (generated when empty). |
 | startupProbe | object | `{"enabled":true,"failureThreshold":60,"periodSeconds":5,"timeoutSeconds":5}` | Startup probe (`enabled: false` or `null` removes it). Without a handler, the chart adds `httpGet <basePath>/healthcheck`. |
-| tests.image | string | `""` | Image used by `helm test` (defaults to the Kener image, which ships curl). |
+| tests.image | string | `""` | Image used by `helm test` (defaults to the Kener image, which ships curl, the UnxWares one included). |
 | tolerations | list | `[]` | Tolerations. |
 | topologySpreadConstraints | list | `[]` | Topology spread constraints. |
 | updateStrategy | object | `{}` | Deployment update strategy. With SQLite and persistence the chart forces `Recreate`. |

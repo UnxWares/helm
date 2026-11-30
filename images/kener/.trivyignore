@@ -1,0 +1,17 @@
+# Accepted in the pull request gate of .github/workflows/images.yaml and by the CVE watch (they still show in scans and
+# on Artifact Hub).
+#
+# @sveltejs/kit 2.70.4 (patches/0001): these four are only fixed in SvelteKit 3, a major version that Kener 4.2.2 is
+# not built for, and none of them is reachable in Kener 4.2.2 (checked in its sources):
+#
+# GHSA-3r8g-jcqq-3p5j (high), DoS while parsing the form data of a remote function, and GHSA-6cf5-gc4q-fm3x (medium),
+# private query.batch remote functions sharing a batch: both need the experimental remote functions, which Kener does
+# not enable (no kit.experimental.remoteFunctions in svelte.config.js, no *.remote.ts file, no import of $app/server).
+CVE-2026-128120
+CVE-2026-128119
+# GHSA-27mw-82g8-phjj (low), XSS through a cache-control header set on a prerendered page: Kener prerenders no page
+# (no `export const prerender` in src/).
+CVE-2026-114061
+# GHSA-pfhg-q3qv-9q6r (low), open redirect through an enhanced form submission (use:enhance): Kener does not use
+# use:enhance (no import of $app/forms in src/).
+CVE-2026-114060
