@@ -674,7 +674,11 @@ the commit, installs the chart in kind with `ci/default-values.yaml`, that image
   administrator logs in with the same password and the drawing is still there (kept PVC);
 - a second release in `hybrid` mode (`ci/hybrid-values.yaml`) reports OIDC on and no onboarding choice, its backend
   logs a setup code at startup on the new database, and the first administrator registers with it (not with a
-  wrong one) and logs in.
+  wrong one) and logs in;
+- a third release is installed from the chart of the base commit of the pull request (the previous commit on main),
+  with its `ci/default-values.yaml` and default images, gets an administrator and a drawing as above, then
+  `helm upgrade` moves it to the chart of the commit with the same values file: the new backend applies its database
+  migrations at startup, and the session, the account and the drawing are still there.
 
 It does not test live collaboration (Socket.IO), OIDC logins, PostgreSQL, S3 storage, email or scheduled backups.
 

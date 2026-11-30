@@ -122,7 +122,8 @@ The end-to-end tests:
   and logs in, creates a drawing, finds it in the listing, exports it and gets the export accepted by the import
   check; cookies are `Secure` behind TLS, the backend refuses other pods, and a reinstall keeps the session and the
   drawing. A second release in hybrid mode (local accounts and OIDC) issues a setup code at startup, with which its
-  first administrator registers.
+  first administrator registers; a third one, installed from the chart of the base commit, keeps its account,
+  session and drawing through `helm upgrade` to the new chart with the same values.
 - **fossflow**: in a namespace that enforces the `restricted` Pod Security Standard, a diagram is created, listed,
   read back, updated and still there after the pod is replaced; the browser-only mode serves the app; from other
   pods, the backend port cannot be reached and the NetworkPolicy keeps out the pods it does not allow.

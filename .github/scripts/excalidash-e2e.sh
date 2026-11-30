@@ -8,13 +8,14 @@
 # release has a NetworkPolicy, that another pod reaches the frontend but not the backend.
 #
 # Run it again with "after-reinstall" once the release was uninstalled and installed again: the account, its drawing
-# and its session must have survived (kept PVC and Secret).
+# and its session must have survived (kept PVC and Secret). "after-upgrade" checks the same after a helm upgrade from
+# the previous chart version with the same values, and that the backend applied its database migrations at startup.
 #
 # Run it with "hybrid" on a fresh release in hybrid mode (local accounts and OIDC, ci/hybrid-values.yaml): there is no
 # onboarding choice, the backend logs a setup code at startup on the new database, and the first administrator
 # registers locally with it and logs in. The OIDC provider is never contacted.
 #
-# usage: excalidash-e2e.sh <namespace> <release> [after-reinstall|hybrid]
+# usage: excalidash-e2e.sh <namespace> <release> [after-reinstall|after-upgrade|hybrid]
 set -euo pipefail
 
 NAMESPACE=$1
@@ -120,22 +121,30 @@ if [ "$PHASE" = hybrid ]; then
 fi
 
 state=$RELEASE-e2e
-if [ "$PHASE" = after-reinstall ]; then
+if [ "$PHASE" = after-reinstall ] || [ "$PHASE" = after-upgrade ]; then
+  event=${PHASE#after-}
+  if [ "$event" = upgrade ]; then
+    logs=$(k logs "deploy/$(component deploy backend)" -c backend)
+    grep -qE 'All migrations have been successfully applied|No pending migrations to apply' <<<"$logs" ||
+      fail "the upgraded backend did not apply its migrations: $(grep -iE 'migrat|error' <<<"$logs" || true)"
+    applied=$(grep -oE 'Applying migration `[^`]+`' <<<"$logs" | tr -d '`' | awk '{print $3}' | paste -sd, - || true)
+    ok "the upgraded backend applied its database migrations at startup (${applied:-none pending})"
+  fi
   stored() { k get secret "$state" -o "jsonpath={.data.$1}" | base64 -d; }
   email=$(stored email)
   password=$(stored password)
   drawing=$(stored drawing)
   stored cookies >"$JAR"
-  me=$(api GET /auth/me | expect_status 200 "the session from before the reinstall")
+  me=$(api GET /auth/me | expect_status 200 "the session from before the $event")
   [ "$(jq -r .user.email <<<"$me")" = "$email" ] || fail "the old session is not the administrator's: $me"
-  ok "the session from before the reinstall is still valid (JWT secret kept)"
+  ok "the session from before the $event is still valid (JWT secret kept)"
   : >"$JAR"
   api POST /auth/login "$(jq -n --arg e "$email" --arg p "$password" '{email: $e, password: $p}')" |
-    expect_status 200 "login after the reinstall" >/dev/null
+    expect_status 200 "login after the $event" >/dev/null
   ok "the administrator logs in again with the same password (database kept)"
-  [ "$(api GET "/drawings/$drawing" | expect_status 200 "the drawing after the reinstall" | jq -r .name)" = "e2e drawing" ] ||
-    fail "the drawing created before the reinstall is gone"
-  ok "the drawing created before the reinstall is still there"
+  [ "$(api GET "/drawings/$drawing" | expect_status 200 "the drawing after the $event" | jq -r .name)" = "e2e drawing" ] ||
+    fail "the drawing created before the $event is gone"
+  ok "the drawing created before the $event is still there"
   echo "All end-to-end checks passed"
   exit 0
 fi

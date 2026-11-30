@@ -55,7 +55,7 @@ annotations:
     - kind: fixed
       description: "Hybrid authentication: ExcaliDash now prints a one-time setup code on a new database in hybrid mode (ZimengXiong/ExcaliDash#330), so the first administrator can also register locally. NOTES and README updated."
     - kind: changed
-      description: "Tests: the end-to-end test runs the frontend image of the commit and also checks the first administrator of a hybrid release (setup code of the backend logs); chart-testing installs ci/default-values.yaml (UnxWares frontend), ci/upstream-values.yaml (official images) and ci/hybrid-values.yaml."
+      description: "Tests: the end-to-end test runs the frontend image of the commit, checks the first administrator of a hybrid release (setup code of the backend logs), and a helm upgrade from the previous chart version with the same values (migrations applied, account, session and drawing kept); chart-testing installs ci/default-values.yaml (UnxWares frontend), ci/upstream-values.yaml (official images) and ci/hybrid-values.yaml."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc
