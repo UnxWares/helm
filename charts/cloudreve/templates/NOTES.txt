@@ -23,6 +23,17 @@ Cloudreve {{ .Values.image.tag | default .Chart.AppVersion }} is deployed ({{ .V
 {{- end }}
 
 2. The first account you register becomes the administrator: create it right away.
+{{- /* GHSA-w5fv-7x5q-g8qp (CVE-2026-54563): no public Cloudreve release has the fix yet (cloudreve/cloudreve#3633).
+The UnxWares image carries it, and the cloudreve end-to-end test checks it. */}}
+{{- if include "cloudreve.officialImageWithoutWebdavFix" . }}
+
+WARNING: the official Cloudreve image up to 4.19.1, here {{ include "cloudreve.image" . }}, does not have the fix
+for GHSA-w5fv-7x5q-g8qp (WebDAV accounts limited to a folder can read and write outside it). Until Cloudreve publishes
+a fixed release, use the UnxWares image, the chart default (ghcr.io/unxwares/cloudreve:{{ .Chart.AppVersion }},
+imageProvider: unxwares), which has the fix. If you do not need WebDAV, you can instead turn it off for every user
+group in Cloudreve (Dashboard > Groups > WebDAV) or block /dav at your Ingress or Gateway (see Security in the chart
+README).
+{{- end }}
 {{- if not .Values.persistence.enabled }}
 
 WARNING: persistence is disabled, uploaded files and the SQLite database are lost when the pod restarts.

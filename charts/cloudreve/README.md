@@ -1,6 +1,6 @@
 # Cloudreve Helm Chart
 
-![Version: 2026.11.6](https://img.shields.io/badge/Version-2026.11.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.19.1](https://img.shields.io/badge/AppVersion-4.19.1-informational?style=flat-square)
+![Version: 2026.11.7](https://img.shields.io/badge/Version-2026.11.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.19.1](https://img.shields.io/badge/AppVersion-4.19.1-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [Cloudreve](https://cloudreve.org/) is a self-hosted file management and sharing system: personal and shared files,
@@ -42,8 +42,8 @@ Volumes of the pod: `/etc/cloudreve` (rendered `conf.ini`, memory-backed, 1 Mi),
 
 | `imageProvider` | Image | Notes |
 |---|---|---|
-| `unxwares` (default) | `ghcr.io/unxwares/cloudreve:<appVersion>` | Built from the Cloudreve release sources (web UI included) with the Go module updates proposed upstream in [cloudreve/cloudreve#3618](https://github.com/cloudreve/cloudreve/issues/3618), on a current Alpine. Same thumbnail and media tools as upstream (libvips, FFmpeg, LibreOffice, libheif, libraw), no aria2 or supervisord. Rebuilt twice a week, signed with cosign. |
-| `upstream` | `docker.io/cloudreve/cloudreve:<appVersion>` | The official image. The chart starts the binary directly, so its root entrypoint (aria2 under supervisord) never runs. |
+| `unxwares` (default) | `ghcr.io/unxwares/cloudreve:<appVersion>` | Built from the Cloudreve release sources (web UI included) with the Go module updates proposed upstream in [cloudreve/cloudreve#3618](https://github.com/cloudreve/cloudreve/issues/3618) and the security fixes of the master branch that no Cloudreve release has yet, among them the fix for [GHSA-w5fv-7x5q-g8qp](#webdav-and-the-official-image) (WebDAV accounts limited to a folder kept inside it, checked by the end-to-end test), on a current Alpine. Same thumbnail and media tools as upstream (libvips, FFmpeg, LibreOffice, libheif, libraw), no aria2 or supervisord. Rebuilt twice a week, signed with cosign. |
+| `upstream` | `docker.io/cloudreve/cloudreve:<appVersion>` | The official image. Up to 4.19.1, it does not have the fix for [GHSA-w5fv-7x5q-g8qp](#webdav-and-the-official-image): a WebDAV account limited to a folder can read and write outside it, and the release notes print a `WARNING`. The chart starts the binary directly, so its root entrypoint (aria2 under supervisord) never runs. |
 
 Sources, build details and the cosign verification command are in
 [images/](https://github.com/UnxWares/helm/tree/main/images). The known vulnerabilities of both images are tracked
@@ -286,8 +286,15 @@ persistence:
   existingClaim: cloudreve-data
 ```
 
+Up to Cloudreve 4.19.1, the official image does not have the fix for GHSA-w5fv-7x5q-g8qp: read
+[WebDAV and the official image](#webdav-and-the-official-image) before choosing it.
+
 ## Security
 
+- **WebDAV with the official image**: up to 4.19.1, the official image does not have the fix for
+  GHSA-w5fv-7x5q-g8qp (WebDAV accounts limited to a folder can read and write outside it); the UnxWares image, the
+  default, has it. With the official image, the release notes print a `WARNING`: see
+  [WebDAV and the official image](#webdav-and-the-official-image).
 - The pod runs as uid and gid 1000 (`fsGroup` 1000 on the volume), with a read-only root filesystem, no capability,
   no privilege escalation and the `RuntimeDefault` seccomp profile. The service account token is not mounted.
 - Secrets reach the container through `secretKeyRef` only. `conf.ini`, which contains them, only exists in a
@@ -299,6 +306,110 @@ persistence:
   creating the administrator account.
 - The chart creates no NetworkPolicy: restrict traffic to the pod with your own if your cluster enforces them.
 
+### WebDAV and the official image
+
+A WebDAV account can be limited to a folder of its user's space, to give a sync client or another person that folder
+only. With `..` encoded in the path (`/dav/%2e%2e/...`), such an account lists and reads the other files of the same
+user, and with write access also creates, overwrites, moves and deletes them
+([GHSA-w5fv-7x5q-g8qp](https://github.com/advisories/GHSA-w5fv-7x5q-g8qp), CVE-2026-54563, high). It does not reach
+the files of other users, and an account on the whole space gains nothing from it.
+
+The advisory lists 4.16.1 as patched, but no public Cloudreve release up to 4.19.1 has the fix: `stripPrefix` in
+`pkg/webdav/webdav.go` has no containment check in any tag, and the fix
+([6193d04](https://github.com/cloudreve/cloudreve/commit/6193d04f4a95a770c63fa2a29b7b335f09a6612e)) is on the master
+branch only. A release with it is requested in
+[cloudreve/cloudreve#3633](https://github.com/cloudreve/cloudreve/issues/3633).
+
+- The **UnxWares image**, the default, carries the fix (`images/cloudreve/patches/` in the repository), and the
+  end-to-end test checks that an account limited to a folder gets `403` for `%2e%2e/` outside it.
+- The **official image** (`imageProvider: upstream`, or `image.repository: docker.io/cloudreve/cloudreve`) does not
+  have it. The release notes print a `WARNING` for it up to 4.19.1, and for a tag or digest whose version the chart
+  cannot read (`latest`, `sha256:...`).
+
+Until Cloudreve publishes a fixed release, use the UnxWares image. If you keep the official image and do not need
+WebDAV, turn it off in Cloudreve, or block `/dav` before it reaches Cloudreve, or both.
+
+**In Cloudreve**: in the admin panel (Dashboard), open **Groups**, edit each user group, the administrators' included,
+and turn off **WebDAV** under **File management**. Cloudreve then refuses the WebDAV accounts of the users of that
+group (`403`), whatever the spelling of the path. It is the most reliable way.
+
+**At the Ingress or Gateway**: give `/dav` a route of its own on the same host, one that does not lead to Cloudreve.
+The longest matching path wins, with the Gateway API as with an Ingress, so it takes `/dav` and everything under it
+from the chart's `/`.
+
+With the Gateway API, a rule whose backend does not exist answers `500`: the specification requires it of every
+implementation.
+
+```yaml
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: cloudreve-no-webdav
+  namespace: storage
+spec:
+  parentRefs:
+    - name: public-gateway
+      namespace: gateways
+      sectionName: https
+  hostnames:
+    - cloud.example.com
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /dav
+      backendRefs:
+        - name: cloudreve-no-webdav   # no such Service: the Gateway answers 500
+          port: 80
+```
+
+The Ingress API has no such rule, and what a controller does with a path whose Service has no Pods is its own choice:
+ingress-nginx answers `503`, while Traefik skips the path (unless `allowEmptyServices` is set) and sends `/dav` to
+Cloudreve through `/`. With ingress-nginx:
+
+```yaml
+apiVersion: v1
+kind: Service
+metadata:
+  name: cloudreve-no-webdav   # no selector, so no Pods behind it
+  namespace: storage
+spec:
+  ports:
+    - port: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: cloudreve-no-webdav
+  namespace: storage
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: cloud.example.com
+      http:
+        paths:
+          - path: /dav
+            pathType: Prefix
+            backend:
+              service:
+                name: cloudreve-no-webdav
+                port:
+                  number: 80
+```
+
+With another controller, use its own way to refuse a path prefix (a Traefik middleware, for instance), rather than
+a configuration snippet such as ingress-nginx's `server-snippet`, which many installations turn off.
+
+Then check from outside the cluster. Cloudreve decodes percent-encoded characters in the path itself, so also try a
+spelling that your proxy may not match, such as `/%64av/`. Nothing must print: a line means Cloudreve answered and
+asks for WebDAV credentials.
+
+```bash
+for path in /dav/ /%64av/; do
+  curl -s -o /dev/null -D - -X PROPFIND "https://cloud.example.com$path" | grep -i 'realm="cloudreve"'
+done
+```
+
 ## Testing
 
 On every pull request, the repository CI:
@@ -309,7 +420,9 @@ On every pull request, the repository CI:
   Cloudreve image and the same security context calls `/api/v4/site/ping` through the Service;
 - runs an end-to-end test (`.github/workflows/e2e.yaml`) with the image built from the same commit: the first account
   signs up and is administrator, logs in, uploads a file, finds it in the listing with its size, downloads the same
-  content back, and gets a thumbnail generated for an uploaded image;
+  content back, and gets a thumbnail generated for an uploaded image; then, through WebDAV, a read-only account reads
+  but cannot write (properties included), and an account limited to a folder writes into it but gets `403` for the
+  files outside it (GHSA-w5fv-7x5q-g8qp);
 - lints the Artifact Hub metadata and checks that this README and `values.schema.json` are generated from the values.
 
 After an install or upgrade:
@@ -319,11 +432,13 @@ helm test my-storage --namespace storage
 ```
 
 Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittest/helm-unittest), run by
-`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a cluster
-and check the security contexts of every container with both image providers, the image selection (`imageProvider`,
-repository, tag, digest), the session secret generated once and reused at upgrade, secrets passed through `secretKeyRef`
-only, the `conf.ini` template for each database and its checksum (the same with another chart version), the messages of
-the required values, the probes, persistence, Service, Ingress and HTTPRoute, and the two examples of this README.
+`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
+cluster and check the security contexts of every container with both image providers, the image selection
+(`imageProvider`, repository, tag, digest), the session secret generated once and reused at upgrade, secrets passed
+through `secretKeyRef` only, the `conf.ini` template for each database and its checksum (the same with another chart
+version), the messages of the required values, the probes, persistence, Service, Ingress and HTTPRoute, the two
+examples of this README, and the warnings of the release notes (the GHSA-w5fv-7x5q-g8qp one for the official image
+only, the deprecated image pin).
 
 ## Operations
 
@@ -351,6 +466,15 @@ digest alone were written for it. With `imageProvider: upstream`, nothing change
 a `WARNING` for such a pin; set the repository now (see [To 2026.11.5](#to-2026115)).
 
 ## Upgrading
+
+### To 2026.11.7
+
+Nothing changes in what is deployed, and no value changes. With the official image (`imageProvider: upstream`, or
+`image.repository: docker.io/cloudreve/cloudreve`, as advised below for older official pins), the release notes print a
+`WARNING`: up to 4.19.1, that image does not have the fix for GHSA-w5fv-7x5q-g8qp, which the UnxWares image, the
+default, carries. To act on it, move to the UnxWares image (remove `imageProvider: upstream`, or set
+`image.repository: ghcr.io/unxwares/cloudreve` with a tag it has), or turn off or block WebDAV: see
+[WebDAV and the official image](#webdav-and-the-official-image).
 
 ### To 2026.11.6
 

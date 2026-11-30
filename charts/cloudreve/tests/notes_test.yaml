@@ -45,3 +45,73 @@ tests:
     asserts:
       - notMatchRegexRaw:
           pattern: 'is set without image\.repository'
+
+  # GHSA-w5fv-7x5q-g8qp: no public Cloudreve release up to 4.19.1 has the fix, the UnxWares image carries it.
+  - it: warns that the official image has no fix for GHSA-w5fv-7x5q-g8qp with imageProvider upstream
+    set:
+      imageProvider: upstream
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: the official Cloudreve image up to 4\.19\.1, here docker\.io/cloudreve/cloudreve:4\.19\.1, does not have the fix\nfor GHSA-w5fv-7x5q-g8qp \(WebDAV accounts limited to a folder can read and write outside it\)\. Until Cloudreve publishes\na fixed release, use the UnxWares image, the chart default \(ghcr\.io/unxwares/cloudreve:4\.19\.1,\nimageProvider: unxwares\), which has the fix\. If you do not need WebDAV, you can instead turn it off for every user\ngroup in Cloudreve \(Dashboard > Groups > WebDAV\) or block /dav at your Ingress or Gateway \(see Security in the chart\nREADME\)\.'
+
+  - it: warns for the official repository set explicitly, whatever imageProvider
+    set:
+      image.repository: docker.io/cloudreve/cloudreve
+      image.tag: 4.19.1
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: the official Cloudreve image up to 4\.19\.1, here docker\.io/cloudreve/cloudreve:4\.19\.1, does not have the fix\nfor GHSA-w5fv-7x5q-g8qp'
+
+  - it: warns for a digest of the official image pulled through a mirror
+    set:
+      imageProvider: upstream
+      image.repository: harbor.example.com/docker-hub/cloudreve/cloudreve
+      image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - matchRegexRaw:
+          pattern: 'here harbor\.example\.com/docker-hub/cloudreve/cloudreve@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef, does not have the fix'
+
+  - it: warns for an official tag that is not a version
+    set:
+      imageProvider: upstream
+      image.tag: latest
+    asserts:
+      - matchRegexRaw:
+          pattern: 'here docker\.io/cloudreve/cloudreve:latest, does not have the fix'
+
+  - it: warns for an official release older than 4.19.1
+    set:
+      imageProvider: upstream
+      image.tag: 4.9.2
+    asserts:
+      - matchRegexRaw:
+          pattern: 'here docker\.io/cloudreve/cloudreve:4\.9\.2, does not have the fix'
+
+  - it: prints no GHSA-w5fv-7x5q-g8qp warning with the default values (the UnxWares image)
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'GHSA-w5fv-7x5q-g8qp'
+
+  - it: prints no GHSA-w5fv-7x5q-g8qp warning with the UnxWares repository set explicitly, even with imageProvider upstream
+    set:
+      imageProvider: upstream
+      image.repository: ghcr.io/unxwares/cloudreve
+      image.tag: 4.19.1-20261201
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'GHSA-w5fv-7x5q-g8qp'
+
+  - it: prints no GHSA-w5fv-7x5q-g8qp warning for a tag alone with imageProvider unxwares (the UnxWares image)
+    set:
+      image.tag: 4.19.1-20261201
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'GHSA-w5fv-7x5q-g8qp'
+
+  - it: prints no GHSA-w5fv-7x5q-g8qp warning for an official release after 4.19.1
+    set:
+      imageProvider: upstream
+      image.tag: 4.20.0
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'GHSA-w5fv-7x5q-g8qp'
