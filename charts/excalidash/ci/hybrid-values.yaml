@@ -1,0 +1,17 @@
+# Hybrid authentication (local accounts and OpenID Connect) on a new database. The backend only reads the discovery
+# document of the provider at the first OIDC login, so a placeholder provider is enough to start; the redirect URI
+# must be https:// in production, the public URL stays the local one of a port-forward.
+frontend:
+  url: http://localhost:8080
+backend:
+  auth:
+    mode: hybrid
+    oidc:
+      providerName: E2E
+      issuerUrl: https://oidc.example.test/realms/e2e
+      clientId: excalidash-e2e
+      redirectUri: https://excalidash.example.test/api/auth/oidc/callback
+  persistence:
+    size: 1Gi
+networkPolicy:
+  enabled: true
