@@ -1133,6 +1133,63 @@ entries:
   - annotations:
       artifacthub.io/category: storage
       artifacthub.io/changes: |
+        - kind: security
+          description: "Security notice, no image change: up to 4.19.1, the official Cloudreve image (imageProvider: upstream, or image.repository docker.io/cloudreve/cloudreve) does not have the fix for GHSA-w5fv-7x5q-g8qp (CVE-2026-54563, high): a WebDAV account limited to a folder lists, reads, and with write access changes and deletes the other files of the same user, with .. encoded in the path. The advisory lists 4.16.1 as patched, but no public Cloudreve release up to 4.19.1 has the fix: it is on the master branch only (6193d04), and a release with it is requested in cloudreve/cloudreve#3633. The UnxWares image, the default, carries the fix, checked by the end-to-end test. With the official image, the release notes now print a WARNING (up to 4.19.1, and for a tag or digest whose version cannot be read). Until a fixed release, use the UnxWares image, or turn WebDAV off in Cloudreve or block /dav at the Ingress or Gateway (README, Security, WebDAV and the official image)."
+          links:
+            - name: GHSA-w5fv-7x5q-g8qp
+              url: https://github.com/advisories/GHSA-w5fv-7x5q-g8qp
+            - name: cloudreve/cloudreve#3633
+              url: https://github.com/cloudreve/cloudreve/issues/3633
+        - kind: changed
+          description: "README: the Images and Security sections state which image has the fix for GHSA-w5fv-7x5q-g8qp, with the Cloudreve setting that turns WebDAV off and Gateway API and Ingress examples that block /dav; Upgrading, To 2026.11.7. Unit tests for the warning (imageProvider upstream, the official repository set explicitly, older, latest, mirror and digest pins) and for its absence (default values, the UnxWares repository set explicitly, a later official release)."
+      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/displayName: Cloudreve
+      artifacthub.io/images: |
+        - name: cloudreve
+          image: ghcr.io/unxwares/cloudreve:4.19.1
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |
+        - name: Chart source
+          url: https://github.com/UnxWares/helm/tree/main/charts/cloudreve
+        - name: Cloudreve documentation
+          url: https://docs.cloudreve.org/
+        - name: Support
+          url: https://github.com/UnxWares/helm/issues
+      artifacthub.io/signKey: |
+        fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
+        url: https://helm.unxwares.studio/pgp-public-key.asc
+    apiVersion: v2
+    appVersion: 4.19.1
+    created: "2026-11-30T16:47:47.323421809Z"
+    description: Self-hosted file management and sharing system (Cloudreve v4), supports
+      multiple storage providers.
+    digest: c1ce80c078a19284eea64b5e2fe5ce421f847c31ed2898470ce42f641cc7efe1
+    home: https://github.com/UnxWares/helm/tree/main/charts/cloudreve
+    icon: https://raw.githubusercontent.com/cloudreve/frontend/master/public/static/img/logo192.png
+    keywords:
+    - cloudreve
+    - file-sharing
+    - cloud-storage
+    - webdav
+    - s3
+    kubeVersion: '>=1.27.0-0'
+    maintainers:
+    - email: david.gheghea@unxwares.com
+      name: David Gheghea
+    - email: baptiste.gosselin@unxwares.com
+      name: Baptiste Gosselin
+    name: cloudreve
+    sources:
+    - https://github.com/cloudreve/cloudreve
+    - https://hub.docker.com/r/cloudreve/cloudreve
+    - https://github.com/UnxWares/helm/tree/main/charts/cloudreve
+    type: application
+    urls:
+    - https://github.com/UnxWares/helm/releases/download/cloudreve-2026.11.7/cloudreve-2026.11.7.tgz
+    version: 2026.11.7
+  - annotations:
+      artifacthub.io/category: storage
+      artifacthub.io/changes: |
         - kind: fixed
           description: "A chart upgrade no longer restarts Cloudreve when its configuration has not changed. The checksum/config annotation hashed the whole rendered ConfigMap, labels (with the chart version) and annotations included, so each chart release restarted the pod, unavailable during the restart (Recreate strategy). It now hashes the data of the ConfigMap only. The upgrade to this version restarts the pod once, since the annotation changes; after that, a chart upgrade restarts it only when its spec, conf.ini or a secret value changes."
         - kind: changed
@@ -7561,4 +7618,4 @@ entries:
     urls:
     - https://github.com/UnxWares/helm/releases/download/taiga-2026.2.2/taiga-2026.2.2.tgz
     version: 2026.2.2
-generated: "2026-11-30T16:39:54.998184641Z"
+generated: "2026-11-30T16:47:47.323650295Z"
