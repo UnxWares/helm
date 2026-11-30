@@ -92,7 +92,8 @@ for its eval code (see [Monitor eval code](#monitor-eval-code)).
 - `imageProvider: upstream`: the images published by the Kener project, for `linux/amd64` and `linux/arm64`.
 
 The UnxWares image is built on Alpine, for the root base path and for `/status`. With `image.variant: debian`, the
-chart runs the official image whatever `imageProvider` says. An empty `image.tag` follows the image: the Kener release,
+chart runs the official image whatever `imageProvider` says. With an empty `image.tag` and `image.digest`, the
+repository follows `imageProvider`, and the tag follows the image: the Kener release,
 plus `-status` under `/status` (`4.2.2`, `4.2.2-status`), for the UnxWares image (any repository ending in
 `unxwares/kener`), and for the official image a tag built from the chart `appVersion`, `kener.basePath` and
 `image.variant`, following the naming of the published images:
@@ -102,29 +103,33 @@ plus `-status` under `/status` (`4.2.2`, `4.2.2-status`), for the UnxWares image
 | `""` (default) | `ghcr.io/unxwares/kener:4.2.2`, or `docker.io/rajnandan1/kener:4.2.2-alpine` with `imageProvider: upstream` | `docker.io/rajnandan1/kener:4.2.2` |
 | `/status` | `ghcr.io/unxwares/kener:4.2.2-status`, or `docker.io/rajnandan1/kener:4.2.2-status-alpine` with `imageProvider: upstream` | `docker.io/rajnandan1/kener:4.2.2-status` |
 
-Under `/status`, an `image.tag` or `image.digest` set without `image.repository` keeps the official repository, as up
-to chart 2026.11.8, when such values could only name an official `-status` image: to pin a build of the UnxWares
-`/status` image, set `image.repository: ghcr.io/unxwares/kener` with it.
+An `image.tag` or `image.digest` set without `image.repository` names an official image: the chart then runs
+`docker.io/rajnandan1/kener`, the default repository up to chart 2026.11.7, whatever the base path and
+`imageProvider`, so that a values file that pinned an official tag (`4.2.1-alpine`, `4.2.2-status-alpine`...) or
+digest keeps it. To pin a build of the UnxWares image, set `image.repository: ghcr.io/unxwares/kener` with the tag or
+the digest; the release notes print a `NOTE` when the default `imageProvider: unxwares` meets a tag or digest without
+a repository.
 
 The Alpine variant (on `node:24-alpine`) carries far fewer known vulnerabilities than the Debian one (on
 `node:24-slim`, the upstream default). The base path is compiled into the image: any path other than `""` and
-`/status` needs your own build of Kener (`KENER_BASE_PATH` build argument) in `image.tag` or `image.digest`. The
-`helm test` pod uses the Kener image too, unless `tests.image` is set.
+`/status` needs your own build of Kener (`KENER_BASE_PATH` build argument) in `image.repository` and `image.tag` or
+`image.digest`. The `helm test` pod uses the Kener image too, unless `tests.image` is set.
 
 `image.repository` replaces the repository (a mirror, your own build) and keeps the tag logic above; the chart refuses
 the UnxWares repository with the Debian variant, or with a base path other than `/status`, unless `image.tag` or
 `image.digest` is set. To keep the official image, set `imageProvider: upstream`, or
 `image.repository: docker.io/rajnandan1/kener` (the previous default, which keeps the official tag naming).
 
-To pin an image, set `image.digest` and `redis.image.digest`: the digest takes precedence over the tag, so pin the
-digest of the image that your values select (under `/status`, with `image.repository: ghcr.io/unxwares/kener` for the
-UnxWares image, see above). The UnxWares tags also exist per build (`4.2.2-<YYYYMMDD>`, `4.2.2-status-<YYYYMMDD>`):
-`image.tag` set to one of them pins that build. `redis.image.tag` has no hidden default: with the bundled Valkey,
-keep a tag or set the digest, or the chart refuses to render. `docker buildx imagetools inspect
-ghcr.io/unxwares/kener:4.2.2` prints the digest of a tag.
+To pin an image, set `image.digest` and `redis.image.digest`: the digest takes precedence over the tag. For the
+UnxWares image, set `image.repository: ghcr.io/unxwares/kener` with it (see above). The UnxWares tags also exist per
+build (`4.2.2-<YYYYMMDD>`, `4.2.2-status-<YYYYMMDD>`): `image.repository: ghcr.io/unxwares/kener` and `image.tag` set
+to one of them pin that build. `redis.image.tag` has no hidden default: with the bundled Valkey, keep a tag or set the
+digest, or the chart refuses to render. `docker buildx imagetools inspect ghcr.io/unxwares/kener:4.2.2` prints the
+digest of a tag.
 
 ```yaml
 image:
+  repository: ghcr.io/unxwares/kener
   digest: sha256:<digest of ghcr.io/unxwares/kener:4.2.2>
 redis:
   image:
@@ -686,7 +691,7 @@ networkPolicy:
 The base path is compiled into the Kener image: the chart picks the `-status` image
 (`ghcr.io/unxwares/kener:4.2.2-status`, or `docker.io/rajnandan1/kener:4.2.2-status-alpine` with
 `imageProvider: upstream`) when `kener.basePath` is `/status`. Any other path needs your own build
-(`KENER_BASE_PATH` build argument) in `image.tag`.
+(`KENER_BASE_PATH` build argument) in `image.repository` and `image.tag`.
 
 ```yaml
 kener:
@@ -785,8 +790,8 @@ Caveats:
 - The generated secrets live in the `status-kener` Secret, which `helm uninstall` keeps along with the database
   (see [Uninstalling](#uninstalling)): delete both deliberately when you remove Kener for good. With GitOps tools,
   use your own Secrets.
-- Valkey always, and Kener with `imageProvider: upstream`, the Debian variant, or under `/status` an `image.tag` or
-  `image.digest` without `image.repository`, run the official images, rebuilt by their projects at each release only.
+- Valkey always, and Kener with `imageProvider: upstream`, the Debian variant, or an `image.tag` or `image.digest`
+  without `image.repository`, run the official images, rebuilt by their projects at each release only.
   The known vulnerabilities of every image the chart can deploy are tracked in the
   [CVE watch](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch).
 
@@ -946,17 +951,24 @@ helm upgrade status unxwares/kener -n status -f values.yaml
 
 ### To 2026.11.9
 
-Security release, no value to change:
+Security and fix release. Nothing to change, except if you set `image.tag` or `image.digest` without
+`image.repository` with chart 2026.11.8 to pin a UnxWares build (last case below):
 
 - Under `kener.basePath: /status`, Kener now runs on the UnxWares `/status` build,
   `ghcr.io/unxwares/kener:4.2.2-status` (see [Images](#images)), instead of the official
   `docker.io/rajnandan1/kener:4.2.2-status-alpine`: the same Kener release, base path, paths, port, user and variables,
   so the SQLite volume and your values are used as they are. The nodes must be able to pull from `ghcr.io` (or mirror
-  the image with `image.repository`). To keep the official image, set `imageProvider: upstream`. Values that set
-  `image.repository`, `image.tag` or `image.digest` keep the image they select: under `/status`, a tag or digest set
-  without `image.repository` still names the official image. `image.variant: debian` keeps the official Debian image.
-  Like the root image, the `/status` one has no npm, npx, corepack or Yarn: if you ran them in the pod by hand, use
-  the official image.
+  the image with `image.repository`). To keep the official image, set `imageProvider: upstream`.
+  `image.variant: debian` keeps the official Debian image. Like the root image, the `/status` one has no npm, npx,
+  corepack or Yarn: if you ran them in the pod by hand, use the official image.
+- An `image.tag` or `image.digest` set without `image.repository` names the official image again
+  (`docker.io/rajnandan1/kener`), at the root path as under `/status`:
+  - from 2026.11.7 or earlier: fixed, nothing to do. 2026.11.8 sent such a tag or digest to
+    `ghcr.io/unxwares/kener`, where an official tag such as `4.2.1-alpine` does not exist (`ImagePullBackOff`, and with
+    SQLite the old pod was already stopped); 2026.11.9 runs the official image you pinned, as 2026.11.7 did;
+  - from 2026.11.8 with a UnxWares build pinned that way (`image.tag: 4.2.2-<YYYYMMDD>`, or a digest of
+    `ghcr.io/unxwares/kener`): add `image.repository: ghcr.io/unxwares/kener`, or the pin now points to the official
+    repository, which has no such tag or digest. The release notes print a `NOTE` in this case.
 - The UnxWares images (root and `/status`) build with the dependency updates of
   [rajnandan1/kener#957](https://github.com/rajnandan1/kener/pull/957): `@sveltejs/adapter-node` 5.5.8 fixes a crash
   of the server when it proxies certain requests through `fetch` (CVE-2026-128123), and `fast-xml-parser` moves to
@@ -974,8 +986,10 @@ Security release, no value to change:
 - Kener now runs on the UnxWares image, `ghcr.io/unxwares/kener:4.2.2` (see [Images](#images)): the same Kener
   release, paths, port, user and variables as the official Alpine image, so the SQLite volume and your values are
   used as they are. The nodes must be able to pull from `ghcr.io` (or mirror the image with `image.repository`). To
-  keep the official image, set `imageProvider: upstream`. Values that set `image.repository` or `image.tag` keep
-  exactly what they set: with `image.repository: docker.io/rajnandan1/kener` (the previous default), nothing changes.
+  keep the official image, set `imageProvider: upstream`. Values that set `image.repository` keep exactly what they
+  set: with `image.repository: docker.io/rajnandan1/kener` (the previous default), nothing changes. An `image.tag` or
+  `image.digest` set without `image.repository` went to the UnxWares repository in this version: upgrade to
+  2026.11.9, which keeps the official one (see above).
 - `kener.basePath: /status` and `image.variant: debian` keep the official images: the UnxWares image only exists for
   the root path on Alpine.
 - The UnxWares image has no npm, npx, corepack or Yarn. Kener does not use them; if you ran them in the pod by hand,
@@ -1087,7 +1101,10 @@ while the origin is still `localhost`.
 
 **The Kener pod stays in `ImagePullBackOff` after the upgrade to 2026.11.8** (2026.11.9 under `/status`): the nodes
 cannot pull `ghcr.io/unxwares/kener` (a registry allow list, a proxy, an air-gapped cluster). Mirror the image and set
-`image.repository` (the tag follows), or set `imageProvider: upstream` to keep the official image.
+`image.repository` (the tag follows), or set `imageProvider: upstream` to keep the official image. With 2026.11.8 and
+an `image.tag` or `image.digest` set without `image.repository`, the chart looked for that official tag or digest in
+`ghcr.io/unxwares/kener`: upgrade to 2026.11.9. From 2026.11.9 on, a pinned UnxWares build needs
+`image.repository: ghcr.io/unxwares/kener` (see [Images](#images)).
 
 **The pod is running but not ready**: the strict health check reports which dependency is down:
 

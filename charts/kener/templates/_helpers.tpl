@@ -108,17 +108,18 @@ Render an image reference from {repository, tag, digest}. Usage:
 {{- end }}
 
 {{/*
-Repository of the Kener image: an empty image.repository follows imageProvider. The UnxWares image is built on Alpine,
-for the root base path and for /status (its <version>-status tag): another base path or the Debian variant selects
-the official image. Under /status, an image.tag or image.digest set without image.repository keeps the official
-repository, as before the UnxWares /status build: until 2026.11.8, such values could only name an official image.
+Repository of the Kener image. image.repository when set. Else, with an empty image.tag and image.digest,
+imageProvider: the UnxWares image is built on Alpine, for the root base path and for /status (its <version>-status
+tag); another base path or the Debian variant selects the official image. An image.tag or image.digest set without
+image.repository keeps the official repository, the default up to 2026.11.7: such values name an official image (to
+pin a UnxWares build, set image.repository too). 2026.11.8 sent them to the UnxWares repository, where an official
+tag such as 4.2.1-alpine does not exist.
 */}}
 {{- define "kener.repository" -}}
 {{- $base := include "kener.basePath" . -}}
-{{- $built := or (not $base) (and (eq $base "/status") (not .Values.image.tag) (not .Values.image.digest)) -}}
 {{- if .Values.image.repository -}}
 {{- .Values.image.repository -}}
-{{- else if and (eq .Values.imageProvider "unxwares") (eq .Values.image.variant "alpine") $built -}}
+{{- else if and (eq .Values.imageProvider "unxwares") (eq .Values.image.variant "alpine") (or (not $base) (eq $base "/status")) (not .Values.image.tag) (not .Values.image.digest) -}}
 ghcr.io/unxwares/kener
 {{- else -}}
 docker.io/rajnandan1/kener

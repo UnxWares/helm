@@ -42,6 +42,12 @@ would log everybody out and invalidate every API key on each sync.
 WARNING: kener.secretKey is shorter than 32 characters. Use a random value (openssl rand -base64 32).
 {{- end }}
 {{- end }}
+{{- if and (eq .Values.imageProvider "unxwares") (eq .Values.image.variant "alpine") (not .Values.image.repository) (or .Values.image.tag .Values.image.digest) }}
+
+NOTE: image.{{ ternary "digest" "tag" (not (empty .Values.image.digest)) }} is set without image.repository: Kener runs the official image
+(docker.io/rajnandan1/kener), as up to chart 2026.11.7. To pin a build of the UnxWares image, set
+image.repository: ghcr.io/unxwares/kener as well (chart 2026.11.8 used it for such values).
+{{- end }}
 {{- /* The deprecated values of deprecations.yaml: one warning per value set. */}}
 {{- $deprecated := list }}
 {{- if dig "key" "" .Values.kener }}

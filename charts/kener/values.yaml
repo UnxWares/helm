@@ -11,17 +11,17 @@ imagePullSecrets: []
 
 ## Kener
 ## https://kener.ing/docs/v4
-# -- Kener image used when `image.repository` is empty. `unxwares`: `ghcr.io/unxwares/kener`, Kener built by UnxWares from the release sources as the upstream Alpine image, without npm and Yarn, rebuilt twice a week on current Alpine packages and published for amd64 and arm64 (https://github.com/UnxWares/helm/tree/main/images). It is built on Alpine for the root base path and for `kener.basePath: /status` (tag `<version>-status`); with `image.variant: debian`, the chart runs the official image. `upstream`: the official image `docker.io/rajnandan1/kener`.
+# -- Kener image used when `image.repository`, `image.tag` and `image.digest` are empty (a tag or digest without `image.repository` names an official image). `unxwares`: `ghcr.io/unxwares/kener`, Kener built by UnxWares from the release sources as the upstream Alpine image, without npm and Yarn, rebuilt twice a week on current Alpine packages and published for amd64 and arm64 (https://github.com/UnxWares/helm/tree/main/images). It is built on Alpine for the root base path and for `kener.basePath: /status` (tag `<version>-status`); with `image.variant: debian`, the chart runs the official image. `upstream`: the official image `docker.io/rajnandan1/kener`.
 imageProvider: unxwares  # @schema enum:[unxwares, upstream]
 
 image:
-  # -- Kener image repository. Empty: `ghcr.io/unxwares/kener` or `docker.io/rajnandan1/kener`, from `imageProvider`, `kener.basePath` and `image.variant`; under `/status`, an `image.tag` or `image.digest` set without it keeps `docker.io/rajnandan1/kener`.
+  # -- Kener image repository. Empty: `ghcr.io/unxwares/kener` or `docker.io/rajnandan1/kener`, from `imageProvider`, `kener.basePath` and `image.variant`, and always `docker.io/rajnandan1/kener` when `image.tag` or `image.digest` is set. Set `ghcr.io/unxwares/kener` to pin a build of the UnxWares image with `image.tag` or `image.digest`.
   repository: ""
-  # -- Image tag. Empty: the chart appVersion, plus `-status` under `/status` (`4.2.2`, `4.2.2-status`), for the UnxWares image (a repository ending in `unxwares/kener`); for any other repository, the official tag built from the appVersion, `kener.basePath` and `image.variant` (`4.2.2-alpine`, `4.2.2`, `4.2.2-status-alpine`...).
+  # -- Image tag. Empty: the chart appVersion, plus `-status` under `/status` (`4.2.2`, `4.2.2-status`), for the UnxWares image (a repository ending in `unxwares/kener`); for any other repository, the official tag built from the appVersion, `kener.basePath` and `image.variant` (`4.2.2-alpine`, `4.2.2`, `4.2.2-status-alpine`...). Set without `image.repository`, it is a tag of the official image `docker.io/rajnandan1/kener`.
   tag: ""
   # -- Base of the image when `image.tag` is empty: `alpine` (node:24-alpine, far fewer known CVEs; the UnxWares image) or `debian` (node:24-slim, the official image only, which it then selects).
   variant: alpine  # @schema enum:[alpine, debian]
-  # -- Image digest (`sha256:...`). When set, it takes precedence over the tag.
+  # -- Image digest (`sha256:...`). When set, it takes precedence over the tag. Set without `image.repository`, it is a digest of the official image `docker.io/rajnandan1/kener`.
   digest: ""
   # -- Image pull policy.
   pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
@@ -36,7 +36,7 @@ updateStrategy: {}
 kener:
   # -- Public URL of Kener (`ORIGIN`): scheme + host + optional port, no path, no trailing slash (e.g. `https://status.example.com`). It must match the URL in the browser or every form (login included) is rejected; `https://` also turns on secure cookies. The default only suits `kubectl port-forward`.
   origin: http://localhost:3000
-  # -- Serve Kener under a sub path (`KENER_BASE_PATH`). The base path is compiled into the image: published images exist for `""` and `/status` (the `-status` tags, picked automatically). Any other path needs your own image in `image.tag`.
+  # -- Serve Kener under a sub path (`KENER_BASE_PATH`). The base path is compiled into the image: published images exist for `""` and `/status` (the `-status` tags, picked automatically). Any other path needs your own image in `image.repository` and `image.tag`.
   basePath: ""
   # -- Secret key (`KENER_SECRET_KEY`, 32+ characters) signing sessions and hashing API keys. Leave empty to generate one (kept across upgrades). Set it, or use `existingSecret`, with GitOps tools that render templates offline: changing it logs everybody out and invalidates every API key.
   secretKey: ""

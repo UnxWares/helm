@@ -169,14 +169,64 @@ tests:
           path: spec.template.spec.containers[0].image
           value: registry.example.com/mirror/kener:4.1.10-status
 
-  - it: keeps an explicit tag on the UnxWares image, such as a dated build
+  - it: keeps the official repository for a tag set without a repository, as up to 2026.11.7 (2026.11.8 sent it to the UnxWares one)
     template: deployment.yaml
     set:
+      image.tag: 4.2.1-alpine
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/rajnandan1/kener:4.2.1-alpine
+
+  - it: keeps the official repository for a tag set without a repository with imageProvider upstream
+    template: deployment.yaml
+    set:
+      imageProvider: upstream
+      image.tag: 4.2.1-alpine
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/rajnandan1/kener:4.2.1-alpine
+
+  - it: keeps the official repository for a digest set without a repository
+    template: deployment.yaml
+    set:
+      image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/rajnandan1/kener@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+
+  - it: pins a dated build of the UnxWares image with the repository and the tag
+    template: deployment.yaml
+    set:
+      image.repository: ghcr.io/unxwares/kener
       image.tag: 4.2.2-20261203
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
           value: ghcr.io/unxwares/kener:4.2.2-20261203
+
+  - it: pins a dated build of the UnxWares image with the repository and the tag, whatever imageProvider says
+    template: deployment.yaml
+    set:
+      imageProvider: upstream
+      image.repository: ghcr.io/unxwares/kener
+      image.tag: 4.2.2-20261203
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/kener:4.2.2-20261203
+
+  - it: pins the UnxWares image by digest with the repository
+    template: deployment.yaml
+    set:
+      image.repository: ghcr.io/unxwares/kener
+      image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/kener@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 
   - it: keeps an explicit tag on the official image, as before the UnxWares image
     template: deployment.yaml
@@ -187,6 +237,17 @@ tests:
       - equal:
           path: spec.template.spec.containers[0].image
           value: docker.io/rajnandan1/kener:4.2.2-alpine
+
+  - it: keeps an explicit tag on the official image with imageProvider upstream
+    template: deployment.yaml
+    set:
+      imageProvider: upstream
+      image.repository: docker.io/rajnandan1/kener
+      image.tag: 4.2.1
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/rajnandan1/kener:4.2.1
 
   - it: runs the -status build of the UnxWares repository set explicitly under /status
     template: deployment.yaml
@@ -256,7 +317,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: ghcr.io/unxwares/kener@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+          value: docker.io/rajnandan1/kener@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 
   - it: pins the official image by digest with imageProvider upstream
     template: deployment.yaml
@@ -379,6 +440,15 @@ tests:
       - equal:
           path: spec.containers[0].image
           value: docker.io/rajnandan1/kener:4.2.2-status
+
+  - it: runs the helm test with the official image for a tag set without a repository
+    template: tests/test-healthcheck.yaml
+    set:
+      image.tag: 4.2.1-alpine
+    asserts:
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/rajnandan1/kener:4.2.1-alpine
 
   - it: runs the helm test with tests.image when set
     template: tests/test-healthcheck.yaml
