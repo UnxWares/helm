@@ -152,7 +152,7 @@ spec:
         {{- if $fpm }}
         {{- $nginx := .Values.workload.nginx }}
         - name: nginx
-          image: {{ include "laravel-generic.image" $nginx.image | quote }}
+          image: {{ include "laravel-generic.nginxImage" . | quote }}
           imagePullPolicy: {{ $nginx.image.pullPolicy }}
           {{- with $nginx.securityContext }}
           securityContext:

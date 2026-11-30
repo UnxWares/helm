@@ -1,6 +1,6 @@
 {{- $fullname := include "laravel-generic.fullname" . -}}
 Laravel ({{ include "laravel-generic.image" .Values.image }}) is deployed with the {{ .Values.workload.runtime.type }} runtime
-{{- if include "laravel-generic.fpm" . }} behind an nginx sidecar{{ end }}.
+{{- if include "laravel-generic.fpm" . }} behind an nginx sidecar ({{ include "laravel-generic.nginxImage" . }}){{ end }}.
 
 Service: http://{{ $fullname }}.{{ .Release.Namespace }}.svc:{{ .Values.service.port }}
 {{- if .Values.ingress.enabled }}
@@ -40,6 +40,17 @@ makes encrypted data and sessions unreadable.
 {{- if or .Values.volumes .Values.volumeMounts }}
 
 DEPRECATED: `volumes` / `volumeMounts` are now `extraVolumes` / `extraVolumeMounts`.
+{{- end }}
+{{- if and (include "laravel-generic.nginxUsed" .) (include "laravel-generic.nginxFrozen" .) }}
+{{- $uses := list }}
+{{- if include "laravel-generic.fpm" . }}{{ $uses = append $uses "The nginx sidecar" }}{{ end }}
+{{- if not .Values.tests.image }}{{ $uses = append $uses (ternary "the helm test pod" "The helm test pod" (include "laravel-generic.fpm" . | eq "true")) }}{{ end }}
+
+WARNING: {{ join " and " $uses }} run{{ if eq (len $uses) 1 }}s{{ end }} {{ include "laravel-generic.nginxImage" . }}.
+The nginxinc/nginx-unprivileged repository stopped receiving updates on 2026-10-23 (no new nginx release, no security
+rebuild): the official image is now published as docker.io/nginx/nginx-unprivileged. Set
+workload.nginx.image.repository to it with a tag published there, or leave workload.nginx.image.repository, tag and
+digest empty for the chart default (docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim).
 {{- end }}
 {{- if .Values.laravel.debug }}
 

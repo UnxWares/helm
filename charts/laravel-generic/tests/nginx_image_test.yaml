@@ -1,0 +1,155 @@
+suite: nginx image of the fpm sidecar and the helm test pod, values of the previous releases, release notes
+templates:
+  - deployment.yaml
+  - configmap-nginx.yaml
+  - tests/test-http.yaml
+  - NOTES.txt
+release:
+  name: shop
+  namespace: shop
+values:
+  - values/image.yaml
+set:
+  workload.runtime.type: fpm
+tests:
+  - it: runs the official image of docker.io/nginx/nginx-unprivileged by default, sidecar and helm test pod
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "nginx")].image
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
+        template: deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
+        template: tests/test-http.yaml
+
+  - it: runs the default image when the repository and tag are set empty
+    set:
+      workload.nginx.image.repository: ""
+      workload.nginx.image.tag: ""
+      workload.nginx.image.digest: ""
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "nginx")].image
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
+        template: deployment.yaml
+
+  - it: tags another repository with the default tag
+    set:
+      workload.nginx.image.repository: registry.example.com/mirror/nginx-unprivileged
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "nginx")].image
+          value: registry.example.com/mirror/nginx-unprivileged:1.30.8-alpine-slim
+        template: deployment.yaml
+
+  - it: keeps the repository and tag of the previous default when values set both
+    set:
+      workload.nginx.image.repository: docker.io/nginxinc/nginx-unprivileged
+      workload.nginx.image.tag: 1.30.6-alpine-slim
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "nginx")].image
+          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+        template: deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+        template: tests/test-http.yaml
+
+  - it: tags the nginxinc repository with its last stable build when the values set it without a tag
+    set:
+      workload.nginx.image.repository: docker.io/nginxinc/nginx-unprivileged
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "nginx")].image
+          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+        template: deployment.yaml
+
+  - it: does the same for a mirror of the nginxinc repository
+    set:
+      workload.nginx.image.repository: harbor.example.com/dockerhub/nginxinc/nginx-unprivileged
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "nginx")].image
+          value: harbor.example.com/dockerhub/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+        template: deployment.yaml
+
+  - it: keeps the nginxinc repository for a tag set without a repository (values of the previous releases)
+    set:
+      workload.nginx.image.tag: 1.30.5-alpine-slim
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "nginx")].image
+          value: docker.io/nginxinc/nginx-unprivileged:1.30.5-alpine-slim
+        template: deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/nginxinc/nginx-unprivileged:1.30.5-alpine-slim
+        template: tests/test-http.yaml
+
+  - it: keeps the nginxinc repository for a digest set without a repository (values of the previous releases)
+    set:
+      workload.nginx.image.digest: sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "nginx")].image
+          value: docker.io/nginxinc/nginx-unprivileged@sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6
+        template: deployment.yaml
+
+  - it: uses a tag set with the official repository
+    set:
+      workload.nginx.image.repository: docker.io/nginx/nginx-unprivileged
+      workload.nginx.image.tag: 1.31.10-alpine-slim
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[?(@.name == "nginx")].image
+          value: docker.io/nginx/nginx-unprivileged:1.31.10-alpine-slim
+        template: deployment.yaml
+
+  - it: names the nginx image in the release notes, without a warning by default
+    template: NOTES.txt
+    asserts:
+      - matchRegexRaw:
+          pattern: 'deployed with the fpm runtime behind an nginx sidecar \(docker\.io/nginx/nginx-unprivileged:1\.30\.8-alpine-slim\)\.'
+      - notMatchRegexRaw:
+          pattern: "nginxinc"
+
+  - it: warns that the nginxinc repository no longer receives updates when the sidecar runs it
+    template: NOTES.txt
+    set:
+      workload.nginx.image.repository: docker.io/nginxinc/nginx-unprivileged
+      workload.nginx.image.tag: 1.30.6-alpine-slim
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: The nginx sidecar and the helm test pod run docker\.io/nginxinc/nginx-unprivileged:1\.30\.6-alpine-slim\.\nThe nginxinc/nginx-unprivileged repository stopped receiving updates on 2026-10-23'
+      - matchRegexRaw:
+          pattern: 'chart default \(docker\.io/nginx/nginx-unprivileged:1\.30\.8-alpine-slim\)\.'
+
+  - it: warns for a tag set without a repository, which keeps the nginxinc repository
+    template: NOTES.txt
+    set:
+      workload.nginx.image.tag: 1.30.5-alpine-slim
+      tests.image: docker.io/library/busybox:1.37
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: The nginx sidecar runs docker\.io/nginxinc/nginx-unprivileged:1\.30\.5-alpine-slim\.'
+
+  - it: warns for the helm test pod alone with FrankenPHP
+    template: NOTES.txt
+    set:
+      workload.runtime.type: frankenphp
+      workload.nginx.image.repository: docker.io/nginxinc/nginx-unprivileged
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: The helm test pod runs docker\.io/nginxinc/nginx-unprivileged:1\.30\.6-alpine-slim\.'
+
+  - it: does not warn when no pod runs the nginx image
+    template: NOTES.txt
+    set:
+      workload.runtime.type: frankenphp
+      workload.nginx.image.repository: docker.io/nginxinc/nginx-unprivileged
+      tests.image: docker.io/library/busybox:1.37
+    asserts:
+      - notMatchRegexRaw:
+          pattern: "nginxinc"
