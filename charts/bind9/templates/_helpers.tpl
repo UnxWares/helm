@@ -89,7 +89,7 @@ it is tagged with the BIND branch only and published for linux/amd64 only.
 
 {{/*
 named image (also used by the helm test pod). An empty tag follows the image: the UnxWares image is tagged with the
-BIND release (the chart appVersion, 9.20.30), the ISC image with its branch (9.20), which ISC moves to each patch
+BIND release (the chart appVersion, 9.20.31), the ISC image with its branch (9.20), which ISC moves to each patch
 release.
 */}}
 {{- define "bind9.namedImage" -}}
@@ -129,7 +129,7 @@ different tags).
   "repository" (.Values.metrics.image.repository | default (ternary "ghcr.io/unxwares/bind-exporter" "docker.io/prometheuscommunity/bind-exporter" $unxwares))
   "tag" .Values.metrics.image.tag
   "digest" .Values.metrics.image.digest -}}
-{{- include "bind9.image" (dict "image" $image "default" (ternary "0.8.0-62-gbafd56f" "master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf" $unxwares)) -}}
+{{- include "bind9.image" (dict "image" $image "default" (ternary "0.8.0-67-g2a8cb35" "master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf" $unxwares)) -}}
 {{- end }}
 
 {{/*
