@@ -1,7 +1,7 @@
-From fb6496522773e217a71f518fe99904030a41e995 Mon Sep 17 00:00:00 2001
+From 5b146b77a78e54c306b2995ac7871e3b9c37ec78 Mon Sep 17 00:00:00 2001
 From: BaptGosse <baptiste.gosselin@unxwares.com>
 Date: Thu, 29 Oct 2026 20:34:29 +0100
-Subject: [PATCH] Update golang.org/x dependencies
+Subject: [PATCH 1/2] Update golang.org/x dependencies
 
 Bump golang.org/x/net from v0.61.0 to v0.62.0, which fixes
 CVE-2026-78661 (GO-2026-6860) and CVE-2026-97045 (GO-2026-6866) in its
