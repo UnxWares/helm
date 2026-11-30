@@ -4,28 +4,26 @@
    "appVersion": "9.20.31",
    "changes": [
     {
-     "description": "BIND 9.20.31 (ghcr.io/unxwares/bind9:9.20.31, the new appVersion), the latest 9.20 (ESV) release. ISC lists no security fix (no CVE) in it.",
-     "kind": "changed"
+     "description": "A tag or digest set without a repository selects the UnxWares image (imageProvider: unxwares, the default): image.tag or image.digest without image.repository gives ghcr.io/unxwares/bind9, metrics.image.tag or metrics.image.digest without metrics.image.repository gives ghcr.io/unxwares/bind-exporter. Chart releases published on or after 2026-12-30 will give them the official image instead (docker.io/internetsystemsconsortium/bind9, docker.io/prometheuscommunity/bind-exporter), the default repositories up to 2026.11.4 (named) and 2026.11.1 (exporter), for which such pins were written. This release changes nothing in what is deployed: the release notes print a WARNING when your values rely on this meaning. Set the repository of the image you run with the tag or digest (README, Upgrading, To 2026.11.7). With imageProvider: upstream, nothing changes.",
+     "kind": "deprecated"
     },
     {
-     "description": "From BIND 9.20.31: rndc no longer accepts reflected or replayed responses (GL #6101); named no longer adds data it has not validated yet to type-ANY answers from the cache (GL #5984); a secondary tries the next primary instead of aborting a zone transfer; a NOTIFY retried over TCP keeps its TSIG key; offline-KSK signing when a ZSK shares the KSK key tag; rolling the dnstap output no longer stalls the server.",
-     "kind": "fixed"
-    },
-    {
-     "description": "BIND 9.20.31 deprecates NXDOMAIN redirection (nxdomain-redirect, type redirect zones) and a non-zero NSEC3 salt-length in dnssec-policy: named logs a warning for them. With minimal-any, ANY answers over TCP are now minimized as over UDP.",
-     "kind": "changed"
-    },
-    {
-     "description": "Exporter ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35: bind_exporter master at 2a8cb35 (prometheus/common v0.73.1), still with golang.org/x/net v0.62.0 (CVE-2026-78661, CVE-2026-97045: master has v0.61.0) and golang.org/x/crypto v0.59.0 (GO-2026-5932), the two commits of prometheus-community/bind_exporter#301 rebased on this master.",
-     "kind": "changed"
-    },
-    {
-     "description": "Tests: the end-to-end test checks that named is the BIND release of appVersion and that the exporter reports the version its image was built from; chart-testing builds the changed exporter image before ct install, like the BIND image.",
+     "description": "README: the pinning examples set the repository with the tag or digest; new Deprecations section. Unit tests for the warning (tag alone, digest alone, repository set, upstream provider, exporter disabled).",
      "kind": "changed"
     }
    ],
    "containsSecurityUpdates": false,
-   "deprecations": [],
+   "deprecations": [
+    {
+     "deprecatedIn": "2026.11.7",
+     "deprecatedOn": "2026-11-30",
+     "id": "image-pin-without-repository",
+     "removeNotBefore": "2026-12-30",
+     "removedIn": null,
+     "replacement": "set the repository with the tag or digest",
+     "what": "A tag or digest set without a repository selects the UnxWares image (`imageProvider`): `image.tag` or `image.digest` without `image.repository` (named), `metrics.image.tag` or `metrics.image.digest` without `metrics.image.repository` (exporter)"
+    }
+   ],
    "description": "A flexible and production-ready Helm chart for running ISC Bind9 DNS server on Kubernetes.",
    "images": [
     {
@@ -166,13 +164,13 @@
         "runs": 1
        }
       ],
-      "commit": "844f2daec2b9629481b61b51187bf0baca248308",
-      "date": "2026-11-30T15:54:21Z",
+      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
+      "date": "2026-11-30T15:59:37Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46453508871/job/141971354392",
-      "run_id": 46453508871,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46453508871",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46455601737/job/141977916858",
+      "run_id": 46455601737,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601737",
       "status": "passed",
       "steps": [
        {
@@ -220,20 +218,20 @@
      "detail": "`ct lint` passed (version increment, YAML lint). Installed on kind with `default-values.yaml` and `upstream-values.yaml`; `helm test`: 2 of 2 test pods succeeded",
      "note": "helm test 2 of 2",
      "result": {
-      "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
       "ct_lint": {
        "ok": true,
-       "version": "2026.11.6"
+       "version": "2026.11.7"
       },
-      "date": "2026-11-30T14:12:29Z",
+      "date": "2026-11-30T15:40:20Z",
       "event": "pull_request",
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46430869673/job/141892479928",
-      "pr": 55,
-      "pr_url": "https://github.com/UnxWares/helm/pull/55",
-      "run_id": 46430869673,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46430869673",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46452005562/job/141965134585",
+      "pr": 63,
+      "pr_url": "https://github.com/UnxWares/helm/pull/63",
+      "run_id": 46452005562,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46452005562",
       "status": "passed",
-      "tested_commit": "cae12fcf3f32dd5560e53498ae2a703b54185e96",
+      "tested_commit": "7fd87a640f0cd1bb00d5ba2f48c8e98b922f7005",
       "tests_passed": 2,
       "tests_total": 2,
       "values": [
@@ -241,7 +239,7 @@
         "file": "default-values.yaml",
         "tests": [
          {
-          "name": "bind9-zl5dczs1e7-test-dns",
+          "name": "bind9-skgndv6kls-test-dns",
           "phase": "Succeeded"
          }
         ]
@@ -250,7 +248,7 @@
         "file": "upstream-values.yaml",
         "tests": [
          {
-          "name": "bind9-rn69dbhw80-test-dns",
+          "name": "bind9-dxyc2pbea1-test-dns",
           "phase": "Succeeded"
          }
         ]
@@ -322,38 +320,52 @@
      "summary": "Passed"
     },
     "unit": {
-     "detail": "117 tests in 13 suites, all passed",
-     "note": "117 tests",
+     "detail": "130 tests in 13 suites, all passed",
+     "note": "130 tests",
      "result": {
-      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
-      "date": "2026-11-30T15:54:16Z",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
+      "date": "2026-11-30T15:59:50Z",
       "event": "push",
       "failed": 0,
       "failures": [],
-      "passed": 117,
-      "run_id": 46455601594,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601594",
+      "passed": 130,
+      "run_id": 46456609398,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46456609398",
       "skipped": 0,
       "status": "passed",
       "suites": 13,
-      "tests": 117
+      "tests": 130
      },
      "status": "passed",
      "summary": "Passed"
     }
    },
-   "version": "2026.11.6"
+   "version": "2026.11.7"
   },
   {
    "appVersion": "4.19.1",
    "changes": [
     {
-     "description": "README: the UnxWares Open Source & Community (UWOSC) badge, the chart being maintained by UnxWares. The templates and values are unchanged.",
+     "description": "A tag or digest set without a repository selects the UnxWares image (imageProvider: unxwares, the default): image.tag or image.digest without image.repository gives ghcr.io/unxwares/cloudreve. Chart releases published on or after 2026-12-30 will give it the official image instead (docker.io/cloudreve/cloudreve), the default repository up to 2026.10.1, for which such pins were written. This release changes nothing in what is deployed: the release notes print a WARNING when your values rely on this meaning. Set the repository of the image you run with the tag or digest (README, Upgrading, To 2026.11.5). With imageProvider: upstream, nothing changes.",
+     "kind": "deprecated"
+    },
+    {
+     "description": "README: the pinning example sets the repository with the digest; new Deprecations section. Unit tests for the warning (tag alone, digest alone, repository set, upstream provider).",
      "kind": "changed"
     }
    ],
    "containsSecurityUpdates": false,
-   "deprecations": [],
+   "deprecations": [
+    {
+     "deprecatedIn": "2026.11.5",
+     "deprecatedOn": "2026-11-30",
+     "id": "image-pin-without-repository",
+     "removeNotBefore": "2026-12-30",
+     "removedIn": null,
+     "replacement": "set the repository with the tag or digest",
+     "what": "A tag or digest set without a repository selects the UnxWares image (`imageProvider`): `image.tag` or `image.digest` without `image.repository`"
+    }
+   ],
    "description": "Self-hosted file management and sharing system (Cloudreve v4), supports multiple storage providers.",
    "images": [
     {
@@ -476,20 +488,20 @@
      "detail": "`ct lint` passed (version increment, YAML lint). Installed on kind with `default-values.yaml` and `upstream-values.yaml`; `helm test`: 2 of 2 test pods succeeded",
      "note": "helm test 2 of 2",
      "result": {
-      "commit": "e1954dd2ab746b116b5abda29ed07051a01741f9",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
       "ct_lint": {
        "ok": true,
-       "version": "2026.11.4"
+       "version": "2026.11.5"
       },
-      "date": "2026-11-02T22:52:28Z",
+      "date": "2026-11-30T15:40:20Z",
       "event": "pull_request",
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/41539422815/job/125599641563",
-      "pr": 40,
-      "pr_url": "https://github.com/UnxWares/helm/pull/40",
-      "run_id": 41539422815,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/41539422815",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46452005562/job/141965134585",
+      "pr": 63,
+      "pr_url": "https://github.com/UnxWares/helm/pull/63",
+      "run_id": 46452005562,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46452005562",
       "status": "passed",
-      "tested_commit": "3cd0c2408a30f392f5d17c7da94a666c24a599db",
+      "tested_commit": "7fd87a640f0cd1bb00d5ba2f48c8e98b922f7005",
       "tests_passed": 2,
       "tests_total": 2,
       "values": [
@@ -497,7 +509,7 @@
         "file": "default-values.yaml",
         "tests": [
          {
-          "name": "cloudreve-dol500rl1e-test-ping",
+          "name": "cloudreve-909rxjv6m1-test-ping",
           "phase": "Succeeded"
          }
         ]
@@ -506,7 +518,7 @@
         "file": "upstream-values.yaml",
         "tests": [
          {
-          "name": "cloudreve-wabln6cj5v-test-ping",
+          "name": "cloudreve-1vd32fl9zj-test-ping",
           "phase": "Succeeded"
          }
         ]
@@ -578,27 +590,27 @@
      "summary": "Passed"
     },
     "unit": {
-     "detail": "99 tests in 10 suites, all passed",
-     "note": "99 tests",
+     "detail": "106 tests in 11 suites, all passed",
+     "note": "106 tests",
      "result": {
-      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
-      "date": "2026-11-30T15:54:16Z",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
+      "date": "2026-11-30T15:59:50Z",
       "event": "push",
       "failed": 0,
       "failures": [],
-      "passed": 99,
-      "run_id": 46455601594,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601594",
+      "passed": 106,
+      "run_id": 46456609398,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46456609398",
       "skipped": 0,
       "status": "passed",
-      "suites": 10,
-      "tests": 99
+      "suites": 11,
+      "tests": 106
      },
      "status": "passed",
      "summary": "Passed"
     }
    },
-   "version": "2026.11.4"
+   "version": "2026.11.5"
   },
   {
    "appVersion": "0.7.0",
@@ -734,13 +746,13 @@
         "runs": 1
        }
       ],
-      "commit": "844f2daec2b9629481b61b51187bf0baca248308",
-      "date": "2026-11-30T15:54:21Z",
+      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
+      "date": "2026-11-30T15:59:37Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46453508871/job/141971353938",
-      "run_id": 46453508871,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46453508871",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46455601737/job/141977916936",
+      "run_id": 46455601737,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601737",
       "status": "passed",
       "steps": [
        {
@@ -940,14 +952,14 @@
      "detail": "122 tests in 13 suites, all passed",
      "note": "122 tests",
      "result": {
-      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
-      "date": "2026-11-30T15:54:16Z",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
+      "date": "2026-11-30T15:59:50Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 122,
-      "run_id": 46455601594,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601594",
+      "run_id": 46456609398,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46456609398",
       "skipped": 0,
       "status": "passed",
       "suites": 13,
@@ -1067,13 +1079,13 @@
         "runs": 1
        }
       ],
-      "commit": "844f2daec2b9629481b61b51187bf0baca248308",
-      "date": "2026-11-30T15:54:21Z",
+      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
+      "date": "2026-11-30T15:59:37Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46453508871/job/141971353895",
-      "run_id": 46453508871,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46453508871",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46455601737/job/141977916919",
+      "run_id": 46455601737,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601737",
       "status": "passed",
       "steps": [
        {
@@ -1237,14 +1249,14 @@
      "detail": "98 tests in 11 suites, all passed",
      "note": "98 tests",
      "result": {
-      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
-      "date": "2026-11-30T15:54:16Z",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
+      "date": "2026-11-30T15:59:50Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 98,
-      "run_id": 46455601594,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601594",
+      "run_id": 46456609398,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46456609398",
       "skipped": 0,
       "status": "passed",
       "suites": 11,
@@ -1352,7 +1364,17 @@
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 1,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 1,
+      "high": 1,
+      "low": 2,
+      "medium": 1,
+      "open_fixable": 0,
+      "total": 4
+     },
      "image": "ghcr.io/unxwares/kener:4.2.2-status",
      "name": "kener-status",
      "ours": true
@@ -1656,14 +1678,14 @@
      "detail": "206 tests in 15 suites, all passed",
      "note": "206 tests",
      "result": {
-      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
-      "date": "2026-11-30T15:54:16Z",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
+      "date": "2026-11-30T15:59:50Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 206,
-      "run_id": 46455601594,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601594",
+      "run_id": 46456609398,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46456609398",
       "skipped": 0,
       "status": "passed",
       "suites": 15,
@@ -1833,13 +1855,13 @@
         "runs": 1
        }
       ],
-      "commit": "844f2daec2b9629481b61b51187bf0baca248308",
-      "date": "2026-11-30T15:54:21Z",
+      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
+      "date": "2026-11-30T15:59:37Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46453508871/job/141971354044",
-      "run_id": 46453508871,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46453508871",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46455601737/job/141977916884",
+      "run_id": 46455601737,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601737",
       "status": "passed",
       "steps": [
        {
@@ -1975,14 +1997,14 @@
      "detail": "162 tests in 13 suites, all passed",
      "note": "162 tests",
      "result": {
-      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
-      "date": "2026-11-30T15:54:16Z",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
+      "date": "2026-11-30T15:59:50Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 162,
-      "run_id": 46455601594,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601594",
+      "run_id": 46456609398,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46456609398",
       "skipped": 0,
       "status": "passed",
       "suites": 13,
@@ -2186,13 +2208,13 @@
         "runs": 2
        }
       ],
-      "commit": "844f2daec2b9629481b61b51187bf0baca248308",
-      "date": "2026-11-30T15:54:21Z",
+      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
+      "date": "2026-11-30T15:59:37Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46453508871/job/141971354233",
-      "run_id": 46453508871,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46453508871",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46455601737/job/141977916889",
+      "run_id": 46455601737,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601737",
       "status": "passed",
       "steps": [
        {
@@ -2322,14 +2344,14 @@
      "detail": "128 tests in 10 suites, all passed",
      "note": "128 tests",
      "result": {
-      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
-      "date": "2026-11-30T15:54:16Z",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
+      "date": "2026-11-30T15:59:50Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 128,
-      "run_id": 46455601594,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601594",
+      "run_id": 46456609398,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46456609398",
       "skipped": 0,
       "status": "passed",
       "suites": 10,
@@ -2345,12 +2367,30 @@
    "appVersion": "5.1.7",
    "changes": [
     {
-     "description": "values.schema.json: the description of backend.gmysql.verifyServerCertificate is complete again (helm-values-schema-json 2.6.1 keeps the line that 2.6.0 dropped). Values schema description fixed, no value changed.",
-     "kind": "fixed"
+     "description": "A tag or digest set without a repository selects the UnxWares image (imageProvider: unxwares, the default): image.tag or image.digest without image.repository gives ghcr.io/unxwares/pdns-auth, recursor.image.tag or recursor.image.digest without recursor.image.repository gives ghcr.io/unxwares/pdns-recursor. Chart releases published on or after 2026-12-30 will give them the official images instead (docker.io/powerdns/pdns-auth-51, docker.io/powerdns/pdns-recursor-54), the default repositories up to 2026.10.4, for which such pins were written. This release changes nothing in what is deployed: the release notes print a WARNING when your values rely on this meaning. Set the repository of the image you run with the tag or digest (README, Upgrading, To 2026.11.8). With imageProvider: upstream, nothing changes.",
+     "kind": "deprecated"
+    },
+    {
+     "description": "recursor.image.tag is empty by default: an empty tag is now the PowerDNS Recursor release of the chart (5.4.9), the image deployed by default is the same. An empty tag without a digest was refused before; a tag set in your values is used as before. Only a tag you set yourself counts as a pin for the warning above.",
+     "kind": "changed"
+    },
+    {
+     "description": "README: the pinning examples set the repository with the tag or digest; new Deprecations section. Unit tests for the warning (tag alone, digest alone, repository set, upstream provider, recursor disabled).",
+     "kind": "changed"
     }
    ],
    "containsSecurityUpdates": false,
-   "deprecations": [],
+   "deprecations": [
+    {
+     "deprecatedIn": "2026.11.8",
+     "deprecatedOn": "2026-11-30",
+     "id": "image-pin-without-repository",
+     "removeNotBefore": "2026-12-30",
+     "removedIn": null,
+     "replacement": "set the repository with the tag or digest",
+     "what": "A tag or digest set without a repository selects the UnxWares image (`imageProvider`): `image.tag` or `image.digest` without `image.repository` (authoritative server), `recursor.image.tag` or `recursor.image.digest` without `recursor.image.repository` (recursor)"
+    }
+   ],
    "description": "PowerDNS Authoritative Server with its REST API, SQLite/PostgreSQL/MySQL backends and an optional PowerDNS Recursor, hardened for Kubernetes.",
    "images": [
     {
@@ -2621,20 +2661,20 @@
      "detail": "`ct lint` passed (version increment, YAML lint). Installed on kind with `default-values.yaml` and `upstream-values.yaml`; `helm test`: 2 of 2 test pods succeeded",
      "note": "helm test 2 of 2",
      "result": {
-      "commit": "1aae62e50a2fff9707a75a0d30475a9770e993ef",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
       "ct_lint": {
        "ok": true,
-       "version": "2026.11.7"
+       "version": "2026.11.8"
       },
-      "date": "2026-11-30T15:13:40Z",
+      "date": "2026-11-30T15:40:20Z",
       "event": "pull_request",
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46443658621/job/141942465317",
-      "pr": 57,
-      "pr_url": "https://github.com/UnxWares/helm/pull/57",
-      "run_id": 46443658621,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46443658621",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46452005562/job/141965134585",
+      "pr": 63,
+      "pr_url": "https://github.com/UnxWares/helm/pull/63",
+      "run_id": 46452005562,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46452005562",
       "status": "passed",
-      "tested_commit": "718505ce8971685ce9e58198d83be0c13253b148",
+      "tested_commit": "7fd87a640f0cd1bb00d5ba2f48c8e98b922f7005",
       "tests_passed": 2,
       "tests_total": 2,
       "values": [
@@ -2642,7 +2682,7 @@
         "file": "default-values.yaml",
         "tests": [
          {
-          "name": "powerdns-hhj9teogy1-test-api",
+          "name": "powerdns-2bzioxlr82-test-api",
           "phase": "Succeeded"
          }
         ]
@@ -2651,7 +2691,7 @@
         "file": "upstream-values.yaml",
         "tests": [
          {
-          "name": "powerdns-jyemybq6rd-test-api",
+          "name": "powerdns-8npbpivp1q-test-api",
           "phase": "Succeeded"
          }
         ]
@@ -2723,27 +2763,27 @@
      "summary": "Passed"
     },
     "unit": {
-     "detail": "159 tests in 16 suites, all passed",
-     "note": "159 tests",
+     "detail": "174 tests in 16 suites, all passed",
+     "note": "174 tests",
      "result": {
-      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
-      "date": "2026-11-30T15:54:16Z",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
+      "date": "2026-11-30T15:59:50Z",
       "event": "push",
       "failed": 0,
       "failures": [],
-      "passed": 159,
-      "run_id": 46455601594,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601594",
+      "passed": 174,
+      "run_id": 46456609398,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46456609398",
       "skipped": 0,
       "status": "passed",
       "suites": 16,
-      "tests": 159
+      "tests": 174
      },
      "status": "passed",
      "summary": "Passed"
     }
    },
-   "version": "2026.11.7"
+   "version": "2026.11.8"
   },
   {
    "appVersion": "6.10.2",
@@ -3167,14 +3207,14 @@
      "detail": "226 tests in 14 suites, all passed",
      "note": "226 tests",
      "result": {
-      "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
-      "date": "2026-11-30T15:54:16Z",
+      "commit": "e2f81ec6b42d9628a0f3acc3a7f9ae55ccea14d4",
+      "date": "2026-11-30T15:59:50Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 226,
-      "run_id": 46455601594,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46455601594",
+      "run_id": 46456609398,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46456609398",
       "skipped": 0,
       "status": "passed",
       "suites": 14,
@@ -3188,8 +3228,8 @@
   }
  ],
  "cve_watch": {
-  "commit": "1aae62e50a2fff9707a75a0d30475a9770e993ef",
-  "date": "2026-11-30T15:25:32Z",
+  "commit": "712757b67f18ee3e95ffc00702127bfda179f1ba",
+  "date": "2026-11-30T15:59:07Z",
   "event": "workflow_run",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3984,9 +4024,59 @@
      "UnxWares image",
      "kener"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 1,
+     "LOW": 2,
+     "MEDIUM": 1,
+     "UNKNOWN": 0
+    },
     "image": "ghcr.io/unxwares/kener:4.2.2-status",
+    "os": "alpine 3.24.4",
     "ours": true,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 1,
+     "LOW": 2,
+     "MEDIUM": 1,
+     "UNKNOWN": 0
+    },
+    "total": 4,
+    "vulnerabilities": [
+     {
+      "fixed": "3.1.1",
+      "id": "CVE-2026-128120",
+      "installed": "2.70.4",
+      "package": "@sveltejs/kit",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.1.1",
+      "id": "CVE-2026-128119",
+      "installed": "2.70.4",
+      "package": "@sveltejs/kit",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.0.0",
+      "id": "CVE-2026-114060",
+      "installed": "2.70.4",
+      "package": "@sveltejs/kit",
+      "severity": "LOW",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.0.0",
+      "id": "CVE-2026-114061",
+      "installed": "2.70.4",
+      "package": "@sveltejs/kit",
+      "severity": "LOW",
+      "type": "node-pkg"
+     }
+    ]
    },
    "ghcr.io/unxwares/kubectl:v1.37.3": {
     "charts": [
@@ -4913,8 +5003,8 @@
     "total": 13
    }
   },
-  "run_id": 46449703292,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/46449703292",
+  "run_id": 46455948097,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/46455948097",
   "source": "report"
  },
  "files": [
@@ -5779,7 +5869,17 @@
    },
    "changes": "Built from the release tarball with the steps of the upstream Dockerfile (Alpine variant, no documentation), for the root base path and, as `-status`, with `KENER_BASE_PATH=/status` (a matrix entry with `args` in `images.yaml`), with the lockfile of rajnandan1/kener#957 (`@sveltejs/kit` 2.70.4, `@sveltejs/adapter-node` 5.5.8, `fast-xml-parser` 5.12.1; `patches/`), current Alpine; no npm, npx, corepack or Yarn at runtime (their bundled dependencies carry the known vulnerabilities of the upstream image), application files owned by root, `ping` without its setuid bit; same paths, port, environment, entrypoint and user (`node`, uid 1000)",
    "context": "images/kener",
-   "cve": null,
+   "cve": {
+    "accepted": 1,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 1,
+    "high": 1,
+    "low": 2,
+    "medium": 1,
+    "open_fixable": 0,
+    "total": 4
+   },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2-status",
    "tag": "4.2.2-status",
@@ -5832,7 +5932,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-11-30T15:55:45Z",
+ "latest_result": "2026-11-30T15:59:50Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
