@@ -5,3 +5,14 @@ rebuild): the official image is now published as docker.io/nginx/nginx-unprivile
 it with a tag published there, or leave gateway.image.repository and gateway.image.tag empty for the chart default
 (docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim).
 {{- end }}
+{{- range (include "taiga.pinnedImages" . | fromYamlArray) }}
+
+WARNING: {{ .path }}.tag is set without {{ .path }}.repository: it selects {{ .image }}
+today, and the official {{ .official }} in chart releases published from 2026-12-30 on. Set the image you
+want: {{ .path }}.repository: ghcr.io/unxwares/{{ .name }} for the UnxWares build,
+{{- if eq .name "postgres" }} {{ .official }} for the
+official one.
+{{- else }} or global.imageProvider: upstream
+for the official images (their security contexts come with it).
+{{- end }} See Deprecations in the chart README.
+{{- end }}

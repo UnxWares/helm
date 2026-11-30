@@ -52,6 +52,90 @@ tests:
           value: ghcr.io/unxwares/taiga-protected:6.10.1
         template: protected/deployment.yaml
 
+  - it: tags the images of the provider with the release of each component when their tags are empty, the defaults
+    values:
+      - values/bundled-database.yaml
+    set:
+      backend:
+        image:
+          repository: registry.example.com/mirror/taiga-back
+          tag: ""
+      global:
+        imageProvider: upstream
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: registry.example.com/mirror/taiga-back:6.10.2
+        template: backend/deployment.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/taigaio/taiga-back:6.10.2
+        template: async/deployment.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/taigaio/taiga-front:6.10.3
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/taigaio/taiga-events:6.10.0
+        template: events/deployment.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/taigaio/taiga-protected:6.10.1
+        template: protected/deployment.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/library/postgres:17.12-alpine
+        template: db/deployment.yaml
+
+  # Deprecated meaning, kept in this release (deprecations.yaml, image-pin-without-repository): a tag set without a
+  # repository follows global.imageProvider (notes_test.yaml checks the warning).
+  - it: keeps a tag set without a repository on the UnxWares images, a digest appended to it included
+    values:
+      - values/bundled-database.yaml
+    set:
+      backend:
+        image:
+          tag: 6.10.2-20261201
+      frontend:
+        image:
+          tag: 6.10.3@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+      protected:
+        image:
+          tag: 6.10.1-20261201
+      db:
+        image:
+          tag: 17.12-alpine-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/taiga-back:6.10.2-20261201
+        template: backend/deployment.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/taiga-front:6.10.3@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/taiga-protected:6.10.1-20261201
+        template: protected/deployment.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/postgres:17.12-alpine-20261201
+        template: db/deployment.yaml
+
+  - it: pins a UnxWares build with its repository and tag
+    template: protected/deployment.yaml
+    set:
+      protected:
+        image:
+          repository: ghcr.io/unxwares/taiga-protected
+          tag: 6.10.1-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/taiga-protected:6.10.1-20261201
+
   - it: uses the UnxWares PostgreSQL image for the bundled database
     template: db/deployment.yaml
     values:

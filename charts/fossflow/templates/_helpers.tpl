@@ -83,6 +83,16 @@ tag). Upstream only publishes `master-<commit>` tags: master-b06baad is release 
 {{- end }}
 
 {{/*
+"true" when image.tag or image.digest is set without image.repository while imageProvider is unxwares: the pin
+selects ghcr.io/unxwares/fossflow. Deprecated meaning (deprecations.yaml, image-pin-without-repository): chart
+releases published from 2026-12-30 on give such a pin the official docker.io/abrar74774/fossflow, the default
+repository up to 2026.11.1, for which these values were written.
+*/}}
+{{- define "fossflow.pinnedWithoutRepository" -}}
+{{- and (not .Values.image.repository) (or .Values.image.tag .Values.image.digest) (eq .Values.imageProvider "unxwares") | toString -}}
+{{- end }}
+
+{{/*
 Port of the container: the UnxWares image runs nginx unprivileged on 8080, the upstream one on 80.
 */}}
 {{- define "fossflow.containerPort" -}}

@@ -301,6 +301,14 @@ for pod in $(k get pods -l "app.kubernetes.io/instance=$RELEASE,app.kubernetes.i
 $errors"
 done
 ok "taiga-protected starts its gunicorn workers and logs no error"
+# The image runs the gunicorn release pinned in its requirements.txt (27.0.1: bounded chunked framing lines, stricter
+# HTTP/1 parsing).
+pinned=$(sed -n 's/^gunicorn==\([^ ]*\) .*/\1/p' "$(dirname "${BASH_SOURCE[0]}")/../../images/taiga-protected/requirements.txt")
+running=$(k exec "deploy/$(name deploy protected)" -- gunicorn --version)
+if [ -z "$pinned" ] || ! grep -qF "(version $pinned)" <<<"$running"; then
+  fail "taiga-protected runs $running, not the gunicorn ${pinned:-?} of images/taiga-protected/requirements.txt"
+fi
+ok "taiga-protected runs gunicorn $pinned, the release pinned in its requirements.txt"
 
 # --- NetworkPolicies -------------------------------------------------------------------------------------------------
 if [ -n "$(k get networkpolicy -l "app.kubernetes.io/instance=$RELEASE" -o name)" ]; then

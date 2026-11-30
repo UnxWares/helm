@@ -199,11 +199,14 @@ db:
 
   image:
     # -- PostgreSQL image. Empty: `ghcr.io/unxwares/postgres` or `docker.io/library/postgres`, from
-    # `global.imageProvider`.
+    # `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning
+    # deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see
+    # Deprecations in the README).
     repository: ""
-    # -- Image tag (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or the migration of the
-    # README (a major version cannot start on the data directory of the previous one).
-    tag: "17.12-alpine"
+    # -- Image tag. Empty: `17.12-alpine` (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or
+    # the migration of the README (a major version cannot start on the data directory of the previous one). Set
+    # `repository` with it.
+    tag: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -286,10 +289,13 @@ backend:
   replicaCount: 1
 
   image:
-    # -- Backend image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`.
+    # -- Backend image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from
+    # `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning
+    # deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see
+    # Deprecations in the README).
     repository: ""
-    # -- Image tag.
-    tag: "6.10.2"
+    # -- Image tag. Empty: `6.10.2`. Set `repository` with it.
+    tag: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -388,10 +394,13 @@ async:
   replicaCount: 1
 
   image:
-    # -- Async (Celery) image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`.
+    # -- Async (Celery) image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from
+    # `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning
+    # deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see
+    # Deprecations in the README).
     repository: ""
-    # -- Image tag.
-    tag: "6.10.2"
+    # -- Image tag. Empty: `6.10.2`. Set `repository` with it.
+    tag: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -609,10 +618,13 @@ frontend:
   replicaCount: 1
 
   image:
-    # -- Frontend image repository. Empty: `ghcr.io/unxwares/taiga-front` or `docker.io/taigaio/taiga-front`, from `global.imageProvider`.
+    # -- Frontend image repository. Empty: `ghcr.io/unxwares/taiga-front` or `docker.io/taigaio/taiga-front`, from
+    # `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning
+    # deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see
+    # Deprecations in the README).
     repository: ""
-    # -- Image tag.
-    tag: "6.10.3"
+    # -- Image tag. Empty: `6.10.3`. Set `repository` with it.
+    tag: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -675,10 +687,13 @@ events:
   replicaCount: 1
 
   image:
-    # -- Events image repository. Empty: `ghcr.io/unxwares/taiga-events` or `docker.io/taigaio/taiga-events`, from `global.imageProvider`.
+    # -- Events image repository. Empty: `ghcr.io/unxwares/taiga-events` or `docker.io/taigaio/taiga-events`, from
+    # `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning
+    # deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see
+    # Deprecations in the README).
     repository: ""
-    # -- Image tag.
-    tag: "6.10.0"
+    # -- Image tag. Empty: `6.10.0`. Set `repository` with it.
+    tag: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -724,10 +739,13 @@ protected:
   replicaCount: 1
 
   image:
-    # -- Protected image repository. Empty: `ghcr.io/unxwares/taiga-protected` or `docker.io/taigaio/taiga-protected`, from `global.imageProvider`.
+    # -- Protected image repository. Empty: `ghcr.io/unxwares/taiga-protected` or `docker.io/taigaio/taiga-protected`,
+    # from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a
+    # meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see
+    # Deprecations in the README).
     repository: ""
-    # -- Image tag.
-    tag: "6.10.1"
+    # -- Image tag. Empty: `6.10.1`. Set `repository` with it.
+    tag: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 

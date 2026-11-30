@@ -9,6 +9,7 @@ externalDatabase:
 db:
   enabled: true
   image:
+    repository: ghcr.io/unxwares/postgres
     tag: "18.7-alpine"
 asyncRabbitmq:
   persistence:

@@ -10,12 +10,15 @@ imageProvider: unxwares  # @schema enum:[unxwares, upstream]
 
 image:
   # -- Image repository. Empty: `ghcr.io/unxwares/fossflow` or `docker.io/abrar74774/fossflow`, from `imageProvider`.
+  # Set it whenever you set `tag` or `digest`: a tag or digest without it follows `imageProvider`, a meaning deprecated
+  # since 2026.11.6 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the
+  # README).
   repository: ""
   # -- Image pull policy.
   pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
-  # -- Image tag. Empty: the chart appVersion for the UnxWares image, `master-b06baad` for the upstream one (upstream only publishes `master-<commit>` tags: `master-b06baad` is release v1.0.6).
+  # -- Image tag. Empty: the chart appVersion for the UnxWares image, `master-b06baad` for the upstream one (upstream only publishes `master-<commit>` tags: `master-b06baad` is release v1.0.6). Set `repository` with it.
   tag: ""
-  # -- Image digest (`sha256:...`). When set, it takes precedence over the tag.
+  # -- Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it.
   digest: ""
 
 # -- Secrets for pulling images from a private registry.

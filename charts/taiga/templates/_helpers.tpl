@@ -119,21 +119,74 @@ Whether the components use the UnxWares images (global.imageProvider).
 {{- end }}
 
 {{/*
-Image of a component: image.repository, or the image of global.imageProvider when it is empty, and image.tag.
+Official repository of an image of global.imageProvider, by name (taiga-back, taiga-front, taiga-events,
+taiga-protected, postgres).
+*/}}
+{{- define "taiga.officialRepository" -}}
+{{- if eq . "postgres" }}docker.io/library/postgres{{ else }}docker.io/taigaio/{{ . }}{{ end }}
+{{- end }}
+
+{{/*
+Default tag of an image of global.imageProvider, by name: the release the chart deploys, published under the same
+tag in the UnxWares and the official repositories (README, Images). The tag values are empty by default, so that a
+tag in the values is always a pin. Keep in sync with the tag comments of values.yaml, the README table and the
+artifacthub.io/images annotation (tests/image_test.yaml checks the rendered tags).
+*/}}
+{{- define "taiga.defaultTag" -}}
+{{- index (dict "taiga-back" "6.10.2" "taiga-front" "6.10.3" "taiga-events" "6.10.0" "taiga-protected" "6.10.1" "postgres" "17.12-alpine") . }}
+{{- end }}
+
+{{/*
+Image of a component: image.repository, or the repository of global.imageProvider when it is empty, and image.tag,
+or the default tag of the image when it is empty.
 Usage: include "taiga.image" (dict "ctx" . "image" .Values.events.image "name" "taiga-events")
 */}}
 {{- define "taiga.image" -}}
-{{- $repository := .image.repository }}
+{{- $image := .image | default dict }}
+{{- $repository := $image.repository }}
 {{- if not $repository }}
 {{- if include "taiga.unxwaresImages" .ctx }}
 {{- $repository = printf "ghcr.io/unxwares/%s" .name }}
-{{- else if eq .name "postgres" }}
-{{- $repository = "docker.io/library/postgres" }}
 {{- else }}
-{{- $repository = printf "docker.io/taigaio/%s" .name }}
+{{- $repository = include "taiga.officialRepository" .name }}
 {{- end }}
 {{- end }}
-{{- printf "%s:%s" $repository (.image.tag | toString) }}
+{{- printf "%s:%s" $repository ($image.tag | default (include "taiga.defaultTag" .name) | toString) }}
+{{- end }}
+
+{{/*
+Images of global.imageProvider whose tag is set without a repository while the provider is unxwares, as a YAML list
+of {path, name, image, official}: such a tag selects the UnxWares image. Deprecated meaning (deprecations.yaml,
+image-pin-without-repository): chart releases published from 2026-12-30 on give it the official image, the default
+repository up to 2026.10.2, for which these values were written. Empty with the upstream provider, where a tag alone
+selects the official image already. The OIDC override images, when used, replace the backend (backend, async) and
+front images; the bundled PostgreSQL counts with db.enabled only.
+*/}}
+{{- define "taiga.pinnedImages" -}}
+{{- $pinned := list }}
+{{- if include "taiga.unxwaresImages" . }}
+{{- $oidc := .Values.global.oidc }}
+{{- $images := list }}
+{{- if not (and $oidc.enabled $oidc.backend.overrideImage.name) }}
+{{- $images = append $images (list "backend.image" "taiga-back" .Values.backend.image) }}
+{{- $images = append $images (list "async.image" "taiga-back" .Values.async.image) }}
+{{- end }}
+{{- if not (and $oidc.enabled $oidc.frontend.overrideImage.name) }}
+{{- $images = append $images (list "frontend.image" "taiga-front" .Values.frontend.image) }}
+{{- end }}
+{{- $images = append $images (list "events.image" "taiga-events" .Values.events.image) }}
+{{- $images = append $images (list "protected.image" "taiga-protected" .Values.protected.image) }}
+{{- if .Values.db.enabled }}
+{{- $images = append $images (list "db.image" "postgres" .Values.db.image) }}
+{{- end }}
+{{- range $images }}
+{{- $image := index . 2 | default dict }}
+{{- if and $image.tag (not $image.repository) }}
+{{- $pinned = append $pinned (dict "path" (index . 0) "name" (index . 1) "image" (include "taiga.image" (dict "ctx" $ "image" $image "name" (index . 1))) "official" (include "taiga.officialRepository" (index . 1))) }}
+{{- end }}
+{{- end }}
+{{- end }}
+{{- toYaml $pinned }}
 {{- end }}
 
 {{/*
@@ -672,13 +725,10 @@ Validate values that would otherwise produce a broken deployment.
 {{- if and .Values.global.persistence.media.enabled (eq (include "taiga.mediaAccessMode" .) "ReadWriteOncePod") }}
 {{- fail "global.persistence.media.accessMode cannot be ReadWriteOncePod: backend, async and gateway mount the same volume" }}
 {{- end }}
-{{- /* An empty tag would render an image reference without tag ("repository:"), which Kubernetes refuses. With OIDC,
-the override images replace the backend (backend, async) and front images. The gateway has a default tag. */}}
+{{- /* An empty tag would render an image reference without tag ("repository:"), which Kubernetes refuses: the
+brokers need one. The images of global.imageProvider (taiga.defaultTag) and the gateway have a default tag. With
+OIDC, an override image needs its tag or digest. */}}
 {{- $oidc := .Values.global.oidc }}
-{{- $images := dict "events.image" .Values.events.image "protected.image" .Values.protected.image "asyncRabbitmq.image" .Values.asyncRabbitmq.image "eventsRabbitmq.image" .Values.eventsRabbitmq.image }}
-{{- if .Values.db.enabled }}
-{{- $_ := set $images "db.image" .Values.db.image }}
-{{- end }}
 {{- range $component := list "backend" "frontend" }}
 {{- $override := (index $oidc $component).overrideImage }}
 {{- if and $oidc.enabled $override.name }}
@@ -687,14 +737,7 @@ the override images replace the backend (backend, async) and front images. The g
 {{- end }}
 {{- end }}
 {{- end }}
-{{- if not (and $oidc.enabled $oidc.backend.overrideImage.name) }}
-{{- $_ := set $images "backend.image" .Values.backend.image }}
-{{- $_ := set $images "async.image" .Values.async.image }}
-{{- end }}
-{{- if not (and $oidc.enabled $oidc.frontend.overrideImage.name) }}
-{{- $_ := set $images "frontend.image" .Values.frontend.image }}
-{{- end }}
-{{- range $path, $image := $images }}
+{{- range $path, $image := dict "asyncRabbitmq.image" .Values.asyncRabbitmq.image "eventsRabbitmq.image" .Values.eventsRabbitmq.image }}
 {{- if not (and $image $image.tag) }}
 {{- fail (printf "%s.tag is required" $path) }}
 {{- end }}

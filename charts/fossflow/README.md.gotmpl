@@ -60,16 +60,32 @@ Both images exist for `linux/amd64` and `linux/arm64` and use the same environme
 build details and the cosign verification command are in
 [images/](https://github.com/UnxWares/helm/tree/main/images).
 
+**Set the repository with every tag or digest you pin.** A tag or digest set without `image.repository` follows
+`imageProvider` in this release, so it selects the UnxWares image by default. This is deprecated: chart releases
+published from 2026-12-30 on select the official image for it (see [Deprecations](#deprecations)).
+
 - Another tag or registry: set `image.repository` and `image.tag` (an empty tag means the appVersion for the
   UnxWares image, `master-b06baad` for the upstream one). The chart picks the port and the security contexts from
-  `imageProvider`, so a custom build of the upstream Dockerfile goes with `imageProvider: upstream`.
+  `imageProvider`, so a custom build of the upstream Dockerfile goes with `imageProvider: upstream`. Each rebuild of
+  the UnxWares image also gets a dated tag (`1.0.6-<YYYYMMDD>`) that never moves:
+
+  ```yaml
+  image:
+    repository: ghcr.io/unxwares/fossflow
+    tag: 1.0.6-20261201
+  ```
+
 - Pin a digest: `image.digest` takes precedence over the tag. Read it with
   `docker buildx imagetools inspect ghcr.io/unxwares/fossflow:1.0.6` (or `crane digest`):
 
   ```yaml
   image:
+    repository: ghcr.io/unxwares/fossflow
     digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
   ```
+
+- The official image, pinned: `imageProvider: upstream` with `image.tag` (a `master-<commit>` tag) or `image.digest`.
+  With this provider, a tag or digest alone selects `docker.io/abrar74774/fossflow`, now and after 2026-12-30.
 
 - Known vulnerabilities of both images are tracked daily in the
   [CVE watch issue](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch).
@@ -473,7 +489,7 @@ Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittes
 cluster and check the security contexts with both image providers, the image selection (`imageProvider`, repository,
 tag, digest), the single-replica rule of ReadWriteOnce storage and its message, the storage environment, the probes
 on `/api/storage/status`, persistence, the Service, Ingress and HTTPRoute, the NetworkPolicy, the `helm test` pod, the
-release notes and the two examples of this README.
+release notes (with the warning for a tag or digest pinned without a repository) and the two examples of this README.
 
 ## Operations
 
@@ -522,7 +538,41 @@ The UnxWares image stops nginx and the backend on `SIGTERM`, and the container s
 exits. The upstream entrypoint does not forward `SIGTERM`, so a stopping pod waits for `terminationGracePeriodSeconds`
 (10 s) before it is killed.
 
+## Deprecations
+
+These still work, but are deprecated. A deprecated item is removed or changed at the earliest 30 days after the
+release that deprecated it, in a release that says so in its changes and in [Upgrading](#upgrading); the list is
+also in `deprecations.yaml`.
+
+| Deprecated | Replacement | Deprecated since | Changed not before |
+|------------|-------------|------------------|--------------------|
+| A tag or digest set without a repository selects the image of `imageProvider` (the UnxWares image by default): `image.tag` or `image.digest` without `image.repository` | Set the repository with the tag or digest | 2026.11.6 (2026-11-30) | 2026-12-30 |
+
+Chart releases published from 2026-12-30 on make a tag or digest without a repository select the official image,
+`docker.io/abrar74774/fossflow`: the default repository up to 2026.11.1, for which the values that pin a tag or digest
+alone were written. With `imageProvider: upstream`, nothing changes. Until then, the release notes print a `WARNING`
+for such a pin; set the repository now (see [To 2026.11.6](#to-2026116)).
+
 ## Upgrading
+
+### To 2026.11.6
+
+Nothing changes in what is deployed. If you pin `image.tag` or `image.digest` without `image.repository` with
+`imageProvider: unxwares` (the default), the release notes print a `WARNING`: that meaning is deprecated (see
+[Deprecations](#deprecations)). Set the image you run now, so that the change of 2026-12-30 changes nothing for you:
+
+- a UnxWares build (`1.0.6`, `1.0.6-<YYYYMMDD>`, or a digest of it): `image.repository: ghcr.io/unxwares/fossflow`;
+- an official tag or digest (`master-2b3cee3`, `master-b06baad`, a digest of `docker.io/abrar74774/fossflow`): these
+  do not exist in the UnxWares repository, so such a pin runs into `ImagePullBackOff` since 2026.11.2. Fix it with
+  `imageProvider: upstream`: a tag or digest alone then selects `docker.io/abrar74774/fossflow`, with the port and
+  the security contexts the official image needs (with `imageProvider: unxwares`, setting only `image.repository` to
+  the official image keeps the UnxWares port and security contexts, with which it cannot start).
+
+```yaml
+image:
+  repository: ghcr.io/unxwares/fossflow
+  tag: 1.0.6-20261201
+```
 
 ### To 2026.11.2
 
@@ -562,6 +612,10 @@ exits. The upstream entrypoint does not forward `SIGTERM`, so a stopping pod wai
   `extraEnv`/`extraEnvFrom` and use [ingress authentication](#authentication).
 - **`CrashLoopBackOff` after setting `image.repository` to the upstream image**: set `imageProvider: upstream` (see
   [Upgrading](#upgrading)).
+- **`ImagePullBackOff` with a pinned tag or digest**: the tag or digest does not exist in the repository in use. With
+  `imageProvider: unxwares`, a tag or digest set without `image.repository` selects `ghcr.io/unxwares/fossflow`, where
+  the official `master-<commit>` tags do not exist: set `imageProvider: upstream` for the official image (see
+  [To 2026.11.6](#to-2026116)).
 - **Pod `Pending`**: the PVC is not bound (`kubectl -n fossflow describe pvc`). Set `persistence.storageClass` or
   create a default StorageClass.
 - **Pod running but not ready**: with storage, the probes call `/api/storage/status` through nginx, so the backend is

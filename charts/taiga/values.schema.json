@@ -67,11 +67,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "Async (Celery) image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`.",
+                            "description": "Async (Celery) image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README).",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag.",
+                            "description": "Image tag. Empty: `6.10.2`. Set `repository` with it.",
                             "type": "string"
                         }
                     }
@@ -355,11 +355,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "Backend image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`.",
+                            "description": "Backend image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README).",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag.",
+                            "description": "Image tag. Empty: `6.10.2`. Set `repository` with it.",
                             "type": "string"
                         }
                     }
@@ -495,11 +495,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "PostgreSQL image. Empty: `ghcr.io/unxwares/postgres` or `docker.io/library/postgres`, from `global.imageProvider`.",
+                            "description": "PostgreSQL image. Empty: `ghcr.io/unxwares/postgres` or `docker.io/library/postgres`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README).",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or the migration of the README (a major version cannot start on the data directory of the previous one).",
+                            "description": "Image tag. Empty: `17.12-alpine` (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or the migration of the README (a major version cannot start on the data directory of the previous one). Set `repository` with it.",
                             "type": "string"
                         }
                     }
@@ -597,11 +597,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "Events image repository. Empty: `ghcr.io/unxwares/taiga-events` or `docker.io/taigaio/taiga-events`, from `global.imageProvider`.",
+                            "description": "Events image repository. Empty: `ghcr.io/unxwares/taiga-events` or `docker.io/taigaio/taiga-events`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README).",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag.",
+                            "description": "Image tag. Empty: `6.10.0`. Set `repository` with it.",
                             "type": "string"
                         }
                     }
@@ -903,11 +903,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "Frontend image repository. Empty: `ghcr.io/unxwares/taiga-front` or `docker.io/taigaio/taiga-front`, from `global.imageProvider`.",
+                            "description": "Frontend image repository. Empty: `ghcr.io/unxwares/taiga-front` or `docker.io/taigaio/taiga-front`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README).",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag.",
+                            "description": "Image tag. Empty: `6.10.3`. Set `repository` with it.",
                             "type": "string"
                         }
                     }
@@ -1488,11 +1488,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "Protected image repository. Empty: `ghcr.io/unxwares/taiga-protected` or `docker.io/taigaio/taiga-protected`, from `global.imageProvider`.",
+                            "description": "Protected image repository. Empty: `ghcr.io/unxwares/taiga-protected` or `docker.io/taigaio/taiga-protected`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README).",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag.",
+                            "description": "Image tag. Empty: `6.10.1`. Set `repository` with it.",
                             "type": "string"
                         }
                     }

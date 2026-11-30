@@ -1,0 +1,158 @@
+suite: release notes, image tags pinned without a repository
+templates:
+  - NOTES.txt
+release:
+  name: taiga
+  namespace: taiga
+values:
+  - values/external-database.yaml
+tests:
+  # Deprecated meaning (deprecations.yaml, image-pin-without-repository): a tag set without a repository follows
+  # global.imageProvider; chart releases published from 2026-12-30 on give it the official image.
+  - it: prints no pin warning with the default values
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without [a-z]+\.image\.repository'
+
+  - it: prints no pin warning with the default values and the bundled database
+    values:
+      - values/bundled-database.yaml
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without [a-z]+\.image\.repository'
+
+  - it: warns that a backend tag set without a repository selects the UnxWares image today, and the official one from 2026-12-30
+    set:
+      backend:
+        image:
+          tag: 6.10.1
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: backend\.image\.tag is set without backend\.image\.repository: it selects ghcr\.io/unxwares/taiga-back:6\.10\.1\ntoday, and the official docker\.io/taigaio/taiga-back in chart releases published from 2026-12-30 on\. Set the image you\nwant: backend\.image\.repository: ghcr\.io/unxwares/taiga-back for the UnxWares build, or global\.imageProvider: upstream\nfor the official images \(their security contexts come with it\)\. See Deprecations in the chart README\.'
+      - notMatchRegexRaw:
+          pattern: 'async\.image\.tag is set'
+
+  - it: warns for a digest appended to a tag set without a repository
+    set:
+      protected:
+        image:
+          tag: 6.10.1@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: protected\.image\.tag is set without protected\.image\.repository: it selects ghcr\.io/unxwares/taiga-protected:6\.10\.1@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\ntoday, and the official docker\.io/taigaio/taiga-protected in chart releases'
+
+  - it: warns for each Taiga image whose tag is set without a repository
+    set:
+      async:
+        image:
+          tag: 6.10.2-20261201
+      frontend:
+        image:
+          tag: 6.10.3-20261201
+      events:
+        image:
+          tag: 6.10.0-20261201
+    asserts:
+      - matchRegexRaw:
+          pattern: 'async\.image\.tag is set without async\.image\.repository: it selects ghcr\.io/unxwares/taiga-back:6\.10\.2-20261201\n.*official docker\.io/taigaio/taiga-back in'
+      - matchRegexRaw:
+          pattern: 'frontend\.image\.tag is set without frontend\.image\.repository: it selects ghcr\.io/unxwares/taiga-front:6\.10\.3-20261201\n.*official docker\.io/taigaio/taiga-front in'
+      - matchRegexRaw:
+          pattern: 'events\.image\.tag is set without events\.image\.repository: it selects ghcr\.io/unxwares/taiga-events:6\.10\.0-20261201\n.*official docker\.io/taigaio/taiga-events in'
+      - notMatchRegexRaw:
+          pattern: '(backend|protected)\.image\.tag is set'
+
+  - it: warns for a bundled PostgreSQL tag set without a repository, the official image being a repository to set
+    values:
+      - values/bundled-database.yaml
+    set:
+      db:
+        image:
+          tag: 18.7-alpine
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: db\.image\.tag is set without db\.image\.repository: it selects ghcr\.io/unxwares/postgres:18\.7-alpine\ntoday, and the official docker\.io/library/postgres in chart releases published from 2026-12-30 on\. Set the image you\nwant: db\.image\.repository: ghcr\.io/unxwares/postgres for the UnxWares build, docker\.io/library/postgres for the\nofficial one\. See Deprecations in the chart README\.'
+
+  - it: says nothing about the bundled PostgreSQL tag with the external database
+    set:
+      db:
+        image:
+          tag: 18.7-alpine
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'db\.image\.tag is set'
+
+  - it: prints no pin warning when the repositories are set with the tags
+    values:
+      - values/bundled-database.yaml
+    set:
+      backend:
+        image:
+          repository: ghcr.io/unxwares/taiga-back
+          tag: 6.10.2-20261201
+      async:
+        image:
+          repository: ghcr.io/unxwares/taiga-back
+          tag: 6.10.2-20261201
+      frontend:
+        image:
+          repository: ghcr.io/unxwares/taiga-front
+          tag: 6.10.3-20261201
+      events:
+        image:
+          repository: ghcr.io/unxwares/taiga-events
+          tag: 6.10.0-20261201
+      protected:
+        image:
+          repository: ghcr.io/unxwares/taiga-protected
+          tag: 6.10.1-20261201
+      db:
+        image:
+          repository: ghcr.io/unxwares/postgres
+          tag: 18.7-alpine
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without [a-z]+\.image\.repository'
+
+  - it: prints no pin warning with imageProvider upstream, where a tag alone already selects the official image
+    values:
+      - values/bundled-database.yaml
+    set:
+      global:
+        imageProvider: upstream
+      backend:
+        image:
+          tag: 6.10.1
+      db:
+        image:
+          tag: 18.7-alpine
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without [a-z]+\.image\.repository'
+
+  - it: says nothing about the backend and front tags while the OIDC override images replace them
+    set:
+      global:
+        oidc:
+          enabled: true
+          existingSecret: taiga-oidc
+          backend:
+            overrideImage:
+              name: registry.example.com/taiga-back-oidc
+              tag: 6.10.2
+          frontend:
+            overrideImage:
+              name: registry.example.com/taiga-front-oidc
+              tag: 6.10.3
+      backend:
+        image:
+          tag: 6.10.1
+      async:
+        image:
+          tag: 6.10.1
+      frontend:
+        image:
+          tag: 6.10.2
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without [a-z]+\.image\.repository'

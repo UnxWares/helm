@@ -33,3 +33,10 @@
   echo "Visit http://127.0.0.1:8080 to use your application"
   kubectl --namespace {{ .Release.Namespace }} port-forward $POD_NAME 8080:$CONTAINER_PORT
 {{- end }}
+{{- if eq (include "fossflow.pinnedWithoutRepository" .) "true" }}
+
+WARNING: image.{{ ternary "digest" "tag" (not (empty .Values.image.digest)) }} is set without image.repository: it selects {{ include "fossflow.image" . }} today,
+and the official docker.io/abrar74774/fossflow in chart releases published from 2026-12-30 on. Set the image you want:
+image.repository: ghcr.io/unxwares/fossflow for the UnxWares build, or imageProvider: upstream for the official one
+(its port and security contexts come with it). See Deprecations in the chart README.
+{{- end }}
