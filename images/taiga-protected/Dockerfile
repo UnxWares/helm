@@ -1,6 +1,6 @@
 # taiga-protected (signed URLs for attachments) on Alpine, run as a non-root user with current
 # gunicorn, Werkzeug and python-dotenv releases. Same port, entrypoint arguments and environment
-# as taigaio/taiga-protected.
+# as taigaio/taiga-protected, plus --no-control-socket (below).
 FROM docker.io/library/python:3.12-alpine3.24 AS build
 
 ARG VERSION=6.10.1
@@ -44,6 +44,9 @@ ENV PATH="/opt/venv/bin:$PATH" \
 WORKDIR /taiga-protected
 USER 999:999
 EXPOSE 8003
+# gunicorn 25.1 added a control socket for gunicornc (worker count, reload, shutdown), created in $HOME/.gunicorn:
+# with uid 999 and no home, /.gunicorn, which the read-only root filesystem refuses ("Control server error"). The
+# upstream image (gunicorn 19) has none: --no-control-socket keeps it that way.
 ENTRYPOINT ["gunicorn", "server:app", \
     "--name", "taiga_protected", \
     "--bind", "0.0.0.0:8003", \
@@ -53,4 +56,5 @@ ENTRYPOINT ["gunicorn", "server:app", \
     "--max-requests-jitter", "360", \
     "--timeout", "60", \
     "--log-level=info", \
-    "--access-logfile", "-"]
+    "--access-logfile", "-", \
+    "--no-control-socket"]
