@@ -8,6 +8,7 @@ Thank you for your interest in contributing to UnxWares Helm Charts! We welcome 
 - [How Can I Contribute?](#how-can-i-contribute)
 - [Getting Started](#getting-started)
 - [Development Workflow](#development-workflow)
+- [Deprecation policy](#deprecation-policy)
 - [Chart Guidelines](#chart-guidelines)
 - [Testing](#testing)
 - [Documentation](#documentation)
@@ -131,8 +132,11 @@ Always test your changes before submitting:
 helm lint --strict charts/<chart-name>
 helm lint --strict charts/<chart-name> -f charts/<chart-name>/ci/default-values.yaml
 
-# Render and validate against the Kubernetes schemas (all charts, two Kubernetes versions)
-.github/scripts/kubeconform.sh 1.31.0 1.34.0
+# Render and validate against the Kubernetes schemas (all charts, the oldest supported and the current Kubernetes)
+.github/scripts/kubeconform.sh 1.27.16 1.37.3
+
+# The deprecation policy: no value removed without a due deprecation (compared with the main branch of upstream)
+.github/scripts/deprecations.py --base upstream/main
 
 # What CI runs on a kind cluster: install every changed chart with each ci/*-values.yaml, then `helm test`
 ct lint --config ct.yaml
@@ -179,11 +183,13 @@ Create a new version for:
 - Bug fixes
 - New features
 - Documentation updates (optional, use judgment)
-- Breaking changes
 - Security patches
 - Dependency updates
+- Deprecations, and the removals they announced (see the [Deprecation policy](#deprecation-policy))
 
-**Note**: The version number sequence doesn't indicate the magnitude of changes - use commit messages and changelog to communicate breaking changes.
+**Note**: The version number does not tell the size of a change. Compatibility comes from the
+[Deprecation policy](#deprecation-policy): an upgrade with the same values file keeps working, and what changes is
+listed in the `artifacthub.io/changes` annotation and the README "Upgrading" section.
 
 ### 4. Update Documentation
 
@@ -192,11 +198,130 @@ Chart READMEs and `values.schema.json` are generated, never edited by hand:
 - describe each value with a `# --` comment on the line above it (it becomes the README table and the schema
   description), and constrain it with an inline `# @schema` annotation when useful (`enum:[a, b]`, `type:[string, null]`,
   `skipProperties:true` for free-form Kubernetes objects such as `resources` or probes)
-- write the prose in `README.md.gotmpl`, including an "Upgrading" section for breaking changes
+- write the prose in `README.md.gotmpl`, including the "Upgrading" notes (default changes, the value that keeps the
+  old behaviour) and the "Deprecations" section (see the [Deprecation policy](#deprecation-policy))
 - run `./generate-schemas.sh <chart-name>` and commit the result: CI fails when the generated files are out of date
 - list the release's changes in the `artifacthub.io/changes` annotation of `Chart.yaml` (replace the previous list:
   Artifact Hub shows it per version), set `artifacthub.io/containsSecurityUpdates: "true"` when the release fixes CVEs,
   and keep `artifacthub.io/images` in sync with the images the chart deploys (the CVE watch reads it)
+
+## Deprecation policy
+
+People run these charts in production, often from GitOps tools that upgrade them unattended. The rule: **an upgrade
+from the current release with the same values file keeps working.** Nothing is removed or changed under people's
+feet: what goes away is deprecated first, keeps working while deprecated, and is removed in a chart version published
+at least 30 days after the version that deprecated it, the way Kubernetes and PHP deprecate their APIs.
+
+### What counts as a breaking change
+
+- a value removed or renamed, including one moved under another key;
+- a value whose type or meaning changes: a string that becomes a map, a unit that changes, a boolean whose sense
+  is inverted, an optional value that becomes required, a value that is no longer read;
+- an upgrade that fails or needs a manual step: a change to an immutable field (selector labels, `volumeClaimTemplates`,
+  a Service's `clusterIP`), a resource renamed so that Helm deletes it and creates a new one, a new required value;
+- the data layout: a data path, a mount point, a volume or PVC name, the user that owns the files, a database
+  migration that cannot be rolled back;
+- a major version of the application or of a bundled dependency (PostgreSQL 17 to 18, Valkey 8 to 9...);
+- a removed feature.
+
+These go through the deprecation route below, or are opt-in.
+
+### Default changes
+
+A new default is fine when an upgrade with the same values file keeps working: an image provider for the same
+application version (`imageProvider`), a patch or minor application update, a stricter but compatible security
+context, a new optional feature. Announce each one:
+
+- in `artifacthub.io/changes` (`kind: changed`, or `added`, `security`);
+- in the README "Upgrading" notes of the release, with the value to set to keep the old behaviour.
+
+### Deprecating
+
+In the release that introduces the replacement, the old value keeps working (the templates translate it to the new
+way) and is marked deprecated in five places:
+
+1. `values.yaml`: the helm-docs comment of the value starts with
+
+   ```yaml
+   # -- DEPRECATED since 2026.11.3 (2026-11-30), removed not before 2026-12-30: use `new.value.path`.
+   ```
+
+   with the chart version that deprecates it, its publication date and that date plus 30 days (or later). The README
+   table and the schema description show it.
+2. `templates/NOTES.txt`: a `WARNING: <value> is deprecated ...` line, printed when the deprecated value is set.
+3. `README.md.gotmpl`: a "Deprecations" section listing the active deprecations (value, replacement, deprecated
+   since, removed not before).
+4. `Chart.yaml`: a `kind: deprecated` entry in `artifacthub.io/changes`.
+5. `charts/<chart>/deprecations.yaml` (create it if the chart has none), one entry per deprecated item:
+
+   ```yaml
+   # Deprecations of this chart: see CONTRIBUTING.md, "Deprecation policy".
+   deprecations:
+     - id: kebab-case-id
+       what: "`old.value.path`: what it does"
+       replacement: "`new.value.path`"
+       deprecatedIn: "2026.11.3"
+       deprecatedOn: "2026-11-30"
+       removeNotBefore: "2026-12-30"
+       removedIn: null
+   ```
+
+   | Field | Content |
+   |-------|---------|
+   | `id` | A kebab-case name, unique in the file, that never changes |
+   | `what` | What is deprecated. When it is a value, start with its path in backquotes and a colon: the check reads the paths there (`` `a.b`: ``, `` `a.b`, `a.c`: ``) |
+   | `replacement` | What to use instead, or `null` when nothing replaces it |
+   | `deprecatedIn` | The chart version that deprecates it: the version of the pull request |
+   | `deprecatedOn` | The date that version is published (`YYYY-MM-DD`), in the month of `deprecatedIn` |
+   | `removeNotBefore` | `deprecatedOn` plus 30 days, or later; a published date can only move later |
+   | `removedIn` | `null` while deprecated, then the chart version that removes it |
+   | `values` | Optional: the value paths it covers, when `what` does not start with them (e.g. a whole map: `[legacy]`) |
+
+Add unit tests showing that the deprecated value still works. A deprecation announced before this policy existed can
+be recorded with its original `deprecatedIn` and dates, as long as the published `values.yaml` already marks the value
+`DEPRECATED`.
+
+### Removing
+
+A deprecated item is removed only in a chart version published **at least 30 days after the version that deprecated
+it**: the 30 days count from the publication date of the deprecating version (`deprecatedOn`), and `removeNotBefore`
+is the first day a release may remove it. Nothing is removed automatically when the date passes: the check reports the
+deprecation as due, and the next release of the chart removes it. That release:
+
+- removes the value and its translation from the templates, the NOTES warning and the "Deprecations" line of the
+  README, and adds an "Upgrading" note saying what to set instead;
+- adds a `kind: removed` entry to `artifacthub.io/changes`;
+- sets `removedIn` to its version and keeps the entry in `deprecations.yaml`, as the history.
+
+### Major application versions
+
+A new major version of the application or of a bundled dependency is opt-in: the chart offers it through a value,
+with documented migration steps (backup, upgrade path, how to roll back), and never moves existing installs to it on
+an upgrade. Patch and minor releases are the default updates. Making a new major version the default later is itself a
+default change that would break upgrades: it goes through the deprecation route, announced at least 30 days ahead,
+with the value that keeps the previous major version.
+
+### The check
+
+`.github/workflows/compatibility.yaml` runs `.github/scripts/deprecations.py` on every pull request, every push to
+main and every Tuesday. It fails when:
+
+- a `deprecations.yaml` is not well formed (fields, ids, ISO dates, chart versions), when `removeNotBefore` is less
+  than 30 days after `deprecatedOn`, or when `deprecatedIn` is not a version of the month of `deprecatedOn`;
+- a value key path of `values.yaml` on main is missing from the pull request without a deprecation of the chart whose
+  `removedIn` is the pull request's chart version and whose `removeNotBefore` has come. Key paths are the keys of the
+  nested maps that `values.schema.json` describes: a key whose value is `{}`, `[]` or `null` counts; the content of
+  lists and of free-form maps (empty maps and `# @schema skipProperties:true` ones, such as `resources`, probes and
+  security contexts) does not;
+- an entry is marked removed while its value is still in `values.yaml`, or removed before its `removeNotBefore`;
+- a new entry is not deprecated in the pull request's chart version, or a published `removeNotBefore` moves earlier.
+
+It warns (annotations, without failing) about due deprecations, a value whose kind changes (map, list, scalar), a
+`values.yaml` comment that does not start with the `DEPRECATED since ...` sentence, and a missing `kind: deprecated`
+or `kind: removed` entry in `artifacthub.io/changes`. Its unit tests are in `.github/scripts/tests/`.
+
+The check sees the values, not their meaning: a changed meaning, a renamed resource or a new data layout pass it.
+Reviewers check those, with the compatibility box of the pull request template.
 
 ## Chart Guidelines
 
@@ -309,10 +434,14 @@ pass kubeconform.
 Every pull request runs `.github/workflows/lint-test.yaml`:
 
 - `helm lint --strict` with Helm 3 and Helm 4, on the default values and each `ci/*-values.yaml`
-- kubeconform on Kubernetes 1.31 and 1.34, including CRDs (ServiceMonitor, HTTPRoute) through the CRDs catalog
+- kubeconform on Kubernetes 1.27 (the oldest version the charts support, `kubeVersion`) and 1.37, each rendering made
+  for that version (`helm template --kube-version`), including CRDs (ServiceMonitor, HTTPRoute) through the CRDs
+  catalog
 - chart-testing: `ct lint` (yamllint, version increment) and `ct install` on kind, with `helm test`
 - `ah lint` for the Artifact Hub metadata
 - a check that `values.schema.json` and `README.md` match `./generate-schemas.sh`
+
+`.github/workflows/compatibility.yaml` checks the [Deprecation policy](#deprecation-policy) on every pull request.
 
 `laravel-generic` cannot start without your application image: chart-testing does not install it, the end-to-end
 test below does, with a Laravel test application built in CI.
@@ -377,7 +506,7 @@ container env, and the README examples. Keep `/tests/` in the chart's `.helmigno
 `tests/` would also leave `templates/tests/` (the `helm test` pods) out of the package.
 
 ```bash
-# CI uses helm-unittest 1.2.1, from its release tarball checked against a pinned SHA-256
+# CI uses helm-unittest 1.3.0, from its release tarball checked against a pinned SHA-256
 helm unittest --strict charts/<chart-name>
 ```
 
@@ -427,7 +556,7 @@ git push origin feature/your-feature-name
    - Related issue numbers (if applicable)
    - Testing performed
    - Screenshots (if relevant)
-   - Breaking changes (if any)
+   - Compatibility: what an upgrade changes (defaults, deprecations, removals)
 
 ### Pull Request Template
 
@@ -449,7 +578,7 @@ Maintainers will check for:
 - Code quality and best practices
 - Test coverage and functionality
 - Documentation completeness
-- Backwards compatibility
+- Backwards compatibility (the [Deprecation policy](#deprecation-policy))
 - Security considerations
 - Adherence to chart guidelines
 
