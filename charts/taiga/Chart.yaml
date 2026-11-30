@@ -2,7 +2,7 @@ apiVersion: v2
 name: taiga
 description: Taiga, the open-source agile project management platform (backend, async workers, events, front, protected media, bundled PostgreSQL and RabbitMQ), hardened for Kubernetes.
 type: application
-version: 2026.11.5
+version: 2026.11.6
 appVersion: "6.10.2"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/taiga
@@ -52,15 +52,25 @@ annotations:
     - name: taiga-protected
       image: ghcr.io/unxwares/taiga-protected:6.10.1
     - name: postgres
-      image: ghcr.io/unxwares/postgres:17.11-alpine
+      image: ghcr.io/unxwares/postgres:17.12-alpine
     - name: rabbitmq
-      image: docker.io/library/rabbitmq:4.4.0-management-alpine
+      image: docker.io/library/rabbitmq:4.4.1-management-alpine
     - name: nginx-unprivileged
       image: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
-  artifacthub.io/containsSecurityUpdates: "false"
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
+    - kind: security
+      description: "taiga-front image: nginx 1.30.6 to 1.30.8, fixing CVE-2026-113425, CVE-2026-121810, CVE-2026-123007, CVE-2026-123633 (critical), CVE-2026-118899, CVE-2026-123634 (high) and four medium ones. The image now follows the 1.30 series of docker.io/nginx/nginx-unprivileged, so that its scheduled rebuilds take the nginx updates (the former nginxinc repository stopped at 1.30.6)."
+    - kind: security
+      description: "taiga-back image: Debian's Django 3.2 backports of python-django 3:3.2.25-0+deb12u7, for CVE-2026-108147 (memory use of base64 file uploads) and CVE-2026-113593 (a page cached for a request without a Vary header served to a request with that header empty)."
+    - kind: security
+      description: "taiga-back image: upstream fixes merged on taiga-back main, not released yet: project invitation tokens are random (uuid4), expire after one week and are single use (taigaio/taiga-back#271), and the bulk move of issues to a sprint checks that they belong to the project (taigaio/taiga-back#272). Invitations sent before the upgrade no longer work: resend them."
+    - kind: security
+      description: "Bundled PostgreSQL 17.11 to 17.12 (minor release, no dump and restore), with its 48 security fixes (CVE-2026-6460 and others). The release notes recommend a REINDEX of GIN indexes in some cases: see Upgrading in the README."
     - kind: changed
-      description: "README: the UnxWares Open Source & Community (UWOSC) badge, the chart being maintained by UnxWares. The templates and values are unchanged."
+      description: RabbitMQ 4.4.0 to 4.4.1 (maintenance release).
+    - kind: added
+      description: "PostgreSQL 18 for the bundled database, opt-in with db.image.tag: 18.7-alpine, for a new database or after the dump and restore of the README; tested by chart-testing (ci/postgres18-values.yaml). The default stays PostgreSQL 17."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc

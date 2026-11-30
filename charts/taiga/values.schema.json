@@ -499,7 +499,7 @@
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag.",
+                            "description": "Image tag (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or the migration of the README (a major version cannot start on the data directory of the previous one).",
                             "type": "string"
                         }
                     }

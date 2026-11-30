@@ -3,9 +3,10 @@
 # End-to-end check of a fresh taiga release, through its gateway Service, as the browser uses it: the front serves its
 # configuration, a superuser created with manage.py logs in through the API, creates a project and a user story and
 # reads them back, an attachment is uploaded and served back through taiga-protected (and refused without its
-# signed token), a project export is downloaded, and a websocket client subscribed on /events receives the change of
-# the user story. Then the Celery beat scheduler runs once, in its own pod, and, when the release has its
-# NetworkPolicies, a pod outside the release reaches the gateway and nothing else.
+# signed token), a project export is downloaded, a websocket client subscribed on /events receives the change of
+# the user story, and a project invitation gets a random token that stops working once it expires. Then the Celery
+# beat scheduler runs once, in its own pod, and, when the release has its NetworkPolicies, a pod outside the release
+# reaches the gateway and nothing else.
 #
 # usage: taiga-e2e.sh <namespace> <release>
 set -euo pipefail
@@ -217,6 +218,28 @@ done
 [ "$(jq -r .slug "$WORK/export.json" 2>/dev/null)" = "$slug" ] ||
   fail "the export is not the project's: $(head -c 200 "$WORK/export.json")"
 ok "a project export is written by the worker and downloaded through the gateway"
+
+# --- Invitation ------------------------------------------------------------------------------------------------------
+# The project invites an e-mail address. The upstream fixes of images/taiga-back/patches (not released in Taiga 6.10.2)
+# make the invitation token random (uuid4) and valid one week: the invitation answers with its token, then not once
+# the token has expired.
+manage_shell() { k exec "deploy/$backend" -c backend -- python manage.py shell -c "$1" | tail -n 1; }
+role_id=$(api "$API/roles?project=$project_id" | jq -r '.[0].id')
+invitee="e2e-invitee-$(date +%s)@example.test"
+membership=$(api -X POST -H 'content-type: application/json' "$API/memberships" \
+  -d "$(json --argjson p "$project_id" --argjson r "$role_id" --arg u "$invitee" '{project: $p, role: $r, username: $u}')")
+membership_id=$(jq -r .id <<<"$membership")
+[ "$(jq -r .email <<<"$membership")" = "$invitee" ] || fail "the invitation is not for $invitee: $membership"
+invitation_token=$(manage_shell "from taiga.projects.models import Membership; print(Membership.objects.get(id=$membership_id).token)")
+grep -Eq '^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$' <<<"$invitation_token" ||
+  fail "the invitation token is not a random (version 4) UUID: $invitation_token"
+[ "$(api "$API/invitations/$invitation_token" | jq -r .id)" = "$membership_id" ] ||
+  fail "the invitation does not answer with its token"
+manage_shell "from datetime import timedelta; from django.utils import timezone; from taiga.projects.models import Membership; \
+Membership.objects.filter(id=$membership_id).update(token_expires_at=timezone.now() - timedelta(seconds=1))" >/dev/null
+code=$(curl -sS -o /dev/null -w '%{http_code}' "$API/invitations/$invitation_token")
+[ "$code" = 404 ] || fail "the expired invitation token got HTTP $code instead of 404"
+ok "an invitation gets a random token, answers with it, and refuses it once expired"
 
 # --- Celery beat -----------------------------------------------------------------------------------------------------
 # The beat pod sends the periodic tasks and the workers run them. The bulk email task is due every 120 seconds after

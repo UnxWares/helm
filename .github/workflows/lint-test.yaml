@@ -115,9 +115,11 @@ jobs:
               env:
                   BASE: ${{ github.event.pull_request.base.sha }}
               run: |
-                  for image in fossflow bind9 bind-exporter pdns-auth; do
+                  for image in fossflow bind9 bind-exporter pdns-auth postgres/17 postgres/18; do
                       git diff --quiet "${BASE:-origin/main}" HEAD -- "images/$image" && continue
-                      ref="ghcr.io/unxwares/$image:$(.github/scripts/image-tag.sh "images/$image")"
+                      # images/postgres/<major> is published as postgres:<version>-alpine, as in images.yaml.
+                      case "$image" in postgres/*) suffix=-alpine ;; *) suffix="" ;; esac
+                      ref="ghcr.io/unxwares/${image%%/*}:$(.github/scripts/image-tag.sh "images/$image")$suffix"
                       docker build --tag "$ref" "images/$image"
                       kind load docker-image "$ref" --name chart-testing
                   done
