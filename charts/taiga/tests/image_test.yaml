@@ -115,11 +115,11 @@ tests:
         template: eventsRabbitmq/statefulset.yaml
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
         template: gateway/deployment.yaml
       - equal:
           path: spec.containers[0].image
-          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
         template: tests/test-gateway.yaml
 
   - it: lets an explicit repository override the provider, and each component its tag
