@@ -177,7 +177,7 @@ tests:
           value: test
       - equal:
           path: spec.containers[0].image
-          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
       - equal:
           path: spec.containers[0].command
           value: ["wget", "-q", "-O", "/dev/null", "-T", "10", "http://shop-laravel-generic:80/up"]
