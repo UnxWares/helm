@@ -2,7 +2,7 @@ apiVersion: v2
 name: powerdns
 description: PowerDNS Authoritative Server with its REST API, SQLite/PostgreSQL/MySQL backends and an optional PowerDNS Recursor, hardened for Kubernetes.
 type: application
-version: 2026.11.9
+version: 2026.11.10
 appVersion: "5.1.7"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/powerdns
@@ -54,9 +54,7 @@ annotations:
   artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/changes: |
     - kind: fixed
-      description: "A chart upgrade no longer restarts the authoritative server and the recursor when their configuration has not changed. Their checksum/config annotations hashed the whole rendered ConfigMaps, labels included (with the chart version), so each chart release restarted them. They now hash the data of the ConfigMaps only. The upgrade to this version restarts both once, since the annotations change; after that, a chart upgrade restarts them only when their spec, pdns.conf, the recursor settings or a secret value changes."
-    - kind: changed
-      description: "Unit tests: the checksums of pdns.conf and of the recursor settings stay the same when only the chart and application versions change, and change with the configuration."
+      description: "helm test: the API test retries connection errors for 60 seconds. Right after an install or an upgrade, the API Service could refuse the connection for a few seconds after the server was ready (its endpoint not yet published), and the test failed. An HTTP error, such as a wrong API key, still fails at once."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc
