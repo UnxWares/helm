@@ -33,12 +33,9 @@ whose entrypoint is the binary itself (the upstream one starts aria2 under super
 8080 instead of 80, runs nginx and the backend as uid 1000 instead of starting as root, and refuses
 `HTTP_AUTH_USER`/`HTTP_AUTH_PASSWORD` (the upstream entrypoint cannot hash them with OpenSSL 3). `bind9` runs
 named as `bind` (uid 53) from the start instead of starting it as root with `-u bind`, and its default command is
-`named -g` (logs to stderr) instead of `named -f` with a log file in `/var/log/bind`. The client images
-(`postgresql-client`, `mysql-client`, `mongosh`) and `kubectl` run as uid 65532 with `HOME=/tmp`, for the Jobs of
 `named -g` (logs to stderr) instead of `named -f` with a log file in `/var/log/bind`. `excalidash-frontend` only
-listens on 8080 (the official image also listens on 80). The client images
-(`postgresql-client`, `mysql-client`, `mongosh`) run as uid 65532 with `HOME=/tmp`, for the Jobs of
-`openeverest-database-tools`.
+listens on 8080 (the official image also listens on 80). The client images (`postgresql-client`, `mysql-client`,
+`mongosh`) and `kubectl` run as uid 65532 with `HOME=/tmp`, for the Jobs of `openeverest-database-tools`.
 
 ## Tags and rebuilds
 
@@ -56,13 +53,12 @@ end-to-end tests (`.github/workflows/e2e.yaml`), which run the chart on them in 
 does, so a change to one of these images is tested before it is published.
 The `taiga-back`, `taiga-front`, `taiga-events`, `taiga-protected` and `postgres` (17) images are built by the `taiga`
 end-to-end test in the same way, `bind9` and `bind-exporter` by the `bind9` one, `pdns-auth`, `pdns-recursor`,
-`postgresql-client` and `mysql-client` by the `powerdns` one, and `kener` by the `kener` one.
-`postgresql-client` and `mysql-client` by the `powerdns` one, and `excalidash-frontend` by the `excalidash` one.
+`postgresql-client` and `mysql-client` by the `powerdns` one, `kener` by the `kener` one, and `excalidash-frontend`
+by the `excalidash` one.
 Pull requests fail on a fixable CRITICAL or HIGH vulnerability, unless the image's `.trivyignore` says why it
 is accepted (for `taiga-back`: the Django 3.2 vulnerabilities fixed by the Debian backports or not reachable in
-Taiga, each one documented).
-Taiga, each one documented; for `mongosh`: an FTP client it only uses for proxy auto-configuration files; for
-`kener`: the SvelteKit vulnerabilities only fixed in SvelteKit 3, all in features Kener does not use).
+Taiga, each one documented; for `kener`: the SvelteKit vulnerabilities only fixed in SvelteKit 3, all in features
+Kener does not use).
 The CVE watch shows the vulnerabilities these files list as accepted; the one of `cloudreve` is a medium one of its
 captcha module, whose fixed versions no longer have the API Cloudreve calls, and whose vulnerable function the
 version in use does not have.
