@@ -2,7 +2,7 @@ apiVersion: v2
 name: kener
 description: Kener 4 status page with SQLite/PostgreSQL/MySQL, a bundled hardened Valkey for its queues, and secure defaults for Kubernetes.
 type: application
-version: 2026.11.8
+version: 2026.11.9
 appVersion: "4.2.2"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/kener
@@ -45,34 +45,27 @@ annotations:
   artifacthub.io/images: |
     - name: kener
       image: ghcr.io/unxwares/kener:4.2.2
+    - name: kener-status
+      image: ghcr.io/unxwares/kener:4.2.2-status
     - name: valkey
       image: docker.io/valkey/valkey:9.1.4-alpine
   artifacthub.io/changes: |
     - kind: security
-      description: "Kener 4.2.2 (from 4.2.1): an incident or maintenance that affected only hidden monitors, and was not global, showed its title, description and comments on the events page, in /rss.xml and on its own page to anyone (GHSA-p3wv-2j35-3hq9, medium). It now stays off these pages, and its page answers 404 unless the viewer is signed in with monitors.read. If such an event named a private detail, treat it as public (see the 4.2.2 changelog). No other change: same image naming, port, paths, variables, no migration. The eval sandbox is unchanged, so its 256 MB memory limit is still not enforced (see Monitor eval code in the README)."
-      links:
-        - name: Kener 4.2.2
-          url: https://github.com/rajnandan1/kener/releases/tag/v4.2.2
-        - name: GHSA-p3wv-2j35-3hq9
-          url: https://github.com/rajnandan1/kener/security/advisories/GHSA-p3wv-2j35-3hq9
-        - name: 4.2.2 changelog
-          url: https://kener.ing/docs/v4/changelogs/v4.2.2
-    - kind: security
-      description: "Kener runs by default on ghcr.io/unxwares/kener:4.2.2 (new value imageProvider: unxwares): Kener built by UnxWares from the release sources with the steps of the official Alpine image, the same paths, port, environment, entrypoint and user (uid 1000), rebuilt twice a week on current Alpine packages. Unlike rajnandan1/kener:4.2.2-alpine, it ships without npm, npx, corepack and Yarn, whose bundled undici 6.28.0 and brace-expansion 5.0.9 carry 6 of its 7 fixable high vulnerabilities (CVE-2026-109383, CVE-2026-87018, CVE-2026-19534, CVE-2026-109869, CVE-2026-102276, CVE-2026-102278), and it builds with @sveltejs/kit 2.70.4 (CVE-2026-128117, CVE-2026-128116, medium) and fast-xml-parser 5.12.0 (CVE-2026-126066, low). The 7th, CVE-2026-128120 in SvelteKit, is only fixed in SvelteKit 3 and needs remote functions, which Kener does not use. imageProvider: upstream keeps the official image."
+      description: "Under kener.basePath /status, Kener runs by default on ghcr.io/unxwares/kener:4.2.2-status (imageProvider: unxwares): the UnxWares Kener image built with KENER_BASE_PATH=/status, the way the official -status images are built, with the same Kener release, paths, port, environment, entrypoint and user (uid 1000) as docker.io/rajnandan1/kener:4.2.2-status-alpine, which it replaces. Like the root image, it ships without npm, npx, corepack and Yarn, whose bundled undici 6.28.0 and brace-expansion 5.0.9 carry 6 of the 7 fixable high vulnerabilities of the official Alpine images (CVE-2026-109383, CVE-2026-87018, CVE-2026-19534, CVE-2026-109869, CVE-2026-102276, CVE-2026-102278), and it is rebuilt twice a week on current Alpine packages. imageProvider: upstream keeps the official image, image.variant debian the official Debian image, and a tag or digest set without image.repository the official image it names (see the fixed entry)."
       links:
         - name: UnxWares Kener image
           url: https://github.com/UnxWares/helm/tree/main/images/kener
-    - kind: changed
-      description: "image.repository is empty by default and follows imageProvider; an empty image.tag follows the image: the Kener release (4.2.2) for the UnxWares image, the official naming (4.2.2-alpine, 4.2.2-status-alpine...) for any other repository. The UnxWares image only exists for the root base path on Alpine: with kener.basePath /status or image.variant debian, the chart keeps the official image, as before. Values that set image.repository or image.tag keep exactly what they set."
     - kind: security
-      description: "Valkey 9.1.4 (from 9.1.3), a patch release: fixes a use-after-free in client eviction (CVE-2026-130822, only with maxmemory-clients, which the chart does not set) and crashes and leaks in Lua scripting, HyperLogLog, sorted set and stream commands. Valkey 9.2 stays opt-in through redis.image.tag."
+      description: "The UnxWares Kener images (root and /status) build with the lockfile of rajnandan1/kener#957: @sveltejs/adapter-node 5.5.8 (from 5.5.7), compiled into the server, fixes CVE-2026-128123 (GHSA-rqw3-x7hx-mm3p, medium: the server crashes when proxying certain requests through fetch); fast-xml-parser 5.12.1 (from 5.12.0, CVE-2026-126066 stays fixed) with fast-xml-builder 1.3.2 and xml-naming 0.3.1; @sveltejs/kit stays at 2.70.4 (CVE-2026-128117, CVE-2026-128116). Same Kener 4.2.2, no migration, no value to change."
       links:
-        - name: Valkey 9.1.4
-          url: https://github.com/valkey-io/valkey/releases/tag/9.1.4
+        - name: rajnandan1/kener#957
+          url: https://github.com/rajnandan1/kener/pull/957
+        - name: GHSA-rqw3-x7hx-mm3p
+          url: https://github.com/advisories/GHSA-rqw3-x7hx-mm3p
+    - kind: fixed
+      description: "2026.11.8 sent an image.tag or image.digest set without image.repository to the UnxWares repository ghcr.io/unxwares/kener, where an official tag such as 4.2.1-alpine (or an official digest) does not exist: an upgrade from 2026.11.7 with such a pin ended in ImagePullBackOff, after the old pod was stopped with SQLite. A tag or digest set without image.repository names the official image again (docker.io/rajnandan1/kener), at the root path as under /status, as up to 2026.11.7. To pin a UnxWares build (4.2.2-<date>, or a digest of it), set image.repository: ghcr.io/unxwares/kener with it; values that did so without the repository on 2026.11.8 must add it, and the release notes print a NOTE in that case. An empty tag still follows imageProvider."
     - kind: changed
-      description: "Tests: the end-to-end test builds the Kener image of the commit and runs every check on it, the eval sandbox checks included; chart-testing installs ci/default-values.yaml on the UnxWares image and the new ci/upstream-values.yaml on the official one; unit tests cover the image and tag of both providers."
-    - kind: deprecated
-      description: "kener.key, kener.keyFrom, database.enabled, database.secretKeys.url, volumes and volumeMounts, announced as deprecated in 2026.10.1 but not marked in its values.yaml, are formally deprecated from this release: they still work, each prints its own WARNING in the release notes, and none can be removed before 2026-12-30. Documented in values.yaml, deprecations.yaml and the README (Deprecations)."
+      description: "Tests: chart-testing also installs the new ci/status-values.yaml (/status on the UnxWares -status image, built and loaded into kind when a pull request changes images/kener); the end-to-end test builds the /status image of the commit and runs its checks on a second release under /status; unit tests cover the /status images of both providers, mirrors, a tag or digest without a repository and repository plus tag on both providers, and the new NOTE."
   artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B

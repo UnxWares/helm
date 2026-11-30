@@ -1,8 +1,9 @@
 # Accepted in the pull request gate of .github/workflows/images.yaml and by the CVE watch (they still show in scans and
 # on Artifact Hub).
 #
-# @sveltejs/kit 2.70.4 (patches/0001): these four are only fixed in SvelteKit 3, a major version that Kener 4.2.2 is
-# not built for, and none of them is reachable in Kener 4.2.2 (checked in its sources):
+# @sveltejs/kit 2.70.4 (patches/0001-06eaaf0.patch, rajnandan1/kener#957): these four are only fixed in SvelteKit 3,
+# a major version that Kener 4.2.2 is not built for, and none of them is reachable in Kener 4.2.2 (checked in its
+# sources). The same for the -status build (KENER_BASE_PATH=/status), which shares this file:
 #
 # GHSA-3r8g-jcqq-3p5j (high), DoS while parsing the form data of a remote function, and GHSA-6cf5-gc4q-fm3x (medium),
 # private query.batch remote functions sharing a batch: both need the experimental remote functions, which Kener does

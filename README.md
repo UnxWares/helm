@@ -87,7 +87,7 @@ default to our own builds, published on `ghcr.io/unxwares`:
 | `kubectl` | openeverest-database-tools | kubectl of the Kubernetes release built with current Go modules (`golang.org/x/net`, `golang.org/x/text`), distroless, non-root |
 | `bind-exporter` | bind9 | Built from the master sources with Go 1.27 and current `golang.org/x` modules, distroless, non-root |
 | `bind9` | bind9 | Built from the signed ISC release tarball with the options of the official image, current Alpine packages, non-root from the start |
-| `kener` | kener | Built from the release sources with SvelteKit 2.70.4 and fast-xml-parser 5.12.0, current Alpine, no npm or Yarn at runtime |
+| `kener` | kener | Built from the release sources with the dependency updates of rajnandan1/kener#957 (SvelteKit 2.70.4, adapter-node 5.5.8, fast-xml-parser 5.12.1), for the root path and for `/status` (`-status` tag), current Alpine, no npm or Yarn at runtime |
 | `excalidash-frontend` | excalidash | Built from the release sources, served by Alpine's nginx with the nginx configuration of the release, current Alpine packages, port 8080 only, no unused nginx modules |
 
 They are rebuilt every Monday and Thursday on current bases, and sooner when the CVE watch finds a critical or high
@@ -123,7 +123,8 @@ The end-to-end tests:
   shows it operational. An incident that only affects a hidden monitor stays off the public pages until it is made
   global. Custom monitor eval code runs in the Kener sandbox inside the hardened pod, and evals that read the
   environment or loop forever are stopped without Kener restarting. Valkey refuses commands without its password and
-  other pods (NetworkPolicies); after a reinstall the account and API key still work.
+  other pods (NetworkPolicies); after a reinstall the account and API key still work. A second release runs the same
+  checks under the `/status` base path, on the `/status` build of the image.
 - **excalidash**: authentication is turned on, the first administrator registers with the setup code of the logs
   and logs in, creates a drawing, finds it in the listing, exports it and gets the export accepted by the import
   check; cookies are `Secure` behind TLS, the backend refuses other pods, and a reinstall keeps the session and the

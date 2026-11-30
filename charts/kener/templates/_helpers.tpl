@@ -108,14 +108,18 @@ Render an image reference from {repository, tag, digest}. Usage:
 {{- end }}
 
 {{/*
-Repository of the Kener image: an empty image.repository follows imageProvider. The UnxWares image is built for the
-root base path on Alpine only: a base path or the Debian variant selects the official image, as before the UnxWares
-image existed.
+Repository of the Kener image. image.repository when set. Else, with an empty image.tag and image.digest,
+imageProvider: the UnxWares image is built on Alpine, for the root base path and for /status (its <version>-status
+tag); another base path or the Debian variant selects the official image. An image.tag or image.digest set without
+image.repository keeps the official repository, the default up to 2026.11.7: such values name an official image (to
+pin a UnxWares build, set image.repository too). 2026.11.8 sent them to the UnxWares repository, where an official
+tag such as 4.2.1-alpine does not exist.
 */}}
 {{- define "kener.repository" -}}
+{{- $base := include "kener.basePath" . -}}
 {{- if .Values.image.repository -}}
 {{- .Values.image.repository -}}
-{{- else if and (eq .Values.imageProvider "unxwares") (not (include "kener.basePath" .)) (eq .Values.image.variant "alpine") -}}
+{{- else if and (eq .Values.imageProvider "unxwares") (eq .Values.image.variant "alpine") (or (not $base) (eq $base "/status")) (not .Values.image.tag) (not .Values.image.digest) -}}
 ghcr.io/unxwares/kener
 {{- else -}}
 docker.io/rajnandan1/kener
@@ -124,25 +128,23 @@ docker.io/rajnandan1/kener
 
 {{/*
 "true" when Kener runs the UnxWares image (a repository ending in unxwares/kener, a mirror included): it is tagged
-with the Kener release only.
+with the Kener release, plus -status for the /status base path.
 */}}
 {{- define "kener.unxwaresImage" -}}
 {{- hasSuffix "unxwares/kener" (include "kener.repository" .) -}}
 {{- end }}
 
 {{/*
-Default Kener image tag: the Kener release (appVersion) for the UnxWares image, else <appVersion>[-status][-alpine],
-the naming of the official images.
+Default Kener image tag: <appVersion>[-status] for the UnxWares image, else <appVersion>[-status][-alpine], the naming
+of the official images.
 */}}
 {{- define "kener.imageTag" -}}
 {{- $tag := .Chart.AppVersion | toString -}}
-{{- if ne (include "kener.unxwaresImage" .) "true" -}}
-{{- if eq .Values.kener.basePath "/status" -}}
+{{- if eq (include "kener.basePath" .) "/status" -}}
 {{- $tag = printf "%s-status" $tag -}}
 {{- end -}}
-{{- if eq .Values.image.variant "alpine" -}}
+{{- if and (ne (include "kener.unxwaresImage" .) "true") (eq .Values.image.variant "alpine") -}}
 {{- $tag = printf "%s-alpine" $tag -}}
-{{- end -}}
 {{- end -}}
 {{- $tag -}}
 {{- end }}
@@ -488,9 +490,9 @@ Validate values that would otherwise produce a broken or insecure deployment.
 {{- if not (has .Values.image.variant (list "alpine" "debian")) }}
 {{- fail (printf "image.variant must be alpine or debian (got %q)" .Values.image.variant) }}
 {{- end }}
-{{- if and (eq (include "kener.unxwaresImage" .) "true") (or $base (eq .Values.image.variant "debian")) (not .Values.image.tag) (not .Values.image.digest) }}
-{{- $why := ternary (printf "kener.basePath %q" $base) "image.variant debian" (ne $base "") }}
-{{- fail (printf "image.repository %s is the UnxWares Kener image, built for the root base path on Alpine only, not for %s: leave image.repository empty (the chart then runs the official image) or set image.tag to a build of your own" (include "kener.repository" .) $why) }}
+{{- /* Other base paths without a tag or digest already failed above. */}}
+{{- if and (eq (include "kener.unxwaresImage" .) "true") (eq .Values.image.variant "debian") (not .Values.image.tag) (not .Values.image.digest) }}
+{{- fail (printf "image.repository %s is the UnxWares Kener image, built on Alpine only (for the root and /status base paths), not for image.variant debian: leave image.repository empty (the chart then runs the official image) or set image.tag to a build of your own" (include "kener.repository" .)) }}
 {{- end }}
 {{- $secretKey := include "kener.secretKey.value" . }}
 {{- if and (not (include "kener.secretKey.existingSecret" .)) (has $secretKey (list "thesuperprivatekeytonotshare" "DUMMY_SECRET")) }}

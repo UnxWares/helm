@@ -20,6 +20,7 @@ images/fossflow: docker.io/abrar74774/fossflow:master-b06baad
 images/bind-exporter: docker.io/prometheuscommunity/bind-exporter:master
 # ISC publishes one tag per BIND branch (9.20), moved to each patch release.
 images/bind9: docker.io/internetsystemsconsortium/bind9:9.20
-# The Alpine variant of the official image, at the root base path (the one the UnxWares image replaces).
+# The Alpine variant of the official image with the same base path: {tag} is <version> or <version>-status (the
+# KENER_BASE_PATH=/status build of images.yaml).
 images/kener: docker.io/rajnandan1/kener:{tag}-alpine
 images/excalidash-frontend: docker.io/zimengxiong/excalidash-frontend:{tag}
