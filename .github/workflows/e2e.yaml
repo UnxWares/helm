@@ -274,6 +274,40 @@ jobs:
             - name: Log in, create, read back, websocket, attachment, beat and NetworkPolicies
               run: .github/scripts/taiga-e2e.sh "$RELEASE" "$RELEASE"
 
+            # A chart upgrade restarts only what changed. The same chart under another version and appVersion, with
+            # the same values, changes no pod template: the generated values of the chart Secret, read back with
+            # lookup, give the checksums of the install. Then a new gateway setting restarts the gateway only.
+            - name: Upgrade to another chart version, then change a gateway setting
+              run: |
+                  # Each Deployment and StatefulSet of the release with its generation, which a pod template change
+                  # increments (names are unique across both kinds), sorted for join.
+                  export LC_ALL=C
+                  workloads() {
+                      kubectl --namespace "$RELEASE" get deployment,statefulset -l "app.kubernetes.io/instance=$RELEASE" \
+                          --no-headers -o custom-columns='NAME:.metadata.name,GENERATION:.metadata.generation' | sort
+                  }
+                  mkdir "$RUNNER_TEMP/next"
+                  cp -R "$CHART" "$RUNNER_TEMP/next/taiga"
+                  sed -i -e 's/^version: .*/version: 2099.1.1/' -e 's/^appVersion: .*/appVersion: "0.0.0-next"/' \
+                      "$RUNNER_TEMP/next/taiga/Chart.yaml"
+                  before=$(workloads)
+                  helm upgrade "$RELEASE" "$RUNNER_TEMP/next/taiga" --namespace "$RELEASE" --reuse-values --wait --timeout 15m
+                  after=$(workloads)
+                  if [ "$before" != "$after" ]; then
+                      printf 'FAIL: an upgrade to another chart version changed pod templates\nbefore:\n%s\nafter:\n%s\n' \
+                          "$before" "$after"
+                      exit 1
+                  fi
+                  echo "ok: an upgrade to another chart version with the same values restarts nothing ($(wc -l <<<"$after") workloads)"
+                  helm upgrade "$RELEASE" "$RUNNER_TEMP/next/taiga" --namespace "$RELEASE" --reuse-values \
+                      --set gateway.clientMaxBodySize=50M --wait --timeout 15m
+                  changed=$(join <(echo "$after") <(workloads) | awk '$2 != $3 { print $1 }')
+                  if [ "$changed" != "$RELEASE-gateway" ]; then
+                      echo "FAIL: a new gateway setting changed the pod templates of: ${changed:-nothing}"
+                      exit 1
+                  fi
+                  echo "ok: a new gateway setting restarts the gateway only"
+
             # The chart Secret is kept with the database, media and broker volumes: a new install must start on them
             # with the same generated passwords.
             - name: Uninstall, keeping the Secret and the volumes

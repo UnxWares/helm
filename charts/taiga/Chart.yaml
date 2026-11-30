@@ -2,7 +2,7 @@ apiVersion: v2
 name: taiga
 description: Taiga, the open-source agile project management platform (backend, async workers, events, front, protected media, bundled PostgreSQL and RabbitMQ), hardened for Kubernetes.
 type: application
-version: 2026.11.8
+version: 2026.11.9
 appVersion: "6.10.2"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/taiga
@@ -57,16 +57,14 @@ annotations:
       image: docker.io/library/rabbitmq:4.4.1-management-alpine
     - name: nginx-unprivileged
       image: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
-  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/changes: |
-    - kind: deprecated
-      description: "A tag set without a repository selects the UnxWares image (global.imageProvider: unxwares, the default): backend.image.tag, async.image.tag, frontend.image.tag, events.image.tag, protected.image.tag or db.image.tag without the repository of the same image gives ghcr.io/unxwares/<image>. Chart releases published on or after 2026-12-30 will give it the official image instead (docker.io/taigaio/<image>, docker.io/library/postgres), the default repositories up to 2026.10.2, for which such pins were written. This release changes nothing in what is deployed: the release notes print a WARNING for each such tag. Set the repository with the tag, or global.imageProvider: upstream for the official Taiga images (README, Upgrading, To 2026.11.8). With global.imageProvider: upstream, nothing changes."
+    - kind: fixed
+      description: "A chart upgrade no longer restarts every pod. The checksum/secret and checksum/config annotations hashed the whole rendered Secret and ConfigMaps, labels included, and the pod templates carried the helm.sh/chart and app.kubernetes.io/version labels: each chart release changed every pod template, so every pod restarted, the RabbitMQ brokers and the bundled PostgreSQL included, even when nothing they read had changed. The annotations now hash only the data of the Secret and ConfigMaps, and the pod templates carry the selector labels, the component and app.kubernetes.io/managed-by (the Deployments and StatefulSets keep all their labels). The upgrade to this version restarts the pods once, since the annotations and pod labels change; after that, a chart upgrade restarts only the pods whose template or data changed."
+    - kind: fixed
+      description: "A generated value of the chart Secret (Django key, database and broker passwords) is drawn once per rendering. The checksum/secret annotations rendered the Secret again with other random values, so the first upgrade after an install, which reads the stored values back, restarted the Taiga pods and the brokers."
     - kind: changed
-      description: "The tags of backend.image, async.image, frontend.image, events.image, protected.image and db.image are now empty by default, and the chart fills in the same tags as before (6.10.2, 6.10.2, 6.10.3, 6.10.0, 6.10.1, 17.12-alpine): a tag in your values is then always your pin, which the warning above can tell apart. An empty tag is no longer refused. Values that set these tags, a copy of the previous defaults included, keep exactly what they set."
-    - kind: security
-      description: "taiga-protected image: gunicorn 26.2.0 to 27.0.1. It bounds the chunked framing lines of HTTP/1 requests (a chunk-size line or trailer section that never ended was reread in full on every read, keeping a worker busy; fixed in gunicorn 26.2.1, a release never published on PyPI) and rejects more malformed requests (chunk data not followed by CRLF, a Content-Length that is not plain digits, a Transfer-Encoding that does not end with chunked). Same image tag, 6.10.1; the control socket stays disabled (--no-control-socket)."
-    - kind: changed
-      description: "README: the pinning examples (dated builds, digests, PostgreSQL 18) set the repository with the tag; new Deprecations section. Unit tests for the warning (each image, digest appended to a tag, repository set, upstream provider, OIDC override images, bundled database disabled); the end-to-end test checks that taiga-protected runs the gunicorn release of its requirements.txt; ci/postgres18-values.yaml sets the repository with the tag."
+      description: "Unit tests: the checksums stay the same when only the chart and application versions change, also with generated values kept in the release Secret, and change with a value the pods read; the labels of the pod templates. The end-to-end test upgrades the release to the same chart under another version and checks that no Deployment or StatefulSet changes, then that a new gateway setting restarts the gateway only."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc
