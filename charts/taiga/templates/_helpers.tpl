@@ -170,6 +170,38 @@ Port of the frontend container: the UnxWares image runs nginx unprivileged on 80
 {{- end }}
 
 {{/*
+Repository of the gateway image (also run by the helm test pod), the same with both image providers. Empty: the
+official docker.io/nginx/nginx-unprivileged. A tag set without a repository keeps docker.io/nginxinc/nginx-unprivileged,
+the default repository of the releases before 2026.11.6 (the values that set it were written for it); it stopped
+receiving updates on 2026-10-23.
+*/}}
+{{- define "taiga.gatewayRepository" -}}
+{{- if .Values.gateway.image.repository -}}
+{{- .Values.gateway.image.repository -}}
+{{- else if .Values.gateway.image.tag -}}
+docker.io/nginxinc/nginx-unprivileged
+{{- else -}}
+docker.io/nginx/nginx-unprivileged
+{{- end -}}
+{{- end }}
+
+{{/*
+"true" when the gateway image comes from the nginxinc/nginx-unprivileged repository (a mirror included), which
+stopped receiving updates on 2026-10-23: its last stable build is 1.30.6.
+*/}}
+{{- define "taiga.gatewayFrozen" -}}
+{{- if hasSuffix "nginxinc/nginx-unprivileged" (include "taiga.gatewayRepository" .) }}true{{ end -}}
+{{- end }}
+
+{{/*
+Gateway image. An empty tag is 1.30.8-alpine-slim, or 1.30.6-alpine-slim in the nginxinc repository.
+*/}}
+{{- define "taiga.gatewayImage" -}}
+{{- $tag := .Values.gateway.image.tag | default (ternary "1.30.6-alpine-slim" "1.30.8-alpine-slim" (eq (include "taiga.gatewayFrozen" .) "true")) -}}
+{{- printf "%s:%s" (include "taiga.gatewayRepository" .) (toString $tag) -}}
+{{- end }}
+
+{{/*
 Security contexts of a Taiga component: its own value, else the global one, else the defaults of the image
 provider. The UnxWares images run as a non-root user with a read-only root filesystem; the upstream images start
 as root, chown their files, then switch user, which needs a few capabilities.
@@ -641,9 +673,9 @@ Validate values that would otherwise produce a broken deployment.
 {{- fail "global.persistence.media.accessMode cannot be ReadWriteOncePod: backend, async and gateway mount the same volume" }}
 {{- end }}
 {{- /* An empty tag would render an image reference without tag ("repository:"), which Kubernetes refuses. With OIDC,
-the override images replace the backend (backend, async) and front images. */}}
+the override images replace the backend (backend, async) and front images. The gateway has a default tag. */}}
 {{- $oidc := .Values.global.oidc }}
-{{- $images := dict "events.image" .Values.events.image "protected.image" .Values.protected.image "gateway.image" .Values.gateway.image "asyncRabbitmq.image" .Values.asyncRabbitmq.image "eventsRabbitmq.image" .Values.eventsRabbitmq.image }}
+{{- $images := dict "events.image" .Values.events.image "protected.image" .Values.protected.image "asyncRabbitmq.image" .Values.asyncRabbitmq.image "eventsRabbitmq.image" .Values.eventsRabbitmq.image }}
 {{- if .Values.db.enabled }}
 {{- $_ := set $images "db.image" .Values.db.image }}
 {{- end }}

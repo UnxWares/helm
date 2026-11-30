@@ -99,6 +99,47 @@ Render an image reference from {repository, tag, digest}; the digest takes prece
 {{- end }}
 
 {{/*
+Repository of the nginx image (the sidecar of the fpm runtime, and the helm test pod unless tests.image is set).
+Empty: the official docker.io/nginx/nginx-unprivileged. A tag or digest set without a repository keeps
+docker.io/nginxinc/nginx-unprivileged, the default repository of the releases before 2026.11.6 (the values that set
+them were written for it); it stopped receiving updates on 2026-10-23.
+*/}}
+{{- define "laravel-generic.nginxRepository" -}}
+{{- $image := .Values.workload.nginx.image -}}
+{{- if $image.repository -}}
+{{- $image.repository -}}
+{{- else if or $image.tag $image.digest -}}
+docker.io/nginxinc/nginx-unprivileged
+{{- else -}}
+docker.io/nginx/nginx-unprivileged
+{{- end -}}
+{{- end }}
+
+{{/*
+"true" when the nginx image comes from the nginxinc/nginx-unprivileged repository (a mirror included), which
+stopped receiving updates on 2026-10-23: its last stable build is 1.30.6.
+*/}}
+{{- define "laravel-generic.nginxFrozen" -}}
+{{- if hasSuffix "nginxinc/nginx-unprivileged" (include "laravel-generic.nginxRepository" .) }}true{{ end -}}
+{{- end }}
+
+{{/*
+nginx image. An empty tag is 1.30.8-alpine-slim, or 1.30.6-alpine-slim in the nginxinc repository.
+*/}}
+{{- define "laravel-generic.nginxImage" -}}
+{{- $image := .Values.workload.nginx.image -}}
+{{- $tag := $image.tag | default (ternary "1.30.6-alpine-slim" "1.30.8-alpine-slim" (eq (include "laravel-generic.nginxFrozen" .) "true")) -}}
+{{- include "laravel-generic.image" (dict "repository" (include "laravel-generic.nginxRepository" .) "tag" $tag "digest" $image.digest) -}}
+{{- end }}
+
+{{/*
+"true" when a pod of the release runs the nginx image: the fpm sidecar, or the helm test pod without tests.image.
+*/}}
+{{- define "laravel-generic.nginxUsed" -}}
+{{- if or (include "laravel-generic.fpm" .) (not .Values.tests.image) }}true{{ end -}}
+{{- end }}
+
+{{/*
 Absolute path inside the application image. Usage:
 {{ include "laravel-generic.path" (dict "ctx" $ "path" "storage/logs") }}
 */}}
@@ -755,16 +796,6 @@ Validate values that would otherwise produce a broken deployment.
 {{- end }}
 {{- if not (has (toString .Values.workload.scheduler.mode) (list "cronjob" "deployment")) }}
 {{- fail (printf "workload.scheduler.mode must be cronjob or deployment (got %q)" (toString .Values.workload.scheduler.mode)) }}
-{{- end }}
-{{- /* The nginx image runs the sidecar of the fpm runtime, and the helm test pod unless tests.image is set. */}}
-{{- if or (include "laravel-generic.fpm" .) (not .Values.tests.image) }}
-{{- $nginx := .Values.workload.nginx.image }}
-{{- if not $nginx.repository }}
-{{- fail "workload.nginx.image.repository is required: it runs the nginx sidecar of the fpm runtime and the helm test pod (unless tests.image is set); leave it unset to keep the default image" }}
-{{- end }}
-{{- if and (not $nginx.tag) (not $nginx.digest) }}
-{{- fail "workload.nginx.image.tag (or workload.nginx.image.digest) is required: it runs the nginx sidecar of the fpm runtime and the helm test pod (unless tests.image is set); leave it unset to keep the default tag" }}
-{{- end }}
 {{- end }}
 {{- $scaled := or (gt (int .Values.replicaCount) 1) .Values.autoscaling.enabled }}
 {{- if include "laravel-generic.sqlite" . }}

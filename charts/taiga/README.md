@@ -90,7 +90,7 @@ the workers run.
 | protected | `protected.image` | `ghcr.io/unxwares/taiga-protected:6.10.1` | `docker.io/taigaio/taiga-protected:6.10.1` |
 | bundled PostgreSQL (`db.enabled`) | `db.image` | `ghcr.io/unxwares/postgres:17.12-alpine` | `docker.io/library/postgres:17.12-alpine` |
 | brokers | `asyncRabbitmq.image`, `eventsRabbitmq.image` | `docker.io/library/rabbitmq:4.4.1-management-alpine` | same |
-| gateway | `gateway.image` | `docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim` | same |
+| gateway | `gateway.image` | `docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim` | same |
 
 The UnxWares images are the same Taiga versions, rebuilt every Monday and Thursday from the upstream release sources
 on current Alpine bases, with dependencies bumped for known vulnerabilities and the security fixes merged upstream but
@@ -109,14 +109,24 @@ changes the front container port (80) and the default security contexts: the off
 `chown` their files, then switch user, so the chart gives them the capabilities they need (see [Security](#security)).
 
 - **Mirror or own build**: a component's `image.repository` replaces the provider's repository (the tag stays
-  `image.tag`, which every image needs: the chart refuses an empty one). The security contexts still follow
-  `global.imageProvider` unless you set them per component or in `global.podSecurityContext` /
-  `global.securityContext`.
+  `image.tag`, which every image needs: the chart refuses an empty one, except for the gateway, see below). The
+  security contexts still follow `global.imageProvider` unless you set them per component or in
+  `global.podSecurityContext` / `global.securityContext`.
 - **Pin a digest**: the component images have no digest field; append the digest to the tag, for example
   `backend.image.tag: "6.10.2@sha256:<digest>"`, which renders `ghcr.io/unxwares/taiga-back:6.10.2@sha256:<digest>`
   (the container runtime then pulls by digest). Set the same value on `async.image.tag`, which runs the same image.
   The OIDC override images have their own `digest` field. The UnxWares images also have one immutable
   `<version>-<YYYYMMDD>` tag per build.
+- **Gateway**: the official `nginx-unprivileged` image with both providers, rebuilt by NGINX every week and for
+  critical vulnerabilities. NGINX publishes it as `docker.io/nginx/nginx-unprivileged` since nginx 1.30.6 (stable);
+  the former repository, `docker.io/nginxinc/nginx-unprivileged`, the default of this chart before 2026.11.6, stopped
+  receiving updates on 2026-10-23 (its last stable build, `1.30.6-alpine-slim`, has known critical vulnerabilities
+  fixed in nginx 1.30.7). `gateway.image.repository` and `gateway.image.tag` are empty by default: the chart fills in
+  `docker.io/nginx/nginx-unprivileged` and `1.30.8-alpine-slim`. **Set the repository whenever you set the tag**: a
+  tag set alone keeps `docker.io/nginxinc/nginx-unprivileged`, the repository that values written for the previous
+  releases paired it with, and an empty tag with a repository ending in `nginxinc/nginx-unprivileged` (a mirror
+  included) is `1.30.6-alpine-slim`. The release notes print a warning while the gateway runs that repository (see
+  [Upgrading](#to-2026116-postgresql-1712-invitation-tokens-nginx-1308-gateway-image)).
 - **Private registry**: `global.imagePullSecrets` applies to every pod. `backend.imagePullSecrets` and
   `frontend.imagePullSecrets` replace it for those pods; the async, async beat and gateway pods, which also run the
   backend image, use both the global and the backend ones.
@@ -1002,7 +1012,7 @@ helm upgrade taiga unxwares/taiga --namespace taiga -f values.yaml
 Read the notes of every version between yours and the target, and back up first. Database migrations run when the new
 backend pod starts. Generated secrets are kept (see [Secrets](#secrets)).
 
-### To 2026.11.6 (PostgreSQL 17.12, invitation tokens, nginx 1.30.8)
+### To 2026.11.6 (PostgreSQL 17.12, invitation tokens, nginx 1.30.8, gateway image)
 
 - **PostgreSQL 17.11 → 17.12** (bundled `db`): a minor release, which starts on the existing data, without dump and
   restore. Its release notes list bugs that could leave wrong entries in GIN indexes (VACUUM, page deletion after an
@@ -1028,6 +1038,17 @@ backend pod starts. Generated secrets are kept (see [Secrets](#secrets)).
 - **RabbitMQ 4.4.0 → 4.4.1**: a maintenance release; the brokers restart on their volumes.
 - **PostgreSQL 18** can be chosen for the bundled database (see
   [PostgreSQL 17 to 18](#postgresql-17-to-18-bundled-database-opt-in)); the default stays 17.
+- The gateway and the `helm test` pod now run `docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim`. The official
+  image moved from `docker.io/nginxinc/nginx-unprivileged`, which stopped receiving updates on 2026-10-23 and whose
+  last stable build (`1.30.6-alpine-slim`, the previous default) has known critical and high vulnerabilities, fixed in
+  nginx 1.30.7 and 1.30.8 and in the Alpine packages of the new builds. Same configuration layout, user (uid 101),
+  port and modules: nothing to change in your values or in a custom `gateway.configMapName`.
+- `gateway.image.repository` and `gateway.image.tag` are now empty by default (the chart fills them in). Values that
+  set them keep exactly what they set: repository and tag set, unchanged; repository
+  `docker.io/nginxinc/nginx-unprivileged` (or a mirror of it) without a tag, still `1.30.6-alpine-slim`; a tag
+  without a repository, still `docker.io/nginxinc/nginx-unprivileged` with that tag. The release notes then print a
+  warning. To move to the maintained image, set `gateway.image.repository: docker.io/nginx/nginx-unprivileged` with a
+  tag published there (tags before 1.30.6 are not), or remove both values to follow the chart default.
 
 ### To 2026.11.2 (Celery beat in its own pod, Secret kept)
 
@@ -1433,8 +1454,8 @@ kubectl delete secret -n taiga taiga
 | gateway.extraVolumeMounts | list | `[]` |  |
 | gateway.extraVolumes | list | `[]` |  |
 | gateway.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| gateway.image.repository | string | `"docker.io/nginxinc/nginx-unprivileged"` | Gateway image (unprivileged nginx, listens on 8080). |
-| gateway.image.tag | string | `"1.30.6-alpine-slim"` | Image tag (nginx stable branch). |
+| gateway.image.repository | string | `""` | Gateway image (unprivileged nginx, listens on 8080), the same with both `global.imageProvider` values. Empty: `docker.io/nginx/nginx-unprivileged`, the official image. When `tag` is set without it: `docker.io/nginxinc/nginx-unprivileged`, as in the releases before 2026.11.6, a repository that stopped receiving updates on 2026-10-23. Set the repository whenever you set the tag. |
+| gateway.image.tag | string | `""` | Image tag (nginx stable branch). Empty: `1.30.8-alpine-slim`, or `1.30.6-alpine-slim` (its last stable build) for a repository ending in `nginxinc/nginx-unprivileged`. |
 | gateway.livenessProbe.httpGet.path | string | `"/"` |  |
 | gateway.livenessProbe.httpGet.port | string | `"http"` |  |
 | gateway.nodeSelector | object | `{}` |  |

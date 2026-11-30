@@ -3,8 +3,8 @@
 # End-to-end check of a laravel-generic release running the test application of .github/e2e/laravel-app, through its
 # Service:
 # - Laravel answers through the runtime of the release (FrankenPHP, or PHP-FPM behind the nginx sidecar, with its
-#   headers), the web server serves a static file of the image, and the app container runs as the uid of the chart
-#   on a read-only root filesystem;
+#   headers and the nginx release of its image tag), the web server serves a static file of the image, and the app
+#   container runs as the uid of the chart on a read-only root filesystem;
 # - the web pod uses the APP_KEY of the chart Secret, and so do the migrations, the queue worker and the scheduler;
 # - the migrations ran where the chart runs them (the init container of the web pod with SQLite, the hook Job
 #   otherwise); a note is written to the database and read back with its encrypted copy;
@@ -109,6 +109,17 @@ if [ "$runtime" = fpm ]; then
     fail "the X-Powered-By header of PHP reaches the client: $headers"
   fi
   ok "nginx passes PHP requests to PHP-FPM with the headers of the chart (X-Frame-Options, no version, no X-Powered-By)"
+
+  # The nginx release of the sidecar image matches its tag (1.30.8-alpine-slim runs nginx/1.30.8).
+  nginx_image=$(jq -r '.spec.template.spec.containers[] | select(.name == "nginx") | .image' "$WORK/web.json")
+  nginx_version=$(k exec "deploy/$web" -c nginx -- nginx -v 2>&1) || fail "cannot run nginx -v in the nginx container: $nginx_version"
+  nginx_version=${nginx_version##*nginx/}
+  case $nginx_image in
+    *@*) ;;
+    *:"$nginx_version"-* | *:"$nginx_version") ;;
+    *) fail "the nginx container runs nginx $nginx_version, which is not the release of its image $nginx_image" ;;
+  esac
+  ok "the nginx sidecar runs nginx $nginx_version from $nginx_image"
 fi
 
 static=$(curl -sS -o "$WORK/static.txt" -w '%{http_code} %{content_type}' "$BASE/e2e.txt") || fail "no answer from /e2e.txt"

@@ -23,7 +23,7 @@ spec:
       type: RuntimeDefault
   containers:
     - name: http
-      image: {{ .Values.tests.image | default (include "laravel-generic.image" .Values.workload.nginx.image) | quote }}
+      image: {{ .Values.tests.image | default (include "laravel-generic.nginxImage" .) | quote }}
       securityContext:
         allowPrivilegeEscalation: false
         readOnlyRootFilesystem: true

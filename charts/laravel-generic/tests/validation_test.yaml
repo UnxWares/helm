@@ -15,7 +15,7 @@ tests:
       image.repository: registry.example.com/acme/shop
     asserts:
       - failedTemplate:
-          errorMessage: "image.tag (or image.digest) is required: the chart appVersion (12.x) is the targeted Laravel version, not a tag of your application image"
+          errorMessage: "image.tag (or image.digest) is required: the chart appVersion (13.x) is the targeted Laravel version, not a tag of your application image"
 
   - it: accepts a digest without a tag
     set:
@@ -24,34 +24,14 @@ tests:
     asserts:
       - notFailedTemplate: {}
 
-  - it: requires an nginx image tag or digest with the fpm runtime
+  - it: accepts an empty nginx repository and tag (the chart defaults) for the helm test pod
     values:
       - values/image.yaml
     set:
-      workload.runtime.type: fpm
-      workload.nginx.image.tag: ""
-    asserts:
-      - failedTemplate:
-          errorMessage: "workload.nginx.image.tag (or workload.nginx.image.digest) is required: it runs the nginx sidecar of the fpm runtime and the helm test pod (unless tests.image is set); leave it unset to keep the default tag"
-
-  - it: requires an nginx image tag or digest for the helm test pod with FrankenPHP
-    values:
-      - values/image.yaml
-    set:
-      workload.nginx.image.tag: ""
-    asserts:
-      - failedTemplate:
-          errorMessage: "workload.nginx.image.tag (or workload.nginx.image.digest) is required: it runs the nginx sidecar of the fpm runtime and the helm test pod (unless tests.image is set); leave it unset to keep the default tag"
-
-  - it: requires an nginx image repository
-    values:
-      - values/image.yaml
-    set:
-      workload.runtime.type: fpm
       workload.nginx.image.repository: ""
+      workload.nginx.image.tag: ""
     asserts:
-      - failedTemplate:
-          errorMessage: "workload.nginx.image.repository is required: it runs the nginx sidecar of the fpm runtime and the helm test pod (unless tests.image is set); leave it unset to keep the default image"
+      - notFailedTemplate: {}
 
   - it: needs no nginx image with FrankenPHP and tests.image
     values:

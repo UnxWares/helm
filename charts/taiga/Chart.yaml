@@ -56,7 +56,7 @@ annotations:
     - name: rabbitmq
       image: docker.io/library/rabbitmq:4.4.1-management-alpine
     - name: nginx-unprivileged
-      image: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+      image: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
   artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
     - kind: security
@@ -71,6 +71,10 @@ annotations:
       description: RabbitMQ 4.4.0 to 4.4.1 (maintenance release).
     - kind: added
       description: "PostgreSQL 18 for the bundled database, opt-in with db.image.tag: 18.7-alpine, for a new database or after the dump and restore of the README; tested by chart-testing (ci/postgres18-values.yaml). The default stays PostgreSQL 17."
+    - kind: security
+      description: "The gateway and the helm test pod run docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim, where NGINX now publishes its official unprivileged image, rebuilt every week. The previous default, docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim, comes from a repository that stopped receiving updates on 2026-10-23: nginx 1.30.8 fixes CVE-2026-113425, CVE-2026-121810, CVE-2026-123007 and CVE-2026-123633 (critical), CVE-2026-118899 and CVE-2026-123634 (high), and the current Alpine packages fix CVE-2026-107891 (musl) and CVE-2026-85091 (zlib). The UnxWares taiga-front image moves to the same base."
+    - kind: changed
+      description: "gateway.image.repository and gateway.image.tag are empty by default and filled in by the chart. Values that set them keep exactly what they set: the nginxinc repository without a tag keeps 1.30.6-alpine-slim, a tag without a repository keeps the nginxinc repository. The release notes warn when the gateway still runs the nginxinc repository; see the Upgrading notes."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc
