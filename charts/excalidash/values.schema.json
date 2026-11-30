@@ -339,11 +339,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "Frontend image repository. Keep the frontend and backend tags identical.",
+                            "description": "Frontend image repository. Empty: `ghcr.io/unxwares/excalidash-frontend` or `docker.io/zimengxiong/excalidash-frontend`, from `imageProvider`. Keep the frontend and backend tags identical.",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag (defaults to the chart appVersion).",
+                            "description": "Image tag (defaults to the chart appVersion: both images are tagged with the ExcaliDash release).",
                             "type": "string"
                         }
                     }
@@ -369,7 +369,7 @@
                     "type": "object"
                 },
                 "podSecurityContext": {
-                    "description": "Pod security context. The image (nginx-unprivileged, uid 101) also listens on port 80, which needs the `net.ipv4.ip_unprivileged_port_start` sysctl (in the Kubernetes \"safe\" set) when running without capabilities.",
+                    "description": "Pod security context. Both images run nginx as uid 101. The official image also listens on port 80, which needs the `net.ipv4.ip_unprivileged_port_start` sysctl (in the Kubernetes \"safe\" set) when running without capabilities; the UnxWares image only listens on 8080 and does not need it.",
                     "type": "object"
                 },
                 "readinessProbe": {
@@ -516,6 +516,14 @@
                     }
                 }
             }
+        },
+        "imageProvider": {
+            "description": "Frontend image used when `frontend.image.repository` is empty. `unxwares`: `ghcr.io/unxwares/excalidash-frontend`, the web application of the ExcaliDash release built by UnxWares from its sources and served by Alpine's nginx (uid 101, port 8080 only) with the nginx configuration and entrypoint of the release, rebuilt twice a week on current Alpine packages (https://github.com/UnxWares/helm/tree/main/images). `upstream`: the official `docker.io/zimengxiong/excalidash-frontend`. The backend always runs the official image (`backend.image`).",
+            "type": "string",
+            "enum": [
+                "unxwares",
+                "upstream"
+            ]
         },
         "ingress": {
             "type": "object",

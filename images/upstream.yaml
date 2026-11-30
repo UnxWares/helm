@@ -22,3 +22,4 @@ images/bind-exporter: docker.io/prometheuscommunity/bind-exporter:master
 images/bind9: docker.io/internetsystemsconsortium/bind9:9.20
 # The Alpine variant of the official image, at the root base path (the one the UnxWares image replaces).
 images/kener: docker.io/rajnandan1/kener:{tag}-alpine
+images/excalidash-frontend: docker.io/zimengxiong/excalidash-frontend:{tag}

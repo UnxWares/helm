@@ -1,16 +1,19 @@
 # ExcaliDash Helm Chart
 
-![Version: 2026.11.4](https://img.shields.io/badge/Version-2026.11.4-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.6.7](https://img.shields.io/badge/AppVersion-0.6.7-informational?style=flat-square)
+![Version: 2026.11.5](https://img.shields.io/badge/Version-2026.11.5-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.7.0](https://img.shields.io/badge/AppVersion-0.7.0-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [ExcaliDash](https://github.com/ZimengXiong/ExcaliDash) is a self-hosted dashboard and organizer for
 [Excalidraw](https://excalidraw.com/) drawings, with live collaboration. This chart, maintained by UnxWares, deploys
-its two upstream images on Kubernetes: an nginx frontend that serves the web application and proxies the API, and a
-Node.js backend that stores the drawings in SQLite on a persistent volume, or in PostgreSQL.
+it on Kubernetes in two parts: an nginx frontend that serves the web application and proxies the API (by default
+the UnxWares build of the release, `ghcr.io/unxwares/excalidash-frontend`), and the official Node.js backend image,
+which stores the drawings in SQLite on a persistent volume, or in PostgreSQL.
 
 ## Features
 
 - Frontend (nginx) + backend (Node.js) with **persistent SQLite** storage (or PostgreSQL)
+- **Frontend image built by UnxWares** from the release sources and rebuilt twice a week on current Alpine packages;
+  `imageProvider: upstream` runs the official one
 - **Generated secrets** (JWT, CSRF, API key pepper) kept across upgrades and reinstalls, or your own Secret
 - Local, hybrid or enforced **OIDC** authentication
 - **Hardened**: non-root pods (frontend uid 101, backend uid 1001), no capabilities, seccomp `RuntimeDefault`,
@@ -59,25 +62,38 @@ Job or CronJob: migrations run in the backend container before the server starts
 
 | Component | Default image | Values |
 |-----------|---------------|--------|
-| Frontend | `docker.io/zimengxiong/excalidash-frontend:0.6.7` | `frontend.image.*` |
-| Backend | `docker.io/zimengxiong/excalidash-backend:0.6.7` | `backend.image.*` |
+| Frontend | `ghcr.io/unxwares/excalidash-frontend:0.7.0` | `imageProvider`, `frontend.image.*` |
+| Backend | `docker.io/zimengxiong/excalidash-backend:0.7.0` | `backend.image.*` |
 
-Both tags default to the chart `appVersion`: keep the frontend and backend tags identical. This chart has no
-`imageProvider` value: it runs the images published by the ExcaliDash project, and does not use the UnxWares images
-(`ghcr.io/unxwares`, built from [images/](https://github.com/UnxWares/helm/tree/main/images) for other charts). The
-images are published for `linux/amd64` and `linux/arm64`.
+`imageProvider` chooses the frontend image when `frontend.image.repository` is empty (the default):
+
+- `unxwares` (default): `ghcr.io/unxwares/excalidash-frontend`, built by UnxWares from the sources of the ExcaliDash
+  release (tarball checked against its SHA-256): the same web application as the official image, served by Alpine's
+  nginx with the nginx configuration template and the entrypoint of the release, so the paths, the `BACKEND_URL`
+  variable, the proxying of `/api/` and `/socket.io/`, the 50 MB body limit and the security headers are the same.
+  It runs as uid/gid 101 and listens on port 8080 only. It is rebuilt every Monday and Thursday on the current
+  Alpine packages (the official image only changes with ExcaliDash releases), scanned with Trivy and signed with
+  cosign; see [images/](https://github.com/UnxWares/helm/tree/main/images) for the sources and the signature check.
+- `upstream`: the official `docker.io/zimengxiong/excalidash-frontend` (nginx-unprivileged, uid 101, ports 80 and
+  8080).
+
+The backend always runs the official image: UnxWares only builds its own image when an official one keeps fixable
+critical or high vulnerabilities, which the backend image has not needed so far. A repository set in `frontend.image.repository` (a mirror, or the official image written in full as in
+the previous chart versions) is used as is, whatever `imageProvider` says. Both tags default to the chart
+`appVersion`, the ExcaliDash release, which both frontend images use as their tag: keep the frontend and backend
+tags identical. All the images are published for `linux/amd64` and `linux/arm64`.
 
 To pin the images by digest, set `frontend.image.digest` and `backend.image.digest` (the digest takes precedence over
-the tag). `docker buildx imagetools inspect docker.io/zimengxiong/excalidash-backend:0.6.7` prints the digest of a
-tag.
+the tag). `docker buildx imagetools inspect ghcr.io/unxwares/excalidash-frontend:0.7.0` prints the digest of a tag.
+Each rebuild of the UnxWares image also gets a dated tag (`0.7.0-<YYYYMMDD>`) that never moves.
 
 ```yaml
 frontend:
   image:
-    digest: sha256:<digest of docker.io/zimengxiong/excalidash-frontend:0.6.7>
+    digest: sha256:<digest of ghcr.io/unxwares/excalidash-frontend:0.7.0>
 backend:
   image:
-    digest: sha256:<digest of docker.io/zimengxiong/excalidash-backend:0.6.7>
+    digest: sha256:<digest of docker.io/zimengxiong/excalidash-backend:0.7.0>
 ```
 
 To pull from a mirror, change the repositories and set `global.imagePullSecrets` (or `frontend.imagePullSecrets` /
@@ -96,9 +112,16 @@ backend:
     repository: registry.example.com/mirror/excalidash-backend
 ```
 
-Both images are scanned every day by the
-[CVE watch](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch); chart releases that
-only bump an image for vulnerabilities are flagged `containsSecurityUpdates` on Artifact Hub.
+To run the official frontend image:
+
+```yaml
+imageProvider: upstream
+```
+
+The images are scanned every day by the
+[CVE watch](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch), the official frontend
+image too; chart releases that only bump an image for vulnerabilities are flagged `containsSecurityUpdates` on
+Artifact Hub.
 
 ## Requirements
 
@@ -113,7 +136,7 @@ Kubernetes: `>=1.27.0-0`
   `backend.extraEnv`) an SMTP server or an S3-compatible bucket.
 - **Nodes**: `linux/amd64` or `linux/arm64`.
 - **Pod Security**: every pod meets the `restricted` standard (the frontend sysctl
-  `net.ipv4.ip_unprivileged_port_start` is in the safe set).
+  `net.ipv4.ip_unprivileged_port_start`, only needed by the official frontend image, is in the safe set).
 - **NetworkPolicy**: `networkPolicy.enabled` only has an effect with a CNI that enforces NetworkPolicies.
 
 ## Installation
@@ -167,8 +190,9 @@ its logs (valid 15 minutes) and the first administrator registers with it:
 kubectl -n excalidash logs deploy/excalidash-backend | grep -i setup
 ```
 
-In the OIDC modes, the first user to log in through the provider becomes administrator (see
-[Authentication and SSO](#authentication-and-sso)).
+In the OIDC modes, the first user to log in through the provider becomes administrator; in `hybrid` mode the first
+administrator can also register locally with the setup code that the backend prints when it starts on a new database
+(see [Authentication and SSO](#authentication-and-sso)).
 
 ## Configuration
 
@@ -323,7 +347,7 @@ Secret changes: run `kubectl -n excalidash rollout restart deploy/excalidash-bac
 | Mode | Behaviour |
 |------|-----------|
 | `local` (default) | Email/password accounts. The first administrator registers with the setup code from the backend logs. |
-| `hybrid` | Local accounts and OpenID Connect. The first administrator logs in through OIDC (see below), then creates local accounts from the administration page. |
+| `hybrid` | Local accounts and OpenID Connect. The first administrator logs in through OIDC, or registers locally with the setup code that the backend prints when it starts on a new database (see below). |
 | `oidc_enforced` | OpenID Connect only. |
 | `disabled` | No authentication at all: every request runs as one shared local user. Never expose it. |
 
@@ -345,9 +369,14 @@ backend:
 
 ExcaliDash provisions users at their first OIDC login and, while no account exists yet, makes the first of them an
 administrator (`OIDC_FIRST_USER_ADMIN`, on by default): limit who can use the application at the provider. In
-`hybrid` mode, ExcaliDash 0.6.7 prints no setup code on a new database (it only issues one once authentication was
-turned on at the `local` onboarding), so local registration of the first administrator fails with `Bootstrap setup
-code is unavailable or expired`: create the first administrator through OIDC.
+`hybrid` mode, the backend also prints a one-time setup code when it starts on a new database (since ExcaliDash 0.6.8,
+ZimengXiong/ExcaliDash#330), so the first administrator can register locally instead, as in `local` mode. The code is
+valid 15 minutes; registering with an expired one prints a new one, and so does a restart of the backend while no
+administrator exists:
+
+```bash
+kubectl -n excalidash logs deploy/excalidash-backend | grep -i setup
+```
 
 The backend refuses to start in production with an `http://` OIDC redirect URI, so the chart requires
 `backend.auth.oidc.clientId`, `backend.auth.oidc.issuerUrl` and an `https://` `frontend.url` (or
@@ -559,13 +588,14 @@ backend:
 
 What the chart does by default:
 
-- **Users**: the frontend runs as uid/gid 101 (nginx-unprivileged), the backend as uid/gid 1001 (`nodejs`), both
-  with `runAsNonRoot` and a matching `fsGroup`.
+- **Users**: the frontend runs as uid/gid 101 (`nginx`, in both frontend images), the backend as uid/gid 1001
+  (`nodejs`), both with `runAsNonRoot` and a matching `fsGroup`.
 - **Containers**: read-only root filesystems (the writable paths are the volumes listed in
   [Architecture](#architecture)), `allowPrivilegeEscalation: false`, every capability dropped, seccomp
-  `RuntimeDefault`. The frontend listens on 8080 (its image also opens port 80, allowed by the safe sysctl
-  `net.ipv4.ip_unprivileged_port_start=80` instead of a capability). Every pod, the test pod included, meets the Pod
-  Security Standard `restricted`.
+  `RuntimeDefault`. The frontend listens on 8080. The UnxWares image listens on no other port; the official image
+  also opens port 80, allowed by the safe sysctl `net.ipv4.ip_unprivileged_port_start=80` of the default
+  `frontend.podSecurityContext` instead of a capability (with the UnxWares image, `frontend.podSecurityContext.sysctls: []` removes it). Every pod,
+  the test pod included, meets the Pod Security Standard `restricted`.
 - **Kubernetes API**: the service account token is not mounted (`serviceAccount.automount: false`), and the chart
   creates no Role.
 - **Secrets**: JWT, CSRF, API key pepper, database URL and OIDC client secret reach the backend through
@@ -593,8 +623,9 @@ Caveats:
   becomes administrator by default.
 - With `backend.trustProxy: "false"`, session cookies are set without the `Secure` flag behind a proxy that
   terminates TLS (see [TLS and proxies](#tls-and-proxies)).
-- The chart runs the upstream images, whose known vulnerabilities are tracked in the
-  [CVE watch](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch).
+- The backend runs the official image, which only changes with ExcaliDash releases; the frontend runs the UnxWares
+  image, rebuilt twice a week. The known vulnerabilities of both, and of the official frontend image, are tracked in
+  the [CVE watch](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch).
 
 Report security problems as described in [SECURITY.md](https://github.com/UnxWares/helm/blob/main/SECURITY.md).
 
@@ -602,14 +633,19 @@ Report security problems as described in [SECURITY.md](https://github.com/UnxWar
 
 Every pull request of the [repository](https://github.com/UnxWares/helm) runs, for this chart:
 
-- `helm lint --strict` with Helm 3 and Helm 4, on the default values and on `ci/default-values.yaml`;
+- `helm lint --strict` with Helm 3 and Helm 4, on the default values and on each `ci/*-values.yaml`;
 - kubeconform (strict) on the manifests rendered with the same values, for Kubernetes 1.31 and 1.34;
 - `ct lint` (chart-testing: `Chart.yaml` schema, YAML lint, `helm lint`, version increment);
-- `ct install` on a kind cluster with `ci/default-values.yaml` (`frontend.url: http://localhost:8080`, SQLite on a
-  1Gi PVC, NetworkPolicy on), which installs the chart and runs its `helm test`;
+- `ct install` on a kind cluster, which installs the chart and runs its `helm test`, once per values file:
+  `ci/default-values.yaml` (`frontend.url: http://localhost:8080`, SQLite on a 1Gi PVC, NetworkPolicy on, UnxWares
+  frontend image), `ci/upstream-values.yaml` (the same with the official images) and `ci/hybrid-values.yaml` (hybrid
+  authentication with a placeholder OIDC provider, which the backend only contacts at the first OIDC login);
 - the Artifact Hub lint (`ah lint`) and a check that `README.md` and `values.schema.json` match `values.yaml`.
 
-`ct lint` and `ct install` only run when the pull request changes the chart.
+`ct lint` and `ct install` only run when the pull request changes the chart. When it also changes
+`images/excalidash-frontend`, the image is built and loaded into kind under its published name before `ct install`.
+The image itself is built for amd64 and arm64 and scanned with Trivy by every pull request that changes it: a
+fixable critical or high vulnerability fails the pull request.
 
 The `helm test` pod (`templates/tests/test-health.yaml`) runs `wget` from the frontend image against
 `http://excalidash-frontend:<frontend.service.port>/api/health`. The request takes the same path as a browser: the
@@ -622,9 +658,9 @@ helm test excalidash -n excalidash --logs
 ```
 
 The end-to-end test (`.github/workflows/e2e.yaml`, script `.github/scripts/excalidash-e2e.sh`) runs on pull requests
-that change the chart, on every push to main and every week. It installs the chart in kind with
-`ci/default-values.yaml` and the upstream images, runs `helm test`, then, through the frontend Service like a
-browser:
+that change the chart or the frontend image, on every push to main and every week. It builds the frontend image of
+the commit, installs the chart in kind with `ci/default-values.yaml`, that image and the official backend image, runs
+`helm test`, then, through the frontend Service like a browser:
 
 - authentication is turned on at onboarding, the backend logs a setup code, and the first administrator registers
   with it (not with a wrong one) and logs in;
@@ -635,17 +671,25 @@ browser:
   `/app/uploads`, writable although the root filesystem is read-only);
 - another pod reaches the frontend but not the backend (NetworkPolicy);
 - after `helm uninstall` and a new install, the session opened before is still valid (kept JWT secret), the
-  administrator logs in with the same password and the drawing is still there (kept PVC).
+  administrator logs in with the same password and the drawing is still there (kept PVC);
+- a second release in `hybrid` mode (`ci/hybrid-values.yaml`) reports OIDC on and no onboarding choice, its backend
+  logs a setup code at startup on the new database, and the first administrator registers with it (not with a
+  wrong one) and logs in;
+- a third release is installed from the chart of the base commit of the pull request (the previous commit on main),
+  with its `ci/default-values.yaml` and default images, gets an administrator and a drawing as above, then
+  `helm upgrade` moves it to the chart of the commit with the same values file: the new backend applies its database
+  migrations at startup, and the session, the account and the drawing are still there.
 
-It does not test live collaboration (Socket.IO), OIDC, PostgreSQL, S3 storage, email or scheduled backups.
+It does not test live collaboration (Socket.IO), OIDC logins, PostgreSQL, S3 storage, email or scheduled backups.
 
 Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittest/helm-unittest), run by
 `.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
 cluster and check the security contexts of every container (the `copy-app` init container and the test pod
-included), the image selection (repository, tag, digest, pull secrets), the message of every required value, the
-chart Secret (generated values reused at upgrade, keep policy, keys left out for your own Secrets), secrets passed
-through `secretKeyRef` only, the OIDC variables of each authentication mode, the probes, persistence, the Services,
-Ingress, HTTPRoute, NetworkPolicy and frontend HPA, the release notes and the three examples of this README.
+included), the image selection (`imageProvider`, repository, tag, digest, pull secrets), the message of every
+required value, the chart Secret (generated values reused at upgrade, keep policy, keys left out for your own
+Secrets), secrets passed through `secretKeyRef` only, the OIDC variables of each authentication mode, the probes,
+persistence, the Services, Ingress, HTTPRoute, NetworkPolicy and frontend HPA, the release notes and the three examples
+of this README.
 
 ## Operations
 
@@ -716,6 +760,26 @@ helm repo update
 helm upgrade excalidash unxwares/excalidash -n excalidash -f values.yaml
 ```
 
+### To 2026.11.5 (ExcaliDash 0.6.7 → 0.7.0)
+
+- ExcaliDash 0.7.0 (with 0.6.8, 0.6.9 and 0.6.10): bug fixes, follow mode, a theme that follows the system, API keys
+  for live collaboration, faster dashboard and editor. The only database change is a new index on
+  `Drawing(collectionId, updatedAt)` (`CREATE INDEX IF NOT EXISTS`, for SQLite and PostgreSQL), which the backend
+  applies by itself at startup with `prisma migrate deploy`, like the previous migrations: nothing to do, but back up
+  the database first as for every upgrade. No new required setting; the ports, paths, volumes and users of both
+  images are unchanged. With SQLite, the backend now uses a single database connection (writes are queued instead of
+  colliding; requests may wait while a scheduled backup runs on a very large database).
+- The frontend now runs `ghcr.io/unxwares/excalidash-frontend:0.7.0` by default (`imageProvider: unxwares`): the same
+  web application and nginx configuration as the official image, rebuilt by UnxWares on current Alpine packages
+  (see [Images](#images)). To keep the official image, set `imageProvider: upstream`. Values that set
+  `frontend.image.repository` (a mirror, or the official image written in full) keep that repository.
+- The UnxWares frontend image only listens on port 8080, which the Service always targeted. If something of yours
+  reaches the frontend pods on port 80 directly, point it at 8080. The default `frontend.podSecurityContext` keeps the
+  `net.ipv4.ip_unprivileged_port_start` sysctl, needed by the official image only.
+- In `hybrid` mode, the backend now prints a setup code on a new database, so the first administrator can register
+  locally (see [Authentication and SSO](#authentication-and-sso)). Existing installations are not affected: the code
+  is only issued while no administrator exists.
+
 ### To 2026.11.2
 
 - `backend.trustProxy` now defaults to `"1"` instead of `"false"`. `"1"` trusts the chart's own frontend nginx, which
@@ -748,8 +812,9 @@ without `backend.auth.oidc.issuerUrl`, without `backend.auth.oidc.clientId`, or 
 production.
 
 **No setup code in the logs, or it expired**: in `local` mode the code is printed once authentication is enabled on
-the first page, and only while no administrator exists (in `hybrid` mode ExcaliDash 0.6.7 prints none: see
-[Authentication and SSO](#authentication-and-sso)). Restart the backend to get a new one:
+the first page, in `hybrid` mode when the backend starts on a new database, and in both only while no administrator
+exists (`oidc_enforced` has none). Registering with an expired code prints a new one; so does a restart of the
+backend:
 
 ```bash
 kubectl -n excalidash rollout restart deploy/excalidash-backend
@@ -877,14 +942,14 @@ kubectl -n excalidash delete secret excalidash
 | frontend.extraEnvFrom | list | `[]` | Extra envFrom sources. |
 | frontend.image.digest | string | `""` | Image digest (takes precedence over the tag). |
 | frontend.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| frontend.image.repository | string | `"docker.io/zimengxiong/excalidash-frontend"` | Frontend image repository. Keep the frontend and backend tags identical. |
-| frontend.image.tag | string | `""` | Image tag (defaults to the chart appVersion). |
+| frontend.image.repository | string | `""` | Frontend image repository. Empty: `ghcr.io/unxwares/excalidash-frontend` or `docker.io/zimengxiong/excalidash-frontend`, from `imageProvider`. Keep the frontend and backend tags identical. |
+| frontend.image.tag | string | `""` | Image tag (defaults to the chart appVersion: both images are tagged with the ExcaliDash release). |
 | frontend.imagePullSecrets | list | `[]` | Image pull secrets (defaults to global.imagePullSecrets). |
 | frontend.livenessProbe | object | `{"httpGet":{"path":"/","port":"http"}}` | Liveness probe. |
 | frontend.nodeSelector | object | `{}` | Node selector (defaults to global.pod.nodeSelector). |
 | frontend.podAnnotations | object | `{}` | Pod annotations. |
 | frontend.podLabels | object | `{}` | Pod labels. |
-| frontend.podSecurityContext | object | `{"fsGroup":101,"runAsGroup":101,"runAsNonRoot":true,"runAsUser":101,"seccompProfile":{"type":"RuntimeDefault"},"sysctls":[{"name":"net.ipv4.ip_unprivileged_port_start","value":"80"}]}` | Pod security context. The image (nginx-unprivileged, uid 101) also listens on port 80, which needs the `net.ipv4.ip_unprivileged_port_start` sysctl (in the Kubernetes "safe" set) when running without capabilities. |
+| frontend.podSecurityContext | object | `{"fsGroup":101,"runAsGroup":101,"runAsNonRoot":true,"runAsUser":101,"seccompProfile":{"type":"RuntimeDefault"},"sysctls":[{"name":"net.ipv4.ip_unprivileged_port_start","value":"80"}]}` | Pod security context. Both images run nginx as uid 101. The official image also listens on port 80, which needs the `net.ipv4.ip_unprivileged_port_start` sysctl (in the Kubernetes "safe" set) when running without capabilities; the UnxWares image only listens on 8080 and does not need it. |
 | frontend.readinessProbe | object | `{"httpGet":{"path":"/","port":"http"}}` | Readiness probe. |
 | frontend.replicaCount | int | `1` | Frontend replicas (stateless nginx, can scale). |
 | frontend.resources | object | `{"limits":{"memory":"128Mi"},"requests":{"cpu":"10m","memory":"32Mi"}}` | Resources. |
@@ -905,6 +970,7 @@ kubectl -n excalidash delete secret excalidash
 | httpRoute.hostnames | list | `["chart-example.local"]` | Hostnames. |
 | httpRoute.parentRefs | list | `[{"name":"gateway","sectionName":"http"}]` | Gateways this route is attached to. |
 | httpRoute.rules | list | `[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]` | Rules (every rule is sent to the frontend service). |
+| imageProvider | string | `"unxwares"` | Frontend image used when `frontend.image.repository` is empty. `unxwares`: `ghcr.io/unxwares/excalidash-frontend`, the web application of the ExcaliDash release built by UnxWares from its sources and served by Alpine's nginx (uid 101, port 8080 only) with the nginx configuration and entrypoint of the release, rebuilt twice a week on current Alpine packages (https://github.com/UnxWares/helm/tree/main/images). `upstream`: the official `docker.io/zimengxiong/excalidash-frontend`. The backend always runs the official image (`backend.image`). |
 | ingress.annotations | object | `{}` | Ingress annotations (WebSockets must be allowed for live collaboration). |
 | ingress.className | string | `""` | Ingress class name. |
 | ingress.enabled | bool | `false` | Expose ExcaliDash through an Ingress (everything goes to the frontend, which proxies /api and /socket.io). |

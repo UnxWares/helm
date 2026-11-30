@@ -17,8 +17,9 @@ decides). The backend then prints a one-time setup code in its logs (valid 15 mi
 First admin: while no account exists, the first user to log in through {{ .Values.backend.auth.oidc.providerName | default "SSO" }} becomes administrator
 (OIDC_FIRST_USER_ADMIN, on by default): limit who can log in at the provider.
 {{- if eq .Values.backend.auth.mode "hybrid" }}
-In hybrid mode ExcaliDash {{ .Chart.AppVersion }} prints no local setup code on a new database: create the
-administrator through OIDC, then local accounts from the administration page.
+In hybrid mode the first administrator can also register locally, with the one-time setup code the backend prints
+when it starts on a new database (valid 15 minutes; registering with an expired code prints a new one):
+  kubectl --namespace {{ .Release.Namespace }} logs deploy/{{ include "excalidash.backend.fullname" . }} | grep -i setup
 {{- end }}
 {{- else if eq .Values.backend.auth.mode "disabled" }}
 

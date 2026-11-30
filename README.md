@@ -46,7 +46,7 @@ the same rules:
 |-------|-------------|----------------|--------------|
 | [bind9](charts/bind9) | ISC BIND 9.20 | UnxWares | Install (UnxWares and upstream images), `helm test` (DNS query), end to end |
 | [cloudreve](charts/cloudreve) | Cloudreve 4.19 | UnxWares | Install (UnxWares and upstream images), `helm test`, end to end |
-| [excalidash](charts/excalidash) | ExcaliDash 0.6 | Upstream | Install, `helm test` (health endpoint), end to end |
+| [excalidash](charts/excalidash) | ExcaliDash 0.7 | UnxWares (frontend), upstream (backend) | Install (UnxWares and upstream images, hybrid authentication), `helm test` (health endpoint), end to end |
 | [fossflow](charts/fossflow) | FossFLOW 1.0 | UnxWares | Install (UnxWares and upstream images), `helm test`, end to end |
 | [kener](charts/kener) | Kener 4.2 | UnxWares (Kener), upstream (Valkey) | Install (UnxWares and upstream images), `helm test` (strict health check), end to end |
 | [laravel-generic](charts/laravel-generic) | Laravel 13 | Your image, nginx-unprivileged | `helm test`, end to end (a Laravel test application built in CI, FrankenPHP and PHP-FPM) |
@@ -88,6 +88,7 @@ default to our own builds, published on `ghcr.io/unxwares`:
 | `bind-exporter` | bind9 | Built from the master sources with Go 1.27 and current `golang.org/x` modules, distroless, non-root |
 | `bind9` | bind9 | Built from the signed ISC release tarball with the options of the official image, current Alpine packages, non-root from the start |
 | `kener` | kener | Built from the release sources with SvelteKit 2.70.4 and fast-xml-parser 5.12.0, current Alpine, no npm or Yarn at runtime |
+| `excalidash-frontend` | excalidash | Built from the release sources, served by Alpine's nginx with the nginx configuration of the release, current Alpine packages, port 8080 only, no unused nginx modules |
 
 They are rebuilt every Monday and Thursday on current bases, and sooner when the CVE watch finds a critical or high
 vulnerability that a rebuild fixes; they are scanned with Trivy and signed with cosign, and each chart can still use
@@ -126,7 +127,9 @@ The end-to-end tests:
 - **excalidash**: authentication is turned on, the first administrator registers with the setup code of the logs
   and logs in, creates a drawing, finds it in the listing, exports it and gets the export accepted by the import
   check; cookies are `Secure` behind TLS, the backend refuses other pods, and a reinstall keeps the session and the
-  drawing.
+  drawing. A second release in hybrid mode (local accounts and OIDC) issues a setup code at startup, with which its
+  first administrator registers; a third one, installed from the chart of the base commit, keeps its account,
+  session and drawing through `helm upgrade` to the new chart with the same values.
 - **fossflow**: in a namespace that enforces the `restricted` Pod Security Standard, a diagram is created, listed,
   read back, updated and still there after the pod is replaced; the browser-only mode serves the app; from other
   pods, the backend port cannot be reached and the NetworkPolicy keeps out the pods it does not allow.

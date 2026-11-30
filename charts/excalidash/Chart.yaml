@@ -2,8 +2,8 @@ apiVersion: v2
 name: excalidash
 description: A helm chart for ExcaliDash, A self-hosted dashboard and organizer for Excalidraw with live collaboration features
 type: application
-version: 2026.11.4
-appVersion: "0.6.7"
+version: 2026.11.5
+appVersion: "0.7.0"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/excalidash
 icon: https://raw.githubusercontent.com/ZimengXiong/ExcaliDash/v0.6.5/docs/public/images/logo.png
@@ -41,13 +41,21 @@ annotations:
       url: https://github.com/UnxWares/helm/issues
   artifacthub.io/images: |
     - name: excalidash-frontend
-      image: docker.io/zimengxiong/excalidash-frontend:0.6.7
+      image: ghcr.io/unxwares/excalidash-frontend:0.7.0
     - name: excalidash-backend
-      image: docker.io/zimengxiong/excalidash-backend:0.6.7
-  artifacthub.io/containsSecurityUpdates: "false"
+      image: docker.io/zimengxiong/excalidash-backend:0.7.0
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
     - kind: changed
-      description: "README: the UnxWares Open Source & Community (UWOSC) badge, the chart being maintained by UnxWares. The templates and values are unchanged."
+      description: "ExcaliDash 0.6.7 to 0.7.0 (releases 0.6.8, 0.6.9, 0.6.10 and 0.7.0): bug fixes, follow mode, system theme, API keys for live collaboration, performance work. The backend adds one index (Drawing collectionId, updatedAt) with a migration it applies by itself at startup, like the previous ones; no new required setting, same ports, paths and users."
+    - kind: security
+      description: "The frontend runs by default on ghcr.io/unxwares/excalidash-frontend:0.7.0 (new imageProvider value, default unxwares): the web application of the release built by UnxWares from its sources, served by Alpine's nginx 1.30 as uid 101 with the nginx configuration and entrypoint of the release, rebuilt twice a week on current Alpine packages. The official frontend image is only rebuilt at each ExcaliDash release: 0.6.7 carries 14 fixable critical or high vulnerabilities in its Alpine packages, and 0.7.0 (built on 2026-11-22) already misses the libxml2 2.13.9-r4 fixes (CVE-2026-86140, high, among others). imageProvider: upstream keeps the official image."
+    - kind: changed
+      description: "frontend.image.repository is empty by default and follows imageProvider; a repository set in your values (a mirror, or the official image) is used as is. The UnxWares image only listens on port 8080 (the Service always targeted it); the default net.ipv4.ip_unprivileged_port_start sysctl is kept for the official image."
+    - kind: fixed
+      description: "Hybrid authentication: ExcaliDash now prints a one-time setup code on a new database in hybrid mode (ZimengXiong/ExcaliDash#330), so the first administrator can also register locally. NOTES and README updated."
+    - kind: changed
+      description: "Tests: the end-to-end test runs the frontend image of the commit, checks the first administrator of a hybrid release (setup code of the backend logs), and a helm upgrade from the previous chart version with the same values (migrations applied, account, session and drawing kept); chart-testing installs ci/default-values.yaml (UnxWares frontend), ci/upstream-values.yaml (official images) and ci/hybrid-values.yaml."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc
