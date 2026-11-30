@@ -1,0 +1,419 @@
+From 361dd43258618347a57c7b4fe129a0ef5fa8d5e2 Mon Sep 17 00:00:00 2001
+From: Aaron Liu <abslant.liu@gmail.com>
+Date: Wed, 25 Nov 2026 18:30:48 +0800
+Subject: [PATCH] fix(oauth): restrict consent to first-party authentication
+
+Ported-from: 12314c5a1a86ba2bba62a8c138ca53e1e2d56965
+---
+ middleware/auth.go            |  12 ++
+ pkg/auth/jwt.go               |  17 ++-
+ pkg/auth/jwt_test.go          |  94 ++++++++++++++++
+ routers/oauth_consent_test.go | 201 ++++++++++++++++++++++++++++++++++
+ routers/router.go             |   1 +
+ service/oauth/oauth.go        |   4 +
+ 6 files changed, 326 insertions(+), 3 deletions(-)
+ create mode 100644 pkg/auth/jwt_test.go
+ create mode 100644 routers/oauth_consent_test.go
+
+diff --git a/middleware/auth.go b/middleware/auth.go
+index 7d9bd79..586ae47 100644
+--- a/middleware/auth.go
++++ b/middleware/auth.go
+@@ -101,6 +101,18 @@ func LoginRequired() gin.HandlerFunc {
+ 	}
+ }
+ 
++func FirstPartyRequired() gin.HandlerFunc {
++	return func(c *gin.Context) {
++		if err := auth.CheckFirstParty(c); err != nil {
++			c.JSON(200, serializer.Err(c, err))
++			c.Abort()
++			return
++		}
++
++		c.Next()
++	}
++}
++
+ // WebDAVAuth 验证WebDAV登录及权限
+ func WebDAVAuth() gin.HandlerFunc {
+ 	return func(c *gin.Context) {
+diff --git a/pkg/auth/jwt.go b/pkg/auth/jwt.go
+index 2d084e2..7629d02 100644
+--- a/pkg/auth/jwt.go
++++ b/pkg/auth/jwt.go
+@@ -53,9 +53,10 @@ type Token struct {
+ }
+ 
+ type (
+-	TokenType         string
+-	TokenIDContextKey struct{}
+-	ScopeContextKey   struct{}
++	TokenType                        string
++	TokenIDContextKey                struct{}
++	ScopeContextKey                  struct{}
++	verifiedAccessClientIDContextKey struct{}
+ )
+ 
+ var (
+@@ -226,6 +227,7 @@ func (t *tokenAuth) VerifyAndRetrieveUser(c *gin.Context) (bool, error) {
+ 	}
+ 
+ 	util.WithValue(c, inventory.UserIDCtx{}, uid)
++	util.WithValue(c, verifiedAccessClientIDContextKey{}, claims.ClientID)
+ 
+ 	if claims.ClientID != "" {
+ 		util.WithValue(c, ScopeContextKey{}, claims.Scopes)
+@@ -319,6 +321,15 @@ func GetScopesFromContext(ctx context.Context) (bool, []string) {
+ 	return true, scopes
+ }
+ 
++// CheckFirstParty requires a verified first-party access token, not an OAuth client token.
++func CheckFirstParty(ctx context.Context) error {
++	clientID, ok := ctx.Value(verifiedAccessClientIDContextKey{}).(string)
++	if !ok || clientID != "" {
++		return serializer.NewError(serializer.CodeNoPermissionErr, "First-party authentication required", nil)
++	}
++	return nil
++}
++
+ func CheckScope(c *gin.Context, requiredScopes ...string) error {
+ 	hasScopes, tokenScopes := GetScopesFromContext(c)
+ 	if !hasScopes {
+diff --git a/pkg/auth/jwt_test.go b/pkg/auth/jwt_test.go
+new file mode 100644
+index 0000000..5a29826
+--- /dev/null
++++ b/pkg/auth/jwt_test.go
+@@ -0,0 +1,94 @@
++package auth
++
++import (
++	"net/http"
++	"net/http/httptest"
++	"testing"
++	"time"
++
++	"github.com/cloudreve/Cloudreve/v4/inventory"
++	"github.com/cloudreve/Cloudreve/v4/pkg/hashid"
++	"github.com/cloudreve/Cloudreve/v4/pkg/logging"
++	"github.com/cloudreve/Cloudreve/v4/pkg/serializer"
++	"github.com/gin-gonic/gin"
++	"github.com/golang-jwt/jwt/v5"
++	"github.com/stretchr/testify/require"
++)
++
++func TestFirstPartyRequiresVerifiedAccessToken(t *testing.T) {
++	oldMode := gin.Mode()
++	gin.SetMode(gin.TestMode)
++	t.Cleanup(func() { gin.SetMode(oldMode) })
++
++	encoder, err := hashid.New("first-party-auth-test")
++	require.NoError(t, err)
++	secret := []byte("first-party-auth-test-secret")
++	tokenAuth := NewTokenAuth(encoder, nil, secret, nil, logging.NewConsoleLogger(logging.LevelError), nil, nil)
++
++	for _, test := range []struct {
++		name        string
++		clientID    string
++		tokenType   TokenType
++		signingKey  []byte
++		subject     string
++		expires     time.Time
++		allowed     bool
++		verifyError bool
++	}{
++		{
++			name: "first-party access", tokenType: TokenTypeAccess, signingKey: secret,
++			subject: hashid.EncodeUserID(encoder, 1), expires: time.Now().Add(time.Hour), allowed: true,
++		},
++		{
++			name: "OAuth access without scopes", tokenType: TokenTypeAccess, signingKey: secret,
++			subject: hashid.EncodeUserID(encoder, 1), expires: time.Now().Add(time.Hour), clientID: "oauth-client",
++		},
++		{
++			name: "invalid signature", tokenType: TokenTypeAccess, signingKey: []byte("wrong-secret"),
++			subject: hashid.EncodeUserID(encoder, 1), expires: time.Now().Add(time.Hour),
++		},
++		{
++			name: "expired access", tokenType: TokenTypeAccess, signingKey: secret,
++			subject: hashid.EncodeUserID(encoder, 1), expires: time.Now().Add(-time.Hour),
++		},
++		{
++			name: "refresh token", tokenType: TokenTypeRefresh, signingKey: secret,
++			subject: hashid.EncodeUserID(encoder, 1), expires: time.Now().Add(time.Hour), verifyError: true,
++		},
++		{
++			name: "invalid user ID", tokenType: TokenTypeAccess, signingKey: secret,
++			subject: hashid.EncodeFileID(encoder, 1), expires: time.Now().Add(time.Hour), verifyError: true,
++		},
++	} {
++		t.Run(test.name, func(t *testing.T) {
++			c, engine := gin.CreateTestContext(httptest.NewRecorder())
++			engine.ContextWithFallback = true
++			c.Request = httptest.NewRequest(http.MethodPost, "/", nil)
++			token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, Claims{
++				TokenType: test.tokenType,
++				ClientID:  test.clientID,
++				RegisteredClaims: jwt.RegisteredClaims{
++					Subject: test.subject, ExpiresAt: jwt.NewNumericDate(test.expires),
++				},
++			}).SignedString(test.signingKey)
++			require.NoError(t, err)
++			c.Request.Header.Set(AuthorizationHeader, TokenHeaderPrefix+token)
++
++			_, err = tokenAuth.VerifyAndRetrieveUser(c)
++			if test.verifyError {
++				require.Error(t, err)
++			} else {
++				require.NoError(t, err)
++			}
++			err = CheckFirstParty(c)
++			if test.allowed {
++				require.NoError(t, err)
++				require.Equal(t, 1, inventory.UserIDFromContext(c))
++			} else {
++				var appErr serializer.AppError
++				require.ErrorAs(t, err, &appErr)
++				require.Equal(t, serializer.CodeNoPermissionErr, appErr.Code)
++			}
++		})
++	}
++}
+diff --git a/routers/oauth_consent_test.go b/routers/oauth_consent_test.go
+new file mode 100644
+index 0000000..95e085e
+--- /dev/null
++++ b/routers/oauth_consent_test.go
+@@ -0,0 +1,201 @@
++package routers
++
++import (
++	"context"
++	"encoding/json"
++	"net/http"
++	"net/http/httptest"
++	"strings"
++	"testing"
++	"time"
++
++	"github.com/cloudreve/Cloudreve/v4/application/dependency"
++	"github.com/cloudreve/Cloudreve/v4/ent"
++	"github.com/cloudreve/Cloudreve/v4/inventory"
++	"github.com/cloudreve/Cloudreve/v4/inventory/types"
++	"github.com/cloudreve/Cloudreve/v4/middleware"
++	"github.com/cloudreve/Cloudreve/v4/pkg/auth"
++	"github.com/cloudreve/Cloudreve/v4/pkg/cache"
++	"github.com/cloudreve/Cloudreve/v4/pkg/hashid"
++	"github.com/cloudreve/Cloudreve/v4/pkg/logging"
++	"github.com/cloudreve/Cloudreve/v4/pkg/serializer"
++	"github.com/cloudreve/Cloudreve/v4/pkg/util"
++	"github.com/cloudreve/Cloudreve/v4/service/oauth"
++	"github.com/gin-gonic/gin"
++	"github.com/golang-jwt/jwt/v5"
++	"github.com/stretchr/testify/require"
++)
++
++type oauthConsentTestClients struct {
++	inventory.OAuthClientClient
++	t       *testing.T
++	app     *ent.OAuthClient
++	upserts int
++}
++
++func (c *oauthConsentTestClients) GetByGUIDWithGrants(_ context.Context, guid string, userID int) (*ent.OAuthClient, error) {
++	require.Equal(c.t, c.app.GUID, guid)
++	require.Equal(c.t, 1, userID)
++	return c.app, nil
++}
++
++func (c *oauthConsentTestClients) UpsertGrant(_ context.Context, userID, clientID int, scopes []string) error {
++	require.Equal(c.t, 1, userID)
++	require.Equal(c.t, c.app.ID, clientID)
++	c.upserts++
++	c.app.SetGrants([]*ent.OAuthGrant{{
++		UserID: userID, ClientID: clientID, Scopes: append([]string(nil), scopes...),
++	}})
++	return nil
++}
++
++type oauthConsentTestDep struct {
++	directLinkScopeDep
++	tokens  auth.TokenAuth
++	clients *oauthConsentTestClients
++	kv      *cache.MemoStore
++}
++
++func (d *oauthConsentTestDep) TokenAuth() auth.TokenAuth                      { return d.tokens }
++func (d *oauthConsentTestDep) OAuthClientClient() inventory.OAuthClientClient { return d.clients }
++func (d *oauthConsentTestDep) KV() cache.Driver                               { return d.kv }
++func (d *oauthConsentTestDep) ForkWithLogger(ctx context.Context, _ logging.Logger) context.Context {
++	return context.WithValue(ctx, dependency.DepCtx{}, d)
++}
++
++func TestOAuthConsentRequiresFirstParty(t *testing.T) {
++	oldMode := gin.Mode()
++	oldStore := middleware.Store
++	gin.SetMode(gin.TestMode)
++	t.Cleanup(func() {
++		gin.SetMode(oldMode)
++		middleware.Store = oldStore
++	})
++
++	encoder, err := hashid.New("oauth-consent-test")
++	require.NoError(t, err)
++	secret := []byte("oauth-consent-test-secret")
++	logger := logging.NewConsoleLogger(logging.LevelError)
++	tokenAuth := auth.NewTokenAuth(encoder, nil, secret, nil, logger, nil, nil)
++	requestedScopes := []string{types.ScopeOpenID, types.ScopeFilesRead, types.ScopeFilesWrite}
++
++	for _, entrypoint := range []string{"route", "service"} {
++		for _, grantState := range []string{"new grant", "existing grant"} {
++			for _, test := range []struct {
++				name        string
++				clientID    string
++				scopes      []string
++				allowed     bool
++				noToken     bool
++				invalidJSON bool
++			}{
++				{name: "first-party login", allowed: true},
++				{name: "openid only", clientID: "target-client", scopes: []string{types.ScopeOpenID}},
++				{name: "security write scope", clientID: "target-client", scopes: []string{types.ScopeOpenID, types.ScopeUserSecurityInfoWrite}},
++				{name: "nil scopes", clientID: "target-client"},
++				{name: "empty scopes", clientID: "target-client", scopes: []string{}},
++				{name: "different client", clientID: "other-client", scopes: []string{types.ScopeOpenID}},
++				{name: "missing verified identity", noToken: true},
++				{name: "denied before binding", clientID: "target-client", scopes: []string{types.ScopeOpenID}, invalidJSON: true},
++			} {
++				if (entrypoint == "route" && test.noToken) || (entrypoint == "service" && test.invalidJSON) {
++					continue
++				}
++				t.Run(entrypoint+"/"+grantState+"/"+test.name, func(t *testing.T) {
++					app := &ent.OAuthClient{
++						ID: 2, GUID: "target-client", IsEnabled: true,
++						RedirectUris: []string{"https://client.example/callback"},
++						Scopes:       requestedScopes,
++					}
++					if grantState == "existing grant" {
++						app.SetGrants([]*ent.OAuthGrant{{UserID: 1, ClientID: app.ID, Scopes: []string{types.ScopeOpenID}}})
++					}
++					previousGrants := app.Edges.Grants
++					dep := &oauthConsentTestDep{
++						tokens:  tokenAuth,
++						clients: &oauthConsentTestClients{t: t, app: app},
++						kv:      cache.NewMemoStore("", logger),
++					}
++					service := oauth.GrantService{
++						ClientID: app.GUID, ResponseType: "code", RedirectURI: app.RedirectUris[0],
++						Scope: strings.Join(requestedScopes, " "), State: "consent-test-state",
++					}
++					body, err := json.Marshal(service)
++					require.NoError(t, err)
++					if test.invalidJSON {
++						body = []byte("{")
++					}
++					req := httptest.NewRequest(http.MethodPost, "/api/v4/session/oauth/consent", strings.NewReader(string(body)))
++					req.Header.Set("Content-Type", "application/json")
++					if !test.noToken {
++						token, err := jwt.NewWithClaims(jwt.SigningMethodHS256, jwt.MapClaims{
++							"token_type": auth.TokenTypeAccess,
++							"client_id":  test.clientID,
++							"scopes":     test.scopes,
++							"sub":        hashid.EncodeUserID(encoder, 1),
++							"exp":        time.Now().Add(time.Hour).Unix(),
++						}).SignedString(secret)
++						require.NoError(t, err)
++						req.Header.Set(auth.AuthorizationHeader, auth.TokenHeaderPrefix+token)
++					}
++
++					recorder := httptest.NewRecorder()
++					var response struct {
++						Code int                  `json:"code"`
++						Data *oauth.GrantResponse `json:"data"`
++					}
++					if entrypoint == "route" {
++						router := initMasterRouter(dep)
++						router.ServeHTTP(recorder, req)
++						require.Equal(t, http.StatusOK, recorder.Code)
++						require.NoError(t, json.Unmarshal(recorder.Body.Bytes(), &response))
++					} else {
++						c, engine := gin.CreateTestContext(recorder)
++						engine.ContextWithFallback = true
++						c.Request = req
++						util.WithValue(c, dependency.DepCtx{}, dep)
++						middleware.SetUserCtxByUser(c, &ent.User{ID: 1})
++						if !test.noToken {
++							_, err := tokenAuth.VerifyAndRetrieveUser(c)
++							require.NoError(t, err)
++						}
++						result, err := service.Get(c)
++						if err != nil {
++							var appErr serializer.AppError
++							require.ErrorAs(t, err, &appErr)
++							response.Code = appErr.Code
++						}
++						response.Data = result
++					}
++
++					codeCount := 0
++					dep.kv.Store.Range(func(_, _ any) bool {
++						codeCount++
++						return true
++					})
++					if !test.allowed {
++						require.Equal(t, serializer.CodeNoPermissionErr, response.Code)
++						require.Nil(t, response.Data)
++						require.Zero(t, dep.clients.upserts)
++						require.Equal(t, previousGrants, app.Edges.Grants)
++						require.Zero(t, codeCount)
++						return
++					}
++
++					require.Zero(t, response.Code)
++					require.NotNil(t, response.Data)
++					require.NotEmpty(t, response.Data.Code)
++					require.Equal(t, service.State, response.Data.State)
++					require.Equal(t, 1, dep.clients.upserts)
++					require.Equal(t, requestedScopes, app.Edges.Grants[0].Scopes)
++					require.Equal(t, 1, codeCount)
++					stored, ok := dep.kv.Get("oauth_code_" + response.Data.Code)
++					require.True(t, ok)
++					require.Equal(t, &oauth.AuthorizationCode{
++						ClientID: app.GUID, UserID: 1, Scopes: requestedScopes, RedirectURI: service.RedirectURI,
++					}, stored)
++				})
++			}
++		}
++	}
++}
+diff --git a/routers/router.go b/routers/router.go
+index cf50b30..61540b9 100644
+--- a/routers/router.go
++++ b/routers/router.go
+@@ -326,6 +326,7 @@ func initMasterRouter(dep dependency.Dep) *gin.Engine {
+ 				)
+ 				oauthRouter.POST("consent",
+ 					middleware.LoginRequired(),
++					middleware.FirstPartyRequired(),
+ 					controllers.FromJSON[oauth.GrantService](oauth.GrantParamCtx{}),
+ 					controllers.GrantAppConsent,
+ 				)
+diff --git a/service/oauth/oauth.go b/service/oauth/oauth.go
+index 407b0d7..db6559d 100644
+--- a/service/oauth/oauth.go
++++ b/service/oauth/oauth.go
+@@ -58,6 +58,10 @@ type (
+ )
+ 
+ func (s *GrantService) Get(c *gin.Context) (*GrantResponse, error) {
++	if err := auth.CheckFirstParty(c); err != nil {
++		return nil, err
++	}
++
+ 	dep := dependency.FromContext(c)
+ 	user := inventory.UserFromContext(c)
+ 	kv := dep.KV()
+-- 
+2.56.1
+
