@@ -461,11 +461,19 @@ class Site:
             if d.get("removedIn"):
                 continue
             what = d["what"]
+            day = e(calendar_day(d.get("removeNotBefore")))
             lead = re.match(r"((?:`[^`]+`(?:, | and )?)+):", what)  # "`a.b`: what it does" -> `a.b`
-            text = inline_md(lead.group(1) if lead else what) + " is deprecated"
-            if d.get("replacement"):
-                text += ": use " + inline_md(d["replacement"])
-            text += f", removed not before {e(calendar_day(d.get('removeNotBefore')))}"
+            if lead:
+                several = lead.group(1).count("`") > 2
+                text = inline_md(lead.group(1)) + (" are deprecated" if several else " is deprecated")
+                if d.get("replacement"):
+                    text += ": use " + inline_md(d["replacement"])
+                text += f", removed not before {day}"
+            else:
+                # A deprecated meaning (values: []): the values stay, what they select changes.
+                text = inline_md(what.split(": ", 1)[0]) + f": deprecated, changes in a release from {day}"
+                if d.get("replacement"):
+                    text += "; " + inline_md(d["replacement"])
             items.append(f"<li>{text}</li>")
         if not items:
             return ""
