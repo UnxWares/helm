@@ -44,12 +44,17 @@ tests:
       - notMatchRegexRaw:
           pattern: 'KENER_SECRET_KEY was generated'
 
-  - it: lists the deprecated values still in use
+  - it: prints one warning per deprecated value in use
     set:
       kener.keyFrom.secretRef: legacy-kener
+      volumes:
+        - name: legacy
+          emptyDir: {}
     asserts:
       - matchRegexRaw:
-          pattern: 'DEPRECATED values in use: kener.key -> kener.secretKey'
+          pattern: 'WARNING: kener\.keyFrom is deprecated: use kener\.existingSecret and kener\.existingSecretKey\.\nWARNING: volumes is deprecated: use extraVolumes\.\nThese values, deprecated since 2026\.10\.1'
+      - notMatchRegexRaw:
+          pattern: 'WARNING: kener\.key is deprecated'
 
   - it: says ping monitors need pingMonitors.enabled
     asserts:

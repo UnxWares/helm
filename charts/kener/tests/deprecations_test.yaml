@@ -1,0 +1,176 @@
+suite: values deprecated in 2026.10.1 (deprecations.yaml) still work and warn
+templates:
+  - deployment.yaml
+  - secret.yaml
+  - templates/NOTES.txt
+release:
+  name: status
+  namespace: status
+tests:
+  - it: prints no deprecation warning with the default values
+    template: templates/NOTES.txt
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'deprecated'
+
+  - it: "kener.key: stores the secret key and warns"
+    set:
+      kener.key: a-legacy-secret-key-0123456789-0123456789
+    asserts:
+      - equal:
+          path: data["secret-key"]
+          value: a-legacy-secret-key-0123456789-0123456789
+          decodeBase64: true
+        template: secret.yaml
+      - matchRegexRaw:
+          pattern: 'WARNING: kener\.key is deprecated: use kener\.secretKey\.'
+        template: templates/NOTES.txt
+      - matchRegexRaw:
+          pattern: 'These values, deprecated since 2026\.10\.1, still work but can be removed in a release from 2026-11-19 on'
+        template: templates/NOTES.txt
+
+  - it: "kener.key: kener.secretKey wins when both are set"
+    template: secret.yaml
+    set:
+      kener.key: a-legacy-secret-key-0123456789-0123456789
+      kener.secretKey: the-current-secret-key-0123456789-0123456789
+    asserts:
+      - equal:
+          path: data["secret-key"]
+          value: the-current-secret-key-0123456789-0123456789
+          decodeBase64: true
+
+  - it: "kener.keyFrom: reads the secret key from the existing Secret and warns"
+    set:
+      kener.keyFrom.secretRef: legacy-kener
+      kener.keyFrom.secretKey: legacy-key
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: KENER_SECRET_KEY
+            valueFrom:
+              secretKeyRef:
+                name: legacy-kener
+                key: legacy-key
+        template: deployment.yaml
+      - matchRegexRaw:
+          pattern: 'WARNING: kener\.keyFrom is deprecated: use kener\.existingSecret and kener\.existingSecretKey\.'
+        template: templates/NOTES.txt
+
+  - it: "database.enabled: false still selects SQLite and warns"
+    set:
+      database.enabled: false
+      database.url: postgresql://kener:pw@db:5432/kener
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: DATABASE_URL
+            value: sqlite://./database/kener.sqlite.db
+        template: deployment.yaml
+      - matchRegexRaw:
+          pattern: 'WARNING: database\.enabled is deprecated: leave database\.url and database\.existingSecret empty for SQLite\.'
+        template: templates/NOTES.txt
+
+  - it: "database.enabled: true, the previous default, keeps the external database and warns"
+    set:
+      database.enabled: true
+      database.url: postgresql://kener:pw@db:5432/kener
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                name: status-kener
+                key: database-url
+        template: deployment.yaml
+      - matchRegexRaw:
+          pattern: 'WARNING: database\.enabled is deprecated'
+        template: templates/NOTES.txt
+
+  - it: "database.enabled: null, the default, keeps the external database without a warning"
+    set:
+      database.url: postgresql://kener:pw@db:5432/kener
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                name: status-kener
+                key: database-url
+        template: deployment.yaml
+      - notMatchRegexRaw:
+          pattern: 'database\.enabled'
+        template: templates/NOTES.txt
+
+  - it: "database.secretKeys.url: reads the URL from that key of the existing Secret and warns"
+    set:
+      database.existingSecret: kener-database
+      database.secretKeys.url: legacy-url
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: DATABASE_URL
+            valueFrom:
+              secretKeyRef:
+                name: kener-database
+                key: legacy-url
+        template: deployment.yaml
+      - matchRegexRaw:
+          pattern: 'WARNING: database\.secretKeys\.url is deprecated: use database\.existingSecretKey\.'
+        template: templates/NOTES.txt
+
+  - it: "volumes: adds the volume to the Kener pod and warns"
+    set:
+      volumes:
+        - name: legacy
+          emptyDir: {}
+    asserts:
+      - contains:
+          path: spec.template.spec.volumes
+          content:
+            name: legacy
+            emptyDir: {}
+        template: deployment.yaml
+      - matchRegexRaw:
+          pattern: 'WARNING: volumes is deprecated: use extraVolumes\.'
+        template: templates/NOTES.txt
+
+  - it: "volumeMounts: adds the mount to the Kener container and warns"
+    set:
+      volumes:
+        - name: legacy
+          emptyDir: {}
+      volumeMounts:
+        - name: legacy
+          mountPath: /legacy
+    asserts:
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: legacy
+            mountPath: /legacy
+        template: deployment.yaml
+      - matchRegexRaw:
+          pattern: 'WARNING: volumeMounts is deprecated: use extraVolumeMounts\.'
+        template: templates/NOTES.txt
+
+  - it: accepts the values deprecated in 2026.10.1 in their previous form through the values schema
+    template: deployment.yaml
+    set:
+      kener.key: a-legacy-secret-key-0123456789-0123456789
+      kener.keyFrom:
+        secretRef: legacy-kener
+        secretKey: legacy-key
+      database.enabled: true
+      database.existingSecret: kener-database
+      database.secretKeys:
+        url: legacy-url
+    asserts:
+      - notFailedTemplate: {}

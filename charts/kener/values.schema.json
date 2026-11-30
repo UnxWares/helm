@@ -41,6 +41,13 @@
         "database": {
             "type": "object",
             "properties": {
+                "enabled": {
+                    "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: leave `database.url` and `database.existingSecret` empty for SQLite. `false` forces SQLite; `true` (the previous default) and null change nothing.",
+                    "type": [
+                        "boolean",
+                        "null"
+                    ]
+                },
                 "existingSecret": {
                     "description": "Existing secret holding the database URL (`postgresql://` or `mysql://`). Takes precedence over `database.url`.",
                     "type": "string"
@@ -102,6 +109,10 @@
                             ]
                         }
                     }
+                },
+                "secretKeys": {
+                    "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `database.existingSecretKey`. `secretKeys.url` is the key of the URL in `database.existingSecret`, and wins over `database.existingSecretKey`.",
+                    "type": "object"
                 },
                 "url": {
                     "description": "External database URL: `postgresql://user:password@host:5432/kener` or `mysql://user:password@host:3306/kener` (stored in a Secret; percent-encode reserved characters of the password). Empty uses SQLite in `/app/database`.",
@@ -370,6 +381,17 @@
                 "forceLocalLogin": {
                     "description": "Re-enable the email/password login when it is disabled in the OpenID Connect settings (`KENER_FORCE_LOCAL_LOGIN`). Emergency use only: turn it off once the identity provider works again.",
                     "type": "boolean"
+                },
+                "key": {
+                    "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `kener.secretKey`. The secret key as a value, as `kener.secretKey` (which wins when both are set).",
+                    "type": [
+                        "string",
+                        "null"
+                    ]
+                },
+                "keyFrom": {
+                    "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `kener.existingSecret` and `kener.existingSecretKey`. `keyFrom.secretRef` names an existing Secret and `keyFrom.secretKey` its key; `kener.existingSecret`, when set, wins, with `kener.existingSecretKey`.",
+                    "type": "object"
                 },
                 "nodeEnv": {
                     "description": "`NODE_ENV` of the Kener process.",
@@ -758,6 +780,14 @@
         "updateStrategy": {
             "description": "Deployment update strategy. With SQLite and persistence the chart forces `Recreate`.",
             "type": "object"
+        },
+        "volumeMounts": {
+            "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `extraVolumeMounts`. Added to the Kener container after `extraVolumeMounts`.",
+            "type": "array"
+        },
+        "volumes": {
+            "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `extraVolumes`. Added to the Kener pod after `extraVolumes`.",
+            "type": "array"
         }
     }
 }

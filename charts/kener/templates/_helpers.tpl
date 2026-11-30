@@ -195,11 +195,12 @@ KENER_SECRET_KEY sources. kener.key and kener.keyFrom.{secretRef,secretKey} are 
 {{- end }}
 
 {{/*
-"true" when the database is SQLite: no external URL, an explicit sqlite:// URL, or the deprecated database.enabled=false.
+"true" when the database is SQLite: no external URL, an explicit sqlite:// URL, or the deprecated database.enabled=false
+(null, the default, and true change nothing).
 */}}
 {{- define "kener.sqlite" -}}
-{{- $legacyEnabled := dig "enabled" true .Values.database -}}
-{{- if or (not $legacyEnabled) (and (not .Values.database.existingSecret) (or (not .Values.database.url) (hasPrefix "sqlite://" .Values.database.url))) -}}
+{{- $legacyEnabled := dig "enabled" nil .Values.database -}}
+{{- if or (and (kindIs "bool" $legacyEnabled) (not $legacyEnabled)) (and (not .Values.database.existingSecret) (or (not .Values.database.url) (hasPrefix "sqlite://" .Values.database.url))) -}}
 true
 {{- end -}}
 {{- end }}

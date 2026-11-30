@@ -1,0 +1,48 @@
+# Deprecations of this chart: see CONTRIBUTING.md, "Deprecation policy".
+# The values below were deprecated by the rewrite of the chart for Kener 4 (2026.10.1, published on 2026-10-20, whose
+# artifacthub.io/changes announced them) and recorded here in 2026.11.8.
+deprecations:
+  - id: kener-key
+    what: "`kener.key`: the KENER_SECRET_KEY value"
+    replacement: "`kener.secretKey`"
+    deprecatedIn: "2026.10.1"
+    deprecatedOn: "2026-10-20"
+    removeNotBefore: "2026-11-19"
+    removedIn: null
+  - id: kener-key-from
+    what: "`kener.keyFrom.secretRef`, `kener.keyFrom.secretKey`: the existing Secret holding KENER_SECRET_KEY, and its key"
+    replacement: "`kener.existingSecret` and `kener.existingSecretKey`"
+    deprecatedIn: "2026.10.1"
+    deprecatedOn: "2026-10-20"
+    removeNotBefore: "2026-11-19"
+    removedIn: null
+    values: [kener.keyFrom]
+  - id: database-enabled
+    what: "`database.enabled`: false selected SQLite instead of the external database"
+    replacement: "empty `database.url` and `database.existingSecret` (SQLite)"
+    deprecatedIn: "2026.10.1"
+    deprecatedOn: "2026-10-20"
+    removeNotBefore: "2026-11-19"
+    removedIn: null
+  - id: database-secret-keys-url
+    what: "`database.secretKeys.url`: the key of the database URL in `database.existingSecret`"
+    replacement: "`database.existingSecretKey`"
+    deprecatedIn: "2026.10.1"
+    deprecatedOn: "2026-10-20"
+    removeNotBefore: "2026-11-19"
+    removedIn: null
+    values: [database.secretKeys]
+  - id: volumes
+    what: "`volumes`: extra volumes of the Kener pod"
+    replacement: "`extraVolumes`"
+    deprecatedIn: "2026.10.1"
+    deprecatedOn: "2026-10-20"
+    removeNotBefore: "2026-11-19"
+    removedIn: null
+  - id: volume-mounts
+    what: "`volumeMounts`: extra volume mounts of the Kener container"
+    replacement: "`extraVolumeMounts`"
+    deprecatedIn: "2026.10.1"
+    deprecatedOn: "2026-10-20"
+    removeNotBefore: "2026-11-19"
+    removedIn: null

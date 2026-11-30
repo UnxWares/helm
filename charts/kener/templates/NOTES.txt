@@ -42,11 +42,32 @@ would log everybody out and invalidate every API key on each sync.
 WARNING: kener.secretKey is shorter than 32 characters. Use a random value (openssl rand -base64 32).
 {{- end }}
 {{- end }}
-{{- if or (dig "key" "" .Values.kener) (dig "keyFrom" "secretRef" "" .Values.kener) (dig "secretKeys" "url" "" .Values.database) (not (kindIs "invalid" (dig "enabled" nil .Values.database))) (index .Values "volumes") (index .Values "volumeMounts") }}
-
-DEPRECATED values in use: kener.key -> kener.secretKey, kener.keyFrom -> kener.existingSecret(+Key),
-database.secretKeys.url -> database.existingSecretKey, database.enabled (empty database.url means SQLite),
-volumes/volumeMounts -> extraVolumes/extraVolumeMounts. They still work for now.
+{{- /* The values deprecated in 2026.10.1 (deprecations.yaml): one warning per value set. */}}
+{{- $deprecated := list }}
+{{- if dig "key" "" .Values.kener }}
+{{- $deprecated = append $deprecated "kener.key is deprecated: use kener.secretKey." }}
+{{- end }}
+{{- if dig "keyFrom" dict .Values.kener }}
+{{- $deprecated = append $deprecated "kener.keyFrom is deprecated: use kener.existingSecret and kener.existingSecretKey." }}
+{{- end }}
+{{- if not (kindIs "invalid" (dig "enabled" nil .Values.database)) }}
+{{- $deprecated = append $deprecated "database.enabled is deprecated: leave database.url and database.existingSecret empty for SQLite." }}
+{{- end }}
+{{- if dig "secretKeys" "url" "" .Values.database }}
+{{- $deprecated = append $deprecated "database.secretKeys.url is deprecated: use database.existingSecretKey." }}
+{{- end }}
+{{- if index .Values "volumes" }}
+{{- $deprecated = append $deprecated "volumes is deprecated: use extraVolumes." }}
+{{- end }}
+{{- if index .Values "volumeMounts" }}
+{{- $deprecated = append $deprecated "volumeMounts is deprecated: use extraVolumeMounts." }}
+{{- end }}
+{{- if $deprecated }}
+{{ range $deprecated }}
+WARNING: {{ . }}
+{{- end }}
+These values, deprecated since 2026.10.1, still work but can be removed in a release from 2026-11-19 on (see
+Deprecations in the chart README).
 {{- end }}
 {{- if not .Values.pingMonitors.enabled }}
 

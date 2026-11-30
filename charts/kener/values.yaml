@@ -44,6 +44,10 @@ kener:
   existingSecret: ""
   # -- Key of the secret key in `existingSecret`.
   existingSecretKey: secret-key
+  # -- DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `kener.secretKey`. The secret key as a value, as `kener.secretKey` (which wins when both are set).
+  key: ""  # @schema type:[string, null]
+  # -- DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `kener.existingSecret` and `kener.existingSecretKey`. `keyFrom.secretRef` names an existing Secret and `keyFrom.secretKey` its key; `kener.existingSecret`, when set, wins, with `kener.existingSecretKey`.
+  keyFrom: {}
   # -- `NODE_ENV` of the Kener process.
   nodeEnv: production
   # -- Maximum request body size (`BODY_SIZE_LIMIT`), raise it to upload larger images.
@@ -75,6 +79,10 @@ database:
     idleTimeoutMs: null  # @schema type:[integer, null]
   # -- `DATABASE_KEEPALIVE`: TCP keepalive on database connections. Null keeps the Kener default (`true`).
   keepAlive: null  # @schema type:[boolean, null]
+  # -- DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: leave `database.url` and `database.existingSecret` empty for SQLite. `false` forces SQLite; `true` (the previous default) and null change nothing.
+  enabled: null  # @schema type:[boolean, null]
+  # -- DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `database.existingSecretKey`. `secretKeys.url` is the key of the URL in `database.existingSecret`, and wins over `database.existingSecretKey`.
+  secretKeys: {}
 
 persistence:
   # -- Persist the SQLite database (`/app/database`). Without it the database lives in an emptyDir and is lost with the pod. Unused with an external database.
@@ -258,6 +266,10 @@ extraEnvFrom: []
 extraVolumes: []
 # -- Extra volume mounts of the Kener container. Do not mount `/app/database`: use `persistence.existingClaim`.
 extraVolumeMounts: []
+# -- DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `extraVolumes`. Added to the Kener pod after `extraVolumes`.
+volumes: []
+# -- DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `extraVolumeMounts`. Added to the Kener container after `extraVolumeMounts`.
+volumeMounts: []
 
 serviceAccount:
   # -- Create a dedicated service account.

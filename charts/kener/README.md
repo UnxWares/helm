@@ -840,10 +840,9 @@ Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittes
 `.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
 cluster and check the security contexts of Kener, Valkey and the test pod (with and without `pingMonitors.enabled`),
 the image and tag of both providers (variant, base path, mirrors, explicit tags), the message of every required
-value, the chart Secret
-(generated values reused at upgrade, keep policy, keys left out for your own Secrets), secrets passed through
-`secretKeyRef` only, the probes, persistence, the Valkey configuration, the Services, Ingress, HTTPRoute,
-NetworkPolicies, HPA and PDB, the release notes and the four examples of this README.
+value, the chart Secret (generated values reused at upgrade, keep policy, keys left out for your own Secrets), secrets
+passed through `secretKeyRef` only, the probes, persistence, the Valkey configuration, the Services, Ingress,
+HTTPRoute, NetworkPolicies, HPA and PDB, the release notes and the four examples of this README.
 
 ## Operations
 
@@ -900,6 +899,26 @@ kubectl -n status rollout restart deploy/status-kener
 
 With a base path, the health check is `http://localhost:3000/status/healthcheck`.
 
+## Deprecations
+
+These values still work, but are deprecated: move to their replacement. Each prints a `WARNING` in the release notes
+when it is set. A deprecated value is removed at the earliest 30 days after the release that deprecated it, in a
+release that says so in its changes and in [Upgrading](#upgrading); the list is also in `deprecations.yaml`.
+
+| Value | Replacement | Deprecated since | Removed not before |
+|-------|-------------|------------------|--------------------|
+| `kener.key` | `kener.secretKey` | 2026.10.1 (2026-10-20) | 2026-11-19 |
+| `kener.keyFrom.secretRef`, `kener.keyFrom.secretKey` | `kener.existingSecret`, `kener.existingSecretKey` | 2026.10.1 (2026-10-20) | 2026-11-19 |
+| `database.enabled` | empty `database.url` and `database.existingSecret` (SQLite) | 2026.10.1 (2026-10-20) | 2026-11-19 |
+| `database.secretKeys.url` | `database.existingSecretKey` | 2026.10.1 (2026-10-20) | 2026-11-19 |
+| `volumes` | `extraVolumes` | 2026.10.1 (2026-10-20) | 2026-11-19 |
+| `volumeMounts` | `extraVolumeMounts` | 2026.10.1 (2026-10-20) | 2026-11-19 |
+
+When both are set, the replacement wins (`kener.secretKey` over `kener.key`, `kener.existingSecret` over
+`kener.keyFrom.secretRef`), except `database.secretKeys.url`, which wins over `database.existingSecretKey`, and the
+volumes, which are added together. `database.enabled: false` forces SQLite even with `database.url` set; `true`, the
+previous default, changes nothing.
+
 ## Upgrading
 
 Read the notes of every version between yours and the target, back up the database (see
@@ -930,6 +949,9 @@ Security release, no value to change:
   use the official image.
 - Valkey 9.1.4 (from 9.1.3), a patch release.
 - The eval memory limit is still not enforced (see [Monitor eval code](#monitor-eval-code)).
+- The values deprecated in 2026.10.1 (`kener.key`, `kener.keyFrom`, `database.enabled`, `database.secretKeys.url`,
+  `volumes`, `volumeMounts`) still work and now each print a `WARNING` in the release notes; they can be removed in a
+  release from 2026-11-19 on. Move to their replacements (see [Deprecations](#deprecations)).
 
 ### To 2026.11.7 (Kener 4.2.1)
 
@@ -1116,6 +1138,7 @@ kubectl -n status delete secret status-kener
 | autoscaling.targetCPUUtilizationPercentage | int | `80` | Target CPU utilization. |
 | autoscaling.targetMemoryUtilizationPercentage | string | `nil` | Target memory utilization. |
 | commonLabels | object | `{}` | Labels added to every resource. |
+| database.enabled | string | `nil` | DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: leave `database.url` and `database.existingSecret` empty for SQLite. `false` forces SQLite; `true` (the previous default) and null change nothing. |
 | database.existingSecret | string | `""` | Existing secret holding the database URL (`postgresql://` or `mysql://`). Takes precedence over `database.url`. |
 | database.existingSecretKey | string | `"database-url"` | Key of the URL in `existingSecret`. |
 | database.keepAlive | string | `nil` | `DATABASE_KEEPALIVE`: TCP keepalive on database connections. Null keeps the Kener default (`true`). |
@@ -1125,6 +1148,7 @@ kubectl -n status delete secret status-kener
 | database.pool.max | string | `nil` | `DATABASE_POOL_MAX`: connections serving web requests, per replica (Kener default 10). Keep `replicas x (max + workerMax)` below the database `max_connections`. |
 | database.pool.min | string | `nil` | `DATABASE_POOL_MIN` (PostgreSQL/MySQL). Null keeps the Kener default (0). |
 | database.pool.workerMax | string | `nil` | `DATABASE_WORKER_POOL_MAX`: connections of the background jobs, per replica (Kener default 5). |
+| database.secretKeys | object | `{}` | DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `database.existingSecretKey`. `secretKeys.url` is the key of the URL in `database.existingSecret`, and wins over `database.existingSecretKey`. |
 | database.url | string | `""` | External database URL: `postgresql://user:password@host:5432/kener` or `mysql://user:password@host:3306/kener` (stored in a Secret; percent-encode reserved characters of the password). Empty uses SQLite in `/app/database`. |
 | email.resend.apiKey | string | `""` | Resend API key (`RESEND_API_KEY`, stored in a Secret; ignored when `existingSecret` is set). |
 | email.resend.existingSecret | string | `""` | Existing secret holding the Resend API key. |
@@ -1165,6 +1189,8 @@ kubectl -n status delete secret status-kener
 | kener.existingSecret | string | `""` | Existing secret holding the secret key. |
 | kener.existingSecretKey | string | `"secret-key"` | Key of the secret key in `existingSecret`. |
 | kener.forceLocalLogin | bool | `false` | Re-enable the email/password login when it is disabled in the OpenID Connect settings (`KENER_FORCE_LOCAL_LOGIN`). Emergency use only: turn it off once the identity provider works again. |
+| kener.key | string | `""` | DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `kener.secretKey`. The secret key as a value, as `kener.secretKey` (which wins when both are set). |
+| kener.keyFrom | object | `{}` | DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `kener.existingSecret` and `kener.existingSecretKey`. `keyFrom.secretRef` names an existing Secret and `keyFrom.secretKey` its key; `kener.existingSecret`, when set, wins, with `kener.existingSecretKey`. |
 | kener.nodeEnv | string | `"production"` | `NODE_ENV` of the Kener process. |
 | kener.origin | string | `"http://localhost:3000"` | Public URL of Kener (`ORIGIN`): scheme + host + optional port, no path, no trailing slash (e.g. `https://status.example.com`). It must match the URL in the browser or every form (login included) is rejected; `https://` also turns on secure cookies. The default only suits `kubectl port-forward`. |
 | kener.secretKey | string | `""` | Secret key (`KENER_SECRET_KEY`, 32+ characters) signing sessions and hashing API keys. Leave empty to generate one (kept across upgrades). Set it, or use `existingSecret`, with GitOps tools that render templates offline: changing it logs everybody out and invalidates every API key. |
@@ -1239,6 +1265,8 @@ kubectl -n status delete secret status-kener
 | tolerations | list | `[]` | Tolerations. |
 | topologySpreadConstraints | list | `[]` | Topology spread constraints. |
 | updateStrategy | object | `{}` | Deployment update strategy. With SQLite and persistence the chart forces `Recreate`. |
+| volumeMounts | list | `[]` | DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `extraVolumeMounts`. Added to the Kener container after `extraVolumeMounts`. |
+| volumes | list | `[]` | DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `extraVolumes`. Added to the Kener pod after `extraVolumes`. |
 
 ## License
 
