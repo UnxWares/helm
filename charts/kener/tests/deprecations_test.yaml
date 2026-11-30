@@ -1,4 +1,4 @@
-suite: values deprecated in 2026.10.1 (deprecations.yaml) still work and warn
+suite: deprecated values (deprecations.yaml) still work and warn
 templates:
   - deployment.yaml
   - secret.yaml
@@ -26,7 +26,7 @@ tests:
           pattern: 'WARNING: kener\.key is deprecated: use kener\.secretKey\.'
         template: templates/NOTES.txt
       - matchRegexRaw:
-          pattern: 'These values, deprecated since 2026\.10\.1, still work but can be removed in a release from 2026-11-19 on'
+          pattern: 'These deprecated values still work, and can be removed in a release from 2026-12-30 on'
         template: templates/NOTES.txt
 
   - it: "kener.key: kener.secretKey wins when both are set"

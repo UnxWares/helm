@@ -905,12 +905,12 @@ release that says so in its changes and in [Upgrading](#upgrading); the list is 
 
 | Value | Replacement | Deprecated since | Removed not before |
 |-------|-------------|------------------|--------------------|
-| `kener.key` | `kener.secretKey` | 2026.10.1 (2026-10-20) | 2026-11-19 |
-| `kener.keyFrom.secretRef`, `kener.keyFrom.secretKey` | `kener.existingSecret`, `kener.existingSecretKey` | 2026.10.1 (2026-10-20) | 2026-11-19 |
-| `database.enabled` | empty `database.url` and `database.existingSecret` (SQLite) | 2026.10.1 (2026-10-20) | 2026-11-19 |
-| `database.secretKeys.url` | `database.existingSecretKey` | 2026.10.1 (2026-10-20) | 2026-11-19 |
-| `volumes` | `extraVolumes` | 2026.10.1 (2026-10-20) | 2026-11-19 |
-| `volumeMounts` | `extraVolumeMounts` | 2026.10.1 (2026-10-20) | 2026-11-19 |
+| `kener.key` | `kener.secretKey` | 2026.11.8 (2026-11-30) | 2026-12-30 |
+| `kener.keyFrom.secretRef`, `kener.keyFrom.secretKey` | `kener.existingSecret`, `kener.existingSecretKey` | 2026.11.8 (2026-11-30) | 2026-12-30 |
+| `database.enabled` | empty `database.url` and `database.existingSecret` (SQLite) | 2026.11.8 (2026-11-30) | 2026-12-30 |
+| `database.secretKeys.url` | `database.existingSecretKey` | 2026.11.8 (2026-11-30) | 2026-12-30 |
+| `volumes` | `extraVolumes` | 2026.11.8 (2026-11-30) | 2026-12-30 |
+| `volumeMounts` | `extraVolumeMounts` | 2026.11.8 (2026-11-30) | 2026-12-30 |
 
 When both are set, the replacement wins (`kener.secretKey` over `kener.key`, `kener.existingSecret` over
 `kener.keyFrom.secretRef`), except `database.secretKeys.url`, which wins over `database.existingSecretKey`, and the
@@ -947,9 +947,9 @@ Security release, no value to change:
   use the official image.
 - Valkey 9.1.4 (from 9.1.3), a patch release.
 - The eval memory limit is still not enforced (see [Monitor eval code](#monitor-eval-code)).
-- The values deprecated in 2026.10.1 (`kener.key`, `kener.keyFrom`, `database.enabled`, `database.secretKeys.url`,
-  `volumes`, `volumeMounts`) still work and now each print a `WARNING` in the release notes; they can be removed in a
-  release from 2026-11-19 on. Move to their replacements (see [Deprecations](#deprecations)).
+- The values announced as deprecated in 2026.10.1 (`kener.key`, `kener.keyFrom`, `database.enabled`,
+  `database.secretKeys.url`, `volumes`, `volumeMounts`) still work and now each print a `WARNING` in the release
+  notes; none can be removed before 2026-12-30. Move to their replacements (see [Deprecations](#deprecations)).
 
 ### To 2026.11.7 (Kener 4.2.1)
 

@@ -52,7 +52,7 @@ tests:
           emptyDir: {}
     asserts:
       - matchRegexRaw:
-          pattern: 'WARNING: kener\.keyFrom is deprecated: use kener\.existingSecret and kener\.existingSecretKey\.\nWARNING: volumes is deprecated: use extraVolumes\.\nThese values, deprecated since 2026\.10\.1'
+          pattern: 'WARNING: kener\.keyFrom is deprecated: use kener\.existingSecret and kener\.existingSecretKey\.\nWARNING: volumes is deprecated: use extraVolumes\.\nThese deprecated values still work\.'
       - notMatchRegexRaw:
           pattern: 'WARNING: kener\.key is deprecated'
 

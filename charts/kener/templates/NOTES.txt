@@ -42,7 +42,7 @@ would log everybody out and invalidate every API key on each sync.
 WARNING: kener.secretKey is shorter than 32 characters. Use a random value (openssl rand -base64 32).
 {{- end }}
 {{- end }}
-{{- /* The values deprecated in 2026.10.1 (deprecations.yaml): one warning per value set. */}}
+{{- /* The deprecated values of deprecations.yaml: one warning per value set. */}}
 {{- $deprecated := list }}
 {{- if dig "key" "" .Values.kener }}
 {{- $deprecated = append $deprecated "kener.key is deprecated: use kener.secretKey." }}
@@ -66,8 +66,8 @@ WARNING: kener.secretKey is shorter than 32 characters. Use a random value (open
 {{ range $deprecated }}
 WARNING: {{ . }}
 {{- end }}
-These values, deprecated since 2026.10.1, still work but can be removed in a release from 2026-11-19 on (see
-Deprecations in the chart README).
+These deprecated values still work, and can be removed in a release from 2026-12-30 on (see Deprecations in the
+chart README).
 {{- end }}
 {{- if not .Values.pingMonitors.enabled }}
 

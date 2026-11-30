@@ -72,7 +72,7 @@ annotations:
     - kind: changed
       description: "Tests: the end-to-end test builds the Kener image of the commit and runs every check on it, the eval sandbox checks included; chart-testing installs ci/default-values.yaml on the UnxWares image and the new ci/upstream-values.yaml on the official one; unit tests cover the image and tag of both providers."
     - kind: deprecated
-      description: "Reminder, no new deprecation: kener.key, kener.keyFrom, database.enabled, database.secretKeys.url, volumes and volumeMounts, deprecated in 2026.10.1, still work. They are now documented in values.yaml, deprecations.yaml and the README (Deprecations), each prints its own WARNING in the release notes, and they can be removed in a release from 2026-11-19 on."
+      description: "kener.key, kener.keyFrom, database.enabled, database.secretKeys.url, volumes and volumeMounts, announced as deprecated in 2026.10.1 but not marked in its values.yaml, are formally deprecated from this release: they still work, each prints its own WARNING in the release notes, and none can be removed before 2026-12-30. Documented in values.yaml, deprecations.yaml and the README (Deprecations)."
   artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B

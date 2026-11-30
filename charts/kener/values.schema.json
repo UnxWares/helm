@@ -42,7 +42,7 @@
             "type": "object",
             "properties": {
                 "enabled": {
-                    "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: leave `database.url` and `database.existingSecret` empty for SQLite. `false` forces SQLite; `true` (the previous default) and null change nothing.",
+                    "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: leave `database.url` and `database.existingSecret` empty for SQLite. `false` forces SQLite; `true` (the previous default) and null change nothing.",
                     "type": [
                         "boolean",
                         "null"
@@ -111,7 +111,7 @@
                     }
                 },
                 "secretKeys": {
-                    "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `database.existingSecretKey`. `secretKeys.url` is the key of the URL in `database.existingSecret`, and wins over `database.existingSecretKey`.",
+                    "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `database.existingSecretKey`. `secretKeys.url` is the key of the URL in `database.existingSecret`, and wins over `database.existingSecretKey`.",
                     "type": "object"
                 },
                 "url": {
@@ -383,14 +383,14 @@
                     "type": "boolean"
                 },
                 "key": {
-                    "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `kener.secretKey`. The secret key as a value, as `kener.secretKey` (which wins when both are set).",
+                    "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `kener.secretKey`. The secret key as a value, as `kener.secretKey` (which wins when both are set).",
                     "type": [
                         "string",
                         "null"
                     ]
                 },
                 "keyFrom": {
-                    "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `kener.existingSecret` and `kener.existingSecretKey`. `keyFrom.secretRef` names an existing Secret and `keyFrom.secretKey` its key; `kener.existingSecret`, when set, wins, with `kener.existingSecretKey`.",
+                    "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `kener.existingSecret` and `kener.existingSecretKey`. `keyFrom.secretRef` names an existing Secret and `keyFrom.secretKey` its key; `kener.existingSecret`, when set, wins, with `kener.existingSecretKey`.",
                     "type": "object"
                 },
                 "nodeEnv": {
@@ -782,11 +782,11 @@
             "type": "object"
         },
         "volumeMounts": {
-            "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `extraVolumeMounts`. Added to the Kener container after `extraVolumeMounts`.",
+            "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `extraVolumeMounts`. Added to the Kener container after `extraVolumeMounts`.",
             "type": "array"
         },
         "volumes": {
-            "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `extraVolumes`. Added to the Kener pod after `extraVolumes`.",
+            "description": "DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `extraVolumes`. Added to the Kener pod after `extraVolumes`.",
             "type": "array"
         }
     }
