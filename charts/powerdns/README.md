@@ -1,6 +1,6 @@
 # PowerDNS Helm Chart
 
-![Version: 2026.11.8](https://img.shields.io/badge/Version-2026.11.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 5.1.7](https://img.shields.io/badge/AppVersion-5.1.7-informational?style=flat-square)
+![Version: 2026.11.9](https://img.shields.io/badge/Version-2026.11.9-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 5.1.7](https://img.shields.io/badge/AppVersion-5.1.7-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [PowerDNS Authoritative Server](https://doc.powerdns.com/authoritative/) serves DNS zones stored in a database and
@@ -835,14 +835,15 @@ helm test dns -n dns --logs
 ```
 
 Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittest/helm-unittest), run by
-`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
-cluster and check the messages of the required values, the security contexts of every container with both image
-providers, the image selection (provider, repository, tag, digest, database client images), the API key generated
-once, reused at upgrade and kept on uninstall, secrets passed through `secretKeyRef` only and to the containers that
-use them, `pdns.conf` and the secrets template for each backend, the zone cache refresh, the init containers, the
-recursor settings (forward zones, IPv6 addresses, negative trust anchors), Services, ServiceMonitors, NetworkPolicies,
-HPAs and PDBs, persistence, the preStop hooks on both sides of Kubernetes 1.30 and their grace period check, the
-`helm test` pod, the release notes, and the examples of this README.
+`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a cluster
+and check the messages of the required values, the security contexts of every container with both image providers, the
+image selection (provider, repository, tag, digest, database client images), the API key generated once, reused at
+upgrade and kept on uninstall, secrets passed through `secretKeyRef` only and to the containers that use them,
+`pdns.conf` and the secrets template for each backend, the checksums of the configuration (the same with another chart
+version), the zone cache refresh, the init containers, the recursor settings (forward zones, IPv6 addresses, negative
+trust anchors), Services, ServiceMonitors, NetworkPolicies, HPAs and PDBs, persistence, the preStop hooks on both sides
+of Kubernetes 1.30 and their grace period check, the `helm test` pod, the release notes, and the examples of this
+README.
 
 ## Operations
 
@@ -901,6 +902,18 @@ for each such pin; set the repository now (see [To 2026.11.8](#to-2026118)).
 The schema init only creates a missing schema. When a new PowerDNS version changes the database schema, apply the
 upgrade SQL given in the [PowerDNS upgrade notes](https://doc.powerdns.com/authoritative/upgrading.html) before
 upgrading the chart.
+
+### To 2026.11.9
+
+- **The pods restart only when what they run changes.** Up to 2026.11.8, every chart upgrade restarted the
+  authoritative server and the recursor: their `checksum/config` annotations hashed the whole rendered ConfigMaps,
+  whose labels carry the chart version. They now hash the data of the ConfigMaps only (`pdns.conf`, the recursor
+  settings).
+- **This upgrade restarts the pods once**, since their annotations change (with SQLite on a `ReadWriteOnce` volume,
+  the `Recreate` strategy interrupts DNS for the restart). After that, a chart upgrade restarts them only when their
+  spec, the configuration or a secret value changes.
+
+Nothing to change in your values.
 
 ### To 2026.11.8
 

@@ -51,6 +51,20 @@ app.kubernetes.io/instance: {{ .Release.Name }}
 {{- end }}
 
 {{/*
+Checksum of what the pods read from a ConfigMap of the chart, for the checksum/config annotations: its data only. Its
+metadata stays out: the labels carry the chart version, and hashing them restarted the pods on every chart release.
+A template that renders nothing hashes as empty.
+Usage: include "cloudreve.dataChecksum" (dict "ctx" $ "template" "/configmap.yaml")
+*/}}
+{{- define "cloudreve.dataChecksum" -}}
+{{- $object := include (print .ctx.Template.BasePath .template) .ctx | fromYaml -}}
+{{- if hasKey $object "Error" -}}
+{{- fail (printf "cloudreve.dataChecksum: %s does not render one YAML object: %s" .template $object.Error) -}}
+{{- end -}}
+{{- pick $object "data" "binaryData" | toJson | sha256sum -}}
+{{- end }}
+
+{{/*
 Create the name of the service account to use
 */}}
 {{- define "cloudreve.serviceAccountName" -}}

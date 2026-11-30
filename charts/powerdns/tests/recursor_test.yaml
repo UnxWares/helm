@@ -149,6 +149,44 @@ tests:
           path: spec.template.metadata.annotations["checksum/config"]
           pattern: ^[0-9a-f]{64}$
 
+  # 016229d1...: the SHA-256 of the data of the recursor ConfigMap rendered with values/recursor.yaml. It changes when
+  # the recursor settings change, never with the chart or application version.
+  - it: keeps the checksum of the recursor settings when only the chart and application versions change
+    template: recursor/deployment.yaml
+    values:
+      - values/recursor.yaml
+    chart:
+      version: 2099.1.1
+      appVersion: 9.9.9
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 016229d13b6e367e06d8efefa3b8a4ec16ad0c22e20c128b22473a47346e2224
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: powerdns-2099.1.1
+
+  - it: hashes the data of the recursor ConfigMap with the chart version of this release too
+    template: recursor/deployment.yaml
+    values:
+      - values/recursor.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 016229d13b6e367e06d8efefa3b8a4ec16ad0c22e20c128b22473a47346e2224
+
+  - it: restarts the recursor when its settings change
+    template: recursor/deployment.yaml
+    values:
+      - values/recursor.yaml
+    set:
+      recursor:
+        dnssecValidation: "off"
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 0addc769cf50a6628bf6f972c429acf3b04cfdad5a031e9ff990df63f39628e3
+
   - it: listens on DNS and on the webserver port, probed on DNS over TCP
     template: recursor/deployment.yaml
     values:

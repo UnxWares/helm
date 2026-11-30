@@ -16,13 +16,13 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: {{ include (print $.Template.BasePath "/rabbitmq-configmap.yaml") . | sha256sum }}
-        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+        checksum/config: {{ include "taiga.dataChecksum" (dict "ctx" $ "template" "/rabbitmq-configmap.yaml") }}
+        checksum/secret: {{ include "taiga.dataChecksum" (dict "ctx" $ "template" "/secret.yaml") }}
         {{- with $rmq.podAnnotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
       labels:
-        {{- include "taiga.labels" . | nindent 8 }}
+        {{- include "taiga.podLabels" . | nindent 8 }}
         app.kubernetes.io/component: async-rabbitmq
         {{- with $rmq.podLabels }}
         {{- toYaml . | nindent 8 }}

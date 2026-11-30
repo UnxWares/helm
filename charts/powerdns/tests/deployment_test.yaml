@@ -434,3 +434,34 @@ tests:
       - matchRegex:
           path: spec.template.metadata.annotations["checksum/secret"]
           pattern: ^[0-9a-f]{64}$
+
+  # 03f80b58...: the SHA-256 of the data of the ConfigMap rendered with the default values. It changes when pdns.conf
+  # changes, never with the chart or application version.
+  - it: keeps the checksum of the configuration when only the chart and application versions change
+    template: deployment.yaml
+    chart:
+      version: 2099.1.1
+      appVersion: 9.9.9
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 03f80b58e7ba3521b81b7ad767860aee6cb24fd7b34c94cc1bb3249f637d1616
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: powerdns-2099.1.1
+
+  - it: hashes the data of the ConfigMap with the chart version of this release too
+    template: deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 03f80b58e7ba3521b81b7ad767860aee6cb24fd7b34c94cc1bb3249f637d1616
+
+  - it: restarts the pod when pdns.conf changes
+    template: deployment.yaml
+    set:
+      extraConfig: log-dns-queries=yes
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 7c145c6f45892ae0a58754ff66a2129a7ec1989e5abbcef80ade1aeb7bf5c96a

@@ -14,12 +14,12 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/secret: {{ include (print $.Template.BasePath "/secret.yaml") . | sha256sum }}
+        checksum/secret: {{ include "taiga.dataChecksum" (dict "ctx" $ "template" "/secret.yaml") }}
         {{- with .Values.events.podAnnotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}
       labels:
-        {{- include "taiga.labels" . | nindent 8 }}
+        {{- include "taiga.podLabels" . | nindent 8 }}
         app.kubernetes.io/component: events
         {{- with .Values.events.podLabels }}
         {{- toYaml . | nindent 8 }}

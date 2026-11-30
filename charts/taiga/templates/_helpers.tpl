@@ -43,6 +43,16 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
 {{/*
+Labels of the pod templates: the common labels without the chart version (helm.sh/chart) and the application version
+(app.kubernetes.io/version), which the Deployments and StatefulSets keep. A change to a pod template restarts its
+pods: with these two labels, every chart release restarted every pod, the bundled database and the brokers included.
+*/}}
+{{- define "taiga.podLabels" -}}
+{{ include "taiga.selectorLabels" . }}
+app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- end }}
+
+{{/*
 Selector labels
 */}}
 {{- define "taiga.selectorLabels" -}}
@@ -86,6 +96,9 @@ Name of the chart-managed secret.
 
 {{/*
 Value of a generated secret key: explicit value, else the value already stored in the release secret, else random.
+A random value is drawn once per rendering and kept in the root context: the checksum/secret annotations render the
+Secret again, and must hash the value the Secret holds, so that the next upgrade, which reads it back with lookup,
+gives the same checksum.
 Usage: include "taiga.generatedSecret" (dict "ctx" $ "key" "secret-key" "value" .Values.global.secretKey "length" 64)
 */}}
 {{- define "taiga.generatedSecret" -}}
@@ -96,9 +109,30 @@ Usage: include "taiga.generatedSecret" (dict "ctx" $ "key" "secret-key" "value" 
 {{- if and $secret (index $secret.data .key) -}}
 {{- index $secret.data .key | b64dec -}}
 {{- else -}}
-{{- randAlphaNum (int .length) -}}
+{{- if not (hasKey .ctx "taigaDrawnSecrets") -}}
+{{- $_ := set .ctx "taigaDrawnSecrets" dict -}}
+{{- end -}}
+{{- $drawn := .ctx.taigaDrawnSecrets -}}
+{{- if not (hasKey $drawn .key) -}}
+{{- $_ := set $drawn .key (randAlphaNum (int .length)) -}}
+{{- end -}}
+{{- index $drawn .key -}}
 {{- end -}}
 {{- end -}}
+{{- end }}
+
+{{/*
+Checksum of what the pods read from a ConfigMap or Secret of the chart, for their checksum/* annotations: its data
+(stringData, binaryData) only. Its metadata stays out: the labels carry the chart version, and hashing them restarted
+the pods on every chart release. A template that renders nothing (gateway.configMapName set) hashes as empty.
+Usage: include "taiga.dataChecksum" (dict "ctx" $ "template" "/secret.yaml")
+*/}}
+{{- define "taiga.dataChecksum" -}}
+{{- $object := include (print .ctx.Template.BasePath .template) .ctx | fromYaml -}}
+{{- if hasKey $object "Error" -}}
+{{- fail (printf "taiga.dataChecksum: %s does not render one YAML object: %s" .template $object.Error) -}}
+{{- end -}}
+{{- pick $object "data" "stringData" "binaryData" | toJson | sha256sum -}}
 {{- end }}
 
 {{/*

@@ -319,11 +319,11 @@ helm test my-storage --namespace storage
 ```
 
 Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittest/helm-unittest), run by
-`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
-cluster and check the security contexts of every container with both image providers, the image selection
-(`imageProvider`, repository, tag, digest), the session secret generated once and reused at upgrade, secrets passed
-through `secretKeyRef` only, the `conf.ini` template for each database, the messages of the required values, the
-probes, persistence, Service, Ingress and HTTPRoute, and the two examples of this README.
+`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a cluster
+and check the security contexts of every container with both image providers, the image selection (`imageProvider`,
+repository, tag, digest), the session secret generated once and reused at upgrade, secrets passed through `secretKeyRef`
+only, the `conf.ini` template for each database and its checksum (the same with another chart version), the messages of
+the required values, the probes, persistence, Service, Ingress and HTTPRoute, and the two examples of this README.
 
 ## Operations
 
@@ -351,6 +351,16 @@ digest alone were written for it. With `imageProvider: upstream`, nothing change
 a `WARNING` for such a pin; set the repository now (see [To 2026.11.5](#to-2026115)).
 
 ## Upgrading
+
+### To 2026.11.6
+
+- **The pod restarts only when what it runs changes.** Up to 2026.11.5, every chart upgrade restarted Cloudreve: the
+  `checksum/config` annotation hashed the whole rendered ConfigMap, whose labels carry the chart version. It now
+  hashes the data of the ConfigMap only (the `conf.ini` template). `annotations` no longer restarts the pod.
+- **This upgrade restarts the pod once**, since its annotation changes (the `Recreate` strategy stops the old pod
+  first). After that, a chart upgrade restarts it only when its spec, the configuration or a secret value changes.
+
+Nothing to change in your values.
 
 ### To 2026.11.5
 

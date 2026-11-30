@@ -1,6 +1,6 @@
 # Kener Helm Chart
 
-![Version: 2026.11.9](https://img.shields.io/badge/Version-2026.11.9-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.2.2](https://img.shields.io/badge/AppVersion-4.2.2-informational?style=flat-square)
+![Version: 2026.11.10](https://img.shields.io/badge/Version-2026.11.10-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 4.2.2](https://img.shields.io/badge/AppVersion-4.2.2-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [Kener](https://kener.ing) is an open source status page: monitors (HTTP, TCP, DNS, ping, SSL, SQL, gRPC,
@@ -859,12 +859,13 @@ It does not test notifications (email, webhooks), ping monitors, the official im
 only), PostgreSQL or MySQL, an external Redis, or several replicas.
 
 Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittest/helm-unittest), run by
-`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
-cluster and check the security contexts of Kener, Valkey and the test pod (with and without `pingMonitors.enabled`),
-the image and tag of both providers (variant, base path, mirrors, explicit tags), the message of every required
-value, the chart Secret (generated values reused at upgrade, keep policy, keys left out for your own Secrets), secrets
-passed through `secretKeyRef` only, the probes, persistence, the Valkey configuration, the Services, Ingress,
-HTTPRoute, NetworkPolicies, HPA and PDB, the release notes and the four examples of this README.
+`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a cluster
+and check the security contexts of Kener, Valkey and the test pod (with and without `pingMonitors.enabled`), the image
+and tag of both providers (variant, base path, mirrors, explicit tags), the message of every required value, the chart
+Secret (generated values reused at upgrade, keep policy, keys left out for your own Secrets), secrets passed through
+`secretKeyRef` only, the probes, persistence, the Valkey configuration and its checksum (the same with another chart
+version), the Services, Ingress, HTTPRoute, NetworkPolicies, HPA and PDB, the release notes and the four examples of
+this README.
 
 ## Operations
 
@@ -950,6 +951,17 @@ Read the notes of every version between yours and the target, back up the databa
 helm repo update
 helm upgrade status unxwares/kener -n status -f values.yaml
 ```
+
+### To 2026.11.10
+
+- **Valkey restarts only when what it runs changes.** Up to 2026.11.9, every chart upgrade restarted the bundled
+  Valkey: its `checksum/config` annotation hashed the whole rendered ConfigMap, whose labels carry the chart version.
+  It now hashes the data of the ConfigMap only (`valkey.conf`).
+- **This upgrade restarts Valkey once**, since its annotation changes: without `redis.persistence.enabled`, the
+  queued jobs (pending notifications) are lost, as on any restart. After that, a chart upgrade restarts Valkey only
+  when its spec, `valkey.conf` or its password changes.
+
+Nothing to change in your values.
 
 ### To 2026.11.9
 

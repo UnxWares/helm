@@ -488,8 +488,12 @@ global:
 ```
 
 Changing the Django key logs every user out. The Taiga pods (backend, async, async beat, events, protected) and the
-brokers restart when the chart Secret changes (checksum annotation); the bundled database does not (PostgreSQL only
-reads its password when it initializes its data). Changes to your own Secrets restart nothing.
+brokers restart when a value of the chart Secret changes (a `checksum/secret` annotation holds the checksum of its
+data); the bundled database does not (PostgreSQL only reads its password when it initializes its data). The brokers
+also restart when their configuration changes, and the gateway when its nginx configuration changes
+(`checksum/config`). A chart upgrade that changes none of these, nor the pod spec of a component, restarts nothing:
+the checksums cover the data only, and the pod templates carry no chart or application version label. Changes to
+your own Secrets restart nothing.
 
 The chart Secret is kept when the release is uninstalled (`helm.sh/resource-policy: keep`), like the database and
 media claims: a new install with the same release name in the same namespace takes it over, and `lookup` reads the
@@ -960,12 +964,18 @@ port and vhost than the defaults. After `helm test`, through the gateway as a br
 - from a pod outside the release, the gateway answers and every other Service port (front, backend, protected,
   events, both brokers with their management ports, database) is closed by the NetworkPolicies.
 
+Then the release is upgraded to the same chart under another chart version and `appVersion`, with the same values:
+no Deployment or StatefulSet may change its pod template (the generated values of the chart Secret are read back, and
+must give the checksums of the install). A second upgrade that changes `gateway.clientMaxBodySize` must change the
+gateway's pod template only.
+
 Then the release is uninstalled and installed again: the kept Secret, database and broker volumes must work together
 (the projects of the first pass are still there), and `helm test` and the same checks pass again.
 
 Not tested: external PostgreSQL, OIDC, SMTP, Ingress and HTTPRoute, `global.subPath`, autoscaling, the upstream images
 beyond the chart-testing install, PostgreSQL 18 beyond the chart-testing install, the move of a database from
-PostgreSQL 17 to 18, and upgrades from previous chart versions.
+PostgreSQL 17 to 18, and upgrades from previous chart versions (their data and images; the upgrade above only checks
+what restarts).
 
 The UnxWares images are built and scanned with Trivy by a separate workflow (see
 [images/](https://github.com/UnxWares/helm/tree/main/images)).
@@ -976,8 +986,10 @@ cluster and check the security contexts of every pod with both image providers, 
 repository, tag, OIDC images) and the release notes warning for a tag pinned without a repository, the message of
 every required value, the chart Secret (values generated once and read back at upgrade, existing Secrets), credentials
 through `secretKeyRef` only and the broker URLs, the probes, the media, database and broker volumes with the pod
-affinity of a ReadWriteOnce media volume, the Services, the NetworkPolicies, the gateway configuration, the
-`helm test` pod and the examples of this README. They also check the rendering of what the end-to-end test does not
+affinity of a ReadWriteOnce media volume, the Services, the NetworkPolicies, the gateway configuration, the checksum
+annotations (the same with another chart or application version, also with the generated values kept in the release
+Secret, and changed by a value the pods read) and the labels of the pod templates, the `helm test` pod and the
+examples of this README. They also check the rendering of what the end-to-end test does not
 run: external PostgreSQL, OIDC, SMTP, Ingress, HTTPRoute, `global.subPath` and autoscaling.
 
 ## Operations
@@ -1055,6 +1067,25 @@ helm upgrade taiga unxwares/taiga --namespace taiga -f values.yaml
 
 Read the notes of every version between yours and the target, and back up first. Database migrations run when the new
 backend pod starts. Generated secrets are kept (see [Secrets](#secrets)).
+
+### To 2026.11.9 (pods restart only when what they read changes)
+
+Up to 2026.11.8, every chart upgrade restarted every pod, the brokers and the bundled PostgreSQL included: the
+`checksum/secret` and `checksum/config` annotations hashed the whole rendered Secret and ConfigMaps, whose labels carry
+the chart version, and the pod templates carried the `helm.sh/chart` and `app.kubernetes.io/version` labels.
+
+- The annotations now hash the data of the Secret and ConfigMaps only, and the pod templates carry the selector
+  labels, `app.kubernetes.io/component` and `app.kubernetes.io/managed-by`. The Deployments, StatefulSets and the
+  other objects keep all their labels. A selector or a dashboard that reads `helm.sh/chart` or
+  `app.kubernetes.io/version` on the pods should read them on the Deployments and StatefulSets, or set them with
+  `<component>.podLabels` (each change of such a label then restarts the pods, as before).
+- **This upgrade restarts every pod once**, the brokers and the bundled database included, since their annotations
+  and labels change. After that, a chart upgrade restarts only the pods whose spec or data changed: a new image, a new
+  value of the chart Secret, a new gateway or broker configuration.
+- A value generated into the chart Secret is now drawn once per rendering: the annotations used to hash other random
+  values than the Secret's, so the first upgrade after an install restarted the Taiga pods and the brokers.
+
+Nothing to change in your values.
 
 ### To 2026.11.8 (tags pinned without a repository, gunicorn 27)
 

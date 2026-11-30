@@ -17,7 +17,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: {{ include (print $.Template.BasePath "/recursor/configmap.yaml") . | sha256sum }}
+        checksum/config: {{ include "powerdns.dataChecksum" (dict "ctx" $ "template" "/recursor/configmap.yaml") }}
         {{- with $rec.podAnnotations }}
         {{- toYaml . | nindent 8 }}
         {{- end }}

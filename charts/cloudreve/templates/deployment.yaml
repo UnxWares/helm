@@ -24,7 +24,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: {{ include (print $.Template.BasePath "/configmap.yaml") . | sha256sum }}
+        checksum/config: {{ include "cloudreve.dataChecksum" (dict "ctx" $ "template" "/configmap.yaml") }}
         checksum/secret: {{ list .Values.cloudreve.sessionSecret .Values.database.password .Values.database.url .Values.redis.password | toJson | sha256sum }}
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}

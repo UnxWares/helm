@@ -29,7 +29,7 @@ spec:
       annotations:
         checksum/secret: {{ include "laravel-generic.secretChecksum" . }}
         {{- if $fpm }}
-        checksum/config: {{ include (print $.Template.BasePath "/configmap-nginx.yaml") . | sha256sum }}
+        checksum/config: {{ include "laravel-generic.dataChecksum" (dict "ctx" $ "template" "/configmap-nginx.yaml") }}
         {{- end }}
         {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}

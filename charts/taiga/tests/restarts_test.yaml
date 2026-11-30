@@ -1,0 +1,241 @@
+suite: pod restarts (checksum annotations and pod template labels)
+templates:
+  # the pods include secret.yaml, rabbitmq-configmap.yaml and gateway/configmap.yaml for their checksum annotations
+  - secret.yaml
+  - rabbitmq-configmap.yaml
+  - gateway/configmap.yaml
+  - backend/deployment.yaml
+  - async/deployment.yaml
+  - async/beat-deployment.yaml
+  - frontend/deployment.yaml
+  - events/deployment.yaml
+  - protected/deployment.yaml
+  - gateway/deployment.yaml
+  - db/deployment.yaml
+  - asyncRabbitmq/statefulset.yaml
+  - eventsRabbitmq/statefulset.yaml
+release:
+  name: taiga
+  namespace: taiga
+values:
+  - values/bundled-database.yaml
+# The checksums below are the SHA-256 of the data of the Secret and ConfigMaps rendered with these values: they change
+# when what the pods read changes, never with the chart or application version.
+#   2e689e78...: the Secret holding the values set here (or the same values kept from a previous release)
+#   c877047b...: the RabbitMQ ConfigMap (20-taiga.conf)
+#   5a0516f2...: the gateway ConfigMap with the default values
+set:
+  global:
+    secretKey: kept-secret-key
+  db:
+    auth:
+      password: kept-db-password
+  asyncRabbitmq:
+    auth:
+      password: kept-async-password
+  eventsRabbitmq:
+    auth:
+      password: kept-events-password
+tests:
+  - it: hashes the data of the Secret and ConfigMaps the pods read
+    asserts: &checksums
+      - equal:
+          path: spec.template.metadata.annotations["checksum/secret"]
+          value: 2e689e78e480dbc5ef4e6387791dd5baf25b6d5f6aab4089ae5f60a719c2b29d
+        template: backend/deployment.yaml
+      - equal:
+          path: spec.template.metadata.annotations["checksum/secret"]
+          value: 2e689e78e480dbc5ef4e6387791dd5baf25b6d5f6aab4089ae5f60a719c2b29d
+        template: async/deployment.yaml
+      - equal:
+          path: spec.template.metadata.annotations["checksum/secret"]
+          value: 2e689e78e480dbc5ef4e6387791dd5baf25b6d5f6aab4089ae5f60a719c2b29d
+        template: async/beat-deployment.yaml
+      - equal:
+          path: spec.template.metadata.annotations["checksum/secret"]
+          value: 2e689e78e480dbc5ef4e6387791dd5baf25b6d5f6aab4089ae5f60a719c2b29d
+        template: events/deployment.yaml
+      - equal:
+          path: spec.template.metadata.annotations["checksum/secret"]
+          value: 2e689e78e480dbc5ef4e6387791dd5baf25b6d5f6aab4089ae5f60a719c2b29d
+        template: protected/deployment.yaml
+      - equal:
+          path: spec.template.metadata.annotations
+          value:
+            checksum/config: c877047be97c9d08337b3926bb0967db9b38960ae945950d2af1912062e11ed2
+            checksum/secret: 2e689e78e480dbc5ef4e6387791dd5baf25b6d5f6aab4089ae5f60a719c2b29d
+        template: asyncRabbitmq/statefulset.yaml
+      - equal:
+          path: spec.template.metadata.annotations
+          value:
+            checksum/config: c877047be97c9d08337b3926bb0967db9b38960ae945950d2af1912062e11ed2
+            checksum/secret: 2e689e78e480dbc5ef4e6387791dd5baf25b6d5f6aab4089ae5f60a719c2b29d
+        template: eventsRabbitmq/statefulset.yaml
+      - equal:
+          path: spec.template.metadata.annotations
+          value:
+            checksum/config: 5a0516f239ff364621c1953a6f98b73b2cd0a67e92e4fc9f59762c7868b2098f
+        template: gateway/deployment.yaml
+      - notExists:
+          path: spec.template.metadata.annotations
+        template: frontend/deployment.yaml
+      - notExists:
+          path: spec.template.metadata.annotations
+        template: db/deployment.yaml
+
+  - it: keeps the same checksums when only the chart and application versions change
+    chart:
+      version: 2099.1.1
+      appVersion: 9.9.9
+    asserts: *checksums
+
+  - it: keeps the checksum of the generated values that the release Secret already holds, from one chart version to the next
+    chart:
+      version: 2099.1.1
+    set:
+      global:
+        secretKey: ""
+      db:
+        auth:
+          password: ""
+      asyncRabbitmq:
+        auth:
+          password: ""
+      eventsRabbitmq:
+        auth:
+          password: ""
+    kubernetesProvider:
+      scheme:
+        "v1/Secret":
+          gvr:
+            version: v1
+            resource: secrets
+          namespaced: true
+      objects:
+        - apiVersion: v1
+          kind: Secret
+          metadata:
+            name: taiga
+            namespace: taiga
+          data:
+            secret-key: a2VwdC1zZWNyZXQta2V5  # kept-secret-key
+            db-password: a2VwdC1kYi1wYXNzd29yZA==  # kept-db-password
+            async-rabbitmq-password: a2VwdC1hc3luYy1wYXNzd29yZA==  # kept-async-password
+            events-rabbitmq-password: a2VwdC1ldmVudHMtcGFzc3dvcmQ=  # kept-events-password
+    asserts: *checksums
+
+  - it: changes the checksum of the Secret when a value it holds changes
+    set:
+      backend:
+        email:
+          password: smtp-password
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/secret"]
+          value: 09a14e8ca8b3bead364e6738a1fccb2dcc41b10736524782a658db8a53d4ec0f
+        template: backend/deployment.yaml
+      - equal:
+          path: spec.template.metadata.annotations["checksum/secret"]
+          value: 09a14e8ca8b3bead364e6738a1fccb2dcc41b10736524782a658db8a53d4ec0f
+        template: asyncRabbitmq/statefulset.yaml
+
+  - it: changes the checksum of the Secret when a generated value is set
+    set:
+      eventsRabbitmq:
+        auth:
+          password: another-events-password
+    asserts:
+      - notEqual:
+          path: spec.template.metadata.annotations["checksum/secret"]
+          value: 2e689e78e480dbc5ef4e6387791dd5baf25b6d5f6aab4089ae5f60a719c2b29d
+        template: events/deployment.yaml
+      - notEqual:
+          path: spec.template.metadata.annotations["checksum/secret"]
+          value: 2e689e78e480dbc5ef4e6387791dd5baf25b6d5f6aab4089ae5f60a719c2b29d
+        template: eventsRabbitmq/statefulset.yaml
+
+  - it: changes the checksum of the gateway configuration when it changes
+    set:
+      gateway:
+        clientMaxBodySize: 50M
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 5a33b1e90247218977fce13c5e195dfdbadcff71b548d4a098ff29f196cb992b
+        template: gateway/deployment.yaml
+
+  - it: leaves the chart and application versions out of the pod templates, and keeps them on the workloads
+    chart:
+      version: 2099.1.1
+      appVersion: 9.9.9
+    asserts:
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: taiga-2099.1.1
+        template: backend/deployment.yaml
+      - equal:
+          path: metadata.labels["app.kubernetes.io/version"]
+          value: 9.9.9
+        template: db/deployment.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value: &podLabels
+            app.kubernetes.io/name: taiga
+            app.kubernetes.io/instance: taiga
+            app.kubernetes.io/managed-by: Helm
+            app.kubernetes.io/component: backend
+        template: backend/deployment.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            <<: *podLabels
+            app.kubernetes.io/component: async
+        template: async/deployment.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            <<: *podLabels
+            app.kubernetes.io/component: async-beat
+        template: async/beat-deployment.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            <<: *podLabels
+            app.kubernetes.io/component: frontend
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            <<: *podLabels
+            app.kubernetes.io/component: events
+        template: events/deployment.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            <<: *podLabels
+            app.kubernetes.io/component: protected
+        template: protected/deployment.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            <<: *podLabels
+            app.kubernetes.io/component: gateway
+        template: gateway/deployment.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            <<: *podLabels
+            app.kubernetes.io/component: db
+        template: db/deployment.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            <<: *podLabels
+            app.kubernetes.io/component: async-rabbitmq
+        template: asyncRabbitmq/statefulset.yaml
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            <<: *podLabels
+            app.kubernetes.io/component: events-rabbitmq
+        template: eventsRabbitmq/statefulset.yaml

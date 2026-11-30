@@ -292,9 +292,44 @@ tests:
       - exists:
           path: spec.template.metadata.annotations["checksum/config"]
 
-  - it: annotates the pod with the checksum of the ConfigMap, to restart it when named.conf or a zone changes
+  # 398cb4df...: the SHA-256 of the data of the ConfigMap rendered with the default values. It changes when named.conf
+  # or a zone changes, never with the chart or application version.
+  - it: annotates the pod with the checksum of the data of the ConfigMap
     template: deployment.yaml
     asserts:
-      - matchRegex:
+      - equal:
           path: spec.template.metadata.annotations["checksum/config"]
-          pattern: ^[0-9a-f]{64}$
+          value: 398cb4df283cda507f11bb1a7c389db5bea3d8cfba3eaf12effda18b380ae01b
+
+  - it: keeps the checksum and the pod template when only the chart and application versions change
+    template: deployment.yaml
+    chart:
+      version: 2099.1.1
+      appVersion: 9.9.9
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 398cb4df283cda507f11bb1a7c389db5bea3d8cfba3eaf12effda18b380ae01b
+      - equal:
+          path: spec.template.metadata.labels
+          value:
+            app.kubernetes.io/name: bind9
+            app.kubernetes.io/instance: my-dns
+            app.kubernetes.io/managed-by: Helm
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: bind9-2099.1.1
+      - equal:
+          path: metadata.labels["app.kubernetes.io/version"]
+          value: 9.9.9
+
+  - it: restarts the pods when a zone changes
+    template: deployment.yaml
+    set:
+      bind:
+        zones:
+          example.org: $TTL 300
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 300924e65384bd77aa13dbc2831a5e816df794322a456b6a9f16df455bd71fc9

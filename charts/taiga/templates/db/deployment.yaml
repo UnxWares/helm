@@ -21,7 +21,7 @@ spec:
         {{- toYaml . | nindent 8 }}
       {{- end }}
       labels:
-        {{- include "taiga.labels" . | nindent 8 }}
+        {{- include "taiga.podLabels" . | nindent 8 }}
         app.kubernetes.io/component: db
         {{- with .Values.db.podLabels }}
         {{- toYaml . | nindent 8 }}
