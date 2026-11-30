@@ -8,10 +8,11 @@ ARG VERSION
 ARG TARGETARCH
 # Release archives of https://github.com/mongodb-js/mongosh/releases, signed by the Mongosh Release Signing Key
 # (ED58 1728 F2A4 69C9 4D18 BB58 CEED 0419 D361 CB16); the checksums were taken from verified archives.
-# That key expires on 2026-12-20: on 2026-11-30, https://pgp.mongodb.com/mongosh.asc still served it without a later
-# expiry date. For the next version, fetch the key again from that URL, check that it was extended or replaced (key
-# ID against https://www.mongodb.com/docs/mongodb-shell/install/verify-signatures/gpg/), and verify the archives with
-# it before taking their checksums: a signature the old key makes after its expiry date is not valid.
+# MongoDB extended that key on 2026-11-30: https://pgp.mongodb.com/mongosh.asc serves it with a new self-signature of
+# that date and no expiry date (the previous one made it expire on 2026-12-20). For the next version, fetch the key
+# again from that URL, check its fingerprint (above; key ID CEED0419D361CB16 in
+# https://www.mongodb.com/docs/mongodb-shell/install/verify-signatures/gpg/) and that it is neither expired nor
+# revoked, and verify the new archives with it before taking their checksums.
 ARG MONGOSH_SHA256_AMD64=def63b72a7f3af042f0fb9f4cfa28669efc933ea5d718fd8210d7eba519706c0
 ARG MONGOSH_SHA256_ARM64=0f9c8ea435f139911032ca2925934afb610a1e278bb0f09888f2de5e195fd321
 RUN set -eux; \
