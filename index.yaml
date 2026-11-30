@@ -2488,6 +2488,79 @@ entries:
       artifacthub.io/category: monitoring-logging
       artifacthub.io/changes: |
         - kind: security
+          description: "Under kener.basePath /status, Kener runs by default on ghcr.io/unxwares/kener:4.2.2-status (imageProvider: unxwares): the UnxWares Kener image built with KENER_BASE_PATH=/status, the way the official -status images are built, with the same Kener release, paths, port, environment, entrypoint and user (uid 1000) as docker.io/rajnandan1/kener:4.2.2-status-alpine, which it replaces. Like the root image, it ships without npm, npx, corepack and Yarn, whose bundled undici 6.28.0 and brace-expansion 5.0.9 carry 6 of the 7 fixable high vulnerabilities of the official Alpine images (CVE-2026-109383, CVE-2026-87018, CVE-2026-19534, CVE-2026-109869, CVE-2026-102276, CVE-2026-102278), and it is rebuilt twice a week on current Alpine packages. imageProvider: upstream keeps the official image, image.variant debian the official Debian image, and a tag or digest set without image.repository the official image it names (see the fixed entry)."
+          links:
+            - name: UnxWares Kener image
+              url: https://github.com/UnxWares/helm/tree/main/images/kener
+        - kind: security
+          description: "The UnxWares Kener images (root and /status) build with the lockfile of rajnandan1/kener#957: @sveltejs/adapter-node 5.5.8 (from 5.5.7), compiled into the server, fixes CVE-2026-128123 (GHSA-rqw3-x7hx-mm3p, medium: the server crashes when proxying certain requests through fetch); fast-xml-parser 5.12.1 (from 5.12.0, CVE-2026-126066 stays fixed) with fast-xml-builder 1.3.2 and xml-naming 0.3.1; @sveltejs/kit stays at 2.70.4 (CVE-2026-128117, CVE-2026-128116). Same Kener 4.2.2, no migration, no value to change."
+          links:
+            - name: rajnandan1/kener#957
+              url: https://github.com/rajnandan1/kener/pull/957
+            - name: GHSA-rqw3-x7hx-mm3p
+              url: https://github.com/advisories/GHSA-rqw3-x7hx-mm3p
+        - kind: fixed
+          description: "2026.11.8 sent an image.tag or image.digest set without image.repository to the UnxWares repository ghcr.io/unxwares/kener, where an official tag such as 4.2.1-alpine (or an official digest) does not exist: an upgrade from 2026.11.7 with such a pin ended in ImagePullBackOff, after the old pod was stopped with SQLite. A tag or digest set without image.repository names the official image again (docker.io/rajnandan1/kener), at the root path as under /status, as up to 2026.11.7. To pin a UnxWares build (4.2.2-<date>, or a digest of it), set image.repository: ghcr.io/unxwares/kener with it; values that did so without the repository on 2026.11.8 must add it, and the release notes print a NOTE in that case. An empty tag still follows imageProvider."
+        - kind: changed
+          description: "Tests: chart-testing also installs the new ci/status-values.yaml (/status on the UnxWares -status image, built and loaded into kind when a pull request changes images/kener); the end-to-end test builds the /status image of the commit and runs its checks on a second release under /status; unit tests cover the /status images of both providers, mirrors, a tag or digest without a repository and repository plus tag on both providers, and the new NOTE."
+      artifacthub.io/containsSecurityUpdates: "true"
+      artifacthub.io/displayName: Kener
+      artifacthub.io/images: |
+        - name: kener
+          image: ghcr.io/unxwares/kener:4.2.2
+        - name: kener-status
+          image: ghcr.io/unxwares/kener:4.2.2-status
+        - name: valkey
+          image: docker.io/valkey/valkey:9.1.4-alpine
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |
+        - name: Chart source
+          url: https://github.com/UnxWares/helm/tree/main/charts/kener
+        - name: Kener documentation
+          url: https://kener.ing/docs/v4/setup/environment-variables
+        - name: Support
+          url: https://github.com/UnxWares/helm/issues
+      artifacthub.io/signKey: |
+        fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
+        url: https://helm.unxwares.studio/pgp-public-key.asc
+    apiVersion: v2
+    appVersion: 4.2.2
+    created: "2026-11-30T15:12:23.723715395Z"
+    description: Kener 4 status page with SQLite/PostgreSQL/MySQL, a bundled hardened
+      Valkey for its queues, and secure defaults for Kubernetes.
+    digest: 7159447afae36a067106b69c47628daf06e9aa51bb2552a6bb2d82890a747ec8
+    home: https://github.com/UnxWares/helm/tree/main/charts/kener
+    icon: https://kener.ing/logo.png
+    keywords:
+    - kener
+    - status
+    - status-page
+    - uptime
+    - monitoring
+    - incident
+    kubeVersion: '>=1.27.0-0'
+    maintainers:
+    - email: david.gheghea@unxwares.com
+      name: David Gheghea
+      url: https://github.com/UnxWares
+    - email: baptiste.gosselin@unxwares.com
+      name: Baptiste Gosselin
+      url: https://github.com/UnxWares
+    name: kener
+    sources:
+    - https://github.com/rajnandan1/kener
+    - https://hub.docker.com/r/rajnandan1/kener
+    - https://github.com/UnxWares/helm/tree/main/images/kener
+    - https://github.com/valkey-io/valkey
+    - https://github.com/UnxWares/helm/tree/main/charts/kener
+    type: application
+    urls:
+    - https://github.com/UnxWares/helm/releases/download/kener-2026.11.9/kener-2026.11.9.tgz
+    version: 2026.11.9
+  - annotations:
+      artifacthub.io/category: monitoring-logging
+      artifacthub.io/changes: |
+        - kind: security
           description: "Kener 4.2.2 (from 4.2.1): an incident or maintenance that affected only hidden monitors, and was not global, showed its title, description and comments on the events page, in /rss.xml and on its own page to anyone (GHSA-p3wv-2j35-3hq9, medium). It now stays off these pages, and its page answers 404 unless the viewer is signed in with monitors.read. If such an event named a private detail, treat it as public (see the 4.2.2 changelog). No other change: same image naming, port, paths, variables, no migration. The eval sandbox is unchanged, so its 256 MB memory limit is still not enforced (see Monitor eval code in the README)."
           links:
             - name: Kener 4.2.2
@@ -6691,4 +6764,4 @@ entries:
     urls:
     - https://github.com/UnxWares/helm/releases/download/taiga-2026.2.2/taiga-2026.2.2.tgz
     version: 2026.2.2
-generated: "2026-11-30T15:07:41.924019832Z"
+generated: "2026-11-30T15:12:23.723936983Z"
