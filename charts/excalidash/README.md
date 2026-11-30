@@ -1,6 +1,6 @@
 # ExcaliDash Helm Chart
 
-![Version: 2026.11.5](https://img.shields.io/badge/Version-2026.11.5-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.7.0](https://img.shields.io/badge/AppVersion-0.7.0-informational?style=flat-square)
+![Version: 2026.11.6](https://img.shields.io/badge/Version-2026.11.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 0.7.0](https://img.shields.io/badge/AppVersion-0.7.0-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [ExcaliDash](https://github.com/ZimengXiong/ExcaliDash) is a self-hosted dashboard and organizer for
@@ -65,7 +65,8 @@ Job or CronJob: migrations run in the backend container before the server starts
 | Frontend | `ghcr.io/unxwares/excalidash-frontend:0.7.0` | `imageProvider`, `frontend.image.*` |
 | Backend | `docker.io/zimengxiong/excalidash-backend:0.7.0` | `backend.image.*` |
 
-`imageProvider` chooses the frontend image when `frontend.image.repository` is empty (the default):
+`imageProvider` chooses the frontend image when `frontend.image.repository`, `frontend.image.tag` and
+`frontend.image.digest` are empty (the default):
 
 - `unxwares` (default): `ghcr.io/unxwares/excalidash-frontend`, built by UnxWares from the sources of the ExcaliDash
   release (tarball checked against its SHA-256): the same web application as the official image, served by Alpine's
@@ -78,22 +79,42 @@ Job or CronJob: migrations run in the backend container before the server starts
   8080).
 
 The backend always runs the official image: UnxWares only builds its own image when an official one keeps fixable
-critical or high vulnerabilities, which the backend image has not needed so far. A repository set in `frontend.image.repository` (a mirror, or the official image written in full as in
-the previous chart versions) is used as is, whatever `imageProvider` says. Both tags default to the chart
+critical or high vulnerabilities, which the backend image has not needed so far. Both tags default to the chart
 `appVersion`, the ExcaliDash release, which both frontend images use as their tag: keep the frontend and backend
 tags identical. All the images are published for `linux/amd64` and `linux/arm64`.
 
-To pin the images by digest, set `frontend.image.digest` and `backend.image.digest` (the digest takes precedence over
-the tag). `docker buildx imagetools inspect ghcr.io/unxwares/excalidash-frontend:0.7.0` prints the digest of a tag.
-Each rebuild of the UnxWares image also gets a dated tag (`0.7.0-<YYYYMMDD>`) that never moves.
+How the frontend repository is chosen:
+
+| `frontend.image.repository` | `frontend.image.tag` or `.digest` | Frontend image |
+|-----------------------------|-----------------------------------|----------------|
+| set | any | that repository (a mirror, the official image, the UnxWares image), whatever `imageProvider` says |
+| empty | set | the official `docker.io/zimengxiong/excalidash-frontend`: the default repository until chart 2026.11.4, for which such pins were written |
+| empty | empty | the image of `imageProvider`, tagged with the chart `appVersion` |
+
+So **pinning a UnxWares build needs the repository too**: its dated tags (`0.7.0-<YYYYMMDD>`, one per rebuild, never
+moved) and its digests only exist in `ghcr.io/unxwares/excalidash-frontend`. A tag or a digest alone pins the official
+image (NOTES say so when the UnxWares provider is selected).
+
+To pin the images by digest, set the digests (they take precedence over the tags).
+`docker buildx imagetools inspect ghcr.io/unxwares/excalidash-frontend:0.7.0` prints the digest of a tag.
 
 ```yaml
 frontend:
   image:
+    repository: ghcr.io/unxwares/excalidash-frontend
     digest: sha256:<digest of ghcr.io/unxwares/excalidash-frontend:0.7.0>
 backend:
   image:
     digest: sha256:<digest of docker.io/zimengxiong/excalidash-backend:0.7.0>
+```
+
+Or a dated build of the UnxWares image:
+
+```yaml
+frontend:
+  image:
+    repository: ghcr.io/unxwares/excalidash-frontend
+    tag: 0.7.0-20261201
 ```
 
 To pull from a mirror, change the repositories and set `global.imagePullSecrets` (or `frontend.imagePullSecrets` /
@@ -760,6 +781,29 @@ helm repo update
 helm upgrade excalidash unxwares/excalidash -n excalidash -f values.yaml
 ```
 
+### To 2026.11.6
+
+The frontend repository no longer moves under a tag or a digest pinned without a repository (see [Images](#images)):
+
+- **From 2026.11.4 or earlier**: nothing to do. Values that pin `frontend.image.tag` (for example `0.6.7`, often with
+  the same `backend.image.tag`) or `frontend.image.digest` without `frontend.image.repository` keep the official
+  image they were written for. 2026.11.5 turned such a pin into `ghcr.io/unxwares/excalidash-frontend:<tag>`, which
+  does not exist for these tags and digests, so the frontend could not start (`ImagePullBackOff`); upgrade straight
+  to 2026.11.6. To move to the UnxWares image, remove the pin, or set the repository as below.
+- **From 2026.11.5, with a UnxWares build pinned by tag or digest alone** (a dated tag such as `0.7.0-20261201`, or a
+  digest of `ghcr.io/unxwares/excalidash-frontend`): add the repository, or the pin would now point at the official
+  image, where that tag or digest does not exist:
+
+  ```yaml
+  frontend:
+    image:
+      repository: ghcr.io/unxwares/excalidash-frontend
+      tag: 0.7.0-20261201
+  ```
+
+  A tag that both images share (`0.7.0`) set alone now runs the official image: add the repository to keep the
+  UnxWares one. Without any frontend pin, nothing changes.
+
 ### To 2026.11.5 (ExcaliDash 0.6.7 → 0.7.0)
 
 - ExcaliDash 0.7.0 (with 0.6.8, 0.6.9 and 0.6.10): bug fixes, follow mode, a theme that follows the system, API keys
@@ -772,7 +816,8 @@ helm upgrade excalidash unxwares/excalidash -n excalidash -f values.yaml
 - The frontend now runs `ghcr.io/unxwares/excalidash-frontend:0.7.0` by default (`imageProvider: unxwares`): the same
   web application and nginx configuration as the official image, rebuilt by UnxWares on current Alpine packages
   (see [Images](#images)). To keep the official image, set `imageProvider: upstream`. Values that set
-  `frontend.image.repository` (a mirror, or the official image written in full) keep that repository.
+  `frontend.image.repository` (a mirror, or the official image written in full) keep that repository. Values that
+  pin a frontend tag or digest without a repository: upgrade to 2026.11.6 instead (see above).
 - The UnxWares frontend image only listens on port 8080, which the Service always targeted. If something of yours
   reaches the frontend pods on port 80 directly, point it at 8080. The default `frontend.podSecurityContext` keeps the
   `net.ipv4.ip_unprivileged_port_start` sysctl, needed by the official image only.
@@ -852,6 +897,11 @@ that `backend.database.provider` matches it.
 **Everybody is logged out, or API keys stopped working**: the generated secrets changed, usually because a GitOps
 tool renders the chart offline, or after a reinstall. Use your own Secret (see
 [Secrets](#secrets-and-existing-secrets)).
+
+**The frontend stays in `ImagePullBackOff`**: the tag or digest does not exist in the repository in use. A tag or a
+digest set without `frontend.image.repository` pins the official image: to pin a UnxWares build, also set
+`frontend.image.repository: ghcr.io/unxwares/excalidash-frontend` (see [Images](#images)). Chart 2026.11.5 sent such
+pins to the UnxWares repository instead: upgrade to 2026.11.6 or later.
 
 **The PVC stays `Pending`**: there is no default StorageClass, or it cannot provide `ReadWriteOnce`. Check with
 `kubectl -n excalidash describe pvc excalidash-backend` and set `backend.persistence.storageClass`.
@@ -940,10 +990,10 @@ kubectl -n excalidash delete secret excalidash
 | frontend.autoscaling.targetMemoryUtilizationPercentage | string | `nil` | Target average memory utilization (%), relative to the memory request. Null leaves memory out. |
 | frontend.extraEnv | list | `[]` | Extra environment variables. |
 | frontend.extraEnvFrom | list | `[]` | Extra envFrom sources. |
-| frontend.image.digest | string | `""` | Image digest (takes precedence over the tag). |
+| frontend.image.digest | string | `""` | Image digest (takes precedence over the tag). Set without `repository`, it pins the official image. |
 | frontend.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| frontend.image.repository | string | `""` | Frontend image repository. Empty: `ghcr.io/unxwares/excalidash-frontend` or `docker.io/zimengxiong/excalidash-frontend`, from `imageProvider`. Keep the frontend and backend tags identical. |
-| frontend.image.tag | string | `""` | Image tag (defaults to the chart appVersion: both images are tagged with the ExcaliDash release). |
+| frontend.image.repository | string | `""` | Frontend image repository. Empty: `ghcr.io/unxwares/excalidash-frontend` or `docker.io/zimengxiong/excalidash-frontend`, from `imageProvider`, but always the official `docker.io/zimengxiong/excalidash-frontend` when `tag` or `digest` is set (the default repository of the chart until 2026.11.4, for which such pins were written). To pin a UnxWares build, set this to `ghcr.io/unxwares/excalidash-frontend` too. Keep the frontend and backend tags identical. |
+| frontend.image.tag | string | `""` | Image tag (defaults to the chart appVersion: both images are tagged with the ExcaliDash release). Set without `repository`, it pins the official image. |
 | frontend.imagePullSecrets | list | `[]` | Image pull secrets (defaults to global.imagePullSecrets). |
 | frontend.livenessProbe | object | `{"httpGet":{"path":"/","port":"http"}}` | Liveness probe. |
 | frontend.nodeSelector | object | `{}` | Node selector (defaults to global.pod.nodeSelector). |
@@ -970,7 +1020,7 @@ kubectl -n excalidash delete secret excalidash
 | httpRoute.hostnames | list | `["chart-example.local"]` | Hostnames. |
 | httpRoute.parentRefs | list | `[{"name":"gateway","sectionName":"http"}]` | Gateways this route is attached to. |
 | httpRoute.rules | list | `[{"matches":[{"path":{"type":"PathPrefix","value":"/"}}]}]` | Rules (every rule is sent to the frontend service). |
-| imageProvider | string | `"unxwares"` | Frontend image used when `frontend.image.repository` is empty. `unxwares`: `ghcr.io/unxwares/excalidash-frontend`, the web application of the ExcaliDash release built by UnxWares from its sources and served by Alpine's nginx (uid 101, port 8080 only) with the nginx configuration and entrypoint of the release, rebuilt twice a week on current Alpine packages (https://github.com/UnxWares/helm/tree/main/images). `upstream`: the official `docker.io/zimengxiong/excalidash-frontend`. The backend always runs the official image (`backend.image`). |
+| imageProvider | string | `"unxwares"` | Frontend image used when `frontend.image.repository`, `frontend.image.tag` and `frontend.image.digest` are empty (a tag or a digest alone pins the official image). `unxwares`: `ghcr.io/unxwares/excalidash-frontend`, the web application of the ExcaliDash release built by UnxWares from its sources and served by Alpine's nginx (uid 101, port 8080 only) with the nginx configuration and entrypoint of the release, rebuilt twice a week on current Alpine packages (https://github.com/UnxWares/helm/tree/main/images). `upstream`: the official `docker.io/zimengxiong/excalidash-frontend`. The backend always runs the official image (`backend.image`). |
 | ingress.annotations | object | `{}` | Ingress annotations (WebSockets must be allowed for live collaboration). |
 | ingress.className | string | `""` | Ingress class name. |
 | ingress.enabled | bool | `false` | Expose ExcaliDash through an Ingress (everything goes to the frontend, which proxies /api and /socket.io). |

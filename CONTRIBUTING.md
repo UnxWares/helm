@@ -235,6 +235,13 @@ context, a new optional feature. Announce each one:
 - in `artifacthub.io/changes` (`kind: changed`, or `added`, `security`);
 - in the README "Upgrading" notes of the release, with the value to set to keep the old behaviour.
 
+When a chart moves its default image to another repository (an UnxWares image, or an official image that moved),
+values that set a tag or a digest without a repository keep the previous default repository: those tags and digests
+were written for it and may not exist in the new one. Only an empty tag and digest follow the new default. Pinning a
+build of the new repository then needs the repository set too; say so in the README. Cover the case in the chart's
+unit tests: a tag alone and a digest alone render the previous repository, a repository with a tag renders the new
+one.
+
 ### Deprecating
 
 In the release that introduces the replacement, the old value keeps working (the templates translate it to the new
