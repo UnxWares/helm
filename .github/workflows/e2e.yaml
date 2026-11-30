@@ -69,7 +69,7 @@ jobs:
                   if matches "$common|^charts/kener/|^\.github/scripts/kener-e2e\.sh$"; then
                       echo "kener=true" >> "$GITHUB_OUTPUT"
                   fi
-                  if matches "$common|^charts/excalidash/|^\.github/scripts/excalidash-e2e\.sh$"; then
+                  if matches "$common|^charts/excalidash/|^images/excalidash-frontend/|^\.github/scripts/excalidash-e2e\.sh$"; then
                       echo "excalidash=true" >> "$GITHUB_OUTPUT"
                   fi
                   if matches "$common|^charts/fossflow/|^images/fossflow/|^\.github/scripts/fossflow-e2e\.sh$"; then
@@ -363,13 +363,13 @@ jobs:
                   kubectl --namespace "$RELEASE" logs deploy/"$RELEASE" --all-containers --prefix || true
                   kubectl --namespace "$RELEASE" logs deploy/"$RELEASE"-valkey --all-containers --prefix || true
 
-    # The upstream ExcaliDash images (the chart has no UnxWares image), pulled by kind.
+    # The UnxWares frontend image of this commit, and the official backend image, pulled by kind.
     excalidash:
         name: excalidash
         needs: changes
         if: needs.changes.outputs.excalidash == 'true'
         runs-on: ubuntu-latest
-        timeout-minutes: 30
+        timeout-minutes: 40
         env:
             CHART: charts/excalidash
             RELEASE: excalidash
@@ -379,8 +379,15 @@ jobs:
               with:
                   persist-credentials: false
 
+            # The image of this commit, so that a change to it is tested before it is published.
+            - name: Build the ExcaliDash frontend image
+              run: docker build --tag local/excalidash-frontend:e2e images/excalidash-frontend
+
             - name: Create kind cluster
               uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+
+            - name: Load the frontend image
+              run: kind load docker-image local/excalidash-frontend:e2e --name chart-testing
 
             - name: Install Helm
               uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
@@ -390,7 +397,9 @@ jobs:
             - name: Install the chart
               run: &excalidash-install |
                   helm install "$RELEASE" "$CHART" --namespace "$RELEASE" --create-namespace \
-                      --values "$CHART/ci/default-values.yaml" --wait --timeout 10m
+                      --values "$CHART/ci/default-values.yaml" \
+                      --set frontend.image.repository=local/excalidash-frontend --set frontend.image.tag=e2e \
+                      --wait --timeout 10m
 
             - name: helm test
               run: helm test "$RELEASE" --namespace "$RELEASE"
@@ -409,13 +418,28 @@ jobs:
             - name: Check what the reinstall kept
               run: .github/scripts/excalidash-e2e.sh "$RELEASE" "$RELEASE" after-reinstall
 
+            # A second release on a new database, in hybrid mode (local accounts and OIDC): the backend must issue a
+            # setup code at startup for the first administrator (ZimengXiong/ExcaliDash#330).
+            - name: Install a release in hybrid mode
+              run: |
+                  helm install "$RELEASE-hybrid" "$CHART" --namespace "$RELEASE" \
+                      --values "$CHART/ci/hybrid-values.yaml" \
+                      --set frontend.image.repository=local/excalidash-frontend --set frontend.image.tag=e2e \
+                      --wait --timeout 10m
+                  helm test "$RELEASE-hybrid" --namespace "$RELEASE"
+
+            - name: Hybrid mode, first administrator with the setup code of the backend logs
+              run: .github/scripts/excalidash-e2e.sh "$RELEASE" "$RELEASE-hybrid" hybrid
+
             - name: Diagnostics
               if: failure()
               run: |
                   kubectl get pods --all-namespaces -o wide
                   kubectl --namespace "$RELEASE" describe pods
-                  kubectl --namespace "$RELEASE" logs deploy/"$RELEASE"-backend --all-containers --prefix || true
-                  kubectl --namespace "$RELEASE" logs deploy/"$RELEASE"-frontend --all-containers --prefix || true
+                  for release in "$RELEASE" "$RELEASE-hybrid"; do
+                      kubectl --namespace "$RELEASE" logs deploy/"$release"-backend --all-containers --prefix || true
+                      kubectl --namespace "$RELEASE" logs deploy/"$release"-frontend --all-containers --prefix || true
+                  done
 
     fossflow:
         name: fossflow

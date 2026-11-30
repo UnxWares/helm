@@ -1,0 +1,10 @@
+# The official ExcaliDash images (imageProvider: upstream): the zimengxiong/excalidash-frontend image instead of the
+# UnxWares one.
+imageProvider: upstream
+frontend:
+  url: http://localhost:8080
+backend:
+  persistence:
+    size: 1Gi
+networkPolicy:
+  enabled: true

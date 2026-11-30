@@ -45,7 +45,7 @@ spec:
             {{- toYaml . | nindent 12 }}
           {{- end }}
 
-          image: {{ include "excalidash.image" (dict "image" .Values.frontend.image "default" .Chart.AppVersion) | quote }}
+          image: {{ include "excalidash.frontend.image" . | quote }}
           imagePullPolicy: {{ .Values.frontend.image.pullPolicy }}
 
           ports:
