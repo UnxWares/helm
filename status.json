@@ -29,13 +29,33 @@
    "description": "A flexible and production-ready Helm chart for running ISC Bind9 DNS server on Kubernetes.",
    "images": [
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 0,
+      "open_fixable": 0,
+      "total": 0
+     },
      "image": "ghcr.io/unxwares/bind9:9.20.31",
      "name": "bind9",
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 0,
+      "open_fixable": 0,
+      "total": 0
+     },
      "image": "ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35",
      "name": "bind-exporter",
      "ours": true
@@ -609,13 +629,33 @@
    "description": "A helm chart for ExcaliDash, A self-hosted dashboard and organizer for Excalidraw with live collaboration features",
    "images": [
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 0,
+      "open_fixable": 0,
+      "total": 0
+     },
      "image": "ghcr.io/unxwares/excalidash-frontend:0.7.0",
      "name": "excalidash-frontend",
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 1,
+      "open_fixable": 0,
+      "total": 1
+     },
      "image": "docker.io/zimengxiong/excalidash-backend:0.7.0",
      "name": "excalidash-backend",
      "ours": false
@@ -1310,13 +1350,33 @@
    "description": "Kener 4 status page with SQLite/PostgreSQL/MySQL, a bundled hardened Valkey for its queues, and secure defaults for Kubernetes.",
    "images": [
     {
-     "cve": null,
+     "cve": {
+      "accepted": 1,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 1,
+      "high": 1,
+      "low": 2,
+      "medium": 1,
+      "open_fixable": 0,
+      "total": 4
+     },
      "image": "ghcr.io/unxwares/kener:4.2.2",
      "name": "kener",
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 6,
+      "medium": 10,
+      "open_fixable": 0,
+      "total": 16
+     },
      "image": "docker.io/valkey/valkey:9.1.4-alpine",
      "name": "valkey",
      "ours": false
@@ -1621,7 +1681,17 @@
    "description": "Run your own Laravel application image on Kubernetes (FrankenPHP, or PHP-FPM with an nginx sidecar) with queue workers, scheduler, migrations and hardened defaults.",
    "images": [
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 1,
+      "open_fixable": 0,
+      "total": 1
+     },
      "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
      "name": "nginx-unprivileged",
      "ours": false
@@ -1964,13 +2034,33 @@
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 2,
+      "low": 17,
+      "medium": 37,
+      "open_fixable": 0,
+      "total": 58
+     },
      "image": "ghcr.io/unxwares/mongosh:2.14.3",
      "name": "mongosh",
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 0,
+      "open_fixable": 0,
+      "total": 0
+     },
      "image": "ghcr.io/unxwares/kubectl:v1.37.3",
      "name": "kubectl",
      "ours": true
@@ -2257,7 +2347,17 @@
    "description": "PowerDNS Authoritative Server with its REST API, SQLite/PostgreSQL/MySQL backends and an optional PowerDNS Recursor, hardened for Kubernetes.",
    "images": [
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 0,
+      "open_fixable": 0,
+      "total": 0
+     },
      "image": "ghcr.io/unxwares/pdns-auth:5.1.7",
      "name": "pdns-auth",
      "ours": true
@@ -2697,14 +2797,14 @@
     {
      "cve": {
       "accepted": 0,
-      "critical": 4,
+      "critical": 0,
       "eosl": false,
-      "fixable": 6,
-      "high": 2,
+      "fixable": 0,
+      "high": 0,
       "low": 0,
-      "medium": 4,
-      "open_fixable": 6,
-      "total": 10
+      "medium": 0,
+      "open_fixable": 0,
+      "total": 0
      },
      "image": "ghcr.io/unxwares/taiga-front:6.10.3",
      "name": "taiga-front",
@@ -2743,19 +2843,49 @@
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 0,
+      "open_fixable": 0,
+      "total": 0
+     },
      "image": "ghcr.io/unxwares/postgres:17.12-alpine",
      "name": "postgres",
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 4,
+      "medium": 7,
+      "open_fixable": 0,
+      "total": 11
+     },
      "image": "docker.io/library/rabbitmq:4.4.1-management-alpine",
      "name": "rabbitmq",
      "ours": false
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 1,
+      "open_fixable": 0,
+      "total": 1
+     },
      "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
      "name": "nginx-unprivileged",
      "ours": false
@@ -3049,9 +3179,9 @@
   }
  ],
  "cve_watch": {
-  "commit": "cb4cc31179415ebae741045550344f659a830d88",
-  "date": "2026-11-30T08:23:19Z",
-  "event": "schedule",
+  "commit": "4de31c980464e2b7ac50c8f41817e351685caff7",
+  "date": "2026-11-30T14:50:13Z",
+  "event": "workflow_run",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
     "charts": [
@@ -3088,7 +3218,7 @@
      "CRITICAL": 16,
      "HIGH": 284,
      "LOW": 98,
-     "MEDIUM": 241,
+     "MEDIUM": 242,
      "UNKNOWN": 40
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3098,15 +3228,15 @@
      "CRITICAL": 16,
      "HIGH": 284,
      "LOW": 98,
-     "MEDIUM": 241,
+     "MEDIUM": 242,
      "UNKNOWN": 40
     },
-    "total": 679
+    "total": 680
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
      "bind9",
-     "official image replaced by bind9:9.20.30"
+     "official image replaced by bind9:9.20.31"
     ],
     "eosl": false,
     "fixable": {
@@ -3130,7 +3260,7 @@
    },
    "docker.io/library/mongo:8.0": {
     "charts": [
-     "official image replaced by mongosh:2.14.2"
+     "official image replaced by mongosh:2.14.3"
     ],
     "eosl": false,
     "fixable": {
@@ -3176,30 +3306,30 @@
     },
     "total": 82
    },
-   "docker.io/library/postgres:17.11-alpine": {
+   "docker.io/library/postgres:17.12-alpine": {
     "charts": [
-     "official image replaced by postgres:17.11-alpine",
+     "official image replaced by postgres:17.12-alpine",
      "taiga"
     ],
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 51,
+     "HIGH": 32,
      "LOW": 10,
-     "MEDIUM": 48,
+     "MEDIUM": 40,
      "UNKNOWN": 1
     },
-    "image": "docker.io/library/postgres:17.11-alpine",
+    "image": "docker.io/library/postgres:17.12-alpine",
     "os": "alpine 3.24.4",
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 51,
+     "HIGH": 32,
      "LOW": 10,
-     "MEDIUM": 48,
+     "MEDIUM": 40,
      "UNKNOWN": 1
     },
-    "total": 111
+    "total": 84
    },
    "docker.io/library/postgres:18-alpine": {
     "charts": [
@@ -3225,31 +3355,31 @@
     },
     "total": 84
    },
-   "docker.io/library/postgres:18.6-alpine": {
+   "docker.io/library/postgres:18.7-alpine": {
     "charts": [
-     "official image replaced by postgres:18.6-alpine"
+     "official image replaced by postgres:18.7-alpine"
     ],
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 51,
+     "HIGH": 32,
      "LOW": 10,
-     "MEDIUM": 48,
+     "MEDIUM": 40,
      "UNKNOWN": 1
     },
-    "image": "docker.io/library/postgres:18.6-alpine",
+    "image": "docker.io/library/postgres:18.7-alpine",
     "os": "alpine 3.24.4",
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 51,
+     "HIGH": 32,
      "LOW": 10,
-     "MEDIUM": 48,
+     "MEDIUM": 40,
      "UNKNOWN": 1
     },
-    "total": 111
+    "total": 84
    },
-   "docker.io/library/rabbitmq:4.4.0-management-alpine": {
+   "docker.io/library/rabbitmq:4.4.1-management-alpine": {
     "charts": [
      "taiga"
     ],
@@ -3261,7 +3391,7 @@
      "MEDIUM": 7,
      "UNKNOWN": 0
     },
-    "image": "docker.io/library/rabbitmq:4.4.0-management-alpine",
+    "image": "docker.io/library/rabbitmq:4.4.1-management-alpine",
     "os": "alpine 3.24.4",
     "ours": false,
     "severity": {
@@ -3273,55 +3403,55 @@
     },
     "total": 11
    },
-   "docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim": {
+   "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim": {
     "charts": [
      "laravel-generic",
      "taiga"
     ],
     "eosl": false,
     "fixable": {
-     "CRITICAL": 4,
-     "HIGH": 5,
-     "LOW": 4,
-     "MEDIUM": 11,
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 1,
      "UNKNOWN": 0
     },
-    "image": "docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim",
-    "os": "alpine 3.24.2",
+    "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
+    "os": "alpine 3.24.4",
     "ours": false,
     "severity": {
-     "CRITICAL": 4,
-     "HIGH": 5,
-     "LOW": 4,
-     "MEDIUM": 11,
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 1,
      "UNKNOWN": 0
     },
-    "total": 24
+    "total": 1
    },
-   "docker.io/powerdns/pdns-auth-51:5.1.5": {
+   "docker.io/powerdns/pdns-auth-51:5.1.7": {
     "charts": [
-     "official image replaced by pdns-auth:5.1.5",
+     "official image replaced by pdns-auth:5.1.7",
      "powerdns"
     ],
     "eosl": false,
     "fixable": {
-     "CRITICAL": 5,
-     "HIGH": 204,
-     "LOW": 9,
-     "MEDIUM": 130,
-     "UNKNOWN": 5
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 0,
+     "UNKNOWN": 0
     },
-    "image": "docker.io/powerdns/pdns-auth-51:5.1.5",
-    "os": "debian 13.7",
+    "image": "docker.io/powerdns/pdns-auth-51:5.1.7",
+    "os": "debian 13.8",
     "ours": false,
     "severity": {
-     "CRITICAL": 8,
-     "HIGH": 289,
-     "LOW": 188,
-     "MEDIUM": 319,
-     "UNKNOWN": 20
+     "CRITICAL": 3,
+     "HIGH": 85,
+     "LOW": 179,
+     "MEDIUM": 189,
+     "UNKNOWN": 15
     },
-    "total": 824
+    "total": 471
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3350,7 +3480,7 @@
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
-     "official image replaced by bind-exporter:0.8.0-62-gbafd56f"
+     "official image replaced by bind-exporter:0.8.0-67-g2a8cb35"
     ],
     "eosl": false,
     "fixable": {
@@ -3396,9 +3526,10 @@
     },
     "total": 10
    },
-   "docker.io/rajnandan1/kener:4.2.1-alpine": {
+   "docker.io/rajnandan1/kener:4.2.2-alpine": {
     "charts": [
-     "kener"
+     "kener",
+     "official image replaced by kener:4.2.2"
     ],
     "eosl": false,
     "fixable": {
@@ -3408,7 +3539,7 @@
      "MEDIUM": 22,
      "UNKNOWN": 0
     },
-    "image": "docker.io/rajnandan1/kener:4.2.1-alpine",
+    "image": "docker.io/rajnandan1/kener:4.2.2-alpine",
     "os": "alpine 3.24.4",
     "ours": false,
     "severity": {
@@ -3420,7 +3551,7 @@
     },
     "total": 37
    },
-   "docker.io/rajnandan1/kener:4.2.1-status": {
+   "docker.io/rajnandan1/kener:4.2.2-status": {
     "charts": [
      "kener"
     ],
@@ -3432,7 +3563,7 @@
      "MEDIUM": 20,
      "UNKNOWN": 0
     },
-    "image": "docker.io/rajnandan1/kener:4.2.1-status",
+    "image": "docker.io/rajnandan1/kener:4.2.2-status",
     "os": "debian 12.15",
     "ours": false,
     "severity": {
@@ -3544,7 +3675,7 @@
     },
     "total": 503
    },
-   "docker.io/valkey/valkey:9.1.3-alpine": {
+   "docker.io/valkey/valkey:9.1.4-alpine": {
     "charts": [
      "kener"
     ],
@@ -3556,8 +3687,8 @@
      "MEDIUM": 10,
      "UNKNOWN": 0
     },
-    "image": "docker.io/valkey/valkey:9.1.3-alpine",
-    "os": "alpine 3.24.3",
+    "image": "docker.io/valkey/valkey:9.1.4-alpine",
+    "os": "alpine 3.24.4",
     "ours": false,
     "severity": {
      "CRITICAL": 0,
@@ -3568,7 +3699,7 @@
     },
     "total": 16
    },
-   "docker.io/zimengxiong/excalidash-backend:0.6.7": {
+   "docker.io/zimengxiong/excalidash-backend:0.7.0": {
     "charts": [
      "excalidash"
     ],
@@ -3576,47 +3707,48 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 0,
-     "LOW": 7,
-     "MEDIUM": 12,
+     "LOW": 0,
+     "MEDIUM": 1,
      "UNKNOWN": 0
     },
-    "image": "docker.io/zimengxiong/excalidash-backend:0.6.7",
+    "image": "docker.io/zimengxiong/excalidash-backend:0.7.0",
     "os": "alpine 3.24.3",
     "ours": false,
     "severity": {
      "CRITICAL": 0,
      "HIGH": 0,
-     "LOW": 7,
-     "MEDIUM": 12,
+     "LOW": 0,
+     "MEDIUM": 1,
      "UNKNOWN": 0
     },
-    "total": 19
+    "total": 1
    },
-   "docker.io/zimengxiong/excalidash-frontend:0.6.7": {
+   "docker.io/zimengxiong/excalidash-frontend:0.7.0": {
     "charts": [
-     "excalidash"
+     "excalidash",
+     "official image replaced by excalidash-frontend:0.7.0"
     ],
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 14,
-     "LOW": 7,
-     "MEDIUM": 14,
+     "HIGH": 6,
+     "LOW": 3,
+     "MEDIUM": 6,
      "UNKNOWN": 0
     },
-    "image": "docker.io/zimengxiong/excalidash-frontend:0.6.7",
+    "image": "docker.io/zimengxiong/excalidash-frontend:0.7.0",
     "os": "alpine 3.24.2",
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 14,
-     "LOW": 7,
-     "MEDIUM": 14,
+     "HIGH": 6,
+     "LOW": 3,
+     "MEDIUM": 6,
      "UNKNOWN": 0
     },
-    "total": 35
+    "total": 15
    },
-   "ghcr.io/unxwares/bind-exporter:0.8.0-62-gbafd56f": {
+   "ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35": {
     "charts": [
      "UnxWares image",
      "bind9"
@@ -3629,7 +3761,7 @@
      "MEDIUM": 0,
      "UNKNOWN": 0
     },
-    "image": "ghcr.io/unxwares/bind-exporter:0.8.0-62-gbafd56f",
+    "image": "ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35",
     "os": "debian 13.8",
     "ours": true,
     "severity": {
@@ -3642,7 +3774,7 @@
     "total": 0,
     "vulnerabilities": []
    },
-   "ghcr.io/unxwares/bind9:9.20.30": {
+   "ghcr.io/unxwares/bind9:9.20.31": {
     "charts": [
      "UnxWares image",
      "bind9"
@@ -3655,7 +3787,7 @@
      "MEDIUM": 0,
      "UNKNOWN": 0
     },
-    "image": "ghcr.io/unxwares/bind9:9.20.30",
+    "image": "ghcr.io/unxwares/bind9:9.20.31",
     "os": "alpine 3.24.4",
     "ours": true,
     "severity": {
@@ -3703,6 +3835,32 @@
      }
     ]
    },
+   "ghcr.io/unxwares/excalidash-frontend:0.7.0": {
+    "charts": [
+     "UnxWares image",
+     "excalidash"
+    ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 0,
+     "UNKNOWN": 0
+    },
+    "image": "ghcr.io/unxwares/excalidash-frontend:0.7.0",
+    "os": "alpine 3.24.4",
+    "ours": true,
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 0,
+     "UNKNOWN": 0
+    },
+    "total": 0,
+    "vulnerabilities": []
+   },
    "ghcr.io/unxwares/fossflow:1.0.6": {
     "charts": [
      "UnxWares image",
@@ -3729,7 +3887,66 @@
     "total": 0,
     "vulnerabilities": []
    },
-   "ghcr.io/unxwares/mongosh:2.14.2": {
+   "ghcr.io/unxwares/kener:4.2.2": {
+    "charts": [
+     "UnxWares image",
+     "kener"
+    ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 1,
+     "LOW": 2,
+     "MEDIUM": 1,
+     "UNKNOWN": 0
+    },
+    "image": "ghcr.io/unxwares/kener:4.2.2",
+    "os": "alpine 3.24.4",
+    "ours": true,
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 1,
+     "LOW": 2,
+     "MEDIUM": 1,
+     "UNKNOWN": 0
+    },
+    "total": 4,
+    "vulnerabilities": [
+     {
+      "fixed": "3.1.1",
+      "id": "CVE-2026-128120",
+      "installed": "2.70.4",
+      "package": "@sveltejs/kit",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.1.1",
+      "id": "CVE-2026-128119",
+      "installed": "2.70.4",
+      "package": "@sveltejs/kit",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.0.0",
+      "id": "CVE-2026-114060",
+      "installed": "2.70.4",
+      "package": "@sveltejs/kit",
+      "severity": "LOW",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.0.0",
+      "id": "CVE-2026-114061",
+      "installed": "2.70.4",
+      "package": "@sveltejs/kit",
+      "severity": "LOW",
+      "type": "node-pkg"
+     }
+    ]
+   },
+   "ghcr.io/unxwares/kubectl:v1.37.3": {
     "charts": [
      "UnxWares image",
      "openeverest-database-tools"
@@ -3737,31 +3954,49 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 1,
+     "HIGH": 0,
      "LOW": 0,
-     "MEDIUM": 4,
+     "MEDIUM": 0,
      "UNKNOWN": 0
     },
-    "image": "ghcr.io/unxwares/mongosh:2.14.2",
+    "image": "ghcr.io/unxwares/kubectl:v1.37.3",
     "os": "debian 13.8",
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 3,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 0,
+     "UNKNOWN": 0
+    },
+    "total": 0,
+    "vulnerabilities": []
+   },
+   "ghcr.io/unxwares/mongosh:2.14.3": {
+    "charts": [
+     "UnxWares image",
+     "openeverest-database-tools"
+    ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 2,
+     "UNKNOWN": 0
+    },
+    "image": "ghcr.io/unxwares/mongosh:2.14.3",
+    "os": "debian 13.8",
+    "ours": true,
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 2,
      "LOW": 17,
-     "MEDIUM": 39,
+     "MEDIUM": 37,
      "UNKNOWN": 2
     },
-    "total": 61,
+    "total": 58,
     "vulnerabilities": [
-     {
-      "fixed": "6.2.1",
-      "id": "CVE-2026-102990",
-      "installed": "5.3.1",
-      "package": "basic-ftp",
-      "severity": "HIGH",
-      "type": "node-pkg"
-     },
      {
       "fixed": "",
       "id": "CVE-2026-107494",
@@ -3777,22 +4012,6 @@
       "package": "libssl3t64",
       "severity": "HIGH",
       "type": "debian"
-     },
-     {
-      "fixed": "6.2.4",
-      "id": "CVE-2026-126345",
-      "installed": "5.3.1",
-      "package": "basic-ftp",
-      "severity": "MEDIUM",
-      "type": "node-pkg"
-     },
-     {
-      "fixed": "6.2.3",
-      "id": "CVE-2026-126346",
-      "installed": "5.3.1",
-      "package": "basic-ftp",
-      "severity": "MEDIUM",
-      "type": "node-pkg"
      },
      {
       "fixed": "",
@@ -4271,7 +4490,7 @@
     "total": 0,
     "vulnerabilities": []
    },
-   "ghcr.io/unxwares/pdns-auth:5.1.5": {
+   "ghcr.io/unxwares/pdns-auth:5.1.7": {
     "charts": [
      "UnxWares image",
      "powerdns"
@@ -4284,7 +4503,7 @@
      "MEDIUM": 0,
      "UNKNOWN": 0
     },
-    "image": "ghcr.io/unxwares/pdns-auth:5.1.5",
+    "image": "ghcr.io/unxwares/pdns-auth:5.1.7",
     "os": "alpine 3.24.4",
     "ours": true,
     "severity": {
@@ -4323,7 +4542,7 @@
     "total": 0,
     "vulnerabilities": []
    },
-   "ghcr.io/unxwares/postgres:17.11-alpine": {
+   "ghcr.io/unxwares/postgres:17.12-alpine": {
     "charts": [
      "UnxWares image",
      "taiga"
@@ -4336,7 +4555,7 @@
      "MEDIUM": 0,
      "UNKNOWN": 0
     },
-    "image": "ghcr.io/unxwares/postgres:17.11-alpine",
+    "image": "ghcr.io/unxwares/postgres:17.12-alpine",
     "os": "alpine 3.24.4",
     "ours": true,
     "severity": {
@@ -4349,9 +4568,10 @@
     "total": 0,
     "vulnerabilities": []
    },
-   "ghcr.io/unxwares/postgres:18.6-alpine": {
+   "ghcr.io/unxwares/postgres:18.7-alpine": {
     "charts": [
-     "UnxWares image"
+     "UnxWares image",
+     "taiga"
     ],
     "eosl": false,
     "fixable": {
@@ -4361,7 +4581,7 @@
      "MEDIUM": 0,
      "UNKNOWN": 0
     },
-    "image": "ghcr.io/unxwares/postgres:18.6-alpine",
+    "image": "ghcr.io/unxwares/postgres:18.7-alpine",
     "os": "alpine 3.24.4",
     "ours": true,
     "severity": {
@@ -4581,105 +4801,24 @@
     ],
     "eosl": false,
     "fixable": {
-     "CRITICAL": 4,
-     "HIGH": 2,
+     "CRITICAL": 0,
+     "HIGH": 0,
      "LOW": 0,
-     "MEDIUM": 4,
+     "MEDIUM": 0,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/taiga-front:6.10.3",
-    "os": "alpine 3.24.2",
+    "os": "alpine 3.24.4",
     "ours": true,
     "severity": {
-     "CRITICAL": 4,
-     "HIGH": 2,
+     "CRITICAL": 0,
+     "HIGH": 0,
      "LOW": 0,
-     "MEDIUM": 4,
+     "MEDIUM": 0,
      "UNKNOWN": 0
     },
-    "total": 10,
-    "vulnerabilities": [
-     {
-      "fixed": "1.30.7-r0",
-      "id": "CVE-2026-113425",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "CRITICAL",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.30.7-r0",
-      "id": "CVE-2026-121810",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "CRITICAL",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.30.7-r0",
-      "id": "CVE-2026-123007",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "CRITICAL",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.30.7-r0",
-      "id": "CVE-2026-123633",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "CRITICAL",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.30.7-r0",
-      "id": "CVE-2026-118899",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.30.7-r0",
-      "id": "CVE-2026-123634",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.30.7-r0",
-      "id": "CVE-2026-120967",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.30.7-r0",
-      "id": "CVE-2026-123640",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.30.7-r0",
-      "id": "CVE-2026-125283",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.30.8-r0",
-      "id": "CVE-2026-132779",
-      "installed": "1.30.6-r1",
-      "package": "nginx",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     }
-    ]
+    "total": 0,
+    "vulnerabilities": []
    },
    "ghcr.io/unxwares/taiga-protected:6.10.1": {
     "charts": [
@@ -4707,33 +4846,33 @@
     "total": 0,
     "vulnerabilities": []
    },
-   "registry.k8s.io/kubectl:v1.37.2": {
+   "registry.k8s.io/kubectl:v1.37.3": {
     "charts": [
-     "openeverest-database-tools"
+     "official image replaced by kubectl:v1.37.3"
     ],
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 3,
      "LOW": 0,
-     "MEDIUM": 7,
+     "MEDIUM": 6,
      "UNKNOWN": 4
     },
-    "image": "registry.k8s.io/kubectl:v1.37.2",
+    "image": "registry.k8s.io/kubectl:v1.37.3",
     "os": "debian 12.15",
     "ours": false,
     "severity": {
      "CRITICAL": 0,
      "HIGH": 3,
      "LOW": 0,
-     "MEDIUM": 7,
+     "MEDIUM": 6,
      "UNKNOWN": 4
     },
-    "total": 14
+    "total": 13
    }
   },
-  "run_id": 46380877726,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/46380877726",
+  "run_id": 46442877512,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/46442877512",
   "source": "report"
  },
  "files": [
@@ -4761,31 +4900,41 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825601",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506369",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825481",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506407",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911330",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875631",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Alpine packages upgraded, `su-exec` instead of `gosu` (built with an old Go toolchain)",
    "context": "images/postgres/17",
-   "cve": null,
+   "cve": {
+    "accepted": 0,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "open_fixable": 0,
+    "total": 0
+   },
    "name": "postgres",
    "ref": "ghcr.io/unxwares/postgres:17.12-alpine",
    "tag": "17.12-alpine",
@@ -4797,31 +4946,41 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825604",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910505877",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825547",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506596",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911387",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875743",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Alpine packages upgraded, `su-exec` instead of `gosu` (built with an old Go toolchain)",
    "context": "images/postgres/18",
-   "cve": null,
+   "cve": {
+    "accepted": 0,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "open_fixable": 0,
+    "total": 0
+   },
    "name": "postgres",
    "ref": "ghcr.io/unxwares/postgres:18.7-alpine",
    "tag": "18.7-alpine",
@@ -4851,26 +5010,26 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825444",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506611",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825662",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506517",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911282",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875653",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Alpine, non-root (uid 999), dependencies bumped for known vulnerabilities, upstream security fixes not released yet (`patches/`), Django 3.2 security fixes backported by Debian (`django-patches/`), OIDC plugin built in",
@@ -4897,26 +5056,26 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825544",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506304",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825189",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506285",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911277",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875798",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Node.js 24, current dependencies, no npm, non-root, read-only root filesystem",
@@ -4943,40 +5102,40 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825399",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506724",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825522",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506613",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911345",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875636",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "`docker.io/nginx/nginx-unprivileged` slim (latest nginx 1.30.x at each rebuild), non-root, port 8080, read-only root filesystem, OIDC plugin built in",
    "context": "images/taiga-front",
    "cve": {
     "accepted": 0,
-    "critical": 4,
+    "critical": 0,
     "eosl": false,
-    "fixable": 6,
-    "high": 2,
+    "fixable": 0,
+    "high": 0,
     "low": 0,
-    "medium": 4,
-    "open_fixable": 6,
-    "total": 10
+    "medium": 0,
+    "open_fixable": 0,
+    "total": 0
    },
    "name": "taiga-front",
    "ref": "ghcr.io/unxwares/taiga-front:6.10.3",
@@ -4989,26 +5148,26 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825517",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506335",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825478",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506536",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911353",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875651",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Python 3.12 Alpine, current gunicorn and Werkzeug, non-root, read-only root filesystem",
@@ -5035,31 +5194,41 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825564",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506531",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825525",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506295",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911445",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875806",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Alpine, built from the release tarball with the backends the chart uses (bind, gsqlite3, gpgsql, gmysql), no vim or curl",
    "context": "images/pdns-auth",
-   "cve": null,
+   "cve": {
+    "accepted": 0,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "open_fixable": 0,
+    "total": 0
+   },
    "name": "pdns-auth",
    "ref": "ghcr.io/unxwares/pdns-auth:5.1.7",
    "tag": "5.1.7",
@@ -5071,26 +5240,26 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825619",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506306",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825730",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506426",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911349",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875748",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Alpine, built from the release tarball",
@@ -5117,26 +5286,26 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825727",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910507029",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825621",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506639",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911376",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875642",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "The PostgreSQL client only, from Alpine packages, instead of a whole server image; latest 18.x at each rebuild, never older than `MIN_VERSION` (18.7)",
@@ -5163,26 +5332,26 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825510",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506951",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825677",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506615",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911340",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875679",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "The MySQL client only, from the signed packages of the official MySQL repository on Oracle Linux 9 slim; latest 8.4.x at each rebuild, never older than `MIN_VERSION` (8.4.13)",
@@ -5209,31 +5378,41 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825787",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506616",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825595",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506449",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911362",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875588",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "The official mongosh release, checked against its SHA-256, on a distroless base; its SBOM stays in the image so that scanners see the bundled dependencies",
    "context": "images/mongosh",
-   "cve": null,
+   "cve": {
+    "accepted": 0,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 0,
+    "high": 2,
+    "low": 17,
+    "medium": 37,
+    "open_fixable": 0,
+    "total": 58
+   },
    "name": "mongosh",
    "ref": "ghcr.io/unxwares/mongosh:2.14.3",
    "tag": "2.14.3",
@@ -5241,10 +5420,45 @@
   },
   {
    "accepted": {},
-   "build": null,
+   "build": {
+    "arch": {
+     "amd64": {
+      "failed_step": null,
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506848",
+      "scan_findings": 0,
+      "status": "passed"
+     },
+     "arm64": {
+      "failed_step": null,
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506762",
+      "scan_findings": 0,
+      "status": "passed"
+     }
+    },
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
+    "publish": {
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875707",
+     "status": "passed"
+    },
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
+    "status": "passed"
+   },
    "changes": "kubectl of the Kubernetes release (its `cmd/kubectl`, checked against its SHA-256, and the published `k8s.io/*` modules of the release), built with a current Go toolchain and the Go module updates of `go.mod` (`golang.org/x/net`, `golang.org/x/text`, OpenTelemetry) that the official image does not have yet; same build tags, static binary, path and entrypoint (`/bin/kubectl`), on distroless static, as uid 65532",
    "context": "images/kubectl",
-   "cve": null,
+   "cve": {
+    "accepted": 0,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "open_fixable": 0,
+    "total": 0
+   },
    "name": "kubectl",
    "ref": "ghcr.io/unxwares/kubectl:v1.37.3",
    "tag": "v1.37.3",
@@ -5258,26 +5472,26 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825721",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506618",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825623",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506495",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911401",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875807",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Built from the release sources with the Go module updates (cloudreve/cloudreve#3618) and the security fixes of the master branch not released yet (among them WebDAV accounts scoped to a folder kept inside it, GHSA-w5fv-7x5q-g8qp), from `patches/`, current Alpine, same thumbnail tools (libvips, FFmpeg, LibreOffice, libheif, libraw); no aria2 or supervisord, no default time zone, non-root (uid 1000)",
@@ -5304,26 +5518,26 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825556",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506786",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825611",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506557",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911358",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875837",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Built from the upstream sources (commit `b06baad`, release v1.0.6) without the unused `uuid` dependency of the backend (`patches/`), current Alpine, no npm, su-exec or openssl; nginx on port 8080 and the backend run as uid 1000 with a read-only root filesystem, the backend listens on 127.0.0.1 only and its CORS headers (any origin) are dropped",
@@ -5350,31 +5564,41 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825797",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506844",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825664",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506817",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911342",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875723",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Built from the sources of the master branch (commit `2a8cb35`, 67 commits after v0.8.0) with Go 1.27 and the `golang.org/x` module updates of `patches/` (prometheus-community/bind_exporter#301), static binary on distroless, same path, flags, port and user (`nobody`)",
    "context": "images/bind-exporter",
-   "cve": null,
+   "cve": {
+    "accepted": 0,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "open_fixable": 0,
+    "total": 0
+   },
    "name": "bind-exporter",
    "ref": "ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35",
    "tag": "0.8.0-67-g2a8cb35",
@@ -5386,31 +5610,41 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825698",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506787",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141484825775",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910507339",
       "scan_findings": 0,
       "status": "passed"
      }
     },
-    "commit": "cb4cc31179415ebae741045550344f659a830d88",
-    "date": "2026-11-29T20:43:37Z",
-    "event": "workflow_dispatch",
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
     "publish": {
-     "job_url": "https://github.com/UnxWares/helm/actions/runs/46307093338/job/141487911280",
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875633",
      "status": "passed"
     },
-    "run_id": 46307093338,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/46307093338",
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
     "status": "passed"
    },
    "changes": "Built from the release tarball, checked against its SHA-256 and the OpenPGP signature of an ISC code-signing key, with the base (Alpine 3.24), build options, paths, ports and user (`bind`, uid 53) of the official image; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per BIND release); starts as `bind` instead of root, logs to stderr, no procps, headers or static libraries",
    "context": "images/bind9",
-   "cve": null,
+   "cve": {
+    "accepted": 0,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "open_fixable": 0,
+    "total": 0
+   },
    "name": "bind9",
    "ref": "ghcr.io/unxwares/bind9:9.20.31",
    "tag": "9.20.31",
@@ -5423,10 +5657,45 @@
     "CVE-2026-128119": "GHSA-3r8g-jcqq-3p5j (high), DoS while parsing the form data of a remote function, and GHSA-6cf5-gc4q-fm3x (medium), private query.batch remote functions sharing a batch: both need the experimental remote functions, which Kener does not enable (no kit.experimental.remoteFunctions in svelte.config.js, no *.remote.ts file, no import of $app/server).",
     "CVE-2026-128120": "GHSA-3r8g-jcqq-3p5j (high), DoS while parsing the form data of a remote function, and GHSA-6cf5-gc4q-fm3x (medium), private query.batch remote functions sharing a batch: both need the experimental remote functions, which Kener does not enable (no kit.experimental.remoteFunctions in svelte.config.js, no *.remote.ts file, no import of $app/server)."
    },
-   "build": null,
+   "build": {
+    "arch": {
+     "amd64": {
+      "failed_step": null,
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506584",
+      "scan_findings": 0,
+      "status": "passed"
+     },
+     "arm64": {
+      "failed_step": null,
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910506878",
+      "scan_findings": 0,
+      "status": "passed"
+     }
+    },
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
+    "publish": {
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875739",
+     "status": "passed"
+    },
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
+    "status": "passed"
+   },
    "changes": "Built from the release tarball with the steps of the upstream Dockerfile (Alpine variant, root base path, no documentation), with `@sveltejs/kit` 2.70.4 and `fast-xml-parser` 5.12.0 in the lockfile (`patches/`), current Alpine; no npm, npx, corepack or Yarn at runtime (their bundled dependencies carry the known vulnerabilities of the upstream image), application files owned by root, `ping` without its setuid bit; same paths, port, environment, entrypoint and user (`node`, uid 1000)",
    "context": "images/kener",
-   "cve": null,
+   "cve": {
+    "accepted": 1,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 1,
+    "high": 1,
+    "low": 2,
+    "medium": 1,
+    "open_fixable": 0,
+    "total": 4
+   },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2",
    "tag": "4.2.2",
@@ -5434,17 +5703,52 @@
   },
   {
    "accepted": {},
-   "build": null,
+   "build": {
+    "arch": {
+     "amd64": {
+      "failed_step": null,
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910507242",
+      "scan_findings": 0,
+      "status": "passed"
+     },
+     "arm64": {
+      "failed_step": null,
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141910507091",
+      "scan_findings": 0,
+      "status": "passed"
+     }
+    },
+    "commit": "a1dcc0d4f3737379aaa7a229e3660b80dd893abb",
+    "date": "2026-11-30T14:47:22Z",
+    "event": "push",
+    "publish": {
+     "job_url": "https://github.com/UnxWares/helm/actions/runs/46436702072/job/141919875941",
+     "status": "passed"
+    },
+    "run_id": 46436702072,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/46436702072",
+    "status": "passed"
+   },
    "changes": "The web application built from the release tarball (checked against its SHA-256) as the official image builds it, served by Alpine's nginx with the nginx configuration template and the entrypoint of the release (same paths, `BACKEND_URL`, proxying of `/api/` and `/socket.io/`, headers); uid 101 as in the official image, port 8080 only; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per ExcaliDash release, on nginx-unprivileged with the GeoIP, image filter, njs and XSLT modules, their libraries and curl, which this one leaves out)",
    "context": "images/excalidash-frontend",
-   "cve": null,
+   "cve": {
+    "accepted": 0,
+    "critical": 0,
+    "eosl": false,
+    "fixable": 0,
+    "high": 0,
+    "low": 0,
+    "medium": 0,
+    "open_fixable": 0,
+    "total": 0
+   },
    "name": "excalidash-frontend",
    "ref": "ghcr.io/unxwares/excalidash-frontend:0.7.0",
    "tag": "0.7.0",
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-11-30T14:42:02Z",
+ "latest_result": "2026-11-30T14:50:13Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
