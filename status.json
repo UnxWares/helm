@@ -164,13 +164,13 @@
         "runs": 1
        }
       ],
-      "commit": "ffa2afc86eee553fff08fb33ca92d365c8c0b014",
-      "date": "2026-11-30T16:26:06Z",
+      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46457209466/job/141983669242",
-      "run_id": 46457209466,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46457209466",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46464375982/job/142009002374",
+      "run_id": 46464375982,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464375982",
       "status": "passed",
       "steps": [
        {
@@ -262,14 +262,14 @@
      "detail": "`helm lint --strict` with Helm v3.22.1 and v4.3.2, on the default values and 2 ci values files; `kubeconform` on Kubernetes 1.27.16 and 1.37.3, 3 renderings",
      "note": "",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:38:12Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
       "helm": {
        "v3.22.1": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000067933",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596843",
         "lint_failed": 0,
         "lint_runs": 3,
         "schema": {
@@ -289,7 +289,7 @@
        "v4.3.2": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000039357",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596753",
         "lint_failed": 0,
         "lint_runs": 3,
         "schema": {
@@ -308,13 +308,13 @@
        }
       },
       "lint_status": "passed",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "schema_status": "passed",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f"
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95"
      },
      "status": "passed",
      "summary": "Passed"
@@ -323,14 +323,14 @@
      "detail": "132 tests in 13 suites, all passed",
      "note": "132 tests",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:39:47Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 132,
-      "run_id": 46464376079,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464376079",
+      "run_id": 46465924451,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46465924451",
       "skipped": 0,
       "status": "passed",
       "suites": 13,
@@ -346,15 +346,15 @@
    "appVersion": "4.19.1",
    "changes": [
     {
-     "description": "A chart upgrade no longer restarts Cloudreve when its configuration has not changed. The checksum/config annotation hashed the whole rendered ConfigMap, labels (with the chart version) and annotations included, so each chart release restarted the pod, unavailable during the restart (Recreate strategy). It now hashes the data of the ConfigMap only. The upgrade to this version restarts the pod once, since the annotation changes; after that, a chart upgrade restarts it only when its spec, conf.ini or a secret value changes.",
-     "kind": "fixed"
+     "description": "Security notice, no image change: up to 4.19.1, the official Cloudreve image (imageProvider: upstream, or image.repository docker.io/cloudreve/cloudreve) does not have the fix for GHSA-w5fv-7x5q-g8qp (CVE-2026-54563, high): a WebDAV account limited to a folder lists, reads, and with write access changes and deletes the other files of the same user, with .. encoded in the path. The advisory lists 4.16.1 as patched, but no public Cloudreve release up to 4.19.1 has the fix: it is on the master branch only (6193d04), and a release with it is requested in cloudreve/cloudreve#3633. The UnxWares image, the default, carries the fix, checked by the end-to-end test. With the official image, the release notes now print a WARNING (up to 4.19.1, and for a tag or digest whose version cannot be read). Until a fixed release, use the UnxWares image, or turn WebDAV off in Cloudreve or block /dav at the Ingress or Gateway (README, Security, WebDAV and the official image).",
+     "kind": "security"
     },
     {
-     "description": "Unit tests: the checksum stays the same when only the chart and application versions change, and changes with the configuration.",
+     "description": "README: the Images and Security sections state which image has the fix for GHSA-w5fv-7x5q-g8qp, with the Cloudreve setting that turns WebDAV off and Gateway API and Ingress examples that block /dav; Upgrading, To 2026.11.7. Unit tests for the warning (imageProvider upstream, the official repository set explicitly, older, latest, mirror and digest pins) and for its absence (default values, the UnxWares repository set explicitly, a later official release).",
      "kind": "changed"
     }
    ],
-   "containsSecurityUpdates": false,
+   "containsSecurityUpdates": true,
    "deprecations": [
     {
      "deprecatedIn": "2026.11.5",
@@ -434,13 +434,13 @@
         "runs": 1
        }
       ],
-      "commit": "ffa2afc86eee553fff08fb33ca92d365c8c0b014",
-      "date": "2026-11-30T16:26:06Z",
+      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46457209466/job/141983669370",
-      "run_id": 46457209466,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46457209466",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46464375982/job/142009002105",
+      "run_id": 46464375982,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464375982",
       "status": "passed",
       "steps": [
        {
@@ -488,20 +488,20 @@
      "detail": "`ct lint` passed (version increment, YAML lint). Installed on kind with `default-values.yaml` and `upstream-values.yaml`; `helm test`: 2 of 2 test pods succeeded",
      "note": "helm test 2 of 2",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
       "ct_lint": {
        "ok": true,
-       "version": "2026.11.6"
+       "version": "2026.11.7"
       },
-      "date": "2026-11-30T16:38:12Z",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/141999958825",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009878271",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f",
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95",
       "tests_passed": 2,
       "tests_total": 2,
       "values": [
@@ -509,7 +509,7 @@
         "file": "default-values.yaml",
         "tests": [
          {
-          "name": "cloudreve-tvyh98s4ms-test-ping",
+          "name": "cloudreve-h2csw5gdji-test-ping",
           "phase": "Succeeded"
          }
         ]
@@ -518,7 +518,7 @@
         "file": "upstream-values.yaml",
         "tests": [
          {
-          "name": "cloudreve-fyf40y4r94-test-ping",
+          "name": "cloudreve-q0erjdx5ry-test-ping",
           "phase": "Succeeded"
          }
         ]
@@ -532,14 +532,14 @@
      "detail": "`helm lint --strict` with Helm v3.22.1 and v4.3.2, on the default values and 2 ci values files; `kubeconform` on Kubernetes 1.27.16 and 1.37.3, 3 renderings",
      "note": "",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:38:12Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
       "helm": {
        "v3.22.1": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000067933",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596843",
         "lint_failed": 0,
         "lint_runs": 3,
         "schema": {
@@ -559,7 +559,7 @@
        "v4.3.2": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000039357",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596753",
         "lint_failed": 0,
         "lint_runs": 3,
         "schema": {
@@ -578,39 +578,39 @@
        }
       },
       "lint_status": "passed",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "schema_status": "passed",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f"
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95"
      },
      "status": "passed",
      "summary": "Passed"
     },
     "unit": {
-     "detail": "109 tests in 11 suites, all passed",
-     "note": "109 tests",
+     "detail": "118 tests in 11 suites, all passed",
+     "note": "118 tests",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:39:47Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed": 0,
       "failures": [],
-      "passed": 109,
-      "run_id": 46464376079,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464376079",
+      "passed": 118,
+      "run_id": 46465924451,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46465924451",
       "skipped": 0,
       "status": "passed",
       "suites": 11,
-      "tests": 109
+      "tests": 118
      },
      "status": "passed",
      "summary": "Passed"
     }
    },
-   "version": "2026.11.6"
+   "version": "2026.11.7"
   },
   {
    "appVersion": "0.7.0",
@@ -746,13 +746,13 @@
         "runs": 1
        }
       ],
-      "commit": "ffa2afc86eee553fff08fb33ca92d365c8c0b014",
-      "date": "2026-11-30T16:26:06Z",
+      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46457209466/job/141983669165",
-      "run_id": 46457209466,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46457209466",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46464375982/job/142009001886",
+      "run_id": 46464375982,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464375982",
       "status": "passed",
       "steps": [
        {
@@ -889,14 +889,14 @@
      "detail": "`helm lint --strict` with Helm v3.22.1 and v4.3.2, on the default values and 3 ci values files; `kubeconform` on Kubernetes 1.27.16 and 1.37.3, 4 renderings",
      "note": "",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:38:12Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
       "helm": {
        "v3.22.1": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000067933",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596843",
         "lint_failed": 0,
         "lint_runs": 4,
         "schema": {
@@ -917,7 +917,7 @@
        "v4.3.2": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000039357",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596753",
         "lint_failed": 0,
         "lint_runs": 4,
         "schema": {
@@ -937,13 +937,13 @@
        }
       },
       "lint_status": "passed",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "schema_status": "passed",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f"
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95"
      },
      "status": "passed",
      "summary": "Passed"
@@ -952,14 +952,14 @@
      "detail": "122 tests in 13 suites, all passed",
      "note": "122 tests",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:39:47Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 122,
-      "run_id": 46464376079,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464376079",
+      "run_id": 46465924451,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46465924451",
       "skipped": 0,
       "status": "passed",
       "suites": 13,
@@ -1079,13 +1079,13 @@
         "runs": 1
        }
       ],
-      "commit": "ffa2afc86eee553fff08fb33ca92d365c8c0b014",
-      "date": "2026-11-30T16:26:06Z",
+      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46457209466/job/141983669410",
-      "run_id": 46457209466,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46457209466",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46464375982/job/142009002143",
+      "run_id": 46464375982,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464375982",
       "status": "passed",
       "steps": [
        {
@@ -1186,14 +1186,14 @@
      "detail": "`helm lint --strict` with Helm v3.22.1 and v4.3.2, on the default values and 3 ci values files; `kubeconform` on Kubernetes 1.27.16 and 1.37.3, 4 renderings",
      "note": "",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:38:12Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
       "helm": {
        "v3.22.1": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000067933",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596843",
         "lint_failed": 0,
         "lint_runs": 4,
         "schema": {
@@ -1214,7 +1214,7 @@
        "v4.3.2": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000039357",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596753",
         "lint_failed": 0,
         "lint_runs": 4,
         "schema": {
@@ -1234,13 +1234,13 @@
        }
       },
       "lint_status": "passed",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "schema_status": "passed",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f"
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95"
      },
      "status": "passed",
      "summary": "Passed"
@@ -1249,14 +1249,14 @@
      "detail": "98 tests in 11 suites, all passed",
      "note": "98 tests",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:39:47Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 98,
-      "run_id": 46464376079,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464376079",
+      "run_id": 46465924451,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46465924451",
       "skipped": 0,
       "status": "passed",
       "suites": 11,
@@ -1465,13 +1465,13 @@
         "runs": 1
        }
       ],
-      "commit": "ffa2afc86eee553fff08fb33ca92d365c8c0b014",
-      "date": "2026-11-30T16:26:06Z",
+      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46457209466/job/141983669066",
-      "run_id": 46457209466,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46457209466",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46464375982/job/142009002071",
+      "run_id": 46464375982,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464375982",
       "status": "passed",
       "steps": [
        {
@@ -1605,14 +1605,14 @@
      "detail": "`helm lint --strict` with Helm v3.22.1 and v4.3.2, on the default values and 4 ci values files; `kubeconform` on Kubernetes 1.27.16 and 1.37.3, 5 renderings",
      "note": "",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:38:12Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
       "helm": {
        "v3.22.1": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000067933",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596843",
         "lint_failed": 0,
         "lint_runs": 5,
         "schema": {
@@ -1634,7 +1634,7 @@
        "v4.3.2": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000039357",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596753",
         "lint_failed": 0,
         "lint_runs": 5,
         "schema": {
@@ -1655,13 +1655,13 @@
        }
       },
       "lint_status": "passed",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "schema_status": "passed",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f"
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95"
      },
      "status": "passed",
      "summary": "Passed"
@@ -1670,14 +1670,14 @@
      "detail": "209 tests in 15 suites, all passed",
      "note": "209 tests",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:39:47Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 209,
-      "run_id": 46464376079,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464376079",
+      "run_id": 46465924451,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46465924451",
       "skipped": 0,
       "status": "passed",
       "suites": 15,
@@ -1843,13 +1843,13 @@
         "runs": 1
        }
       ],
-      "commit": "ffa2afc86eee553fff08fb33ca92d365c8c0b014",
-      "date": "2026-11-30T16:26:06Z",
+      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46457209466/job/141983669111",
-      "run_id": 46457209466,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46457209466",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46464375982/job/142009002216",
+      "run_id": 46464375982,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464375982",
       "status": "passed",
       "steps": [
        {
@@ -1924,15 +1924,15 @@
      "detail": "`helm lint --strict` with Helm v3.22.1 and v4.3.2, on the default values and 2 ci values files; `kubeconform` on Kubernetes 1.27.16 and 1.37.3, 2 renderings. The default values need your input (image.repository is required: set it to your Laravel application image (e.g. registry.example.com/acme/shop)): they are rendered with the ci values only",
      "note": "",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:38:12Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
       "helm": {
        "v3.22.1": {
         "default_values_note": "image.repository is required: set it to your Laravel application image (e.g. registry.example.com/acme/shop)",
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000067933",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596843",
         "lint_failed": 0,
         "lint_runs": 3,
         "schema": {
@@ -1952,7 +1952,7 @@
         "default_values_note": "image.repository is required: set it to your Laravel application image (e.g. registry.example.com/acme/shop)",
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000039357",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596753",
         "lint_failed": 0,
         "lint_runs": 3,
         "schema": {
@@ -1970,13 +1970,13 @@
        }
       },
       "lint_status": "passed",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "schema_status": "passed",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f"
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95"
      },
      "status": "passed",
      "summary": "Passed"
@@ -1985,14 +1985,14 @@
      "detail": "164 tests in 13 suites, all passed",
      "note": "164 tests",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:39:47Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 164,
-      "run_id": 46464376079,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464376079",
+      "run_id": 46465924451,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46465924451",
       "skipped": 0,
       "status": "passed",
       "suites": 13,
@@ -2196,13 +2196,13 @@
         "runs": 2
        }
       ],
-      "commit": "ffa2afc86eee553fff08fb33ca92d365c8c0b014",
-      "date": "2026-11-30T16:26:06Z",
+      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46457209466/job/141983669424",
-      "run_id": 46457209466,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46457209466",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46464375982/job/142009002003",
+      "run_id": 46464375982,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464375982",
       "status": "passed",
       "steps": [
        {
@@ -2269,14 +2269,14 @@
      "detail": "`helm lint --strict` with Helm v3.22.1 and v4.3.2, on the default values and 3 ci values files; `kubeconform` on Kubernetes 1.27.16 and 1.37.3, 4 renderings",
      "note": "",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:38:12Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
       "helm": {
        "v3.22.1": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000067933",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596843",
         "lint_failed": 0,
         "lint_runs": 4,
         "schema": {
@@ -2297,7 +2297,7 @@
        "v4.3.2": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000039357",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596753",
         "lint_failed": 0,
         "lint_runs": 4,
         "schema": {
@@ -2317,13 +2317,13 @@
        }
       },
       "lint_status": "passed",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "schema_status": "passed",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f"
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95"
      },
      "status": "passed",
      "summary": "Passed"
@@ -2332,14 +2332,14 @@
      "detail": "128 tests in 10 suites, all passed",
      "note": "128 tests",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:39:47Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 128,
-      "run_id": 46464376079,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464376079",
+      "run_id": 46465924451,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46465924451",
       "skipped": 0,
       "status": "passed",
       "suites": 10,
@@ -2689,14 +2689,14 @@
      "detail": "`helm lint --strict` with Helm v3.22.1 and v4.3.2, on the default values and 2 ci values files; `kubeconform` on Kubernetes 1.27.16 and 1.37.3, 3 renderings",
      "note": "",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:38:12Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
       "helm": {
        "v3.22.1": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000067933",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596843",
         "lint_failed": 0,
         "lint_runs": 3,
         "schema": {
@@ -2716,7 +2716,7 @@
        "v4.3.2": {
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000039357",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596753",
         "lint_failed": 0,
         "lint_runs": 3,
         "schema": {
@@ -2735,13 +2735,13 @@
        }
       },
       "lint_status": "passed",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "schema_status": "passed",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f"
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95"
      },
      "status": "passed",
      "summary": "Passed"
@@ -2750,14 +2750,14 @@
      "detail": "180 tests in 16 suites, all passed",
      "note": "180 tests",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:39:47Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 180,
-      "run_id": 46464376079,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464376079",
+      "run_id": 46465924451,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46465924451",
       "skipped": 0,
       "status": "passed",
       "suites": 16,
@@ -3128,15 +3128,15 @@
      "detail": "`helm lint --strict` with Helm v3.22.1 and v4.3.2, on the default values and 3 ci values files; `kubeconform` on Kubernetes 1.27.16 and 1.37.3, 3 renderings. The default values need your input (externalDatabase.password or externalDatabase.existingSecret is required): they are rendered with the ci values only",
      "note": "",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:38:12Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:43:21Z",
       "event": "pull_request",
       "helm": {
        "v3.22.1": {
         "default_values_note": "externalDatabase.password or externalDatabase.existingSecret is required",
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000067933",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596843",
         "lint_failed": 0,
         "lint_runs": 4,
         "schema": {
@@ -3157,7 +3157,7 @@
         "default_values_note": "externalDatabase.password or externalDatabase.existingSecret is required",
         "failed_step": null,
         "job_conclusion": "success",
-        "job_url": "https://github.com/UnxWares/helm/actions/runs/46459397140/job/142000039357",
+        "job_url": "https://github.com/UnxWares/helm/actions/runs/46464563938/job/142009596753",
         "lint_failed": 0,
         "lint_runs": 4,
         "schema": {
@@ -3176,13 +3176,13 @@
        }
       },
       "lint_status": "passed",
-      "pr": 66,
-      "pr_url": "https://github.com/UnxWares/helm/pull/66",
-      "run_id": 46459397140,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46459397140",
+      "pr": 67,
+      "pr_url": "https://github.com/UnxWares/helm/pull/67",
+      "run_id": 46464563938,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464563938",
       "schema_status": "passed",
       "status": "passed",
-      "tested_commit": "bc75ec3912b0b36eadf4a8c9996c58a820996c7f"
+      "tested_commit": "2bb1f0339a12126625848725fc5b661bb9a1ec95"
      },
      "status": "passed",
      "summary": "Passed"
@@ -3191,14 +3191,14 @@
      "detail": "233 tests in 15 suites, all passed",
      "note": "233 tests",
      "result": {
-      "commit": "571e708174ca77188d3637340c277d9f94b8f910",
-      "date": "2026-11-30T16:39:47Z",
+      "commit": "b82ce8b29aeeba0dbd1a9887a249436e730ac3c6",
+      "date": "2026-11-30T16:47:46Z",
       "event": "push",
       "failed": 0,
       "failures": [],
       "passed": 233,
-      "run_id": 46464376079,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46464376079",
+      "run_id": 46465924451,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46465924451",
       "skipped": 0,
       "status": "passed",
       "suites": 15,
@@ -5916,7 +5916,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-11-30T16:39:47Z",
+ "latest_result": "2026-11-30T16:47:46Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
