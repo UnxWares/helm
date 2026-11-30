@@ -2,9 +2,10 @@
 # shellcheck disable=SC2016 # the scripts given to kubectl exec expand in the container's shell
 # Checks what the openeverest-database-tools Jobs of charts/openeverest-database-tools/ci/e2e-values.yaml created,
 # logged in as the application users (not the admin): they can reach their database with the expected rights,
-# no more, and the init scripts ran. Passwords go through stdin, never on a command line.
+# no more, and the init scripts ran. Passwords go through stdin, never on a command line. Then checks that the wait
+# containers of each Job ran the expected kubectl image and saw the DatabaseCluster ready.
 #
-# usage: openeverest-test-verify.sh
+# usage: [KUBECTL_IMAGE=<image>] openeverest-test-verify.sh
 set -euo pipefail
 
 NS=everest-databases
@@ -80,5 +81,20 @@ expect "MongoDB: init script created the unique index" "E11000" \
   "$(mongo 'try { db.users.insertOne({ email: "e2e@example.test" }); print("inserted") } catch (e) { print(e.message.slice(0, 6)) }')"
 expect "MongoDB: appdb cannot read another database" "denied" \
   "$(mongo 'try { conn.getDB("admin").getCollectionNames(); print("allowed") } catch (e) { print("denied") }')"
+
+# --- kubectl: the wait containers of every Job ----------------------------------------------------------------------
+# Each Job waited for its DatabaseCluster to be ready with the kubectl image under test (KUBECTL_IMAGE, when set).
+for job in $(kubectl -n "$NS" get jobs -l app.kubernetes.io/instance -o jsonpath='{.items[*].metadata.name}'); do
+  pod=$(kubectl -n "$NS" get pods -l "batch.kubernetes.io/job-name=$job" --field-selector=status.phase=Succeeded \
+    -o jsonpath='{.items[0].metadata.name}')
+  [ -n "$pod" ] || fail "kubectl: no succeeded pod for Job $job"
+  if [ -n "${KUBECTL_IMAGE:-}" ]; then
+    expect "kubectl: $job waited with $KUBECTL_IMAGE" "$KUBECTL_IMAGE $KUBECTL_IMAGE" \
+      "$(kubectl -n "$NS" get pod "$pod" -o jsonpath='{.spec.initContainers[*].image}')"
+  fi
+  logs=$(kubectl -n "$NS" logs "$pod" -c wait-cluster-ready)
+  grep -q "condition met" <<<"$logs" || fail "kubectl: $job did not see its DatabaseCluster ready: $logs"
+  echo "ok: kubectl: $job saw its DatabaseCluster ready"
+done
 
 echo "All end-to-end checks passed"

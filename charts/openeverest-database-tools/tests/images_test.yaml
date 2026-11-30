@@ -40,9 +40,9 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: ghcr.io/unxwares/mongosh:2.14.2
+          value: ghcr.io/unxwares/mongosh:2.14.3
 
-  - it: uses the pinned kubectl image for both wait containers
+  - it: uses the UnxWares kubectl image for both wait containers by default
     templates:
       - templates/postgresql-jobs.yaml
       - templates/mysql-jobs.yaml
@@ -54,10 +54,77 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.initContainers[0].image
-          value: registry.k8s.io/kubectl:v1.37.2
+          value: ghcr.io/unxwares/kubectl:v1.37.3
       - equal:
           path: spec.template.spec.initContainers[1].image
+          value: ghcr.io/unxwares/kubectl:v1.37.3
+
+  - it: runs the official kubectl image when its repository is set, with the default tag
+    template: templates/postgresql-jobs.yaml
+    documentSelector:
+      path: kind
+      value: Job
+    set:
+      image.kubectl.repository: registry.k8s.io/kubectl
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].image
+          value: registry.k8s.io/kubectl:v1.37.3
+      - equal:
+          path: spec.template.spec.initContainers[1].image
+          value: registry.k8s.io/kubectl:v1.37.3
+
+  - it: keeps the official kubectl image for a tag set without a repository (values of the previous releases)
+    template: templates/postgresql-jobs.yaml
+    documentSelector:
+      path: kind
+      value: Job
+    set:
+      image.kubectl.tag: v1.37.2
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].image
           value: registry.k8s.io/kubectl:v1.37.2
+
+  - it: keeps the official kubectl image for a digest set without a repository (values of the previous releases)
+    template: templates/mysql-jobs.yaml
+    documentSelector:
+      path: kind
+      value: Job
+    set:
+      image.kubectl.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[1].image
+          value: registry.k8s.io/kubectl@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+
+  - it: still renders the full kubectl image object of the previous default values
+    template: templates/mongodb-jobs.yaml
+    documentSelector:
+      path: kind
+      value: Job
+    set:
+      image.kubectl:
+        repository: registry.k8s.io/kubectl
+        tag: v1.37.2
+        digest: ""
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].image
+          value: registry.k8s.io/kubectl:v1.37.2
+
+  - it: pins the UnxWares kubectl image by digest
+    template: templates/postgresql-jobs.yaml
+    documentSelector:
+      path: kind
+      value: Job
+    set:
+      image.kubectl.repository: ghcr.io/unxwares/kubectl
+      image.kubectl.digest: sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210
+    asserts:
+      - equal:
+          path: spec.template.spec.initContainers[0].image
+          value: ghcr.io/unxwares/kubectl@sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210
 
   - it: prefers the digest over the tag
     template: templates/postgresql-jobs.yaml
