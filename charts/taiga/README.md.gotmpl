@@ -323,8 +323,14 @@ events. They only hold transient messages. Keep `replicaCount: 1`: the chart doe
   not change the user of an existing broker. See [Troubleshooting](#troubleshooting).
 - Persistence: `persistence.enabled` creates a claim through `volumeClaimTemplates`; `persistence.existingClaim` uses
   yours; disabled, the data lives in an emptyDir. The data goes to the `rabbitmq-4` sub-path of the volume.
-- RabbitMQ 4 refuses the transient non-exclusive queues Celery still declares by default: the chart ships a
-  `conf.d` file that re-allows them (`deprecated_features.permit.transient_nonexcl_queues = true`).
+- RabbitMQ 4.3 and later deny two deprecated features that the Celery workers of Taiga 6.10 use: the chart ships a
+  `conf.d` file (`20-taiga.conf`) that permits them. `deprecated_features.permit.transient_nonexcl_queues = true`
+  re-allows the transient non-exclusive queues Celery declares. `deprecated_features.permit.global_qos = true`
+  re-allows global QoS, a prefetch limit shared by the consumers of a channel, which a worker raises for each task it
+  holds until its ETA (each project export schedules its deletion 24 hours later); denied, the prefetch of each worker
+  stays fixed (16 by default: 4 processes, multiplier 4), and a worker holding that many delayed tasks receives no
+  other task until the first one is due. RabbitMQ logs a warning for each of them at the first use; it will remove
+  them in a future major version.
 - The management plugin listens on 15672 (Service port `service.managementPort`), inside the cluster only.
 
 ```yaml
@@ -924,11 +930,14 @@ port and vhost than the defaults. After `helm test`, through the gateway as a br
   broker, taiga-events and gateway together);
 - an attachment is uploaded, then downloaded back unchanged through its signed URL, and refused (403) without the
   token or with a forged one;
-- a project export written by a worker is downloaded through the gateway;
+- a project export written by a worker is downloaded through the gateway, after 64 delayed tasks (due the next day)
+  have been sent to the workers, more than their prefetch: the workers raise their prefetch for them (global QoS);
 - an e-mail address is invited to the project: the invitation token is a random (version 4) UUID, the invitation
   answers with it, and refuses it (404) once it has expired (upstream fixes of the `taiga-back` image);
 - the beat pod sends the periodic tasks, and the two workers receive at most one per period (a scheduler in each
   worker would send more);
+- the brokers log no deprecated feature denied to a client, and the async broker logs the global QoS of the workers
+  as permitted; `taiga-protected` starts its gunicorn workers and logs no error;
 - from a pod outside the release, the gateway answers and every other Service port (front, backend, protected,
   events, both brokers with their management ports, database) is closed by the NetworkPolicies.
 
@@ -1009,6 +1018,18 @@ helm upgrade taiga unxwares/taiga --namespace taiga -f values.yaml
 
 Read the notes of every version between yours and the target, and back up first. Database migrations run when the new
 backend pod starts. Generated secrets are kept (see [Secrets](#secrets)).
+
+### To 2026.11.7 (global QoS on the brokers, Django CVE-2026-84429)
+
+- **Brokers**: `20-taiga.conf` now also permits global QoS (see [Brokers](#brokers)), so the Celery workers can raise
+  their prefetch for the tasks they hold until their ETA, as they did before RabbitMQ 4.3. The brokers restart once
+  to read it, on their volumes, and the workers reconnect by themselves: a worker that had stopped receiving tasks,
+  holding a full prefetch of delayed ones, receives them again. Nothing to change in your values.
+- **Same image tags**: the `taiga-back` fix of CVE-2026-84429 (Django 3.2 backport) and the `taiga-protected` image
+  without gunicorn control socket are published under the same tags (`6.10.2`, `6.10.1`), and as
+  `<version>-<YYYYMMDD>` tags of the builds. A node that already has the image keeps its copy with
+  `pullPolicy: IfNotPresent`: set the dated tag of a build published after this release, or `pullPolicy: Always` and
+  restart the pods.
 
 ### To 2026.11.6 (PostgreSQL 17.12, invitation tokens, nginx 1.30.8, gateway image)
 

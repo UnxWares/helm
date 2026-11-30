@@ -28,6 +28,20 @@ The files are copied unchanged, in the order of Debian's `series`, except the pa
 `9001-CVE-2026-8404.patch` is ours: a backport of django/django@d618d7ae4f (Cache-Control directives matched
 case-insensitively in `UpdateCacheMiddleware`), which Debian has not released for 3.2 yet. Taiga uses `cache_page`.
 
+`9002-CVE-2026-84429.patch` is ours too, after django/django@6ecd66e09a (5.2.18): a header value with many
+separators inside a quoted parameter (`a/b; x=";;;;;;"`) was parsed in quadratic time. The advisory names
+`parse_header_parameters()` of Django 4.2 and later and says that the older series were not evaluated; Django 3.2 has
+the same loop in `django.http.multipartparser.parse_header()`, and in the stdlib `cgi.parse_header()` it calls for
+the `Content-Type` of every request (Python 3.11 did not change `cgi`). Taiga reaches both without authentication:
+every request parses its `Content-Type`, and Taiga's API framework parses each item of the `Accept` header and the
+`Content-Type` with `parse_header()` (`taiga/base/api/utils/mediatypes.py`, `taiga/base/api/request.py`). With the
+8 KB header lines that nginx and gunicorn accept, a request with a few such headers cost a backend worker about 0.1 s
+of CPU, more without the gateway in front. Upstream replaced its parser with `email.message.Message`, which returns
+other types and changes some edge cases; the patch keeps the parsers of Django 3.2 and removes the quadratic step
+only (the quotes of a parameter are counted once, the line is not sliced at each parameter). `HttpRequest` parses its
+`Content-Type` with a copy of `cgi.parse_header()` changed the same way. Debian has not released a fix for 3.2, and
+scanners do not report the CVE for 3.2.
+
 ## Checked
 
 - With the patches of `deb12u6` and `9001`: Django's whole test suite (SQLite) passes the same on Django 3.2.25
@@ -36,6 +50,11 @@ case-insensitively in `UpdateCacheMiddleware`), which Debian has not released fo
 - `0047` and `0048` (`deb12u7`): their `django/` part applies without offset or fuzz after `0046`, and `9001`
   still applies unchanged after them. The end-to-end test of the taiga chart uploads attachments through the
   patched `MultiPartParser`.
+- `9002`: applies without offset or fuzz after the whole series. Its two parsers give the same results as the ones
+  they replace (Django 3.2.25's `parse_header()`, Python 3.11's `cgi.parse_header()`) on 78,000 random header lines
+  made of separators, quotes, backslashes and the other characters of parameters, compared outside Django; a value
+  with 8,000 separators inside quotes parses in about 1 ms instead of 15 ms, with 32,000 in 3 ms instead of 220 ms.
+  The end-to-end test of the taiga chart goes through both parsers on every API request and attachment upload.
 - The `django/` part of every patch applies to the Django 3.2.25 wheel installed by `requirements.txt`; the image
   build fails if one stops applying.
 

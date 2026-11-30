@@ -3,10 +3,11 @@
 # End-to-end check of a fresh taiga release, through its gateway Service, as the browser uses it: the front serves its
 # configuration, a superuser created with manage.py logs in through the API, creates a project and a user story and
 # reads them back, an attachment is uploaded and served back through taiga-protected (and refused without its
-# signed token), a project export is downloaded, a websocket client subscribed on /events receives the change of
-# the user story, and a project invitation gets a random token that stops working once it expires. Then the Celery
-# beat scheduler runs once, in its own pod, and, when the release has its NetworkPolicies, a pod outside the release
-# reaches the gateway and nothing else.
+# signed token), a project export is downloaded while the workers hold more delayed tasks than their prefetch, a
+# websocket client subscribed on /events receives the change of the user story, and a project invitation gets a random
+# token that stops working once it expires. Then the Celery beat scheduler runs once, in its own pod, the brokers and
+# taiga-protected log no error, and, when the release has its NetworkPolicies, a pod outside the release reaches the
+# gateway and nothing else.
 #
 # usage: taiga-e2e.sh <namespace> <release>
 set -euo pipefail
@@ -42,6 +43,8 @@ api() {
 }
 # Absolute URLs carry the public domain: keep their path and query, through the port-forward.
 local_url() { local url=${1%%#*}; echo "$BASE/${url#*://*/}"; }
+# Last line printed by Python code run in Django's shell, in the backend container.
+manage_shell() { k exec "deploy/$backend" -c backend -- python manage.py shell -c "$1" | tail -n 1; }
 auth=()
 
 gateway=$(name svc gateway)
@@ -200,6 +203,15 @@ code=$(curl -sS -o /dev/null -w '%{http_code}' "${plain%%\?*}?token=forged:token
 ok "the attachment is refused without its token or with a forged one"
 
 # --- Project export --------------------------------------------------------------------------------------------------
+# A worker holds a task with an ETA until it is due (Taiga: the deletion of each export, 24 hours later) and raises its
+# prefetch for it, through RabbitMQ's global QoS, which the chart permits (denied by default since RabbitMQ 4.3:
+# the prefetch then stays fixed, and a worker holding as many delayed tasks as its prefetch receives nothing else).
+# First more delayed tasks than the prefetch of the workers of this test (2 workers, 1 process, multiplier 4), a
+# built-in Celery task that does nothing, due tomorrow: the export must still run.
+sent=$(manage_shell "from taiga.celery import app
+for _ in range(64): app.send_task('celery.accumulate', args=(0,), countdown=86400)
+print('sent')")
+[ "$sent" = sent ] || fail "the delayed tasks were not sent: $sent"
 # The worker writes the export to the media volume as exports/<project id>/<slug>-<task id>.json, and the e-mail
 # links to it under /media/exports/, which the gateway serves from the volume.
 slug=$(api "$API/projects/$project_id" | jq -r .slug)
@@ -217,13 +229,12 @@ done
 [ "$code" = 200 ] || fail "the project export is not served on /media/exports/ (HTTP $code)"
 [ "$(jq -r .slug "$WORK/export.json" 2>/dev/null)" = "$slug" ] ||
   fail "the export is not the project's: $(head -c 200 "$WORK/export.json")"
-ok "a project export is written by the worker and downloaded through the gateway"
+ok "a project export is written by a worker holding 64 delayed tasks, and downloaded through the gateway"
 
 # --- Invitation ------------------------------------------------------------------------------------------------------
 # The project invites an e-mail address. The upstream fixes of images/taiga-back/patches (not released in Taiga 6.10.2)
 # make the invitation token random (uuid4) and valid one week: the invitation answers with its token, then not once
 # the token has expired.
-manage_shell() { k exec "deploy/$backend" -c backend -- python manage.py shell -c "$1" | tail -n 1; }
 role_id=$(api "$API/roles?project=$project_id" | jq -r '.[0].id')
 invitee="e2e-invitee-$(date +%s)@example.test"
 membership=$(api -X POST -H 'content-type: application/json' "$API/memberships" \
@@ -267,6 +278,29 @@ periods=$((($(date -u +%s) - $(date -u -d "$started" +%s)) / 120))
 [ "$count" -ge 1 ] || fail "no worker received the periodic task in $((periods * 2)) minutes"
 [ "$count" -le $((periods + 1)) ] || fail "the periodic task was received $count times in $periods periods: more than one scheduler runs"
 ok "one beat scheduler, in its own pod, sends the periodic tasks: $count received by $(wc -w <<<"$workers") worker pod(s) in $periods period(s) of 120 s"
+
+# --- Logs ------------------------------------------------------------------------------------------------------------
+# RabbitMQ logs an error when a client uses a deprecated feature it denies, and a warning when the configuration
+# permits it: the Celery workers use global QoS, permitted by the chart (20-taiga.conf).
+for component in async-rabbitmq events-rabbitmq; do
+  logs=$(k logs "$(name pod "$component")")
+  denied=$(grep '\[error\].*Deprecated features' <<<"$logs" || true)
+  [ -z "$denied" ] || fail "the $component broker denies a deprecated feature to a client:
+$denied"
+  [ "$component" != async-rabbitmq ] || grep -q '\[warning\].*Deprecated features: `global_qos`' <<<"$logs" ||
+    fail "the async broker does not log the global QoS of the Celery workers as permitted"
+done
+ok "the brokers deny no deprecated feature, and permit the global QoS of the Celery workers"
+# gunicorn 25.1+ creates a control socket in $HOME, / for the image user, unless --no-control-socket (the image's
+# entrypoint): on the read-only root filesystem it logged "Control server error".
+for pod in $(k get pods -l "app.kubernetes.io/instance=$RELEASE,app.kubernetes.io/component=protected" -o name); do
+  logs=$(k logs "$pod")
+  grep -q 'Booting worker' <<<"$logs" || fail "taiga-protected ($pod) started no gunicorn worker: $logs"
+  errors=$(grep '\[ERROR\]' <<<"$logs" || true)
+  [ -z "$errors" ] || fail "taiga-protected ($pod) logs errors:
+$errors"
+done
+ok "taiga-protected starts its gunicorn workers and logs no error"
 
 # --- NetworkPolicies -------------------------------------------------------------------------------------------------
 if [ -n "$(k get networkpolicy -l "app.kubernetes.io/instance=$RELEASE" -o name)" ]; then

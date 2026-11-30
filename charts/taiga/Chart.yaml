@@ -2,7 +2,7 @@ apiVersion: v2
 name: taiga
 description: Taiga, the open-source agile project management platform (backend, async workers, events, front, protected media, bundled PostgreSQL and RabbitMQ), hardened for Kubernetes.
 type: application
-version: 2026.11.6
+version: 2026.11.7
 appVersion: "6.10.2"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/taiga
@@ -59,22 +59,12 @@ annotations:
       image: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
   artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
+    - kind: fixed
+      description: "The brokers permit RabbitMQ's deprecated global QoS (deprecated_features.permit.global_qos = true in 20-taiga.conf), which the Celery workers of Taiga 6.10 use to raise their prefetch for each task they hold until its ETA. RabbitMQ 4.3 and later deny it by default: the async broker logged an error and kept the prefetch of each worker fixed, so a worker holding as many delayed tasks as its prefetch (16 by default; each project export schedules its deletion 24 hours later) received no other task until the first one was due. The brokers restart once during the upgrade."
     - kind: security
-      description: "taiga-front image: nginx 1.30.6 to 1.30.8, fixing CVE-2026-113425, CVE-2026-121810, CVE-2026-123007, CVE-2026-123633 (critical), CVE-2026-118899, CVE-2026-123634 (high) and four medium ones. The image now follows the 1.30 series of docker.io/nginx/nginx-unprivileged, so that its scheduled rebuilds take the nginx updates (the former nginxinc repository stopped at 1.30.6)."
-    - kind: security
-      description: "taiga-back image: Debian's Django 3.2 backports of python-django 3:3.2.25-0+deb12u7, for CVE-2026-108147 (memory use of base64 file uploads) and CVE-2026-113593 (a page cached for a request without a Vary header served to a request with that header empty)."
-    - kind: security
-      description: "taiga-back image: upstream fixes merged on taiga-back main, not released yet: project invitation tokens are random (uuid4), expire after one week and are single use (taigaio/taiga-back#271), and the bulk move of issues to a sprint checks that they belong to the project (taigaio/taiga-back#272). Invitations sent before the upgrade no longer work: resend them."
-    - kind: security
-      description: "Bundled PostgreSQL 17.11 to 17.12 (minor release, no dump and restore), with its 48 security fixes (CVE-2026-6460 and others). The release notes recommend a REINDEX of GIN indexes in some cases: see Upgrading in the README."
-    - kind: changed
-      description: RabbitMQ 4.4.0 to 4.4.1 (maintenance release).
-    - kind: added
-      description: "PostgreSQL 18 for the bundled database, opt-in with db.image.tag: 18.7-alpine, for a new database or after the dump and restore of the README; tested by chart-testing (ci/postgres18-values.yaml). The default stays PostgreSQL 17."
-    - kind: security
-      description: "The gateway and the helm test pod run docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim, where NGINX now publishes its official unprivileged image, rebuilt every week. The previous default, docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim, comes from a repository that stopped receiving updates on 2026-10-23: nginx 1.30.8 fixes CVE-2026-113425, CVE-2026-121810, CVE-2026-123007 and CVE-2026-123633 (critical), CVE-2026-118899 and CVE-2026-123634 (high), and the current Alpine packages fix CVE-2026-107891 (musl) and CVE-2026-85091 (zlib). The UnxWares taiga-front image moves to the same base."
-    - kind: changed
-      description: "gateway.image.repository and gateway.image.tag are empty by default and filled in by the chart. Values that set them keep exactly what they set: the nginxinc repository without a tag keeps 1.30.6-alpine-slim, a tag without a repository keeps the nginxinc repository. The release notes warn when the gateway still runs the nginxinc repository; see the Upgrading notes."
+      description: "taiga-back image: fix of CVE-2026-84429 for Django 3.2 (header parameters parsed in quadratic time, a denial of service through the Accept and Content-Type headers of unauthenticated requests), backported from Django 5.2.18 (django-patches/9002-CVE-2026-84429.patch). Same image tag, 6.10.2."
+    - kind: fixed
+      description: "taiga-protected image: gunicorn's control socket is disabled (--no-control-socket). gunicorn 26 tried to create it in /.gunicorn, refused by the read-only root filesystem, and logged an error at each start. Same image tag, 6.10.1."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc
