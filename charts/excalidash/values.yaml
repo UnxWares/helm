@@ -1,5 +1,6 @@
-# -- Frontend image used when `frontend.image.repository` is empty. `unxwares`: `ghcr.io/unxwares/excalidash-frontend`,
-# the web application of the ExcaliDash release built by UnxWares from its sources and served by Alpine's nginx (uid
+# -- Frontend image used when `frontend.image.repository`, `frontend.image.tag` and `frontend.image.digest` are empty
+# (a tag or a digest alone pins the official image). `unxwares`: `ghcr.io/unxwares/excalidash-frontend`, the web
+# application of the ExcaliDash release built by UnxWares from its sources and served by Alpine's nginx (uid
 # 101, port 8080 only) with the nginx configuration and entrypoint of the release, rebuilt twice a week on current
 # Alpine packages (https://github.com/UnxWares/helm/tree/main/images). `upstream`: the official
 # `docker.io/zimengxiong/excalidash-frontend`. The backend always runs the official image (`backend.image`).
@@ -21,13 +22,17 @@ frontend:
   replicaCount: 1
   image:
     # -- Frontend image repository. Empty: `ghcr.io/unxwares/excalidash-frontend` or
-    # `docker.io/zimengxiong/excalidash-frontend`, from `imageProvider`. Keep the frontend and backend tags identical.
+    # `docker.io/zimengxiong/excalidash-frontend`, from `imageProvider`, but always the official
+    # `docker.io/zimengxiong/excalidash-frontend` when `tag` or `digest` is set (the default repository of the chart
+    # until 2026.11.4, for which such pins were written). To pin a UnxWares build, set this to
+    # `ghcr.io/unxwares/excalidash-frontend` too. Keep the frontend and backend tags identical.
     repository: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
-    # -- Image tag (defaults to the chart appVersion: both images are tagged with the ExcaliDash release).
+    # -- Image tag (defaults to the chart appVersion: both images are tagged with the ExcaliDash release). Set without
+    # `repository`, it pins the official image.
     tag: ""
-    # -- Image digest (takes precedence over the tag).
+    # -- Image digest (takes precedence over the tag). Set without `repository`, it pins the official image.
     digest: ""
 
   # -- Public URL of ExcaliDash (used by the backend for redirects, cookies and OIDC). An https URL makes the backend redirect plain HTTP requests.

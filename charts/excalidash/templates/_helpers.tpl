@@ -105,12 +105,35 @@ Render an image reference from {repository, tag, digest}.
 {{- end }}
 
 {{/*
-Frontend image (also used by the helm test pod): an empty frontend.image.repository follows imageProvider, an empty
-tag the chart appVersion (the UnxWares and the official images are both tagged with the ExcaliDash release).
+Repository of the frontend image. A repository set in the values is used as is. Without one, a tag or a digest set
+in the values pins the official image, the default repository until 2026.11.4: such pins were written for it, and
+its tags and digests do not exist in the UnxWares repository. Otherwise imageProvider chooses.
+*/}}
+{{- define "excalidash.frontend.repository" -}}
+{{- $image := .Values.frontend.image -}}
+{{- if $image.repository -}}
+{{- $image.repository -}}
+{{- else if or $image.tag $image.digest -}}
+docker.io/zimengxiong/excalidash-frontend
+{{- else -}}
+{{- ternary "ghcr.io/unxwares/excalidash-frontend" "docker.io/zimengxiong/excalidash-frontend" (eq .Values.imageProvider "unxwares") -}}
+{{- end -}}
+{{- end }}
+
+{{/*
+"true" when the frontend runs the official image because a tag or a digest is set without a repository.
+*/}}
+{{- define "excalidash.frontend.pinnedOfficial" -}}
+{{- $image := .Values.frontend.image -}}
+{{- and (not $image.repository) (or $image.tag $image.digest) (eq .Values.imageProvider "unxwares") | toString -}}
+{{- end }}
+
+{{/*
+Frontend image (also used by the helm test pod): repository above, an empty tag the chart appVersion (the UnxWares
+and the official images are both tagged with the ExcaliDash release).
 */}}
 {{- define "excalidash.frontend.image" -}}
-{{- $repository := .Values.frontend.image.repository | default (ternary "ghcr.io/unxwares/excalidash-frontend" "docker.io/zimengxiong/excalidash-frontend" (eq .Values.imageProvider "unxwares")) -}}
-{{- $image := dict "repository" $repository "tag" .Values.frontend.image.tag "digest" .Values.frontend.image.digest -}}
+{{- $image := dict "repository" (include "excalidash.frontend.repository" .) "tag" .Values.frontend.image.tag "digest" .Values.frontend.image.digest -}}
 {{- include "excalidash.image" (dict "image" $image "default" .Chart.AppVersion) -}}
 {{- end }}
 

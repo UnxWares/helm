@@ -25,6 +25,12 @@ when it starts on a new database (valid 15 minutes; registering with an expired 
 
 WARNING: backend.auth.mode is disabled: no login at all, every visitor is the same user. Never expose it.
 {{- end }}
+{{- if eq (include "excalidash.frontend.pinnedOfficial" .) "true" }}
+
+NOTE: frontend.image.tag or frontend.image.digest is set without frontend.image.repository: the frontend runs the
+official image ({{ include "excalidash.frontend.image" . }}), as before chart 2026.11.5. To pin a UnxWares build,
+also set frontend.image.repository: ghcr.io/unxwares/excalidash-frontend.
+{{- end }}
 {{- if not .Values.backend.persistence.enabled }}
 
 WARNING: backend.persistence is disabled, drawings are lost when the backend restarts.

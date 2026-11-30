@@ -69,3 +69,38 @@ tests:
     asserts:
       - notMatchRegexRaw:
           pattern: 'are generated and kept'
+
+  - it: says that a frontend tag set without a repository runs the official image, and how to pin a UnxWares build
+    set:
+      frontend.image.tag: 0.6.7
+    asserts:
+      - matchRegexRaw:
+          pattern: 'NOTE: frontend.image.tag or frontend.image.digest is set without frontend.image.repository: the frontend runs the\nofficial image \(docker\.io/zimengxiong/excalidash-frontend:0\.6\.7\), as before chart 2026\.11\.5\. To pin a UnxWares build,\nalso set frontend.image.repository: ghcr\.io/unxwares/excalidash-frontend\.'
+
+  - it: says it for a frontend digest set without a repository too
+    set:
+      frontend.image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - matchRegexRaw:
+          pattern: 'official image \(docker\.io/zimengxiong/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef\)'
+
+  - it: says nothing about the frontend pin with the upstream provider (the official image is what it asks for)
+    set:
+      imageProvider: upstream
+      frontend.image.tag: 0.6.7
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without frontend.image.repository'
+
+  - it: says nothing about the frontend pin when the repository is set
+    set:
+      frontend.image.repository: ghcr.io/unxwares/excalidash-frontend
+      frontend.image.tag: 0.7.0-20261201
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without frontend.image.repository'
+
+  - it: says nothing about the frontend pin with the default values
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without frontend.image.repository'

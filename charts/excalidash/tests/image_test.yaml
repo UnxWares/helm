@@ -104,17 +104,110 @@ tests:
           value: registry.example.com/mirror/excalidash-frontend:0.6.6
         template: tests/test-health.yaml
 
-  - it: keeps an explicit frontend tag on the image of the provider
+  # Upgrade compatibility: until 2026.11.4 the default repository was the official image, and values that pin a tag
+  # or a digest without a repository were written for it (the README advised pinning both tags together). A
+  # repository change of the default must not move these pins to a repository where the tag or digest may not exist.
+  - it: keeps a frontend tag set without a repository on the official image (the previous default repository), with the UnxWares provider
     set:
+      frontend.image.tag: 0.6.7
+      backend.image.tag: 0.6.7
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend:0.6.7
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend:0.6.7
+        template: tests/test-health.yaml
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-backend:0.6.7
+        template: backend/deployment.yaml
+
+  - it: keeps a frontend tag set without a repository on the official image with the upstream provider
+    set:
+      imageProvider: upstream
+      frontend.image.tag: 0.6.7
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend:0.6.7
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend:0.6.7
+        template: tests/test-health.yaml
+
+  - it: keeps a frontend digest set without a repository on the official image, with the UnxWares provider
+    set:
+      frontend.image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        template: tests/test-health.yaml
+
+  - it: keeps a frontend digest set without a repository on the official image with the upstream provider
+    set:
+      imageProvider: upstream
+      frontend.image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/zimengxiong/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        template: tests/test-health.yaml
+
+  - it: pins a UnxWares build with its repository and tag, with the UnxWares provider
+    set:
+      frontend.image.repository: ghcr.io/unxwares/excalidash-frontend
       frontend.image.tag: 0.7.0-20261201
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
           value: ghcr.io/unxwares/excalidash-frontend:0.7.0-20261201
         template: frontend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: ghcr.io/unxwares/excalidash-frontend:0.7.0-20261201
+        template: tests/test-health.yaml
+
+  - it: pins a UnxWares build with its repository and tag, with the upstream provider
+    set:
+      imageProvider: upstream
+      frontend.image.repository: ghcr.io/unxwares/excalidash-frontend
+      frontend.image.tag: 0.7.0-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/excalidash-frontend:0.7.0-20261201
+        template: frontend/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: ghcr.io/unxwares/excalidash-frontend:0.7.0-20261201
+        template: tests/test-health.yaml
+
+  - it: pins a UnxWares build with its repository and digest
+    set:
+      frontend.image.repository: ghcr.io/unxwares/excalidash-frontend
+      frontend.image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+        template: frontend/deployment.yaml
 
   - it: prefers the digest over the tag
     set:
+      frontend.image.repository: ghcr.io/unxwares/excalidash-frontend
       frontend.image.tag: 0.6.6
       frontend.image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
       backend.image.digest: sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210
@@ -131,16 +224,6 @@ tests:
           path: spec.template.spec.initContainers[0].image
           value: docker.io/zimengxiong/excalidash-backend@sha256:fedcba9876543210fedcba9876543210fedcba9876543210fedcba9876543210
         template: backend/deployment.yaml
-
-  - it: applies the digest to the official frontend image with imageProvider upstream
-    set:
-      imageProvider: upstream
-      frontend.image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-    asserts:
-      - equal:
-          path: spec.template.spec.containers[0].image
-          value: docker.io/zimengxiong/excalidash-frontend@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
-        template: frontend/deployment.yaml
 
   - it: rejects an unknown image provider through the values schema
     template: frontend/deployment.yaml
@@ -222,6 +305,7 @@ tests:
   - it: runs the helm test with the frontend image, pull policy and pull secrets
     template: tests/test-health.yaml
     set:
+      frontend.image.repository: ghcr.io/unxwares/excalidash-frontend
       frontend.image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
       frontend.image.pullPolicy: Always
       frontend.imagePullSecrets:
