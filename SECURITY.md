@@ -37,6 +37,8 @@ from the charts. Two things keep them down:
   that the image's `.trivyignore` accepts (each one documented), never starts a rebuild from the
   watch that follows a rebuild, and waits 20 hours after the previous image build. Vulnerable
   application dependencies pinned in `images/` need a pull request: they stay listed in the issue.
+  So do the OS packages whose version the base image pins (`/etc/apk/world`), which a rebuild
+  keeps: the issue says "bump the base" and names the base image.
 
 We bump image tags as soon as a fixed build exists. Releases that only exist for that reason
 carry the `artifacthub.io/containsSecurityUpdates: "true"` annotation.
