@@ -108,7 +108,7 @@ jobs:
                   done
 
             - name: Create kind cluster
-              uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+              uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
             - name: Load the client images
               run: |
@@ -117,7 +117,7 @@ jobs:
                   done
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 
@@ -178,13 +178,13 @@ jobs:
               run: docker build --tag local/cloudreve:e2e images/cloudreve
 
             - name: Create kind cluster
-              uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+              uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
             - name: Load the Cloudreve image
               run: kind load docker-image local/cloudreve:e2e --name chart-testing
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 
@@ -232,7 +232,7 @@ jobs:
                   docker build --tag local/postgres:e2e images/postgres/17
 
             - name: Create kind cluster
-              uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+              uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
             - name: Load the images
               run: |
@@ -241,7 +241,7 @@ jobs:
                   done
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 
@@ -326,10 +326,10 @@ jobs:
                   persist-credentials: false
 
             - name: Create kind cluster
-              uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+              uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 
@@ -380,10 +380,10 @@ jobs:
                   persist-credentials: false
 
             - name: Create kind cluster
-              uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+              uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 
@@ -437,13 +437,13 @@ jobs:
               run: docker build --tag local/fossflow:e2e images/fossflow
 
             - name: Create kind cluster
-              uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+              uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
             - name: Load the FossFLOW image
               run: kind load docker-image local/fossflow:e2e --name chart-testing
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 
@@ -505,7 +505,7 @@ jobs:
                   done
 
             - name: Create kind cluster
-              uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+              uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
             - name: Load the images
               run: |
@@ -514,7 +514,7 @@ jobs:
                   done
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 
@@ -570,7 +570,7 @@ jobs:
                   done
 
             - name: Create kind cluster
-              uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+              uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
             - name: Load the images
               run: |
@@ -579,7 +579,7 @@ jobs:
                   done
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 
@@ -673,7 +673,7 @@ jobs:
                   done
 
             - name: Create kind cluster
-              uses: helm/kind-action@1544676c07bb3570fcb70166beaa07c4528fd4aa # v1.15.1
+              uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
             - name: Load the test application images
               run: |
@@ -682,7 +682,7 @@ jobs:
                   done
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 

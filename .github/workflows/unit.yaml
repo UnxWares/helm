@@ -28,8 +28,8 @@ permissions: {}
 
 env:
     HELM_VERSION: v3.22.1
-    UNITTEST_VERSION: 1.2.1
-    UNITTEST_SHA256: 48e86ecc1467b009630e5954375e5d8494139f73b466df5fe8c04fa45b634939
+    UNITTEST_VERSION: 1.3.0
+    UNITTEST_SHA256: 086174ce86e866266a70d1144764a8eac7dc04b9825141df09df0900773b040a
 
 jobs:
     unittest:
@@ -44,7 +44,7 @@ jobs:
                   persist-credentials: false
 
             - name: Install Helm
-              uses: azure/setup-helm@9bc31f4ebc9c6b171d7bfbaa5d006ae7abdb4310 # v5.0.1
+              uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
               with:
                   version: ${{ env.HELM_VERSION }}
 
