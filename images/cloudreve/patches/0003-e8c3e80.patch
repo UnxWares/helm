@@ -1,4 +1,4 @@
-From 109e965b4e67d972495033ef3866e3f033283e57 Mon Sep 17 00:00:00 2001
+From e8c3e80e21d73c4ff10cc3b6f785ca8b74f1eab6 Mon Sep 17 00:00:00 2001
 From: BaptGosse <baptiste.gosselin@unxwares.com>
 Date: Mon, 30 Nov 2026 14:00:00 +0100
 Subject: [PATCH] chore(deps): update github.com/gorilla/websocket to the
