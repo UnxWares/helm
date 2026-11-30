@@ -4,6 +4,9 @@ name: Container Images
 # pushes them to ghcr.io/unxwares as one multi-arch tag per version (plus a dated tag) and signs them with
 # cosign (keyless, GitHub OIDC identity). The scheduled runs (Monday and Thursday) rebuild every image on the
 # current base images and Alpine packages.
+#
+# A matrix entry may set `args`, space-separated build arguments (NAME=value): the same context is then built once
+# more, published under its own tag suffix (kener with KENER_BASE_PATH=/status, as kener:<version>-status).
 on:
     pull_request:
         branches:
@@ -38,7 +41,7 @@ env:
 
 jobs:
     build:
-        name: Build ${{ matrix.image.context }} (${{ matrix.platform.arch }})
+        name: Build ${{ matrix.image.context }}${{ matrix.image.args && format(' {0}', matrix.image.args) || '' }} (${{ matrix.platform.arch }})
         strategy:
             fail-fast: false
             matrix:
@@ -60,6 +63,7 @@ jobs:
                     - { name: bind-exporter, context: images/bind-exporter, suffix: "" }
                     - { name: bind9, context: images/bind9, suffix: "" }
                     - { name: kener, context: images/kener, suffix: "" }
+                    - { name: kener, context: images/kener, suffix: -status, args: KENER_BASE_PATH=/status }
                     - { name: excalidash-frontend, context: images/excalidash-frontend, suffix: "" }
                 platform:
                     - { arch: amd64, runner: ubuntu-24.04, trivy: Linux-64bit }
@@ -72,6 +76,7 @@ jobs:
             NAME: ${{ matrix.image.name }}
             CONTEXT: ${{ matrix.image.context }}
             SUFFIX: ${{ matrix.image.suffix }}
+            ARGS: ${{ matrix.image.args }}
             ARCH: ${{ matrix.platform.arch }}
         steps:
             - name: Checkout
@@ -85,8 +90,12 @@ jobs:
             - name: Set up Buildx
               run: docker buildx create --use --driver docker-container --name images
 
+            # ARGS: the build arguments of the matrix entry, space-separated.
             - name: Build
-              run: docker buildx build --platform "linux/$ARCH" --pull --load --tag "local/$NAME:$TAG" "$CONTEXT"
+              run: |
+                  build_args=()
+                  for arg in $ARGS; do build_args+=(--build-arg "$arg"); done
+                  docker buildx build --platform "linux/$ARCH" --pull --load "${build_args[@]}" --tag "local/$NAME:$TAG" "$CONTEXT"
 
             # Installed from the release tarball with checksum verification rather than through a third-party action.
             - name: Install Trivy
@@ -121,10 +130,14 @@ jobs:
 
             - name: Push
               if: github.event_name != 'pull_request'
-              run: docker buildx build --platform "linux/$ARCH" --push --provenance=false --sbom=false --tag "$REGISTRY/$NAME:$TAG-$ARCH" "$CONTEXT"
+              run: |
+                  build_args=()
+                  for arg in $ARGS; do build_args+=(--build-arg "$arg"); done
+                  docker buildx build --platform "linux/$ARCH" --push --provenance=false --sbom=false "${build_args[@]}" \
+                      --tag "$REGISTRY/$NAME:$TAG-$ARCH" "$CONTEXT"
 
     publish:
-        name: Publish ${{ matrix.image.context }}
+        name: Publish ${{ matrix.image.context }}${{ matrix.image.args && format(' {0}', matrix.image.args) || '' }}
         needs: build
         if: github.event_name != 'pull_request'
         strategy:
@@ -148,6 +161,7 @@ jobs:
                     - { name: bind-exporter, context: images/bind-exporter, suffix: "" }
                     - { name: bind9, context: images/bind9, suffix: "" }
                     - { name: kener, context: images/kener, suffix: "" }
+                    - { name: kener, context: images/kener, suffix: -status, args: KENER_BASE_PATH=/status }
                     - { name: excalidash-frontend, context: images/excalidash-frontend, suffix: "" }
         runs-on: ubuntu-24.04
         permissions:

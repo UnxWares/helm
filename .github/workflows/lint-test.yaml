@@ -122,6 +122,11 @@ jobs:
                       ref="ghcr.io/unxwares/${image%%/*}:$(.github/scripts/image-tag.sh "images/$image")$suffix"
                       docker build --tag "$ref" "images/$image"
                       kind load docker-image "$ref" --name chart-testing
+                      # images/kener is also published with the /status base path compiled in, as in images.yaml.
+                      if [ "$image" = kener ]; then
+                          docker build --build-arg KENER_BASE_PATH=/status --tag "$ref-status" "images/$image"
+                          kind load docker-image "$ref-status" --name chart-testing
+                      fi
                   done
 
             # Linted above but not installed, they need external prerequisites:
