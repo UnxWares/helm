@@ -44,7 +44,12 @@ RUN set -eux; \
     mkdir -p dist/dist/plugins; \
     for p in slack github-auth gitlab-auth; do cp -r "$p/front/dist" "dist/dist/plugins/$p"; done
 
-FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine3.24-slim
+# The nginx stable series (1.30), not a patch release: each scheduled rebuild takes the latest 1.30.x and the weekly
+# rebuild of the nginx project. `apk upgrade` below cannot update nginx itself: it comes from the nginx.org
+# repository, which the image does not keep, and /etc/apk/world pins its version. nginx publishes this image as
+# docker.io/nginx/nginx-unprivileged since 1.30.6; the former docker.io/nginxinc/nginx-unprivileged no longer gets
+# new releases.
+FROM docker.io/nginx/nginx-unprivileged:1.30-alpine3.24-slim
 
 ARG VERSION=6.10.3
 LABEL org.opencontainers.image.title="taiga-front" \
