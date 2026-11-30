@@ -78,7 +78,7 @@ default to our own builds, published on `ghcr.io/unxwares`:
 
 | Image | Used by | What differs from upstream |
 |-------|---------|----------------------------|
-| `cloudreve` | cloudreve | Built from the release sources with current Go modules, current Alpine, no aria2/supervisord |
+| `cloudreve` | cloudreve | Built from the release sources with current Go modules and the upstream security fixes not released yet, current Alpine, no aria2/supervisord |
 | `fossflow` | fossflow | Built from the upstream sources without the backend's unused `uuid` dependency, current Alpine, non-root, read-only root filesystem, backend on 127.0.0.1 only |
 | `pdns-auth`, `pdns-recursor` | powerdns | Alpine, built from the release tarballs with the backends the chart uses |
 | `postgres` 17, 18 | taiga | Alpine packages upgraded, `su-exec` instead of `gosu` |
@@ -107,7 +107,9 @@ The end-to-end tests:
   Jobs run, then the application users log in, and their rights, missing rights and init scripts are checked, before
   and after a password rotation.
 - **cloudreve**: the first account signs up and is administrator, logs in, uploads a file, finds it in the listing,
-  downloads the same content and gets a thumbnail generated for an uploaded image.
+  downloads the same content and gets a thumbnail generated for an uploaded image; a read-only WebDAV account reads
+  but cannot write (properties included), and an account scoped to a folder writes into it but cannot reach the files
+  outside it through `..`.
 - **taiga**: a superuser created with `manage.py` logs in through the gateway, creates a project and a user story
   and reads them back, receives the change on the events websocket, uploads an attachment and downloads it through
   its signed URL (refused without it); the periodic tasks are sent once with two workers; a pod outside the release
