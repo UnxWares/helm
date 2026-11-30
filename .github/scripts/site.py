@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build the static site of the Helm repository (GitHub Pages, branch gh-pages).
 
-Inputs: the charts (charts/*/Chart.yaml), the UnxWares images (the matrix of .github/workflows/images.yaml, the
-`ARG VERSION` of each Dockerfile, its .trivyignore, the table of images/README.md) and the CI results gathered by
-.github/scripts/site-collect.py. Output, in <output dir>:
+Inputs: the charts (charts/*/Chart.yaml, and their deprecations, charts/*/deprecations.yaml), the UnxWares images
+(the matrix of .github/workflows/images.yaml, the `ARG VERSION` of each Dockerfile, its .trivyignore, the table of
+images/README.md) and the CI results gathered by .github/scripts/site-collect.py. Output, in <output dir>:
   index.html (one page: the charts with their test results and vulnerabilities, the images, how to verify),
   status.json (the same data and more, as JSON), assets/ (styles, fonts, logo, copied from .github/site/assets).
 
@@ -67,6 +67,20 @@ def load_yaml_block(text, default):
         return default
 
 
+def load_deprecations(path):
+    """The entries of a chart's deprecations.yaml (CONTRIBUTING.md, "Deprecation policy"), as strings. The file is
+    checked by .github/scripts/deprecations.py: here a malformed entry is only skipped."""
+    data = load_yaml_block(path.read_text(), {}) if path.is_file() else {}
+    entries = []
+    for item in (data.get("deprecations") if isinstance(data, dict) else None) or []:
+        if not isinstance(item, dict) or not item.get("what"):
+            continue
+        entries.append({k: (None if item.get(k) is None else str(item[k]))
+                        for k in ("id", "what", "replacement", "deprecatedIn", "deprecatedOn", "removeNotBefore",
+                                  "removedIn")})
+    return entries
+
+
 def load_charts():
     charts = []
     for path in sorted((ROOT / "charts").glob("*/Chart.yaml")):
@@ -88,6 +102,7 @@ def load_charts():
             "containsSecurityUpdates": str(ann.get("artifacthub.io/containsSecurityUpdates", "")).lower() == "true",
             "images": images, "changes": changes, "signKey": sign if isinstance(sign, dict) else {},
             "has_unit_tests": any((path.parent / "tests").glob("*_test.yaml")),
+            "deprecations": load_deprecations(path.parent / "deprecations.yaml"),
         })
     return charts
 
@@ -177,6 +192,15 @@ def parse_time(iso):
 
 def day(iso):
     t = parse_time(iso)
+    return f"{t.day} {t.strftime('%b %Y')}"
+
+
+def calendar_day(iso_date):
+    """YYYY-MM-DD as "30 Dec 2026" (unchanged when it is not a date)."""
+    try:
+        t = datetime.date.fromisoformat(iso_date)
+    except (TypeError, ValueError):
+        return iso_date or ""
     return f"{t.day} {t.strftime('%b %Y')}"
 
 
@@ -430,6 +454,23 @@ class Site:
         note = " (fix available upstream)" if counts["open_fixable"] > 0 else " (no fix yet, or not reachable)"
         return f'<p class="security security-{kind}">{e(", ".join(parts))} vulnerabilities{e(note)}</p>'
 
+    def deprecations_list(self, c):
+        """The active deprecations of a chart: what, its replacement, and the first day a release may remove it."""
+        items = []
+        for d in c["deprecations"]:
+            if d.get("removedIn"):
+                continue
+            what = d["what"]
+            lead = re.match(r"((?:`[^`]+`(?:, | and )?)+):", what)  # "`a.b`: what it does" -> `a.b`
+            text = inline_md(lead.group(1) if lead else what) + " is deprecated"
+            if d.get("replacement"):
+                text += ": use " + inline_md(d["replacement"])
+            text += f", removed not before {e(calendar_day(d.get('removeNotBefore')))}"
+            items.append(f"<li>{text}</li>")
+        if not items:
+            return ""
+        return f'\n<ul class="deprecations" aria-label="Deprecations">{"".join(items)}</ul>'
+
     def chart_card(self, c):
         app = c.get("appVersion") or ""
         ours = any(i["image"].startswith(OURS) for i in c["images"])
@@ -441,7 +482,7 @@ class Site:
 <p class="app">{e(c["displayName"])} {e(app)}{' · UnxWares images' if ours else ''}</p>
 <p class="desc">{e(c["description"])}</p>
 <ul class="tests" aria-label="Tests">{tests}</ul>
-{self.security_line(self.chart_cve(c))}
+{self.security_line(self.chart_cve(c))}{self.deprecations_list(c)}
 <p class="links"><a href="https://artifacthub.io/packages/helm/unxwares-sac/{e(c["name"])}">Artifact Hub</a><a href="{self.gh}/tree/main/charts/{e(c["name"])}#readme">README</a></p>
 </article>"""
 
@@ -628,7 +669,7 @@ document.querySelectorAll("button.copy").forEach(function (b) {{
                                  "detail": detail, "result": r}
             charts.append(dict(
                 {k: c[k] for k in ("name", "version", "appVersion", "description", "kubeVersion", "changes",
-                                   "containsSecurityUpdates")},
+                                   "containsSecurityUpdates", "deprecations")},
                 images=[dict(i, ours=i["image"].startswith(OURS), cve=self.cve_counts(i["image"])) for i in c["images"]],
                 results=results,
                 links={"readme": f"{self.gh}/tree/main/charts/{c['name']}#readme",
