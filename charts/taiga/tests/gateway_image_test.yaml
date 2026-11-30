@@ -1,0 +1,124 @@
+suite: gateway image, values of the previous releases and release notes
+templates:
+  - gateway/configmap.yaml
+  - gateway/deployment.yaml
+  - tests/test-gateway.yaml
+  - NOTES.txt
+release:
+  name: taiga
+  namespace: taiga
+values:
+  - values/external-database.yaml
+tests:
+  - it: runs the official image of docker.io/nginx/nginx-unprivileged by default, gateway and helm test pod
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
+        template: gateway/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
+        template: tests/test-gateway.yaml
+
+  - it: runs the default image when the repository and tag are set empty
+    set:
+      gateway:
+        image:
+          repository: ""
+          tag: ""
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
+        template: gateway/deployment.yaml
+
+  - it: tags another repository with the default tag
+    set:
+      gateway:
+        image:
+          repository: registry.example.com/mirror/nginx-unprivileged
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: registry.example.com/mirror/nginx-unprivileged:1.30.8-alpine-slim
+        template: gateway/deployment.yaml
+
+  - it: keeps the repository and tag of the previous default when values set both
+    set:
+      gateway:
+        image:
+          repository: docker.io/nginxinc/nginx-unprivileged
+          tag: 1.30.6-alpine-slim
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+        template: gateway/deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+        template: tests/test-gateway.yaml
+
+  - it: tags the nginxinc repository, or a mirror of it, with its last stable build when the values set it without a tag
+    set:
+      gateway:
+        image:
+          repository: harbor.example.com/dockerhub/nginxinc/nginx-unprivileged
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: harbor.example.com/dockerhub/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+        template: gateway/deployment.yaml
+
+  - it: keeps the nginxinc repository for a tag set without a repository (values of the previous releases)
+    set:
+      gateway:
+        image:
+          tag: 1.30.5-alpine-slim
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/nginxinc/nginx-unprivileged:1.30.5-alpine-slim
+        template: gateway/deployment.yaml
+
+  - it: uses a tag set with the official repository
+    set:
+      gateway:
+        image:
+          repository: docker.io/nginx/nginx-unprivileged
+          tag: 1.31.10-alpine-slim
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/nginx/nginx-unprivileged:1.31.10-alpine-slim
+        template: gateway/deployment.yaml
+
+  - it: has no release notes with the default gateway image
+    template: NOTES.txt
+    asserts:
+      - notMatchRegexRaw:
+          pattern: "nginxinc"
+
+  - it: warns that the nginxinc repository no longer receives updates when the gateway runs it
+    template: NOTES.txt
+    set:
+      gateway:
+        image:
+          repository: docker.io/nginxinc/nginx-unprivileged
+          tag: 1.30.6-alpine-slim
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: the gateway and the helm test pod run docker\.io/nginxinc/nginx-unprivileged:1\.30\.6-alpine-slim\.\nThe nginxinc/nginx-unprivileged repository stopped receiving updates on 2026-10-23'
+      - matchRegexRaw:
+          pattern: 'chart default\n\(docker\.io/nginx/nginx-unprivileged:1\.30\.8-alpine-slim\)\.'
+
+  - it: warns for a tag set without a repository, which keeps the nginxinc repository
+    template: NOTES.txt
+    set:
+      gateway:
+        image:
+          tag: 1.30.5-alpine-slim
+    asserts:
+      - matchRegexRaw:
+          pattern: 'run docker\.io/nginxinc/nginx-unprivileged:1\.30\.5-alpine-slim\.'

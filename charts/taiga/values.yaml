@@ -776,10 +776,14 @@ gateway:
   replicaCount: 1
 
   image:
-    # -- Gateway image (unprivileged nginx, listens on 8080).
-    repository: docker.io/nginxinc/nginx-unprivileged
-    # -- Image tag (nginx stable branch).
-    tag: 1.30.6-alpine-slim
+    # -- Gateway image (unprivileged nginx, listens on 8080), the same with both `global.imageProvider` values. Empty:
+    # `docker.io/nginx/nginx-unprivileged`, the official image. When `tag` is set without it:
+    # `docker.io/nginxinc/nginx-unprivileged`, as in the releases before 2026.11.6, a repository that stopped receiving
+    # updates on 2026-10-23. Set the repository whenever you set the tag.
+    repository: ""
+    # -- Image tag (nginx stable branch). Empty: `1.30.8-alpine-slim`, or `1.30.6-alpine-slim` (its last stable build)
+    # for a repository ending in `nginxinc/nginx-unprivileged`.
+    tag: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
