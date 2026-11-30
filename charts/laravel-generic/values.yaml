@@ -49,7 +49,7 @@ prepareResources:  # @schema skipProperties:true
   limits:
     memory: 128Mi
 
-## Laravel configuration, rendered as environment variables (https://laravel.com/docs/12.x/configuration).
+## Laravel configuration, rendered as environment variables (https://laravel.com/docs/13.x/configuration).
 ## Empty values are not rendered: Laravel then uses the default of its config files.
 laravel:
   # -- APP_NAME.
@@ -260,7 +260,7 @@ laravel:
   #     name: my-secret
 
 workload:
-  # See https://laravel.com/docs/12.x/deployment
+  # See https://laravel.com/docs/13.x/deployment
   runtime:
     # -- How the web pods serve HTTP: `frankenphp` (the image serves HTTP itself) or `fpm` (PHP-FPM + nginx sidecar).
     type: frankenphp  # @schema enum:[frankenphp, fpm]
@@ -294,10 +294,14 @@ workload:
   # nginx sidecar, used with the `fpm` runtime: serves the public files and passes PHP requests to PHP-FPM.
   nginx:
     image:
-      # -- nginx image repository (must run unprivileged).
-      repository: docker.io/nginxinc/nginx-unprivileged
-      # -- nginx image tag.
-      tag: "1.30.6-alpine-slim"
+      # -- nginx image repository (must run unprivileged). Empty: `docker.io/nginx/nginx-unprivileged`, the official
+      # image. When `tag` or `digest` is set without it: `docker.io/nginxinc/nginx-unprivileged`, as in the releases
+      # before 2026.11.6, a repository that stopped receiving updates on 2026-10-23. Set the repository whenever you
+      # set the tag or the digest.
+      repository: ""
+      # -- nginx image tag. Empty: `1.30.8-alpine-slim`, or `1.30.6-alpine-slim` (its last stable build) for a
+      # repository ending in `nginxinc/nginx-unprivileged`.
+      tag: ""
       # -- Image digest (takes precedence over the tag).
       digest: ""
       # -- Image pull policy.

@@ -1,6 +1,6 @@
 # Laravel (generic) Helm Chart
 
-![Version: 2026.11.5](https://img.shields.io/badge/Version-2026.11.5-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 12.x](https://img.shields.io/badge/AppVersion-12.x-informational?style=flat-square)
+![Version: 2026.11.6](https://img.shields.io/badge/Version-2026.11.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 13.x](https://img.shields.io/badge/AppVersion-13.x-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 Run **your own [Laravel](https://laravel.com) application image** on Kubernetes, packaged by UnxWares:
@@ -91,14 +91,25 @@ How it works:
 | Image | Default | Used by |
 |-------|---------|---------|
 | your application image | none: `image.repository` and `image.tag` (or `image.digest`) are required | `app`, `prepare`, `migrate`/`sqlite-init`, queue workers, scheduler, migrations Job |
-| `docker.io/nginxinc/nginx-unprivileged` | `1.30.6-alpine-slim` | the `nginx` sidecar (`fpm` runtime only) and the `helm test` pod (unless `tests.image`) |
+| `docker.io/nginx/nginx-unprivileged` | `1.30.8-alpine-slim` | the `nginx` sidecar (`fpm` runtime only) and the `helm test` pod (unless `tests.image`) |
 
 - The chart has no `imageProvider` value and UnxWares builds no image for it: the application image is yours, the
-  nginx image is the upstream `nginx-unprivileged` (multi-architecture). UnxWares images
-  ([images/](https://github.com/UnxWares/helm/tree/main/images), rebuilt twice a week and signed with cosign) are not
-  used by this chart.
-- `1.30.6-alpine-slim` is nginx without the optional njs, xslt, image-filter and geoip modules. If your
-  `workload.nginx.config` loads one of them, set `workload.nginx.image.tag: 1.30.6-alpine`.
+  nginx image is the official `nginx-unprivileged` (multi-architecture), which NGINX rebuilds every week and for
+  critical vulnerabilities. UnxWares images ([images/](https://github.com/UnxWares/helm/tree/main/images), rebuilt
+  twice a week and signed with cosign) are not used by this chart.
+- The official image moved: NGINX publishes it as `docker.io/nginx/nginx-unprivileged` since nginx 1.30.6 (stable)
+  and 1.31.7 (mainline). The former repository, `docker.io/nginxinc/nginx-unprivileged`, the default of this chart
+  before 2026.11.6, stopped receiving updates on 2026-10-23: its last stable build is `1.30.6-alpine-slim`, which
+  has known critical vulnerabilities fixed in nginx 1.30.7. The chart keeps it for values that name it, and the
+  release notes then print a warning (see [Upgrading](#to-2026116)).
+- `workload.nginx.image.repository` and `workload.nginx.image.tag` are empty by default: the chart fills in
+  `docker.io/nginx/nginx-unprivileged` and `1.30.8-alpine-slim`. **Set the repository whenever you set the tag or the
+  digest**: a tag or a digest set alone keeps `docker.io/nginxinc/nginx-unprivileged`, the repository that values
+  written for the previous releases paired them with. An empty tag with a repository ending in
+  `nginxinc/nginx-unprivileged` (a mirror included) is `1.30.6-alpine-slim`, the last stable build there.
+- `1.30.8-alpine-slim` is nginx without the optional njs, xslt, image-filter and geoip modules. If your
+  `workload.nginx.config` loads one of them, set `workload.nginx.image.repository: docker.io/nginx/nginx-unprivileged`
+  and `workload.nginx.image.tag: 1.30.8-alpine`.
 - Pin digests (they take precedence over the tags):
 
   ```yaml
@@ -108,7 +119,8 @@ How it works:
   workload:
     nginx:
       image:
-        digest: sha256:5d8bb9437d74a600ec5dbf90c035451c724dc33eac8d3a71078f6f8612c345f6
+        repository: docker.io/nginx/nginx-unprivileged
+        digest: sha256:bb9e3d088ffe714630d4b7bc8f76dd27dd905b24c4436819069555db5fd81e00   # 1.30.8-alpine-slim on 2026-11-30
   ```
 
 - The [CVE watch issue](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch) tracks
@@ -162,7 +174,7 @@ helm install shop unxwares/laravel-generic --namespace shop --create-namespace \
   --set image.tag=1.4.2
 ```
 
-`image.repository` and `image.tag` (or `image.digest`) are required. The chart `appVersion` (`12.x`)
+`image.repository` and `image.tag` (or `image.digest`) are required. The chart `appVersion` (`13.x`)
 is the Laravel version the chart targets, never an image tag.
 
 Charts are signed with the UnxWares Helm Charts OpenPGP key (fingerprint
@@ -824,6 +836,8 @@ Caveats:
 - `laravel.debug: true` shows stack traces and configuration to visitors; the chart prints a warning in its notes.
 - The chart cannot harden your application image: its base image, PHP extensions and dependencies are yours to keep
   up to date and scan. The CVE watch of this repository only covers the nginx image.
+- The nginx image tag moves: NGINX rebuilds `1.30.8-alpine-slim` every week on current Alpine packages. Pin
+  `workload.nginx.image.digest` (with its repository) if you need reproducible deployments.
 
 ## Testing
 
@@ -854,15 +868,16 @@ Standard:
 - PHP-FPM (official Alpine image, `appPath: /var/www/html`) behind the nginx sidecar, an external PostgreSQL with the
   password in an existing Secret, `schedule:work` Deployment, NetworkPolicy.
 
-After `helm test`, `.github/scripts/laravel-generic-e2e.sh` checks through the Service: the runtime that answers
-(PHP SAPI, and with `fpm` the nginx headers and the static files of the public copy), uid 33 on a read-only root
-filesystem, the generated APP_KEY of the chart Secret in the web, migration, queue worker and scheduler pods, where
-the migrations ran (init container of the web pod with SQLite, hook Job otherwise, the Job and its Secret copy gone
-afterwards), a note written to the database and read back with its encrypted copy, a session counter (database store,
-encrypted cookie, Blade view), a cache value, a queued job run by a queue worker pod that writes to `storage/app` (read
-back by the web pod; the public disk served under `/storage/`), the every-minute scheduled task, and with `fpm` that
-another pod reaches nginx but not PHP-FPM. Both releases are then uninstalled and installed again: the kept Secret and
-PVC must give back the same APP_KEY, the note (still decrypted), the session, the files and the SQLite database.
+After `helm test`, `.github/scripts/laravel-generic-e2e.sh` checks through the Service: the runtime that answers (PHP
+SAPI, and with `fpm` the nginx headers, the nginx release of the sidecar image tag and the static files of the public
+copy), uid 33 on a read-only root filesystem, the generated APP_KEY of the chart Secret in the web, migration, queue
+worker and scheduler pods, where the migrations ran (init container of the web pod with SQLite, hook Job otherwise, the
+Job and its Secret copy gone afterwards), a note written to the database and read back with its encrypted copy, a
+session counter (database store, encrypted cookie, Blade view), a cache value, a queued job run by a queue worker pod
+that writes to `storage/app` (read back by the web pod; the public disk served under `/storage/`), the every-minute
+scheduled task, and with `fpm` that another pod reaches nginx but not PHP-FPM. Both releases are then uninstalled and
+installed again: the kept Secret and PVC must give back the same APP_KEY, the note (still decrypted), the session, the
+files and the SQLite database.
 
 Not installed in CI (the unit tests render some of them): Laravel Octane, Redis, MySQL, MariaDB and SQL Server, S3,
 Ingress and HTTPRoute, the HPA, the egress NetworkPolicy, several nodes, and upgrades from a previous chart version.
@@ -879,7 +894,8 @@ helm test shop --namespace shop --logs
 Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittest/helm-unittest), run by
 `.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
 cluster and check the message of every required value, the security contexts and writable paths, FrankenPHP and
-PHP-FPM + nginx (ports, probes, nginx configuration), the env with credentials through `secretKeyRef` only, the
+PHP-FPM + nginx (ports, probes, nginx configuration), the nginx image with the values of the previous releases and
+the release notes warning for the `nginxinc` repository, the env with credentials through `secretKeyRef` only, the
 `APP_KEY` generated once and kept, the migrations hook, queue workers and scheduler, NetworkPolicy, HPA and PDB, and
 the examples of this README.
 
@@ -953,6 +969,37 @@ kubectl -n shop create job --from=cronjob/shop-laravel-generic-scheduler schedul
 A `helm upgrade` with a new `image.tag` runs the migrations Job first; the web, queue and scheduler pods roll out only
 when it succeeds. With SQLite, the new web pod migrates in its init container.
 
+### To 2026.11.6
+
+- **nginx image**: the nginx sidecar (`fpm` runtime) and the `helm test` pod now run
+  `docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim`. The official image moved from
+  `docker.io/nginxinc/nginx-unprivileged`, which stopped receiving updates on 2026-10-23 and whose last stable build
+  (`1.30.6-alpine-slim`, the previous default) has known critical and high vulnerabilities, fixed in nginx 1.30.7 and
+  1.30.8 and in the Alpine packages of the new builds. Same nginx configuration layout, user (uid 101) and modules:
+  nothing to change in your values.
+- `workload.nginx.image.repository` and `workload.nginx.image.tag` are now empty by default (the chart fills them in)
+  instead of failing when empty. Values that set them keep exactly what they set:
+  - repository and tag set: unchanged;
+  - repository `docker.io/nginxinc/nginx-unprivileged` (or a mirror of it) without a tag: still
+    `1.30.6-alpine-slim`;
+  - a tag or a digest without a repository: still `docker.io/nginxinc/nginx-unprivileged` with that tag or digest.
+
+  When a pod still runs the `nginxinc` repository, the release notes print a warning. To move to the maintained image,
+  set `workload.nginx.image.repository: docker.io/nginx/nginx-unprivileged` with a tag published there (tags before
+  1.30.6 and 1.31.7 are not), or remove the three `workload.nginx.image` values to follow the chart default. To keep
+  the previous image deliberately, set both:
+
+  ```yaml
+  workload:
+    nginx:
+      image:
+        repository: docker.io/nginxinc/nginx-unprivileged
+        tag: 1.30.6-alpine-slim
+  ```
+
+- **Laravel 13**: the chart `appVersion` is now `13.x`, the Laravel release the end-to-end test runs (Laravel 11 and
+  12 applications work the same way: the chart only needs the `/up` health route of Laravel 11 and later).
+
 ### To 2026.11.4
 
 An empty `workload.nginx.image.tag` or `workload.nginx.image.repository` now fails rendering instead of giving the
@@ -987,8 +1034,7 @@ This release fixes a chart that could not work as published (invalid image, unus
   the fix: `image.repository is required`, `image.tag (or image.digest) is required`, `laravel.database.host is
   required`, `laravel.database.password or laravel.database.existingSecret (+ secretKeys.password) is required`,
   `SQLite supports a single web replica`, `persistence uses a ReadWriteOnce volume`, `the SQLite file needs a
-  dedicated directory`, `persistence.paths is empty`, `workload.nginx.image.tag (or workload.nginx.image.digest) is
-  required`. `helm lint` does not catch these: use `helm template`.
+  dedicated directory`, `persistence.paths is empty`. `helm lint` does not catch these: use `helm template`.
 - **Migrations failed** (`pre-install`/`pre-upgrade` hook error): the Job and its Secret stay for inspection, the
   previous pods keep running.
 
@@ -1221,8 +1267,8 @@ kubectl -n shop delete pod shop-laravel-generic-test-http --ignore-not-found
 | workload.nginx.extraVolumeMounts | list | `[]` | Extra volume mounts of the nginx container. |
 | workload.nginx.image.digest | string | `""` | Image digest (takes precedence over the tag). |
 | workload.nginx.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| workload.nginx.image.repository | string | `"docker.io/nginxinc/nginx-unprivileged"` | nginx image repository (must run unprivileged). |
-| workload.nginx.image.tag | string | `"1.30.6-alpine-slim"` | nginx image tag. |
+| workload.nginx.image.repository | string | `""` | nginx image repository (must run unprivileged). Empty: `docker.io/nginx/nginx-unprivileged`, the official image. When `tag` or `digest` is set without it: `docker.io/nginxinc/nginx-unprivileged`, as in the releases before 2026.11.6, a repository that stopped receiving updates on 2026-10-23. Set the repository whenever you set the tag or the digest. |
+| workload.nginx.image.tag | string | `""` | nginx image tag. Empty: `1.30.8-alpine-slim`, or `1.30.6-alpine-slim` (its last stable build) for a repository ending in `nginxinc/nginx-unprivileged`. |
 | workload.nginx.ipv6 | bool | `false` | Also listen on IPv6 (dual-stack clusters). nginx fails to start in pods without IPv6. |
 | workload.nginx.lifecycle | object | `{"preStop":{"exec":{"command":["sh","-c","sleep 5"]}}}` | Lifecycle hooks of the nginx container (the sleep lets endpoints drain before nginx stops). |
 | workload.nginx.port | int | `8080` | Port nginx listens on. |

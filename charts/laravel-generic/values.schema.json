@@ -975,11 +975,11 @@
                                     ]
                                 },
                                 "repository": {
-                                    "description": "nginx image repository (must run unprivileged).",
+                                    "description": "nginx image repository (must run unprivileged). Empty: `docker.io/nginx/nginx-unprivileged`, the official image. When `tag` or `digest` is set without it: `docker.io/nginxinc/nginx-unprivileged`, as in the releases before 2026.11.6, a repository that stopped receiving updates on 2026-10-23. Set the repository whenever you set the tag or the digest.",
                                     "type": "string"
                                 },
                                 "tag": {
-                                    "description": "nginx image tag.",
+                                    "description": "nginx image tag. Empty: `1.30.8-alpine-slim`, or `1.30.6-alpine-slim` (its last stable build) for a repository ending in `nginxinc/nginx-unprivileged`.",
                                     "type": "string"
                                 }
                             }
