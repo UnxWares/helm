@@ -181,8 +181,9 @@ the second one. The number restarts at 1 every month. Breaking changes are annou
 helm lint --strict charts/powerdns -f charts/powerdns/ci/default-values.yaml
 helm template t charts/powerdns -f charts/powerdns/ci/default-values.yaml
 
-# Validate every chart against the Kubernetes schemas (needs kubeconform)
-.github/scripts/kubeconform.sh 1.31.0 1.34.0
+# Validate every chart against the Kubernetes schemas (needs kubeconform): the oldest supported and the current
+# Kubernetes, each rendering made for its version
+.github/scripts/kubeconform.sh 1.27.16 1.37.3
 
 # Regenerate values.schema.json and README.md after editing values.yaml or README.md.gotmpl
 ./generate-schemas.sh powerdns

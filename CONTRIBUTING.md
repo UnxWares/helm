@@ -131,8 +131,8 @@ Always test your changes before submitting:
 helm lint --strict charts/<chart-name>
 helm lint --strict charts/<chart-name> -f charts/<chart-name>/ci/default-values.yaml
 
-# Render and validate against the Kubernetes schemas (all charts, two Kubernetes versions)
-.github/scripts/kubeconform.sh 1.31.0 1.34.0
+# Render and validate against the Kubernetes schemas (all charts, the oldest supported and the current Kubernetes)
+.github/scripts/kubeconform.sh 1.27.16 1.37.3
 
 # What CI runs on a kind cluster: install every changed chart with each ci/*-values.yaml, then `helm test`
 ct lint --config ct.yaml
@@ -309,7 +309,9 @@ pass kubeconform.
 Every pull request runs `.github/workflows/lint-test.yaml`:
 
 - `helm lint --strict` with Helm 3 and Helm 4, on the default values and each `ci/*-values.yaml`
-- kubeconform on Kubernetes 1.31 and 1.34, including CRDs (ServiceMonitor, HTTPRoute) through the CRDs catalog
+- kubeconform on Kubernetes 1.27 (the oldest version the charts support, `kubeVersion`) and 1.37, each rendering made
+  for that version (`helm template --kube-version`), including CRDs (ServiceMonitor, HTTPRoute) through the CRDs
+  catalog
 - chart-testing: `ct lint` (yamllint, version increment) and `ct install` on kind, with `helm test`
 - `ah lint` for the Artifact Hub metadata
 - a check that `values.schema.json` and `README.md` match `./generate-schemas.sh`
@@ -377,7 +379,7 @@ container env, and the README examples. Keep `/tests/` in the chart's `.helmigno
 `tests/` would also leave `templates/tests/` (the `helm test` pods) out of the package.
 
 ```bash
-# CI uses helm-unittest 1.2.1, from its release tarball checked against a pinned SHA-256
+# CI uses helm-unittest 1.3.0, from its release tarball checked against a pinned SHA-256
 helm unittest --strict charts/<chart-name>
 ```
 
