@@ -1,6 +1,6 @@
 # OpenEverest Database Tools Helm Chart
 
-![Version: 2026.11.7](https://img.shields.io/badge/Version-2026.11.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.17.1](https://img.shields.io/badge/AppVersion-1.17.1-informational?style=flat-square)
+![Version: 2026.11.8](https://img.shields.io/badge/Version-2026.11.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.17.1](https://img.shields.io/badge/AppVersion-1.17.1-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 Database initialization Jobs for [OpenEverest](https://openeverest.io) by UnxWares. Each Job waits until an
@@ -353,6 +353,29 @@ message, the SQL and scripts generated for each engine with the examples of this
 
 ## Upgrading
 
+### To 2026.11.8
+
+- **Removed: `securityContext`** (deprecated since 2026.10.1, removed not before 2026-11-19). Set
+  `podSecurityContext` instead, with the same keys:
+
+  ```yaml
+  # before
+  securityContext:
+    runAsUser: 1000
+    fsGroup: 1000
+  # from 2026.11.8
+  podSecurityContext:
+    runAsUser: 1000
+    fsGroup: 1000
+  ```
+
+  The keys you set replace the defaults one by one (the others, such as `runAsNonRoot` and `seccompProfile`, stay),
+  as with `securityContext`. The chart no longer reads `securityContext`, and the values schema accepts unknown keys:
+  values that still set it install and upgrade without an error or a warning, but the pods then run with
+  `podSecurityContext` alone (uid and gid 65532 by default). Move the settings before upgrading if you need them, for
+  example a uid range that your cluster enforces.
+- The Jobs get new names (the hash covers the chart version) and run again, which is harmless.
+
 ### To 2026.11.7
 
 No value to change:
@@ -392,8 +415,8 @@ No value to change, unless you pin the client images:
   ServiceAccount instead of `default`. The old default value `rbac.serviceAccountName: default` is ignored; any
   other name keeps its previous meaning (an existing account the Role is bound to).
 - **Security context**: pods run as uid/gid 65532 with a read-only root filesystem (`HOME` and the writable paths
-  live on a `/tmp` emptyDir). `securityContext` is deprecated but still merged into the pod security context; use
-  `podSecurityContext` and `containerSecurityContext`.
+  live on a `/tmp` emptyDir). `securityContext` is deprecated but still merged into the pod security context (until
+  2026.11.8, which removes it); use `podSecurityContext` and `containerSecurityContext`.
 - **Passwords**: existing users now get their password reset to the value of their Secret on every run. Set
   `global.updateUserPasswords: false` to keep the previous create-only behaviour.
 - **PostgreSQL**: the admin connects to `adminDatabase` (`postgres`) instead of a database named after the admin
@@ -403,13 +426,9 @@ No value to change, unless you pin the client images:
 
 ## Deprecations
 
-Deprecated values still work until their removal date; the release notes (`helm install`/`helm upgrade` output)
-print a warning while they are set. The list is kept in
-[deprecations.yaml](https://github.com/UnxWares/helm/blob/main/charts/openeverest-database-tools/deprecations.yaml).
-
-| Value | Deprecated in | Removed not before | Replacement |
-|-------|---------------|--------------------|-------------|
-| `securityContext` | 2026.10.1 (2026-10-20) | 2026-11-19 | `podSecurityContext` (and `containerSecurityContext`) |
+No value is deprecated at the moment. Deprecated values still work until their removal date; the release notes
+(`helm install`/`helm upgrade` output) print a warning while they are set. The list, removed values included, is kept
+in [deprecations.yaml](https://github.com/UnxWares/helm/blob/main/charts/openeverest-database-tools/deprecations.yaml).
 
 ## Troubleshooting
 
@@ -485,7 +504,6 @@ cluster yourself if they are no longer needed.
 | rbac.create | bool | `true` | Create a ServiceAccount (unless `rbac.serviceAccountName` names an existing one) and a Role/RoleBinding allowing it to read DatabaseClusters. |
 | rbac.serviceAccountName | string | `""` | Existing ServiceAccount to run the Jobs as. Empty: a dedicated `<release>-openeverest-database-tools` account is created when `rbac.create` is true, `default` otherwise. The former default value `default` is ignored when `rbac.create` is true. |
 | resources | object | `{"limits":{"memory":"512Mi"},"requests":{"cpu":"10m","memory":"64Mi"}}` | Resources of every container (overridable per entry with `resources`). |
-| securityContext | object | `{}` | DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `podSecurityContext`. Still merged into the pod security context. |
 | tolerations | list | `[]` | Tolerations. |
 
 ## License

@@ -84,6 +84,12 @@ cosign verify ghcr.io/unxwares/taiga-back:6.10.2 \
 - `bind9` also checks the OpenPGP signature of the BIND tarball against the ISC code-signing keys of
   `bind9/isc-keyblock.asc` (from <https://www.isc.org/pgpkey/>); the build fails on a bad signature or on
   a key that is not in this file. Update the file when ISC publishes a new key.
+- `mongosh` checks the release archives against the SHA-256 in its Dockerfile, taken from archives verified with the
+  Mongosh Release Signing Key (`ED58 1728 F2A4 69C9 4D18 BB58 CEED 0419 D361 CB16`). That key expires on
+  2026-12-20; on 2026-11-30, <https://pgp.mongodb.com/mongosh.asc> still served it without a later expiry date. The
+  next version bump fetches the key again from that URL, checks that it was extended or replaced (key ID against
+  <https://www.mongodb.com/docs/mongodb-shell/install/verify-signatures/gpg/>), and verifies the new archives with it
+  before taking their checksums.
 - Python dependencies are pinned with hashes in `requirements.txt`, generated from `requirements.in` with
   `images/lock.sh <image directory>` (pip-compile in the image's own base).
 - Security fixes merged upstream but not released yet are applied as `patches/*.patch`, taken as is from the

@@ -280,10 +280,6 @@
             "description": "Resources of every container (overridable per entry with `resources`).",
             "type": "object"
         },
-        "securityContext": {
-            "description": "DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `podSecurityContext`. Still merged into the pod security context.",
-            "type": "object"
-        },
         "tolerations": {
             "description": "Tolerations.",
             "type": "array"

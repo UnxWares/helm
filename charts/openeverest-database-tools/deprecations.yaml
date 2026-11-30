@@ -6,4 +6,4 @@ deprecations:
     deprecatedIn: "2026.10.1"
     deprecatedOn: "2026-10-20"
     removeNotBefore: "2026-11-19"
-    removedIn: null
+    removedIn: "2026.11.8"

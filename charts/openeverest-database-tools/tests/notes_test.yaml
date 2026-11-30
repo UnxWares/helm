@@ -28,13 +28,15 @@ tests:
       - matchRegexRaw:
           pattern: 'NOTE: rbac.serviceAccountName=default is ignored: the Jobs run as the dedicated ServiceAccount\noedt-openeverest-database-tools\.'
 
-  - it: flags the deprecated securityContext value
+  - it: no longer warns about securityContext, removed in 2026.11.8
     set:
       securityContext:
         runAsUser: 1000
     asserts:
-      - matchRegexRaw:
-          pattern: 'WARNING: securityContext is deprecated since 2026\.10\.1 and removed not before 2026-11-19: it is merged into the pod\nsecurity context; move it to podSecurityContext\.'
+      - notMatchRegexRaw:
+          pattern: securityContext
+      - notMatchRegexRaw:
+          pattern: WARNING
 
   - it: says nothing about the kubectl image by default
     asserts:
