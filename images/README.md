@@ -22,8 +22,6 @@ the upstream images instead (see its README).
 | `fossflow:1.0.6` | `docker.io/abrar74774/fossflow` | Built from the upstream sources (commit `b06baad`, release v1.0.6) without the unused `uuid` dependency of the backend (`patches/`), current Alpine, no npm, su-exec or openssl; nginx on port 8080 and the backend run as uid 1000 with a read-only root filesystem, the backend listens on 127.0.0.1 only and its CORS headers (any origin) are dropped |
 | `bind-exporter:0.8.0-67-g2a8cb35` | `docker.io/prometheuscommunity/bind-exporter` | Built from the sources of the master branch (commit `2a8cb35`, 67 commits after v0.8.0) with Go 1.27 and the `golang.org/x` module updates of `patches/` (prometheus-community/bind_exporter#301), static binary on distroless, same path, flags, port and user (`nobody`) |
 | `bind9:9.20.31` | `docker.io/internetsystemsconsortium/bind9` | Built from the release tarball, checked against its SHA-256 and the OpenPGP signature of an ISC code-signing key, with the base (Alpine 3.24), build options, paths, ports and user (`bind`, uid 53) of the official image; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per BIND release); starts as `bind` instead of root, logs to stderr, no procps, headers or static libraries |
-| `bind-exporter:0.8.0-62-gbafd56f` | `docker.io/prometheuscommunity/bind-exporter` | Built from the sources of the master branch (commit `bafd56f`, 62 commits after v0.8.0) with Go 1.27 and the `golang.org/x` module updates of `patches/` (prometheus-community/bind_exporter#301), static binary on distroless, same path, flags, port and user (`nobody`) |
-| `bind9:9.20.30` | `docker.io/internetsystemsconsortium/bind9` | Built from the release tarball, checked against its SHA-256 and the OpenPGP signature of an ISC code-signing key, with the base (Alpine 3.24), build options, paths, ports and user (`bind`, uid 53) of the official image; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per BIND release); starts as `bind` instead of root, logs to stderr, no procps, headers or static libraries |
 | `kener:4.2.2`, `kener:4.2.2-status` | `docker.io/rajnandan1/kener` (`-alpine` and `-status-alpine` tags) | Built from the release tarball with the steps of the upstream Dockerfile (Alpine variant, no documentation), for the root base path and, as `-status`, with `KENER_BASE_PATH=/status` (a matrix entry with `args` in `images.yaml`), with the lockfile of rajnandan1/kener#957 (`@sveltejs/kit` 2.70.4, `@sveltejs/adapter-node` 5.5.8, `fast-xml-parser` 5.12.1; `patches/`), current Alpine; no npm, npx, corepack or Yarn at runtime (their bundled dependencies carry the known vulnerabilities of the upstream image), application files owned by root, `ping` without its setuid bit; same paths, port, environment, entrypoint and user (`node`, uid 1000) |
 | `excalidash-frontend:0.7.0` | `docker.io/zimengxiong/excalidash-frontend` | The web application built from the release tarball (checked against its SHA-256) as the official image builds it, served by Alpine's nginx with the nginx configuration template and the entrypoint of the release (same paths, `BACKEND_URL`, proxying of `/api/` and `/socket.io/`, headers); uid 101 as in the official image, port 8080 only; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per ExcaliDash release, on nginx-unprivileged with the GeoIP, image filter, njs and XSLT modules, their libraries and curl, which this one leaves out) |
 
@@ -33,12 +31,9 @@ whose entrypoint is the binary itself (the upstream one starts aria2 under super
 8080 instead of 80, runs nginx and the backend as uid 1000 instead of starting as root, and refuses
 `HTTP_AUTH_USER`/`HTTP_AUTH_PASSWORD` (the upstream entrypoint cannot hash them with OpenSSL 3). `bind9` runs
 named as `bind` (uid 53) from the start instead of starting it as root with `-u bind`, and its default command is
-`named -g` (logs to stderr) instead of `named -f` with a log file in `/var/log/bind`. The client images
-(`postgresql-client`, `mysql-client`, `mongosh`) and `kubectl` run as uid 65532 with `HOME=/tmp`, for the Jobs of
 `named -g` (logs to stderr) instead of `named -f` with a log file in `/var/log/bind`. `excalidash-frontend` only
-listens on 8080 (the official image also listens on 80). The client images
-(`postgresql-client`, `mysql-client`, `mongosh`) run as uid 65532 with `HOME=/tmp`, for the Jobs of
-`openeverest-database-tools`.
+listens on 8080 (the official image also listens on 80). The client images (`postgresql-client`, `mysql-client`,
+`mongosh`) and `kubectl` run as uid 65532 with `HOME=/tmp`, for the Jobs of `openeverest-database-tools`.
 
 ## Tags and rebuilds
 
@@ -58,13 +53,12 @@ end-to-end tests (`.github/workflows/e2e.yaml`), which run the chart on them in 
 does, so a change to one of these images is tested before it is published.
 The `taiga-back`, `taiga-front`, `taiga-events`, `taiga-protected` and `postgres` (17) images are built by the `taiga`
 end-to-end test in the same way, `bind9` and `bind-exporter` by the `bind9` one, `pdns-auth`, `pdns-recursor`,
-`postgresql-client` and `mysql-client` by the `powerdns` one, and `kener` by the `kener` one.
-`postgresql-client` and `mysql-client` by the `powerdns` one, and `excalidash-frontend` by the `excalidash` one.
+`postgresql-client` and `mysql-client` by the `powerdns` one, `kener` by the `kener` one, and `excalidash-frontend`
+by the `excalidash` one.
 Pull requests fail on a fixable CRITICAL or HIGH vulnerability, unless the image's `.trivyignore` says why it
 is accepted (for `taiga-back`: the Django 3.2 vulnerabilities fixed by the Debian backports or not reachable in
-Taiga, each one documented).
-Taiga, each one documented; for `mongosh`: an FTP client it only uses for proxy auto-configuration files; for
-`kener`: the SvelteKit vulnerabilities only fixed in SvelteKit 3, all in features Kener does not use).
+Taiga, each one documented; for `kener`: the SvelteKit vulnerabilities only fixed in SvelteKit 3, all in features
+Kener does not use).
 The CVE watch shows the vulnerabilities these files list as accepted; the one of `cloudreve` is a medium one of its
 captcha module, whose fixed versions no longer have the API Cloudreve calls, and whose vulnerable function the
 version in use does not have.
