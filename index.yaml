@@ -1496,6 +1496,62 @@ entries:
   - annotations:
       artifacthub.io/category: skip-prediction
       artifacthub.io/changes: |
+        - kind: fixed
+          description: "Upgrades from 2026.11.4 or earlier with a pinned frontend: a frontend.image.tag or frontend.image.digest set without frontend.image.repository keeps the official image docker.io/zimengxiong/excalidash-frontend, the default repository it was written for. 2026.11.5 sent such pins (for example tag 0.6.7, pinned with the backend tag as the README advised) to ghcr.io/unxwares/excalidash-frontend, where these tags and digests do not exist: the frontend could not pull its image. An empty tag and digest still follow imageProvider (the UnxWares image, tagged with the appVersion)."
+        - kind: changed
+          description: "To pin a UnxWares build (a dated tag such as 0.7.0-20261201, or a digest), set frontend.image.repository: ghcr.io/unxwares/excalidash-frontend too. Values written for 2026.11.5 that pin a UnxWares tag or digest alone must add it (README, Upgrading, To 2026.11.6); NOTES print a reminder when a tag or a digest pins the official image. The helm test pod follows the frontend image."
+      artifacthub.io/containsSecurityUpdates: "false"
+      artifacthub.io/displayName: ExcaliDash
+      artifacthub.io/images: |
+        - name: excalidash-frontend
+          image: ghcr.io/unxwares/excalidash-frontend:0.7.0
+        - name: excalidash-backend
+          image: docker.io/zimengxiong/excalidash-backend:0.7.0
+      artifacthub.io/license: MIT
+      artifacthub.io/links: |
+        - name: Chart source
+          url: https://github.com/UnxWares/helm/tree/main/charts/excalidash
+        - name: ExcaliDash documentation
+          url: https://github.com/ZimengXiong/ExcaliDash/tree/main/docs
+        - name: Support
+          url: https://github.com/UnxWares/helm/issues
+      artifacthub.io/signKey: |
+        fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
+        url: https://helm.unxwares.studio/pgp-public-key.asc
+    apiVersion: v2
+    appVersion: 0.7.0
+    created: "2026-11-30T15:16:11.225436164Z"
+    description: A helm chart for ExcaliDash, A self-hosted dashboard and organizer
+      for Excalidraw with live collaboration features
+    digest: e33454600f4df1ee06767520bceaceb25e1eac69aad872810be4cdf36aa1b664
+    home: https://github.com/UnxWares/helm/tree/main/charts/excalidash
+    icon: https://raw.githubusercontent.com/ZimengXiong/ExcaliDash/v0.6.5/docs/public/images/logo.png
+    keywords:
+    - excalidraw
+    - excali
+    - dashboard
+    - collaboration
+    - board
+    - live
+    kubeVersion: '>=1.27.0-0'
+    maintainers:
+    - email: david.gheghea@unxwares.com
+      name: David Gheghea
+      url: https://github.com/UnxWares
+    - email: baptiste.gosselin@unxwares.com
+      name: Baptiste Gosselin
+      url: https://github.com/UnxWares
+    name: excalidash
+    sources:
+    - https://github.com/ZimengXiong/ExcaliDash
+    - https://github.com/UnxWares/helm/tree/main/charts/excalidash
+    type: application
+    urls:
+    - https://github.com/UnxWares/helm/releases/download/excalidash-2026.11.6/excalidash-2026.11.6.tgz
+    version: 2026.11.6
+  - annotations:
+      artifacthub.io/category: skip-prediction
+      artifacthub.io/changes: |
         - kind: changed
           description: "ExcaliDash 0.6.7 to 0.7.0 (releases 0.6.8, 0.6.9, 0.6.10 and 0.7.0): bug fixes, follow mode, system theme, API keys for live collaboration, performance work. The backend adds one index (Drawing collectionId, updatedAt) with a migration it applies by itself at startup, like the previous ones; no new required setting, same ports, paths and users."
         - kind: security
@@ -6764,4 +6820,4 @@ entries:
     urls:
     - https://github.com/UnxWares/helm/releases/download/taiga-2026.2.2/taiga-2026.2.2.tgz
     version: 2026.2.2
-generated: "2026-11-30T15:12:23.723936983Z"
+generated: "2026-11-30T15:16:11.225615711Z"
