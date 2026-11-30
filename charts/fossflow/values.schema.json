@@ -113,7 +113,7 @@
             "type": "object",
             "properties": {
                 "digest": {
-                    "description": "Image digest (`sha256:...`). When set, it takes precedence over the tag.",
+                    "description": "Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it.",
                     "type": "string"
                 },
                 "pullPolicy": {
@@ -126,11 +126,11 @@
                     ]
                 },
                 "repository": {
-                    "description": "Image repository. Empty: `ghcr.io/unxwares/fossflow` or `docker.io/abrar74774/fossflow`, from `imageProvider`.",
+                    "description": "Image repository. Empty: `ghcr.io/unxwares/fossflow` or `docker.io/abrar74774/fossflow`, from `imageProvider`. Set it whenever you set `tag` or `digest`: a tag or digest without it follows `imageProvider`, a meaning deprecated since 2026.11.6 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README).",
                     "type": "string"
                 },
                 "tag": {
-                    "description": "Image tag. Empty: the chart appVersion for the UnxWares image, `master-b06baad` for the upstream one (upstream only publishes `master-\u003ccommit\u003e` tags: `master-b06baad` is release v1.0.6).",
+                    "description": "Image tag. Empty: the chart appVersion for the UnxWares image, `master-b06baad` for the upstream one (upstream only publishes `master-\u003ccommit\u003e` tags: `master-b06baad` is release v1.0.6). Set `repository` with it.",
                     "type": "string"
                 }
             }

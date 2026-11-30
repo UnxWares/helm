@@ -39,3 +39,45 @@ tests:
           pattern: 'export APP_HOSTNAME=diagrams.example.com'
       - matchRegexRaw:
           pattern: 'Visit http://\$APP_HOSTNAME/ to use your application'
+
+  # Deprecated meaning (deprecations.yaml, image-pin-without-repository): a tag or digest without a repository follows
+  # imageProvider; chart releases published from 2026-12-30 on give it the official image.
+  - it: prints no pin warning with the default values
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without image\.repository'
+
+  - it: warns that a tag set without a repository selects the UnxWares image today, and the official one from 2026-12-30
+    set:
+      image:
+        tag: master-2b3cee3
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: image\.tag is set without image\.repository: it selects ghcr\.io/unxwares/fossflow:master-2b3cee3 today,\nand the official docker\.io/abrar74774/fossflow in chart releases published from 2026-12-30 on\. Set the image you want:\nimage\.repository: ghcr\.io/unxwares/fossflow for the UnxWares build, or imageProvider: upstream for the official one\n'
+
+  - it: warns for a digest set without a repository
+    set:
+      image:
+        digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: image\.digest is set without image\.repository: it selects ghcr\.io/unxwares/fossflow@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef today,'
+
+  - it: prints no pin warning when the repository is set with the tag or digest
+    set:
+      image:
+        repository: ghcr.io/unxwares/fossflow
+        tag: 1.0.6-20261201
+        digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without image\.repository'
+
+  - it: prints no pin warning with imageProvider upstream, where a tag alone already selects the official image
+    set:
+      imageProvider: upstream
+      image:
+        tag: master-2b3cee3
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'without image\.repository'

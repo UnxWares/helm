@@ -110,6 +110,57 @@ tests:
           value: ghcr.io/unxwares/fossflow@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
         template: tests/test-connection.yaml
 
+  # Deprecated meaning, kept in this release (deprecations.yaml, image-pin-without-repository): a tag or digest set
+  # without a repository follows imageProvider.
+  - it: keeps a tag set without a repository on the UnxWares image, the pod and the helm test pod
+    set:
+      image:
+        tag: 1.0.6-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/fossflow:1.0.6-20261201
+        template: deployment.yaml
+      - equal:
+          path: spec.containers[0].image
+          value: ghcr.io/unxwares/fossflow:1.0.6-20261201
+        template: tests/test-connection.yaml
+
+  - it: keeps a digest set without a repository on the UnxWares image
+    template: deployment.yaml
+    set:
+      image:
+        digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/fossflow@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+
+  - it: gives an official tag set without a repository the official image with imageProvider upstream
+    template: deployment.yaml
+    set:
+      imageProvider: upstream
+      image:
+        tag: master-2b3cee3
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/abrar74774/fossflow:master-2b3cee3
+      - equal:
+          path: spec.template.spec.containers[0].ports[0].containerPort
+          value: 80
+
+  - it: pins a UnxWares build with its repository and tag
+    template: deployment.yaml
+    set:
+      image:
+        repository: ghcr.io/unxwares/fossflow
+        tag: 1.0.6-20261201
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/fossflow:1.0.6-20261201
+
   - it: uses the image of the provider for the helm test pod too
     template: tests/test-connection.yaml
     set:

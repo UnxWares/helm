@@ -2,7 +2,7 @@ apiVersion: v2
 name: fossflow
 description: FossFLOW, an open source web app to draw isometric infrastructure diagrams, with optional server-side storage of the diagrams.
 type: application
-version: 2026.11.5
+version: 2026.11.6
 appVersion: "1.0.6"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/fossflow
@@ -42,14 +42,12 @@ annotations:
   artifacthub.io/images: |
     - name: fossflow
       image: ghcr.io/unxwares/fossflow:1.0.6
-  artifacthub.io/containsSecurityUpdates: "true"
+  artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/changes: |
+    - kind: deprecated
+      description: "A tag or digest set without a repository selects the UnxWares image (imageProvider: unxwares, the default): image.tag or image.digest without image.repository gives ghcr.io/unxwares/fossflow. Chart releases published on or after 2026-12-30 will give it the official image instead (docker.io/abrar74774/fossflow), the default repository up to 2026.11.1, for which such pins were written. This release changes nothing in what is deployed: the release notes print a WARNING when your values rely on this meaning. Set image.repository with the tag or digest, or imageProvider: upstream for the official image (README, Upgrading, To 2026.11.6). With imageProvider: upstream, nothing changes."
     - kind: changed
-      description: "FossFLOW 1.0.6: default image ghcr.io/unxwares/fossflow:1.0.6. Same ports, paths, environment variables and storage format: the diagrams are kept."
-    - kind: security
-      description: "The upstream image (imageProvider: upstream) defaults to master-b06baad, release v1.0.6, with updated npm dependencies and Alpine packages and without npm (Abrar74774/FossFLOW#24, contributed by UnxWares)."
-    - kind: security
-      description: "The UnxWares image no longer installs the uuid package the backend declares but never uses (CVE-2026-41907). Its other dependencies are unchanged: the updates it applied as a patch are now part of FossFLOW 1.0.6."
+      description: "README: the pinning examples set the repository with the tag or digest; an official tag pinned alone since 2026.11.2 (ImagePullBackOff) is fixed with imageProvider: upstream; new Deprecations section. Unit tests for the warning (tag alone, digest alone, repository set, upstream provider)."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc
