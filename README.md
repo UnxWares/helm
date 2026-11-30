@@ -171,8 +171,22 @@ See [SECURITY.md](SECURITY.md#verifying-chart-signatures) for details.
 ## Versioning
 
 Charts use calendar versioning, `year.month.number`: `2026.10.1` is the first release of October 2026, `2026.10.2`
-the second one. The number restarts at 1 every month. Breaking changes are announced in the chart's
-`artifacthub.io/changes` annotation and in the "Upgrading" section of its README.
+the second one. The number restarts at 1 every month, so it does not tell the size of a change: the
+[deprecation policy](CONTRIBUTING.md#deprecation-policy) does.
+
+- **An upgrade with the same values file keeps working.** A value that goes away or changes is deprecated first: it
+  keeps working, `helm install` and `helm upgrade` print a warning when you set it, and the chart README lists it
+  with its replacement. It is removed in a chart version published at least 30 days after the one that deprecated
+  it.
+- **New major versions of an application are opt-in**, with migration notes; patch and minor releases are the
+  default updates.
+- **Each release says what changes**: the `artifacthub.io/changes` annotation on Artifact Hub (`deprecated` and
+  `removed` entries included), the "Upgrading" notes of the chart README (with the value that keeps the old behaviour
+  when a default changes) and its "Deprecations" section. Each chart's deprecations are also listed in
+  `charts/<chart>/deprecations.yaml`, and on <https://helm.unxwares.studio>.
+
+Every pull request is checked: a value removed from a chart's `values.yaml` without a deprecation whose date has come
+fails CI ([`compatibility.yaml`](.github/workflows/compatibility.yaml)).
 
 ## Development
 
@@ -184,6 +198,10 @@ helm template t charts/powerdns -f charts/powerdns/ci/default-values.yaml
 # Validate every chart against the Kubernetes schemas (needs kubeconform): the oldest supported and the current
 # Kubernetes, each rendering made for its version
 .github/scripts/kubeconform.sh 1.27.16 1.37.3
+
+# Check the deprecation policy against main, and run the checker's unit tests
+.github/scripts/deprecations.py --base origin/main
+python3 -m unittest discover -s .github/scripts/tests
 
 # Regenerate values.schema.json and README.md after editing values.yaml or README.md.gotmpl
 ./generate-schemas.sh powerdns
@@ -227,7 +245,8 @@ Every chart README carries the badge.
 
 ## Contributing
 
-Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), and its
+[deprecation policy](CONTRIBUTING.md#deprecation-policy), which every change to a chart follows.
 
 ## License
 
