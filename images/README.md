@@ -14,9 +14,10 @@ the upstream images instead (see its README).
 | `taiga-protected:6.10.1` | `docker.io/taigaio/taiga-protected` | Python 3.12 Alpine, current gunicorn and Werkzeug, non-root, read-only root filesystem |
 | `pdns-auth:5.1.7` | `docker.io/powerdns/pdns-auth-51` | Alpine, built from the release tarball with the backends the chart uses (bind, gsqlite3, gpgsql, gmysql), no vim or curl |
 | `pdns-recursor:5.4.9` | `docker.io/powerdns/pdns-recursor-54` | Alpine, built from the release tarball |
-| `postgresql-client:18` | `docker.io/library/postgres` (its `psql`) | The PostgreSQL client only, from Alpine packages, instead of a whole server image; latest 18.x at each rebuild |
-| `mysql-client:8.4` | `docker.io/library/mysql` (its `mysql`) | The MySQL client only, from the signed packages of the official MySQL repository on Oracle Linux 9 slim; latest 8.4.x at each rebuild |
-| `mongosh:2.14.2` | `docker.io/library/mongo` (its `mongosh`) | The official mongosh release, checked against its SHA-256, on a distroless base; its SBOM stays in the image so that scanners see the bundled dependencies |
+| `postgresql-client:18` | `docker.io/library/postgres` (its `psql`) | The PostgreSQL client only, from Alpine packages, instead of a whole server image; latest 18.x at each rebuild, never older than `MIN_VERSION` (18.7) |
+| `mysql-client:8.4` | `docker.io/library/mysql` (its `mysql`) | The MySQL client only, from the signed packages of the official MySQL repository on Oracle Linux 9 slim; latest 8.4.x at each rebuild, never older than `MIN_VERSION` (8.4.13) |
+| `mongosh:2.14.3` | `docker.io/library/mongo` (its `mongosh`) | The official mongosh release, checked against its SHA-256, on a distroless base; its SBOM stays in the image so that scanners see the bundled dependencies |
+| `kubectl:v1.37.3` | `registry.k8s.io/kubectl` | kubectl of the Kubernetes release (its `cmd/kubectl`, checked against its SHA-256, and the published `k8s.io/*` modules of the release), built with a current Go toolchain and the Go module updates of `go.mod` (`golang.org/x/net`, `golang.org/x/text`, OpenTelemetry) that the official image does not have yet; same build tags, static binary, path and entrypoint (`/bin/kubectl`), on distroless static, as uid 65532 |
 | `cloudreve:4.19.1` | `docker.io/cloudreve/cloudreve` | Built from the release sources with the Go module updates (cloudreve/cloudreve#3618) and the security fixes of the master branch not released yet (among them WebDAV accounts scoped to a folder kept inside it, GHSA-w5fv-7x5q-g8qp), from `patches/`, current Alpine, same thumbnail tools (libvips, FFmpeg, LibreOffice, libheif, libraw); no aria2 or supervisord, no default time zone, non-root (uid 1000) |
 | `fossflow:1.0.6` | `docker.io/abrar74774/fossflow` | Built from the upstream sources (commit `b06baad`, release v1.0.6) without the unused `uuid` dependency of the backend (`patches/`), current Alpine, no npm, su-exec or openssl; nginx on port 8080 and the backend run as uid 1000 with a read-only root filesystem, the backend listens on 127.0.0.1 only and its CORS headers (any origin) are dropped |
 | `bind-exporter:0.8.0-67-g2a8cb35` | `docker.io/prometheuscommunity/bind-exporter` | Built from the sources of the master branch (commit `2a8cb35`, 67 commits after v0.8.0) with Go 1.27 and the `golang.org/x` module updates of `patches/` (prometheus-community/bind_exporter#301), static binary on distroless, same path, flags, port and user (`nobody`) |
@@ -29,7 +30,7 @@ whose entrypoint is the binary itself (the upstream one starts aria2 under super
 `HTTP_AUTH_USER`/`HTTP_AUTH_PASSWORD` (the upstream entrypoint cannot hash them with OpenSSL 3). `bind9` runs
 named as `bind` (uid 53) from the start instead of starting it as root with `-u bind`, and its default command is
 `named -g` (logs to stderr) instead of `named -f` with a log file in `/var/log/bind`. The client images
-(`postgresql-client`, `mysql-client`, `mongosh`) run as uid 65532 with `HOME=/tmp`, for the Jobs of
+(`postgresql-client`, `mysql-client`, `mongosh`) and `kubectl` run as uid 65532 with `HOME=/tmp`, for the Jobs of
 `openeverest-database-tools`.
 
 ## Tags and rebuilds
@@ -43,15 +44,15 @@ named as `bind` (uid 53) from the start instead of starting it as root with `-u 
 - `<version>-amd64`, `<version>-arm64`: the per-architecture images behind the multi-arch tag.
 
 `.github/workflows/images.yaml` builds every image natively on amd64 and arm64 and scans it with Trivy.
-The images of `cloudreve`, `fossflow` and `openeverest-database-tools` are also built by the end-to-end tests
-(`.github/workflows/e2e.yaml`), which run the chart on them in kind and check what the application does, so a change
-to one of these images is tested before it is published.
+The images of `cloudreve`, `fossflow` and `openeverest-database-tools` (`kubectl` included) are also built by the
+end-to-end tests (`.github/workflows/e2e.yaml`), which run the chart on them in kind and check what the application
+does, so a change to one of these images is tested before it is published.
 The `taiga-back`, `taiga-front`, `taiga-events`, `taiga-protected` and `postgres` (17) images are built by the `taiga`
 end-to-end test in the same way, `bind9` and `bind-exporter` by the `bind9` one, and `pdns-auth`, `pdns-recursor`,
 `postgresql-client` and `mysql-client` by the `powerdns` one.
 Pull requests fail on a fixable CRITICAL or HIGH vulnerability, unless the image's `.trivyignore` says why it
 is accepted (for `taiga-back`: the Django 3.2 vulnerabilities fixed by the Debian backports or not reachable in
-Taiga, each one documented; for `mongosh`: an FTP client it only uses for proxy auto-configuration files).
+Taiga, each one documented).
 The CVE watch shows the vulnerabilities these files list as accepted; the one of `cloudreve` is a medium one of its
 captcha module, whose fixed versions no longer have the API Cloudreve calls, and whose vulnerable function the
 version in use does not have.
@@ -85,5 +86,11 @@ cosign verify ghcr.io/unxwares/taiga-back:6.10.2 \
   `patches/0001-backend-unused-uuid.patch` is ours, not an upstream commit: it removes `uuid` from the backend's
   `package.json` and lockfile entry, since the backend never imports it (the web app keeps it), so that its known
   vulnerability stays out of the image.
+- `kubectl` pins its Go modules in `go.mod` and `go.sum`: the `k8s.io/*` modules of the Kubernetes release
+  (`v0.37.3` for `v1.37.3`, the build checks that they match `VERSION`) with their dependency versions, except the
+  block of modules raised for known vulnerabilities. To move to a new Kubernetes release: update `VERSION`, `COMMIT`
+  (the commit of the tag) and `MAIN_SHA256` (of `cmd/kubectl/kubectl.go`) in the Dockerfile, then in
+  `images/kubectl`: `go get k8s.io/kubectl@v0.X.Y k8s.io/client-go@v0.X.Y k8s.io/component-base@v0.X.Y`, keep only
+  the raises still needed (`go list -m all` against the release's `go.mod`), and `go mod tidy`.
 - To move to a new upstream version: update `ARG VERSION` and the source checksums, regenerate the locks,
   build locally (`docker build images/<image>`), then bump the chart.

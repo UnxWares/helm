@@ -50,7 +50,7 @@ the same rules:
 | [fossflow](charts/fossflow) | FossFLOW 1.0 | UnxWares | Install (UnxWares and upstream images), `helm test`, end to end |
 | [kener](charts/kener) | Kener 4.2 | Upstream (Kener, Valkey) | Install, `helm test` (strict health check), end to end |
 | [laravel-generic](charts/laravel-generic) | Laravel 12 | Your image, nginx-unprivileged | `helm test`, end to end (a Laravel test application built in CI, FrankenPHP and PHP-FPM) |
-| [openeverest-database-tools](charts/openeverest-database-tools) | OpenEverest 1.17 | UnxWares (database clients), kubectl | End to end |
+| [openeverest-database-tools](charts/openeverest-database-tools) | OpenEverest 1.17 | UnxWares (database clients, kubectl) | End to end |
 | [powerdns](charts/powerdns) | PowerDNS Auth 5.1 / Recursor 5.4 | UnxWares | Install (UnxWares and upstream images), `helm test` (API), end to end |
 | [taiga](charts/taiga) | Taiga 6.10 | UnxWares | Install (UnxWares and upstream images), `helm test`, end to end |
 
@@ -84,6 +84,7 @@ default to our own builds, published on `ghcr.io/unxwares`:
 | `postgres` 17, 18 | taiga | Alpine packages upgraded, `su-exec` instead of `gosu` |
 | `taiga-back`, `taiga-front`, `taiga-events`, `taiga-protected` | taiga | Current dependencies, upstream security fixes not released yet, non-root |
 | `postgresql-client`, `mysql-client`, `mongosh` | openeverest-database-tools, powerdns (schema init) | The database clients alone instead of whole server images |
+| `kubectl` | openeverest-database-tools | kubectl of the Kubernetes release built with current Go modules (`golang.org/x/net`, `golang.org/x/text`), distroless, non-root |
 | `bind-exporter` | bind9 | Built from the master sources with Go 1.27 and current `golang.org/x` modules, distroless, non-root |
 | `bind9` | bind9 | Built from the signed ISC release tarball with the options of the official image, current Alpine packages, non-root from the start |
 
@@ -104,8 +105,8 @@ the upstream images. Sources, differences and the signature check are in [images
 The end-to-end tests:
 
 - **openeverest-database-tools**: real PostgreSQL, MySQL and MongoDB servers and a stand-in for the operator; the
-  Jobs run, then the application users log in, and their rights, missing rights and init scripts are checked, before
-  and after a password rotation.
+  Jobs wait for their cluster with the kubectl image of the commit and run, then the application users log in, and
+  their rights, missing rights and init scripts are checked, before and after a password rotation.
 - **cloudreve**: the first account signs up and is administrator, logs in, uploads a file, finds it in the listing,
   downloads the same content and gets a thumbnail generated for an uploaded image; a read-only WebDAV account reads
   but cannot write (properties included), and an account scoped to a folder writes into it but cannot reach the files

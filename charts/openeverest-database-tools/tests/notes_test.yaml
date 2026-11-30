@@ -34,7 +34,19 @@ tests:
         runAsUser: 1000
     asserts:
       - matchRegexRaw:
-          pattern: 'DEPRECATED: securityContext is merged into the pod security context; move it to podSecurityContext\.'
+          pattern: 'WARNING: securityContext is deprecated since 2026\.10\.1 and removed not before 2026-11-19: it is merged into the pod\nsecurity context; move it to podSecurityContext\.'
+
+  - it: says nothing about the kubectl image by default
+    asserts:
+      - notMatchRegexRaw:
+          pattern: image\.kubectl
+
+  - it: says which kubectl image values written for the official image keep
+    set:
+      image.kubectl.tag: v1.36.4
+    asserts:
+      - matchRegexRaw:
+          pattern: 'NOTE: image.kubectl sets a tag or a digest without a repository: the wait containers keep the official\nregistry\.k8s\.io/kubectl:v1\.36\.4, the default of the releases before 2026\.11\.7\.'
 
   - it: says which rights the ServiceAccount needs when rbac.create is false
     set:

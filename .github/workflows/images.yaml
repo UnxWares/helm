@@ -54,6 +54,7 @@ jobs:
                     - { name: postgresql-client, context: images/postgresql-client, suffix: "" }
                     - { name: mysql-client, context: images/mysql-client, suffix: "" }
                     - { name: mongosh, context: images/mongosh, suffix: "" }
+                    - { name: kubectl, context: images/kubectl, suffix: "" }
                     - { name: cloudreve, context: images/cloudreve, suffix: "" }
                     - { name: fossflow, context: images/fossflow, suffix: "" }
                     - { name: bind-exporter, context: images/bind-exporter, suffix: "" }
@@ -139,6 +140,7 @@ jobs:
                     - { name: postgresql-client, context: images/postgresql-client, suffix: "" }
                     - { name: mysql-client, context: images/mysql-client, suffix: "" }
                     - { name: mongosh, context: images/mongosh, suffix: "" }
+                    - { name: kubectl, context: images/kubectl, suffix: "" }
                     - { name: cloudreve, context: images/cloudreve, suffix: "" }
                     - { name: fossflow, context: images/fossflow, suffix: "" }
                     - { name: bind-exporter, context: images/bind-exporter, suffix: "" }

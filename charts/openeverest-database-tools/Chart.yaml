@@ -2,9 +2,9 @@ apiVersion: v2
 name: openeverest-database-tools
 description: Jobs that wait for an OpenEverest DatabaseCluster to be ready, then create PostgreSQL, MySQL and MongoDB databases, users, grants and run init scripts.
 type: application
-version: 2026.11.6
+version: 2026.11.7
 # OpenEverest release the chart is tested against (DatabaseCluster everest.percona.com/v1alpha1, 1.x series).
-appVersion: "1.17.0"
+appVersion: "1.17.1"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/openeverest-database-tools
 icon: https://openeverest.io/images/brandkit/icon-full-color-white-min.png
@@ -49,13 +49,23 @@ annotations:
     - name: mysql-client
       image: ghcr.io/unxwares/mysql-client:8.4
     - name: mongosh
-      image: ghcr.io/unxwares/mongosh:2.14.2
+      image: ghcr.io/unxwares/mongosh:2.14.3
     - name: kubectl
-      image: registry.k8s.io/kubectl:v1.37.2
-  artifacthub.io/containsSecurityUpdates: "false"
+      image: ghcr.io/unxwares/kubectl:v1.37.3
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
+    - kind: security
+      description: "Wait containers: kubectl v1.37.3 (was v1.37.2) from the new UnxWares image ghcr.io/unxwares/kubectl, built from the Kubernetes release sources with Go 1.27, golang.org/x/net v0.63.0, golang.org/x/text v0.44.0 and OpenTelemetry v1.47.0. The official registry.k8s.io/kubectl v1.37.3 still bundles golang.org/x/net v0.57.0 and golang.org/x/text v0.40.0: HIGH CVE-2026-78661, CVE-2026-78669 and CVE-2026-56851, MEDIUM CVE-2026-78659, CVE-2026-78660, CVE-2026-78663, CVE-2026-97032 and CVE-2026-97045; and OpenTelemetry v1.44.0 (MEDIUM CVE-2026-128085, CVE-2026-128086)."
     - kind: changed
-      description: "MongoDB client image: ghcr.io/unxwares/mongosh 2.14.2, a bug fix release of mongosh (Ctrl+C during an interrupt, TLS key password entered at the prompt). It fixes no known vulnerability: the bundled basic-ftp, glob and minimatch are still the affected versions. The templates are unchanged."
+      description: "image.kubectl.repository and image.kubectl.tag are empty by default: ghcr.io/unxwares/kubectl and v1.37.3. Values that set image.kubectl.tag or image.kubectl.digest without a repository keep registry.k8s.io/kubectl, for which they were written. To keep the official image: image.kubectl.repository=registry.k8s.io/kubectl."
+    - kind: security
+      description: "MongoDB client image: ghcr.io/unxwares/mongosh 2.14.3 (was 2.14.2), which bundles basic-ftp 6.2.6: fixes CVE-2026-102990 (HIGH), CVE-2026-126345 and CVE-2026-126346 (MEDIUM); the image no longer needs a .trivyignore. The bundled glob 13.0.7 and minimatch 10.2.6 (CVE-2026-118773, CVE-2026-118764, MEDIUM) remain: they come with js-beautify, which only loads them in its command-line interface, never run by mongosh."
+    - kind: changed
+      description: "Tested with OpenEverest 1.17.1 (appVersion), a security release of the OpenEverest server (SSO) that leaves the DatabaseCluster API unchanged."
+    - kind: changed
+      description: "PostgreSQL and MySQL client images: rebuilt with psql 18.7 and the MySQL 8.4.13 client; their builds now fail below these versions."
+    - kind: deprecated
+      description: "securityContext, deprecated since 2026.10.1 in favour of podSecurityContext, is now listed in deprecations.yaml and the README; NOTES print a WARNING when it is set. It still works and is removed not before 2026-11-19."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc
