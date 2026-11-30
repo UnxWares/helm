@@ -1,8 +1,10 @@
 #!/usr/bin/env bash
 # shellcheck disable=SC2016 # the $names in single quotes are jq variables
-# End-to-end check of a fresh kener release, through its Service: the first account signs up (and only the first
-# one), logs in, creates an API key, creates an HTTP monitor through the REST API and puts it on a status page;
-# the monitor then runs from the background queue (bundled Valkey) and the status page and badge show it UP. Custom
+# End-to-end check of a fresh kener release, through its Service: the container runs the Kener release of the chart;
+# the first account signs up (and only the first one), logs in, creates an API key, creates an HTTP monitor through
+# the REST API and puts it on a status page; the monitor then runs from the background queue (bundled Valkey) and the
+# status page and badge show it UP. An incident that is not global and only affects a hidden monitor stays off the
+# public events and its page answers 404 (Kener 4.2.2), until it is made global. Custom
 # monitor eval code runs in the Kener sandbox (a QuickJS process per check, inside the hardened Kener container): its
 # result is recorded, and evals that read the environment or loop forever are stopped without Kener restarting; the
 # memory of Kener and of its eval processes is printed. Also checks that the API refuses requests without a valid
@@ -85,6 +87,15 @@ kill -0 "$FORWARD_PID" 2>/dev/null || fail "port-forward to $service: $(cat "$WO
 health=$(curl -sS "$BASE/healthcheck?strict=1")
 [ "$(jq -r '.db and .redis' <<<"$health")" = true ] || fail "the strict health check reports a dependency down: $health"
 ok "Kener answers and reaches its database and Redis ($health)"
+
+# The image runs the Kener release of the chart (app.kubernetes.io/version is the chart appVersion).
+expected=$(k get deploy "$kener" -o jsonpath='{.metadata.labels.app\.kubernetes\.io/version}')
+running=$(k exec "deploy/$kener" -- node -p 'require("/app/package.json").version')
+[ "$running" = "$expected" ] || fail "the container runs Kener $running, the chart deploys $expected"
+image=$(k get deploy "$kener" -o jsonpath='{.spec.template.spec.containers[0].image}')
+kit=$(k exec "deploy/$kener" -- node -p 'require("/app/node_modules/@sveltejs/kit/package.json").version' 2>/dev/null) || kit=unknown
+echo "info: image $image, SvelteKit $kit"
+ok "the container runs Kener $running, the release of the chart"
 
 state=$RELEASE-e2e
 tag=e2e-self
@@ -204,6 +215,41 @@ grep -q "E2E self check" "$WORK/monitor.html" || fail "the monitor page does not
 curl -sSf "$BASE/badge/$tag/status" >"$WORK/badge.svg"
 grep -q "E2E self check: Operational" "$WORK/badge.svg" || fail "the status badge does not say Operational"
 ok "the public status page lists the monitor as operational, its page and badge answer"
+
+# Kener 4.2.2 (GHSA-p3wv-2j35-3hq9): an incident that is not global and only affects hidden monitors stays off the
+# public site. The incident is created in the dashboard (the REST API only creates global ones) on a hidden, inactive
+# monitor, checked without a session, then made global (it shows) and deleted.
+manage() { # action, JSON data: dashboard API, with the session of the account
+  curl -sS -b "$JAR" -H "Origin: $ORIGIN" -H 'content-type: application/json' \
+    --data "$(jq -n --arg action "$1" --argjson data "$2" '{action: $action, data: $data}')" "$BASE/manage/api"
+}
+public_incident() { # prints "<HTTP status of the incident page> <listed in the public events of the month>"
+  local now listed
+  now=$(date +%s)
+  listed=$(curl -sS -H 'content-type: application/json' \
+    --data "$(jq -n --argjson from "$((now - 86400))" --argjson to "$((now + 86400))" '{start_ts: $from, end_ts: $to}')" \
+    "$BASE/dashboard-apis/events-by-month" | jq --argjson id "$incident_id" '[.incidents[]? | .id] | index($id) != null')
+  echo "$(curl -sS -o /dev/null -w '%{http_code}' "$BASE/incidents/$incident_id") $listed"
+}
+hidden=$(jq -n --arg url "http://$service:$service_port$(env_of KENER_BASE_PATH)/healthcheck" \
+  '{tag: "e2e-hidden", name: "E2E hidden", monitor_type: "API", cron: "* * * * *", status: "INACTIVE", is_hidden: "YES",
+    type_data: {url: $url, method: "GET", timeout: 5000, headers: [], body: ""}}')
+api POST /monitors "$hidden" | expect_status 201 "creation of a hidden monitor" >/dev/null
+incident=$(manage createIncident "$(jq -n --argjson ts "$(date +%s)" \
+  '{title: "E2E incident of a hidden monitor", start_date_time: $ts, is_global: "NO"}')")
+incident_id=$(jq -r '.incident_id // empty' <<<"$incident")
+[ -n "$incident_id" ] || fail "the dashboard did not create the incident: $incident"
+manage addMonitor "$(jq -n --argjson id "$incident_id" '{incident_id: $id, monitor_tag: "e2e-hidden", monitor_impact: "DOWN"}')" |
+  jq -e 'type == "array"' >/dev/null || fail "the hidden monitor was not added to the incident"
+seen=$(public_incident)
+[ "$seen" = "404 false" ] ||
+  fail "an incident of a hidden monitor only is public (incident page, listed in the events: $seen, expected 404 false)"
+manage updateIncident "$(jq -n --argjson id "$incident_id" '{id: $id, is_global: "YES"}')" >/dev/null
+seen=$(public_incident)
+[ "$seen" = "200 true" ] || fail "the incident made global is not public (incident page, listed in the events: $seen)"
+manage deleteIncident "$(jq -n --argjson id "$incident_id" '{incident_id: $id}')" | jq -e '.success == true' >/dev/null ||
+  fail "the incident was not deleted"
+ok "an incident that only affects a hidden monitor stays off the public events and pages, and shows once global"
 
 wait_check() { # tag: sets $check to "<type> <status> <latency>" of the latest check, waiting up to 3 minutes
   local now

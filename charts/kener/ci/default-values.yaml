@@ -1,4 +1,4 @@
-# SQLite on a PVC + bundled Valkey, NetworkPolicies on, alpine image.
+# SQLite on a PVC + bundled Valkey, NetworkPolicies on, UnxWares image (imageProvider: unxwares).
 kener:
   origin: http://localhost
 networkPolicy:
