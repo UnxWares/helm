@@ -107,7 +107,9 @@ The end-to-end tests:
   Jobs run, then the application users log in, and their rights, missing rights and init scripts are checked, before
   and after a password rotation.
 - **cloudreve**: the first account signs up and is administrator, logs in, uploads a file, finds it in the listing,
-  downloads the same content and gets a thumbnail generated for an uploaded image.
+  downloads the same content and gets a thumbnail generated for an uploaded image; a read-only WebDAV account reads
+  but cannot write (properties included), and an account scoped to a folder writes into it but cannot reach the files
+  outside it through `..`.
 - **taiga**: a superuser created with `manage.py` logs in through the gateway, creates a project and a user story
   and reads them back, receives the change on the events websocket, uploads an attachment and downloads it through
   its signed URL (refused without it); the periodic tasks are sent once with two workers; a pod outside the release
