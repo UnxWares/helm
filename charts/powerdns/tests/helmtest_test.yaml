@@ -40,6 +40,18 @@ tests:
           path: spec.containers[0].command[2]
           pattern: "method=|data="
 
+  - it: retries connection errors for 60 s, but fails at once on an HTTP error
+    asserts:
+      - matchRegex:
+          path: spec.containers[0].command[2]
+          pattern: 'deadline = time\.monotonic\(\) \+ 60'
+      - matchRegex:
+          path: spec.containers[0].command[2]
+          pattern: 'except urllib\.error\.HTTPError:\n\s+raise'
+      - matchRegex:
+          path: spec.containers[0].command[2]
+          pattern: 'except \(urllib\.error\.URLError, OSError\)'
+
   - it: follows the API Service port
     set:
       apiService.port: 8443

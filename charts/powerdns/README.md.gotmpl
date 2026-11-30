@@ -901,6 +901,11 @@ The schema init only creates a missing schema. When a new PowerDNS version chang
 upgrade SQL given in the [PowerDNS upgrade notes](https://doc.powerdns.com/authoritative/upgrading.html) before
 upgrading the chart.
 
+### To 2026.11.10
+
+`helm test` retries a refused connection to the API for 60 seconds, so that it no longer fails when it runs right after
+the server starts. Nothing to change in your values, and nothing restarts.
+
 ### To 2026.11.9
 
 - **The pods restart only when what they run changes.** Up to 2026.11.8, every chart upgrade restarted the

@@ -31,10 +31,23 @@ spec:
         - python3
         - -c
         - |
-          import json, os, urllib.request
+          import json, os, time, urllib.error, urllib.request
           url = "http://{{ include "powerdns.fullname" . }}-api:{{ .Values.apiService.port }}/api/v1/servers/localhost"
           req = urllib.request.Request(url, headers={"X-API-Key": os.environ["PDNS_API_KEY"]})
-          server = json.load(urllib.request.urlopen(req, timeout=10))
+          # The Service endpoint can lag a few seconds behind the server: retry connection errors for 60 s, but not
+          # an HTTP error (a wrong API key or a broken API fails at once).
+          deadline = time.monotonic() + 60
+          while True:
+              try:
+                  server = json.load(urllib.request.urlopen(req, timeout=10))
+                  break
+              except urllib.error.HTTPError:
+                  raise
+              except (urllib.error.URLError, OSError) as e:
+                  if time.monotonic() > deadline:
+                      raise
+                  print("waiting for the API:", e)
+                  time.sleep(3)
           print("PowerDNS API OK:", server["daemon_type"], server["version"])
       env:
         {{- include "powerdns.apiKeyEnv" . | nindent 8 }}
