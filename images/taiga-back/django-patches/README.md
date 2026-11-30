@@ -6,11 +6,15 @@ Django 3.2.25 (only their `django/` part: tests and documentation are not instal
 
 ## Origin
 
-- Debian source package `python-django` `3:3.2.25-0+deb12u6` (bookworm-security), `debian/patches/`.
-- `python-django_3.2.25-0+deb12u6.dsc`, signed by Chris Lamb (Debian Developer, key
+- Debian source package `python-django` `3:3.2.25-0+deb12u7` (bookworm-security, from the Debian LTS team),
+  `debian/patches/`.
+- `python-django_3.2.25-0+deb12u7.dsc`, signed on 2026-11-12 by Chris Lamb (Debian Developer, key
   `C2FE 4BD2 71C1 39B8 6C53 3E46 1E95 3E27 D431 1E58`, in the `debian-keyring`); it lists
-  `python-django_3.2.25-0+deb12u6.debian.tar.xz` with SHA-256
-  `aebf754a74097717c05448e0e4b8181333c2194e675811679577f2761c1fe92c`.
+  `python-django_3.2.25-0+deb12u7.debian.tar.xz` with SHA-256
+  `77eef03a19da1e1f5c4f0dc8e75c7a5733dda3557c5e65d48aa800ecddbfdd9e`.
+- `deb12u7` adds `0047-CVE-2026-108147.patch` (memory use of base64 file uploads in `MultiPartParser`) and
+  `0048-CVE-2026-113593.patch` (cache keys that tell a missing `Vary` header from an empty one) to the patches of
+  `deb12u6`, which are unchanged.
 - The patches apply to `python-django_3.2.25.orig.tar.gz`, which is the PyPI sdist `Django-3.2.25.tar.gz`
   (SHA-256 `7ca38a78654aee72378594d63e51636c04b8e28574f5505dff630895b5472777`, also pinned in
   `../requirements.txt`).
@@ -26,10 +30,12 @@ case-insensitively in `UpdateCacheMiddleware`), which Debian has not released fo
 
 ## Checked
 
-- Django's whole test suite (SQLite) passes the same on Django 3.2.25 with and without these patches, plus the
-  regression tests the patches add.
-- Taiga's whole test suite (1749 tests, on PostgreSQL 13 and RabbitMQ, as its CI runs it) passes with and without
-  these patches.
+- With the patches of `deb12u6` and `9001`: Django's whole test suite (SQLite) passes the same on Django 3.2.25
+  with and without them, plus the regression tests they add; Taiga's whole test suite (1749 tests, on PostgreSQL 13
+  and RabbitMQ, as its CI runs it) passes with and without them.
+- `0047` and `0048` (`deb12u7`): their `django/` part applies without offset or fuzz after `0046`, and `9001`
+  still applies unchanged after them. The end-to-end test of the taiga chart uploads attachments through the
+  patched `MultiPartParser`.
 - The `django/` part of every patch applies to the Django 3.2.25 wheel installed by `requirements.txt`; the image
   build fails if one stops applying.
 
