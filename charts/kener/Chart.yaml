@@ -2,8 +2,8 @@ apiVersion: v2
 name: kener
 description: Kener 4 status page with SQLite/PostgreSQL/MySQL, a bundled hardened Valkey for its queues, and secure defaults for Kubernetes.
 type: application
-version: 2026.11.7
-appVersion: "4.2.1"
+version: 2026.11.8
+appVersion: "4.2.2"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/kener
 icon: https://kener.ing/logo.png
@@ -11,6 +11,7 @@ icon: https://kener.ing/logo.png
 sources:
   - https://github.com/rajnandan1/kener
   - https://hub.docker.com/r/rajnandan1/kener
+  - https://github.com/UnxWares/helm/tree/main/images/kener
   - https://github.com/valkey-io/valkey
   - https://github.com/UnxWares/helm/tree/main/charts/kener
 
@@ -43,26 +44,33 @@ annotations:
       url: https://github.com/UnxWares/helm/issues
   artifacthub.io/images: |
     - name: kener
-      image: docker.io/rajnandan1/kener:4.2.1-alpine
+      image: ghcr.io/unxwares/kener:4.2.2
     - name: valkey
-      image: docker.io/valkey/valkey:9.1.3-alpine
+      image: docker.io/valkey/valkey:9.1.4-alpine
   artifacthub.io/changes: |
     - kind: security
-      description: "Kener 4.2.0 moves nodemailer (7 to 10), sharp (0.34 to 0.35, libvips, libheif and librsvg in its prebuilt binaries) and glob (13 to 14, with minimatch 11) past their advisories: npm audit of the production dependencies goes from 2 high and 3 moderate findings to none."
+      description: "Kener 4.2.2 (from 4.2.1): an incident or maintenance that affected only hidden monitors, and was not global, showed its title, description and comments on the events page, in /rss.xml and on its own page to anyone (GHSA-p3wv-2j35-3hq9, medium). It now stays off these pages, and its page answers 404 unless the viewer is signed in with monitors.read. If such an event named a private detail, treat it as public (see the 4.2.2 changelog). No other change: same image naming, port, paths, variables, no migration. The eval sandbox is unchanged, so its 256 MB memory limit is still not enforced (see Monitor eval code in the README)."
       links:
-        - name: Kener 4.2.0
-          url: https://github.com/rajnandan1/kener/releases/tag/v4.2.0
-        - name: rajnandan1/kener#916
-          url: https://github.com/rajnandan1/kener/pull/916
+        - name: Kener 4.2.2
+          url: https://github.com/rajnandan1/kener/releases/tag/v4.2.2
+        - name: GHSA-p3wv-2j35-3hq9
+          url: https://github.com/rajnandan1/kener/security/advisories/GHSA-p3wv-2j35-3hq9
+        - name: 4.2.2 changelog
+          url: https://kener.ing/docs/v4/changelogs/v4.2.2
     - kind: security
-      description: "Custom monitor eval code (API, Ping, TCP and GameDig monitors) no longer runs inside the Kener server process, where it could read the container environment (KENER_SECRET_KEY, DATABASE_URL, REDIS_URL...), its files and the network, without a time limit. Kener 4.2.1 runs each eval in a QuickJS sandbox compiled to WebAssembly, in its own short-lived Node.js process with only TZ from the environment, stopped after 10 seconds, at most 2 at a time. It works under the chart hardening as is (no writable path, capability or variable added), and the end-to-end test now checks it. Its 256 MB memory limit does not bound the eval process yet: an eval that allocates without bound still gets Kener OOM-killed (see Monitor eval code in the README)."
+      description: "Kener runs by default on ghcr.io/unxwares/kener:4.2.2 (new value imageProvider: unxwares): Kener built by UnxWares from the release sources with the steps of the official Alpine image, the same paths, port, environment, entrypoint and user (uid 1000), rebuilt twice a week on current Alpine packages. Unlike rajnandan1/kener:4.2.2-alpine, it ships without npm, npx, corepack and Yarn, whose bundled undici 6.28.0 and brace-expansion 5.0.9 carry 6 of its 7 fixable high vulnerabilities (CVE-2026-109383, CVE-2026-87018, CVE-2026-19534, CVE-2026-109869, CVE-2026-102276, CVE-2026-102278), and it builds with @sveltejs/kit 2.70.4 (CVE-2026-128117, CVE-2026-128116, medium) and fast-xml-parser 5.12.0 (CVE-2026-126066, low). The 7th, CVE-2026-128120 in SvelteKit, is only fixed in SvelteKit 3 and needs remote functions, which Kener does not use. imageProvider: upstream keeps the official image."
       links:
-        - name: Kener 4.2.1
-          url: https://github.com/rajnandan1/kener/releases/tag/v4.2.1
-        - name: Custom eval sandbox
-          url: https://kener.ing/docs/v4/monitors/overview#eval-sandbox
+        - name: UnxWares Kener image
+          url: https://github.com/UnxWares/helm/tree/main/images/kener
     - kind: changed
-      description: "Kener 4.2.1 (from 4.1.11). Eval code that uses Node.js or browser features (fetch, process, require, Buffer, setTimeout, URL, TextDecoder, crypto, Intl) now reports DOWN: review custom evals before upgrading (see Upgrading in the README). Every check of an API, Ping, TCP or GameDig monitor, with the built-in eval too, starts a Node.js process in the Kener container (about 70 MiB plus what the eval allocates, 2 at a time). Recurring maintenances can repeat in a time zone and keep their local time across clock changes (a migration adds a nullable column at the first start), group monitors can list their members inline, and monitors keep honouring HTTP_PROXY, HTTPS_PROXY and NO_PROXY with Axios 1.21."
+      description: "image.repository is empty by default and follows imageProvider; an empty image.tag follows the image: the Kener release (4.2.2) for the UnxWares image, the official naming (4.2.2-alpine, 4.2.2-status-alpine...) for any other repository. The UnxWares image only exists for the root base path on Alpine: with kener.basePath /status or image.variant debian, the chart keeps the official image, as before. Values that set image.repository or image.tag keep exactly what they set."
+    - kind: security
+      description: "Valkey 9.1.4 (from 9.1.3), a patch release: fixes a use-after-free in client eviction (CVE-2026-130822, only with maxmemory-clients, which the chart does not set) and crashes and leaks in Lua scripting, HyperLogLog, sorted set and stream commands. Valkey 9.2 stays opt-in through redis.image.tag."
+      links:
+        - name: Valkey 9.1.4
+          url: https://github.com/valkey-io/valkey/releases/tag/9.1.4
+    - kind: changed
+      description: "Tests: the end-to-end test builds the Kener image of the commit and runs every check on it, the eval sandbox checks included; chart-testing installs ci/default-values.yaml on the UnxWares image and the new ci/upstream-values.yaml on the official one; unit tests cover the image and tag of both providers."
   artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
