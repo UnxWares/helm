@@ -1,7 +1,9 @@
-# PowerDNS Recursor on Alpine, built from the release tarball (its Rust part included). Same paths (/usr/local,
-# /etc/powerdns), user (pdns, uid 953), ports and startup script (Jinja2 templates of /etc/powerdns/templates.d
-# rendered into /etc/powerdns/recursor.d) as powerdns/pdns-recursor-54, without the Python of the Debian image
-# beyond what the startup script needs.
+# PowerDNS Recursor on Alpine, built from the release tarball (its Rust part included), checked against its SHA-256
+# and against the OpenPGP signature of a PowerDNS release key (powerdns-keyblock.asc, the keys listed in
+# https://doc.powerdns.com/recursor/appendices/compiling.html). Same paths (/usr/local, /etc/powerdns), user (pdns,
+# uid 953), ports and startup script (Jinja2 templates of /etc/powerdns/templates.d rendered into
+# /etc/powerdns/recursor.d) as powerdns/pdns-recursor-54, without the Python of the Debian image beyond what the
+# startup script needs.
 FROM docker.io/library/alpine:3.24 AS build
 
 ARG VERSION=5.4.9
@@ -12,12 +14,18 @@ ARG STARTUP_SHA256=fc02e360c0e0d790c667329ab18ad9021d6c6b57dbc92bf2c1501a27abeb5
 ARG CONF_SHA256=0e948ec6cf93584bb01f49fae795d743b7dc308391458e81534b2973f899e559
 ARG MAKE_JOBS=""
 
-RUN apk add --no-cache build-base boost-dev cargo curl-dev fstrm-dev libsodium-dev luajit-dev openssl-dev
+RUN apk add --no-cache build-base boost-dev cargo curl-dev fstrm-dev gpgv libsodium-dev luajit-dev openssl-dev
 
 WORKDIR /build
+COPY powerdns-keyblock.asc /build/powerdns-keyblock.asc
+# gpgv checks the signature against these keys only, without a keyring daemon (gpg would start keyboxd, which keeps
+# the build step from ending). It takes a binary keyring: the armored keyblock without its header and checksum.
 RUN set -eux; \
     wget -q -O recursor.tar.xz "https://downloads.powerdns.com/releases/pdns-recursor-${VERSION}.tar.xz"; \
+    wget -q -O recursor.tar.xz.asc "https://downloads.powerdns.com/releases/pdns-recursor-${VERSION}.tar.xz.asc"; \
     echo "${SOURCE_SHA256}  recursor.tar.xz" | sha256sum -c -; \
+    sed -e '1,/^$/d' -e '/^=/,$d' powerdns-keyblock.asc | base64 -d > powerdns-keyring.gpg; \
+    gpgv --keyring /build/powerdns-keyring.gpg recursor.tar.xz.asc recursor.tar.xz; \
     tar -xJf recursor.tar.xz; \
     wget -q -O startup.py "https://raw.githubusercontent.com/PowerDNS/pdns/${DOCKERDATA_REF}/dockerdata/startup.py"; \
     echo "${STARTUP_SHA256}  startup.py" | sha256sum -c -; \
@@ -42,7 +50,7 @@ FROM docker.io/library/alpine:3.24
 
 ARG VERSION=5.4.9
 LABEL org.opencontainers.image.title="pdns-recursor" \
-      org.opencontainers.image.description="PowerDNS Recursor on Alpine, rebuilt weekly by UnxWares" \
+      org.opencontainers.image.description="PowerDNS Recursor on Alpine, built from the signed release tarball, rebuilt twice a week by UnxWares" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.licenses="GPL-2.0-only" \
       org.opencontainers.image.vendor="UnxWares" \

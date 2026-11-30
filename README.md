@@ -80,7 +80,7 @@ default to our own builds, published on `ghcr.io/unxwares`:
 |-------|---------|----------------------------|
 | `cloudreve` | cloudreve | Built from the release sources with current Go modules and the upstream security fixes not released yet, current Alpine, no aria2/supervisord |
 | `fossflow` | fossflow | Built from the upstream sources without the backend's unused `uuid` dependency, current Alpine, non-root, read-only root filesystem, backend on 127.0.0.1 only |
-| `pdns-auth`, `pdns-recursor` | powerdns | Alpine, built from the release tarballs with the backends the chart uses |
+| `pdns-auth`, `pdns-recursor` | powerdns | Alpine, built from the signed release tarballs with the backends the chart uses |
 | `postgres` 17, 18 | taiga | Alpine packages upgraded, `su-exec` instead of `gosu` |
 | `taiga-back`, `taiga-front`, `taiga-events`, `taiga-protected` | taiga | Current dependencies, upstream security fixes not released yet, non-root |
 | `postgresql-client`, `mysql-client`, `mongosh` | openeverest-database-tools, powerdns (schema init) | The database clients alone instead of whole server images |
