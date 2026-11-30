@@ -7,8 +7,8 @@
 # (-g) and leaves out procps, the headers and the static libraries.
 FROM docker.io/library/alpine:3.24 AS build
 
-ARG VERSION=9.20.30
-ARG SOURCE_SHA256=9e1443a40a72a30272cbc3196d020a6b2e26937111c83e59e101e82e1e3b4fef
+ARG VERSION=9.20.31
+ARG SOURCE_SHA256=9bfecd503ec79209d321053689c794da9f8dba993a24e9cd6bd7aa87cdf4122f
 ARG MAKE_JOBS=""
 
 # perl generates bind.keys.h (the built-in trust anchors) and the option lists of doc/misc.
@@ -62,7 +62,7 @@ RUN set -eux; \
 
 FROM docker.io/library/alpine:3.24
 
-ARG VERSION=9.20.30
+ARG VERSION=9.20.31
 LABEL org.opencontainers.image.title="bind9" \
       org.opencontainers.image.description="ISC BIND 9 on Alpine, built from the signed release tarball, rebuilt twice a week by UnxWares" \
       org.opencontainers.image.version="${VERSION}" \

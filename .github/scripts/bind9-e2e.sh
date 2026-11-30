@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # End-to-end check of a bind9 release installed with charts/bind9/ci/default-values.yaml, from other pods of the
 # namespace: the zones of the values answer the expected records over UDP and TCP, authoritatively; other zones,
-# zone transfers and the version are refused; named runs as uid 53 without any capability; the DNS Service only
-# carries DNS; the exporter reports bind_up 1 to a pod the NetworkPolicy allows, and a pod it does not allow cannot
-# reach it. The client pods stop by themselves after 10 minutes: nothing is deleted.
+# zone transfers and the version are refused; named runs as uid 53 without any capability and is the BIND release
+# of the chart appVersion; the DNS Service only carries DNS; the exporter reports bind_up 1 and the version of
+# images/bind-exporter to a pod the NetworkPolicy allows, and a pod it does not allow cannot reach it. The client pods
+# stop by themselves after 10 minutes: nothing is deleted.
 #
 # usage: bind9-e2e.sh <namespace> <release>
 set -euo pipefail
@@ -11,7 +12,7 @@ set -euo pipefail
 NAMESPACE=$1
 RELEASE=$2
 # Any image with dig, wget and sleep: the UnxWares BIND image, as the chart (CI passes the one it built).
-CLIENT_IMAGE=${CLIENT_IMAGE:-ghcr.io/unxwares/bind9:9.20.30}
+CLIENT_IMAGE=${CLIENT_IMAGE:-ghcr.io/unxwares/bind9:9.20.31}
 
 fail() { echo "FAIL: $*" >&2; exit 1; }
 ok() { echo "ok: $*"; }
@@ -83,6 +84,10 @@ ok "the version is not revealed"
 proc=$(kc exec "$named_pod" -c bind9 -- cat /proc/1/status)
 expect "named runs as uid 53" "53 53 53 53" "$(awk '/^Uid:/ {print $2, $3, $4, $5}' <<<"$proc")"
 expect "named has no capability" "0000000000000000 0000000000000000" "$(awk '/^CapPrm:|^CapEff:/ {print $2}' <<<"$proc" | paste -sd' ' -)"
+# named -v prints "BIND <version> (<branch name>) <id:...>"; the label is the chart appVersion.
+app_version=$(kc get svc "$dns_service" -o jsonpath='{.metadata.labels.app\.kubernetes\.io/version}')
+expect "named is the BIND release of appVersion ($app_version)" "$app_version" \
+  "$(kc exec "$named_pod" -c bind9 -- named -v | awk '{print $2}')"
 
 expect "the DNS Service only carries DNS" "dns-tcp dns-udp" \
   "$(kc get svc "$dns_service" -o jsonpath='{.spec.ports[*].name}' | tr ' ' '\n' | sort | paste -sd' ' -)"
@@ -95,6 +100,11 @@ ok "the exporter reads named's statistics (bind_up 1)"
 queries=$(awk '/^bind_incoming_queries_total\{type="AAAA"\}/ {print $2}' <<<"$metrics")
 [ -n "$queries" ] && [ "${queries%%.*}" -ge 2 ] 2>/dev/null || fail "AAAA queries not counted: '$queries'"
 ok "the exporter counts the queries ($queries AAAA)"
+# The exporter image of the commit is stamped with the ARG VERSION of its Dockerfile.
+exporter_version=$("$(dirname "$0")/image-tag.sh" "$(dirname "$0")/../../images/bind-exporter")
+grep -q "^bind_exporter_build_info{.*version=\"$exporter_version\"" <<<"$metrics" ||
+  fail "the exporter does not report version $exporter_version: $(grep '^bind_exporter_build_info' <<<"$metrics")"
+ok "the exporter reports the version it was built from ($exporter_version)"
 
 if [ -n "$(kc get networkpolicy -l "$selector" -o name)" ]; then
   if kc exec "$client_pod" -- wget -q -T 5 -O /dev/null "http://$admin_service:$port/metrics" 2>/dev/null; then

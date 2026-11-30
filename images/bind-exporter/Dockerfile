@@ -1,16 +1,17 @@
 # Prometheus bind_exporter built from its sources: the master branch (its last release, v0.8.0 of November 2024,
-# was built with an old Go toolchain and old dependencies), with the golang.org/x module updates of patches/
-# (0001 is proposed upstream in prometheus-community/bind_exporter#301; 0002 moves golang.org/x/crypto to v0.59.0,
-# which removes the deprecated openpgp packages of GO-2026-5932), with a current Go toolchain. A static binary on a
-# distroless base, with the same path, flags, port (9119) and user (nobody, uid 65534) as the upstream image.
-# VERSION is `git describe --tags` of the commit: 62 commits after v0.8.0.
-ARG VERSION=0.8.0-62-gbafd56f
+# was built with an old Go toolchain and old dependencies), with the golang.org/x module updates of patches/, the two
+# commits of prometheus-community/bind_exporter#301 on this master commit (0001 moves golang.org/x/net to v0.62.0,
+# for CVE-2026-78661 and CVE-2026-97045; 0002 moves golang.org/x/crypto to v0.59.0, which removes the deprecated
+# openpgp packages of GO-2026-5932), with a current Go toolchain. A static binary on a distroless base, with the same
+# path, flags, port (9119) and user (nobody, uid 65534) as the upstream image.
+# VERSION is `git describe --tags` of the commit: 67 commits after v0.8.0.
+ARG VERSION=0.8.0-67-g2a8cb35
 
 FROM docker.io/library/golang:1.27-alpine3.24 AS build
 ARG VERSION
 # The master commit VERSION describes, and the SHA-256 of its GitHub archive.
-ARG COMMIT=bafd56fcd1137c77e0e406acfeaadc03014200d7
-ARG SOURCE_SHA256=b5e2be79488a612b9efbb93096581de9917d593f8a83b8562a6dc6e4e7ae0bee
+ARG COMMIT=2a8cb353f701c6cced6fb1526d41a5b0a9ef3da2
+ARG SOURCE_SHA256=190d6beab42298e270e40b0fb6f82041cb953f6aac9c6f011d77abad41f0a439
 ENV CGO_ENABLED=0 GOTOOLCHAIN=local
 WORKDIR /src
 COPY patches/ /patches/
