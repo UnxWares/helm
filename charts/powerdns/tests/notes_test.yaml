@@ -5,12 +5,12 @@ release:
   name: dns
   namespace: dns
 chart:
-  appVersion: 5.1.5
+  appVersion: 5.1.7
 tests:
   - it: shows the backend, the image actually deployed, the Services and how to read the generated key
     asserts:
       - matchRegexRaw:
-          pattern: 'PowerDNS Authoritative Server is deployed \(gsqlite3 backend, ghcr\.io/unxwares/pdns-auth:5\.1\.5\)\.'
+          pattern: 'PowerDNS Authoritative Server is deployed \(gsqlite3 backend, ghcr\.io/unxwares/pdns-auth:5\.1\.7\)\.'
       - matchRegexRaw:
           pattern: 'DNS service: dns-powerdns\.dns\.svc \(ClusterIP, port 53/udp\+tcp\)'
       - matchRegexRaw:

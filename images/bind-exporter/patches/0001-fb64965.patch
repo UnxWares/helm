@@ -1,0 +1,48 @@
+From fb6496522773e217a71f518fe99904030a41e995 Mon Sep 17 00:00:00 2001
+From: BaptGosse <baptiste.gosselin@unxwares.com>
+Date: Thu, 29 Oct 2026 20:34:29 +0100
+Subject: [PATCH] Update golang.org/x dependencies
+
+Bump golang.org/x/net from v0.61.0 to v0.62.0, which fixes
+CVE-2026-78661 (GO-2026-6860) and CVE-2026-97045 (GO-2026-6866) in its
+html package: scanners flag them in the published image, although
+bind_exporter does not import that package. go mod tidy leaves the
+other modules as they are.
+
+Signed-off-by: BaptGosse <baptiste.gosselin@unxwares.com>
+---
+ go.mod | 2 +-
+ go.sum | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/go.mod b/go.mod
+index 9b0906a..9434dd0 100644
+--- a/go.mod
++++ b/go.mod
+@@ -27,7 +27,7 @@ require (
+ 	github.com/xhit/go-str2duration/v2 v2.1.0 // indirect
+ 	go.yaml.in/yaml/v2 v2.4.4 // indirect
+ 	golang.org/x/crypto v0.58.0 // indirect
+-	golang.org/x/net v0.61.0 // indirect
++	golang.org/x/net v0.62.0 // indirect
+ 	golang.org/x/oauth2 v0.37.0 // indirect
+ 	golang.org/x/sync v0.24.0 // indirect
+ 	golang.org/x/sys v0.49.0 // indirect
+diff --git a/go.sum b/go.sum
+index 1808cc2..1e0c0a3 100644
+--- a/go.sum
++++ b/go.sum
+@@ -63,8 +63,8 @@ go.yaml.in/yaml/v3 v3.0.5 h1:N6y/pJk8buWs9NY5ERU2HSMfm+IuD/OtfdAnq6kESPw=
+ go.yaml.in/yaml/v3 v3.0.5/go.mod h1:HVTZu1O7/Vkt2N+BFy8Zza+lnLsABggaTM2ZpNIGuKg=
+ golang.org/x/crypto v0.58.0 h1:COkYLr4k7nDI4r6QtMML2AfzeIswWHAJthLS6K/M/54=
+ golang.org/x/crypto v0.58.0/go.mod h1:Xh+kl5A+M0gMiWDytH2Hhr5Z7WbNCpv/eB/EFgfSk+w=
+-golang.org/x/net v0.61.0 h1:RR+6j/BTBCrggOLugxa+66R8FvoN6MHlzDlZIbN9YFw=
+-golang.org/x/net v0.61.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
++golang.org/x/net v0.62.0 h1:18ELalfM5+XNRwzM2nYqXsZQ9ByS1uhj2O/U7+5jqRY=
++golang.org/x/net v0.62.0/go.mod h1:WgDCOTH8iwtB66T4/GfI94AHo/hhdb7Hah9NDseQfiI=
+ golang.org/x/oauth2 v0.37.0 h1:JUlcxA8oAtauLfiH8FX2/FkAWHAdi0QtGCGc+hofE98=
+ golang.org/x/oauth2 v0.37.0/go.mod h1:IxwZNxUULJmpBFf9K/9NTMSIfZZuvuTy1gGxhigP/58=
+ golang.org/x/sync v0.24.0 h1:iqiDrGoDgyuvAKrhLQthUEzU/R378N78gXbBjxed7oA=
+-- 
+2.56.1
+
