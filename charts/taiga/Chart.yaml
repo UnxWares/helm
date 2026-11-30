@@ -2,7 +2,7 @@ apiVersion: v2
 name: taiga
 description: Taiga, the open-source agile project management platform (backend, async workers, events, front, protected media, bundled PostgreSQL and RabbitMQ), hardened for Kubernetes.
 type: application
-version: 2026.11.7
+version: 2026.11.8
 appVersion: "6.10.2"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/taiga
@@ -59,12 +59,14 @@ annotations:
       image: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
   artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/changes: |
-    - kind: fixed
-      description: "The brokers permit RabbitMQ's deprecated global QoS (deprecated_features.permit.global_qos = true in 20-taiga.conf), which the Celery workers of Taiga 6.10 use to raise their prefetch for each task they hold until its ETA. RabbitMQ 4.3 and later deny it by default: the async broker logged an error and kept the prefetch of each worker fixed, so a worker holding as many delayed tasks as its prefetch (16 by default; each project export schedules its deletion 24 hours later) received no other task until the first one was due. The brokers restart once during the upgrade."
+    - kind: deprecated
+      description: "A tag set without a repository selects the UnxWares image (global.imageProvider: unxwares, the default): backend.image.tag, async.image.tag, frontend.image.tag, events.image.tag, protected.image.tag or db.image.tag without the repository of the same image gives ghcr.io/unxwares/<image>. Chart releases published on or after 2026-12-30 will give it the official image instead (docker.io/taigaio/<image>, docker.io/library/postgres), the default repositories up to 2026.10.2, for which such pins were written. This release changes nothing in what is deployed: the release notes print a WARNING for each such tag. Set the repository with the tag, or global.imageProvider: upstream for the official Taiga images (README, Upgrading, To 2026.11.8). With global.imageProvider: upstream, nothing changes."
+    - kind: changed
+      description: "The tags of backend.image, async.image, frontend.image, events.image, protected.image and db.image are now empty by default, and the chart fills in the same tags as before (6.10.2, 6.10.2, 6.10.3, 6.10.0, 6.10.1, 17.12-alpine): a tag in your values is then always your pin, which the warning above can tell apart. An empty tag is no longer refused. Values that set these tags, a copy of the previous defaults included, keep exactly what they set."
     - kind: security
-      description: "taiga-back image: fix of CVE-2026-84429 for Django 3.2 (header parameters parsed in quadratic time, a denial of service through the Accept and Content-Type headers of unauthenticated requests), backported from Django 5.2.18 (django-patches/9002-CVE-2026-84429.patch). Same image tag, 6.10.2."
-    - kind: fixed
-      description: "taiga-protected image: gunicorn's control socket is disabled (--no-control-socket). gunicorn 26 tried to create it in /.gunicorn, refused by the read-only root filesystem, and logged an error at each start. Same image tag, 6.10.1."
+      description: "taiga-protected image: gunicorn 26.2.0 to 27.0.1. It bounds the chunked framing lines of HTTP/1 requests (a chunk-size line or trailer section that never ended was reread in full on every read, keeping a worker busy; fixed in gunicorn 26.2.1, a release never published on PyPI) and rejects more malformed requests (chunk data not followed by CRLF, a Content-Length that is not plain digits, a Transfer-Encoding that does not end with chunked). Same image tag, 6.10.1; the control socket stays disabled (--no-control-socket)."
+    - kind: changed
+      description: "README: the pinning examples (dated builds, digests, PostgreSQL 18) set the repository with the tag; new Deprecations section. Unit tests for the warning (each image, digest appended to a tag, repository set, upstream provider, OIDC override images, bundled database disabled); the end-to-end test checks that taiga-protected runs the gunicorn release of its requirements.txt; ci/postgres18-values.yaml sets the repository with the tag."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc

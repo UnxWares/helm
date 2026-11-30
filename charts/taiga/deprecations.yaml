@@ -1,0 +1,15 @@
+# Deprecations of this chart: see CONTRIBUTING.md, "Deprecation policy".
+deprecations:
+  # A meaning, not a key (values: []): the values stay. Up to 2026.10.2, the default repositories were the official
+  # images (docker.io/taigaio, docker.io/library/postgres), and values that pin a tag alone were written for them. A
+  # release published on or after removeNotBefore makes a tag without a repository select the official image (the rule
+  # of CONTRIBUTING.md, "Default changes") and sets removedIn. The gateway is not concerned: a tag set alone already
+  # keeps its previous repository (2026.11.6).
+  - id: image-pin-without-repository
+    what: "A tag set without a repository selects the UnxWares image (`global.imageProvider`): `backend.image.tag`, `async.image.tag`, `frontend.image.tag`, `events.image.tag`, `protected.image.tag` or `db.image.tag` (a digest appended to the tag included) without the `repository` of the same image"
+    replacement: "set the repository with the tag"
+    deprecatedIn: "2026.11.8"
+    deprecatedOn: "2026-11-30"
+    removeNotBefore: "2026-12-30"
+    removedIn: null
+    values: []

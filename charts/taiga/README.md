@@ -1,6 +1,6 @@
 # Taiga Helm Chart
 
-![Version: 2026.11.7](https://img.shields.io/badge/Version-2026.11.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 6.10.2](https://img.shields.io/badge/AppVersion-6.10.2-informational?style=flat-square)
+![Version: 2026.11.8](https://img.shields.io/badge/Version-2026.11.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 6.10.2](https://img.shields.io/badge/AppVersion-6.10.2-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [Taiga](https://taiga.io/) is an open-source project management platform for agile teams (Scrum, Kanban, issues,
@@ -108,15 +108,32 @@ cosign verify ghcr.io/unxwares/taiga-back:6.10.2 \
 changes the front container port (80) and the default security contexts: the official Taiga images start as root,
 `chown` their files, then switch user, so the chart gives them the capabilities they need (see [Security](#security)).
 
-- **Mirror or own build**: a component's `image.repository` replaces the provider's repository (the tag stays
-  `image.tag`, which every image needs: the chart refuses an empty one, except for the gateway, see below). The
-  security contexts still follow `global.imageProvider` unless you set them per component or in
-  `global.podSecurityContext` / `global.securityContext`.
+The tags of these images are empty by default: the chart fills in the tags of the table. **Set the repository with
+every tag you pin.** A tag set without its `image.repository` follows `global.imageProvider` in this release, so it
+selects the UnxWares image by default. This is deprecated: chart releases published from 2026-12-30 on select the
+official image for it (see [Deprecations](#deprecations)).
+
+- **Mirror or own build**: a component's `image.repository` replaces the provider's repository (an empty
+  `image.tag` is the tag of the table above). The security contexts still follow `global.imageProvider` unless you
+  set them per component or in `global.podSecurityContext` / `global.securityContext`.
+- **Pin a build**: the UnxWares images have one immutable `<version>-<YYYYMMDD>` tag per build, in their own
+  repository only. `async.image` runs the backend image: pin both.
+
+  ```yaml
+  backend:
+    image:
+      repository: ghcr.io/unxwares/taiga-back
+      tag: 6.10.2-20261201
+  async:
+    image:
+      repository: ghcr.io/unxwares/taiga-back
+      tag: 6.10.2-20261201
+  ```
+
 - **Pin a digest**: the component images have no digest field; append the digest to the tag, for example
-  `backend.image.tag: "6.10.2@sha256:<digest>"`, which renders `ghcr.io/unxwares/taiga-back:6.10.2@sha256:<digest>`
-  (the container runtime then pulls by digest). Set the same value on `async.image.tag`, which runs the same image.
-  The OIDC override images have their own `digest` field. The UnxWares images also have one immutable
-  `<version>-<YYYYMMDD>` tag per build.
+  `backend.image.tag: "6.10.2@sha256:<digest>"` with `backend.image.repository: ghcr.io/unxwares/taiga-back`, which
+  renders `ghcr.io/unxwares/taiga-back:6.10.2@sha256:<digest>` (the container runtime then pulls by digest). Set the
+  same values on `async.image`. The OIDC override images have their own `digest` field.
 - **Gateway**: the official `nginx-unprivileged` image with both providers, rebuilt by NGINX every week and for
   critical vulnerabilities. NGINX publishes it as `docker.io/nginx/nginx-unprivileged` since nginx 1.30.6 (stable);
   the former repository, `docker.io/nginxinc/nginx-unprivileged`, the default of this chart before 2026.11.6, stopped
@@ -302,7 +319,8 @@ externalDatabase:
 db:
   enabled: true
   image:
-    tag: 18.7-alpine   # ghcr.io/unxwares/postgres, or docker.io/library/postgres with global.imageProvider: upstream
+    repository: ghcr.io/unxwares/postgres   # or docker.io/library/postgres, the official image
+    tag: 18.7-alpine
 ```
 
 An existing PostgreSQL 17 database moves to 18 with a dump and a restore: see
@@ -939,7 +957,8 @@ port and vhost than the defaults. After `helm test`, through the gateway as a br
 - the beat pod sends the periodic tasks, and the two workers receive at most one per period (a scheduler in each
   worker would send more);
 - the brokers log no deprecated feature denied to a client, and the async broker logs the global QoS of the workers
-  as permitted; `taiga-protected` starts its gunicorn workers and logs no error;
+  as permitted; `taiga-protected` starts its gunicorn workers, logs no error, and runs the gunicorn release of its
+  `requirements.txt`;
 - from a pod outside the release, the gateway answers and every other Service port (front, backend, protected,
   events, both brokers with their management ports, database) is closed by the NetworkPolicies.
 
@@ -956,12 +975,12 @@ The UnxWares images are built and scanned with Trivy by a separate workflow (see
 Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittest/helm-unittest), run by
 `.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
 cluster and check the security contexts of every pod with both image providers, the image selection (`imageProvider`,
-repository, tag, OIDC images), the message of every required value, the chart Secret (values generated once and read
-back at upgrade, existing Secrets), credentials through `secretKeyRef` only and the broker URLs, the probes, the
-media, database and broker volumes with the pod affinity of a ReadWriteOnce media volume, the Services, the
-NetworkPolicies, the gateway configuration, the `helm test` pod and the examples of this README. They also check the
-rendering of what the end-to-end test does not run: external PostgreSQL, OIDC, SMTP, Ingress, HTTPRoute,
-`global.subPath` and autoscaling.
+repository, tag, OIDC images) and the release notes warning for a tag pinned without a repository, the message of
+every required value, the chart Secret (values generated once and read back at upgrade, existing Secrets), credentials
+through `secretKeyRef` only and the broker URLs, the probes, the media, database and broker volumes with the pod
+affinity of a ReadWriteOnce media volume, the Services, the NetworkPolicies, the gateway configuration, the
+`helm test` pod and the examples of this README. They also check the rendering of what the end-to-end test does not
+run: external PostgreSQL, OIDC, SMTP, Ingress, HTTPRoute, `global.subPath` and autoscaling.
 
 ## Operations
 
@@ -1011,6 +1030,24 @@ kubectl exec -n taiga taiga-async-rabbitmq-0 -- rabbitmqctl list_queues -p taiga
 kubectl port-forward -n taiga svc/taiga-async-rabbitmq 15672   # management UI, broker user and password
 ```
 
+## Deprecations
+
+These still work, but are deprecated. A deprecated item is removed or changed at the earliest 30 days after the
+release that deprecated it, in a release that says so in its changes and in [Upgrading](#upgrading); the list is
+also in `deprecations.yaml`.
+
+| Deprecated | Replacement | Deprecated since | Changed not before |
+|------------|-------------|------------------|--------------------|
+| A tag set without a repository selects the image of `global.imageProvider` (the UnxWares image by default): `backend.image.tag`, `async.image.tag`, `frontend.image.tag`, `events.image.tag`, `protected.image.tag` or `db.image.tag` (a digest appended to the tag included) without the `repository` of the same image | Set the repository with the tag | 2026.11.8 (2026-11-30) | 2026-12-30 |
+
+Chart releases published from 2026-12-30 on make a tag without a repository select the official image:
+`docker.io/taigaio/taiga-back`, `taiga-front`, `taiga-events`, `taiga-protected`, and `docker.io/library/postgres` for
+the bundled database. These were the default repositories up to 2026.10.2, and the values that pin a tag alone were
+written for them. With `global.imageProvider: upstream`, nothing changes. Until then, the release notes print a
+`WARNING` for each such tag; set the repository now (see
+[To 2026.11.8](#to-2026118-tags-pinned-without-a-repository-gunicorn-27)). The gateway is not concerned: a
+`gateway.image.tag` set alone already keeps the repository of the previous releases.
+
 ## Upgrading
 
 ```bash
@@ -1021,6 +1058,44 @@ helm upgrade taiga unxwares/taiga --namespace taiga -f values.yaml
 Read the notes of every version between yours and the target, and back up first. Database migrations run when the new
 backend pod starts. Generated secrets are kept (see [Secrets](#secrets)).
 
+### To 2026.11.8 (tags pinned without a repository, gunicorn 27)
+
+The chart renders the same image references as 2026.11.7 with the same values; only the `taiga-protected` image is
+rebuilt under its tag (below).
+
+- **Tags pinned without a repository**: with `global.imageProvider: unxwares` (the default), a `backend.image.tag`,
+  `async.image.tag`, `frontend.image.tag`, `events.image.tag`, `protected.image.tag` or `db.image.tag` (with
+  `db.enabled`) set without the `repository` of the same image now prints a `WARNING` in the release notes: that
+  meaning is deprecated (see [Deprecations](#deprecations)). Set the image you run now, so that the change of
+  2026-12-30 changes nothing for you:
+  - a UnxWares build (`6.10.2`, `6.10.2-<YYYYMMDD>`, a tag with a digest of `ghcr.io/unxwares/...`): set its
+    repository, `ghcr.io/unxwares/taiga-back` and so on (`ghcr.io/unxwares/postgres` for `db.image`);
+  - tags copied from the previous defaults of the chart (`6.10.2`, `6.10.3`, `6.10.0`, `6.10.1`, `17.12-alpine`):
+    remove them, the chart fills in the same tags, or set the repository;
+  - an official tag that the UnxWares repositories do not have (`6.10.1` on `backend.image`, `6.9.0`...): such a pin
+    runs into `ImagePullBackOff` since 2026.10.3. For the Taiga images, set `global.imageProvider: upstream`: a tag
+    alone then selects `docker.io/taigaio/...`, with the security contexts and commands the official images need
+    (with the UnxWares provider, setting only their repository keeps the UnxWares security contexts, with which they
+    cannot start). For `db.image`, set `db.image.repository: docker.io/library/postgres`: the bundled database runs
+    both images with the same security contexts.
+
+  ```yaml
+  protected:
+    image:
+      repository: ghcr.io/unxwares/taiga-protected
+      tag: 6.10.1-20261201
+  ```
+
+- The tags of these images are now empty by default, and the chart fills in the same tags as before: a tag in your
+  values is then always a pin of yours. An empty tag is no longer refused.
+- **taiga-protected, same tag (`6.10.1`)**: gunicorn 26.2.0 → 27.0.1. It bounds the chunked framing lines of HTTP/1
+  requests (a chunk-size line or trailer section that never ended kept a worker busy) and rejects more malformed
+  requests with `400` (chunk data not followed by CRLF, a `Content-Length` that is not plain digits, a
+  `Transfer-Encoding` that does not end with `chunked`). The gateway sends nothing of the kind: attachments are
+  served as before. A node that already has the image keeps its copy with `pullPolicy: IfNotPresent`: set the dated
+  tag of a build published after this release with `protected.image.repository: ghcr.io/unxwares/taiga-protected`,
+  or `pullPolicy: Always` and restart the pods.
+
 ### To 2026.11.7 (global QoS on the brokers, Django CVE-2026-84429)
 
 - **Brokers**: `20-taiga.conf` now also permits global QoS (see [Brokers](#brokers)), so the Celery workers can raise
@@ -1030,8 +1105,8 @@ backend pod starts. Generated secrets are kept (see [Secrets](#secrets)).
 - **Same image tags**: the `taiga-back` fix of CVE-2026-84429 (Django 3.2 backport) and the `taiga-protected` image
   without gunicorn control socket are published under the same tags (`6.10.2`, `6.10.1`), and as
   `<version>-<YYYYMMDD>` tags of the builds. A node that already has the image keeps its copy with
-  `pullPolicy: IfNotPresent`: set the dated tag of a build published after this release, or `pullPolicy: Always` and
-  restart the pods.
+  `pullPolicy: IfNotPresent`: set the dated tag of a build published after this release (with its repository, see
+  [Images](#images)), or `pullPolicy: Always` and restart the pods.
 
 ### To 2026.11.6 (PostgreSQL 17.12, invitation tokens, nginx 1.30.8, gateway image)
 
@@ -1055,7 +1130,7 @@ backend pod starts. Generated secrets are kept (see [Secrets](#secrets)).
 - **Same image tags**: the security fixes of the `taiga-back` and `taiga-front` images (Django backports, nginx 1.30.8)
   are published under the same tags (`6.10.2`, `6.10.3`), and as `<version>-<YYYYMMDD>` tags of the builds. A node
   that already has the image keeps its copy with `pullPolicy: IfNotPresent`: set the dated tag of a build published
-  after this release, or `pullPolicy: Always` and restart the pods.
+  after this release (with its repository, see [Images](#images)), or `pullPolicy: Always` and restart the pods.
 - **RabbitMQ 4.4.0 → 4.4.1**: a maintenance release; the brokers restart on their volumes.
 - **PostgreSQL 18** can be chosen for the bundled database (see
   [PostgreSQL 17 to 18](#postgresql-17-to-18-bundled-database-opt-in)); the default stays 17.
@@ -1155,8 +1230,9 @@ spec:
       storage: 8Gi
 EOF
 
-# 3. Upgrade with db.image.tag: 18.7-alpine and db.persistence.existingClaim: taiga-db-18 in your values. The new
-#    database pod initializes an empty PostgreSQL 18 database with the same user and password.
+# 3. Upgrade with db.image.repository: ghcr.io/unxwares/postgres (or docker.io/library/postgres), db.image.tag:
+#    18.7-alpine and db.persistence.existingClaim: taiga-db-18 in your values. The new database pod initializes an
+#    empty PostgreSQL 18 database with the same user and password.
 helm upgrade taiga unxwares/taiga --namespace taiga -f values.yaml
 kubectl rollout status -n taiga deploy/taiga-db
 
@@ -1165,7 +1241,7 @@ kubectl exec -i -n taiga deploy/taiga-db -- pg_restore -U taiga -d taiga --clean
 kubectl rollout restart -n taiga deploy/taiga-backend deploy/taiga-async deploy/taiga-async-beat
 ```
 
-To go back, remove both values and upgrade again: the database starts on the `taiga-db` claim, which still holds the
+To go back, remove these values and upgrade again: the database starts on the `taiga-db` claim, which still holds the
 PostgreSQL 17 data of the dump. Once you no longer need it, delete that claim yourself
 (`kubectl delete pvc -n taiga taiga-db`): the chart keeps it (`helm.sh/resource-policy: keep`).
 
@@ -1213,6 +1289,11 @@ kubectl logs -n taiga deploy/taiga-backend --previous   # last crash
   match your Ingress controller or Gateway pods (check the labels of their namespace and pods). A controller on the
   host network is seen with the node addresses: allow them with an `ipBlock`, or leave `ingressFrom` empty.
 - **Uploads fail with `413`**: raise the body size of the Ingress controller and `gateway.clientMaxBodySize`.
+- **`ImagePullBackOff` on a Taiga or PostgreSQL pod**: the tag does not exist in the repository in use. With
+  `global.imageProvider: unxwares`, a tag set without `image.repository` selects `ghcr.io/unxwares/...`, which only
+  has the releases UnxWares builds: set `global.imageProvider: upstream` for an official Taiga tag, or
+  `db.image.repository: docker.io/library/postgres` for an official PostgreSQL tag (see
+  [To 2026.11.8](#to-2026118-tags-pinned-without-a-repository-gunicorn-27)).
 - **Attachments do not download**: `global.persistence.media` is disabled, or the signed URL expired (raise
   `protected.maxAge` for large files on slow links). Check `kubectl logs -n taiga deploy/taiga-protected` and the
   gateway log.
@@ -1271,8 +1352,8 @@ kubectl delete secret -n taiga taiga
 | async.extraVolumeMounts | list | `[]` |  |
 | async.extraVolumes | list | `[]` |  |
 | async.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| async.image.repository | string | `""` | Async (Celery) image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`. |
-| async.image.tag | string | `"6.10.2"` | Image tag. |
+| async.image.repository | string | `""` | Async (Celery) image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README). |
+| async.image.tag | string | `""` | Image tag. Empty: `6.10.2`. Set `repository` with it. |
 | async.nodeSelector | object | `{}` |  |
 | async.podAnnotations | object | `{}` |  |
 | async.podLabels | object | `{}` |  |
@@ -1332,8 +1413,8 @@ kubectl delete secret -n taiga taiga
 | backend.extraVolumeMounts | list | `[]` | Extra volume mounts. |
 | backend.extraVolumes | list | `[]` | Extra volumes. |
 | backend.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| backend.image.repository | string | `""` | Backend image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`. |
-| backend.image.tag | string | `"6.10.2"` | Image tag. |
+| backend.image.repository | string | `""` | Backend image repository. Empty: `ghcr.io/unxwares/taiga-back` or `docker.io/taigaio/taiga-back`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README). |
+| backend.image.tag | string | `""` | Image tag. Empty: `6.10.2`. Set `repository` with it. |
 | backend.imagePullSecrets | list | `[]` | Image pull secrets of the backend pod (replace `global.imagePullSecrets`). The async, async beat and gateway pods, which also run the backend image, get both lists. |
 | backend.livenessProbe.httpGet.path | string | `"/api/v1/"` |  |
 | backend.livenessProbe.httpGet.port | string | `"http"` |  |
@@ -1364,8 +1445,8 @@ kubectl delete secret -n taiga taiga
 | db.healthcheck.startPeriod | string | `"5s"` |  |
 | db.healthcheck.timeout | string | `"5s"` |  |
 | db.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| db.image.repository | string | `""` | PostgreSQL image. Empty: `ghcr.io/unxwares/postgres` or `docker.io/library/postgres`, from `global.imageProvider`. |
-| db.image.tag | string | `"17.12-alpine"` | Image tag (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or the migration of the README (a major version cannot start on the data directory of the previous one). |
+| db.image.repository | string | `""` | PostgreSQL image. Empty: `ghcr.io/unxwares/postgres` or `docker.io/library/postgres`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README). |
+| db.image.tag | string | `""` | Image tag. Empty: `17.12-alpine` (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or the migration of the README (a major version cannot start on the data directory of the previous one). Set `repository` with it. |
 | db.nodeSelector | object | `{}` |  |
 | db.persistence.accessMode | string | `"ReadWriteOnce"` | Access mode. |
 | db.persistence.annotations | object | `{}` | PVC annotations. |
@@ -1385,8 +1466,8 @@ kubectl delete secret -n taiga taiga
 | events.extraEnv | list | `[]` |  |
 | events.extraEnvFrom | list | `[]` |  |
 | events.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| events.image.repository | string | `""` | Events image repository. Empty: `ghcr.io/unxwares/taiga-events` or `docker.io/taigaio/taiga-events`, from `global.imageProvider`. |
-| events.image.tag | string | `"6.10.0"` | Image tag. |
+| events.image.repository | string | `""` | Events image repository. Empty: `ghcr.io/unxwares/taiga-events` or `docker.io/taigaio/taiga-events`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README). |
+| events.image.tag | string | `""` | Image tag. Empty: `6.10.0`. Set `repository` with it. |
 | events.livenessProbe | object | `{"httpGet":{"path":"/healthz","port":"health"}}` | Liveness probe (health endpoint on port 3023). |
 | events.nodeSelector | object | `{}` |  |
 | events.podAnnotations | object | `{}` |  |
@@ -1452,8 +1533,8 @@ kubectl delete secret -n taiga taiga
 | frontend.extraVolumeMounts | list | `[]` |  |
 | frontend.extraVolumes | list | `[]` |  |
 | frontend.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| frontend.image.repository | string | `""` | Frontend image repository. Empty: `ghcr.io/unxwares/taiga-front` or `docker.io/taigaio/taiga-front`, from `global.imageProvider`. |
-| frontend.image.tag | string | `"6.10.3"` | Image tag. |
+| frontend.image.repository | string | `""` | Frontend image repository. Empty: `ghcr.io/unxwares/taiga-front` or `docker.io/taigaio/taiga-front`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README). |
+| frontend.image.tag | string | `""` | Image tag. Empty: `6.10.3`. Set `repository` with it. |
 | frontend.imagePullSecrets | list | `[]` | Image pull secrets (defaults to global.imagePullSecrets). |
 | frontend.livenessProbe.httpGet.path | string | `"/"` |  |
 | frontend.livenessProbe.httpGet.port | string | `"http"` |  |
@@ -1563,8 +1644,8 @@ kubectl delete secret -n taiga taiga
 | protected.extraEnv | list | `[]` |  |
 | protected.extraEnvFrom | list | `[]` |  |
 | protected.image.pullPolicy | string | `"IfNotPresent"` | Image pull policy. |
-| protected.image.repository | string | `""` | Protected image repository. Empty: `ghcr.io/unxwares/taiga-protected` or `docker.io/taigaio/taiga-protected`, from `global.imageProvider`. |
-| protected.image.tag | string | `"6.10.1"` | Image tag. |
+| protected.image.repository | string | `""` | Protected image repository. Empty: `ghcr.io/unxwares/taiga-protected` or `docker.io/taigaio/taiga-protected`, from `global.imageProvider`. Set it whenever you set `tag`: a tag without it follows `global.imageProvider`, a meaning deprecated since 2026.11.8 (chart releases published from 2026-12-30 on give it the official image, see Deprecations in the README). |
+| protected.image.tag | string | `""` | Image tag. Empty: `6.10.1`. Set `repository` with it. |
 | protected.livenessProbe | object | `{"tcpSocket":{"port":"http"}}` | Liveness probe. |
 | protected.maxAge | int | `360` | Validity of signed attachment URLs (seconds). |
 | protected.nodeSelector | object | `{}` |  |
