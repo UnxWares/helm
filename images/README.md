@@ -41,8 +41,10 @@ listens on 8080 (the official image also listens on 80). The client images (`pos
   `postgresql-client` and `mysql-client` it is a release series (`18`, `8.4`): each rebuild takes its latest client.
   The CVE watch (`.github/workflows/cve-watch.yaml`) also starts a rebuild when it finds a critical or high
   vulnerability that a rebuild fixes (OS package, Go standard library of the build image) and that the image's
-  `.trivyignore` does not accept, at most once every 20 hours (see [SECURITY.md](../SECURITY.md)). Not for an OS
-  package whose version the base image pins in `/etc/apk/world` (nginx in `taiga-front`): the watch says "bump the
+  `.trivyignore` does not accept, at most once every 20 hours (see [SECURITY.md](../SECURITY.md)). An OS package
+  whose version the base image pins in `/etc/apk/world` (nginx in `taiga-front`) needs a base that pins a fixed
+  version: the watch pulls the current build of the base and reads its `/etc/apk/world`. When it pins a fixed
+  version, the watch says "rebuild (base updated)" and starts the rebuild as above; otherwise it says "bump the
   base" and names the base image.
 - `<version>-<YYYYMMDD>`: one immutable tag per build, to pin a build.
 - `<version>-amd64`, `<version>-arm64`: the per-architecture images behind the multi-arch tag.

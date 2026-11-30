@@ -1,5 +1,6 @@
-"""Unit tests of .github/scripts/cve-watch.py: the OS packages that /etc/apk/world pins, and the report and rebuild
-request that follow from them. Trivy, Docker and Helm are replaced by fixtures: nothing is pulled or scanned.
+"""Unit tests of .github/scripts/cve-watch.py: the OS packages that /etc/apk/world pins, the current build of the base
+image that pins them, and the report and rebuild request that follow from them. Trivy, Docker and Helm are replaced by
+fixtures: nothing is pulled or scanned.
 
 usage: python3 -m unittest discover -s .github/scripts/tests -v
 """
@@ -32,6 +33,8 @@ NGINX_WORLD = textwrap.dedent("""\
     so:libz.so.1
     tzdata
     """)
+# The same base once a new build of its tag pins a fixed nginx.
+NGINX_WORLD_FIXED = NGINX_WORLD.replace("nginx=1.30.6-r1", "nginx=1.30.8-r0")
 FRONT_DOCKERFILE = textwrap.dedent(f"""\
     FROM docker.io/library/alpine:3.24 AS dist
     ARG VERSION=1.0
@@ -144,6 +147,44 @@ class PinnedInDockerfile(unittest.TestCase):
         self.assertFalse(cw.pinned_in_dockerfile(dockerfile, "luajit"))
 
 
+class BaseUpdated(unittest.TestCase):
+    def test_current_base_pins_a_fixed_version(self):
+        self.assertEqual(cw.base_updated(vuln(), cw.parse_world(NGINX_WORLD_FIXED)), "nginx=1.30.8-r0")
+
+    def test_current_base_allows_a_fixed_version(self):
+        self.assertEqual(cw.base_updated(vuln(), cw.parse_world("nginx~1.30\n")), "nginx~1.30")
+        self.assertEqual(cw.base_updated(vuln(fixed="1.30.8-r0, 1.31.1-r0"), cw.parse_world("nginx<1.31\n")), "nginx<1.31")
+
+    def test_current_base_still_pins_a_vulnerable_version(self):
+        self.assertIsNone(cw.base_updated(vuln(), cw.parse_world(NGINX_WORLD)))
+        self.assertIsNone(cw.base_updated(vuln(), cw.parse_world("nginx=1.30.7-r0\n")))
+        self.assertIsNone(cw.base_updated(vuln(), cw.parse_world("nginx><Q1abcdefghij=\n")))
+
+    def test_current_base_no_longer_constrains_the_package(self):
+        self.assertIsNone(cw.base_updated(vuln(), cw.parse_world("busybox\nnginx\n")))
+
+    def test_unreadable_base(self):
+        self.assertIsNone(cw.base_updated(vuln(), None))
+        self.assertIsNone(cw.base_updated(vuln(), {}))
+
+
+class CurrentBaseWorld(unittest.TestCase):
+    def test_each_base_is_pulled_once(self):
+        read = []
+
+        def read_image_file(image, path, pull=False):
+            read.append((image, path, pull))
+            return {NGINX_BASE: NGINX_WORLD_FIXED}.get(image)
+
+        cache = {}
+        with mock.patch.object(cw, "read_image_file", read_image_file):
+            for _ in range(3):
+                self.assertEqual(cw.current_base_world(NGINX_BASE, cache), {"nginx": ("nginx=1.30.8-r0", "=", "1.30.8-r0")})
+                # A base that cannot be read is not pulled again either.
+                self.assertIsNone(cw.current_base_world("docker.io/example/gone:1", cache))
+        self.assertEqual(read, [(NGINX_BASE, "/etc/apk/world", True), ("docker.io/example/gone:1", "/etc/apk/world", True)])
+
+
 class FixOf(unittest.TestCase):
     image = "ghcr.io/unxwares/front:1.0"
     built = {image: "images/front"}
@@ -167,6 +208,21 @@ class FixOf(unittest.TestCase):
         v = self.pinned(dockerfile=FRONT_DOCKERFILE + "RUN apk add --no-cache nginx=1.30.6-r1\n")
         self.assertEqual(v["Pin"], ("nginx=1.30.6-r1", None))
         self.assertEqual(cw.fix_of(self.image, [v], {}, self.built), "pull request (`images/`)")
+
+    def test_pinned_by_a_base_updated_since(self):
+        v = self.pinned()
+        v["BaseUpdated"] = cw.base_updated(v, cw.parse_world(NGINX_WORLD_FIXED))
+        self.assertTrue(cw.rebuild_brings(v))
+        self.assertEqual(cw.fix_of(self.image, [v], {}, self.built), "rebuild (base updated)")
+        self.assertEqual(cw.fix_of("ghcr.io/unxwares/front:0.9", [v], {}, self.built),
+                         "rebuild of a tag images.yaml no longer builds: update the chart")
+
+    def test_base_updated_and_plain_rebuild(self):
+        updated = self.pinned(vid="CVE-2026-0001", BaseUpdated="nginx=1.30.8-r0")
+        plain = vuln(vid="CVE-2026-0002", fixed="1.30.6-r2")
+        self.assertEqual(cw.fix_of(self.image, [updated, plain], {}, self.built), "rebuild")
+        still = self.pinned(vid="CVE-2026-0003", fixed="1.30.9-r0")
+        self.assertEqual(cw.fix_of(self.image, [updated, still], {}, self.built), "rebuild (base updated)")
 
     def test_os_package_not_pinned(self):
         v = self.pinned(pkg="busybox", installed="1.37.0-r1", fixed="1.37.0-r2")
@@ -207,6 +263,18 @@ class RebuildCandidates(unittest.TestCase):
                          {front: [unpinned]})
         self.assertEqual(cw.rebuild_candidates([(front, pinned)], built, {}), {})
 
+    def test_base_updated_triggers_a_rebuild(self):
+        front, old = "ghcr.io/unxwares/front:1.0", "ghcr.io/unxwares/front:0.9"
+        updated = vuln(Pin=("nginx=1.30.6-r1", NGINX_BASE), BaseUpdated="nginx=1.30.8-r0")
+        medium = vuln(vid="CVE-2026-0005", severity="MEDIUM", Pin=("nginx=1.30.6-r1", NGINX_BASE),
+                      BaseUpdated="nginx=1.30.8-r0")
+        to_rebuild = cw.rebuild_candidates([(front, updated), (front, medium), (old, updated)], {front: "images/front"}, {})
+        self.assertEqual(to_rebuild, {front: [updated]})
+        self.assertEqual(cw.rebuild_candidates([(front, updated)], {front: "images/front"},
+                                               {"ghcr.io/unxwares/front": {"CVE-2026-0001"}}), {})
+        self.assertIn(f"| `{front}` | nginx (base updated) | 1.30.6-r1 | 1.30.8-r0 | CVE-2026-0001 (C) |",
+                      cw.rebuild_table(to_rebuild))
+
 
 def tar_of(name, text):
     buf = io.BytesIO()
@@ -240,7 +308,16 @@ class ReadImageFile(unittest.TestCase):
         with mock.patch.object(cw.subprocess, "run", run):
             self.assertEqual(cw.read_image_file("ghcr.io/unxwares/front:1.0", "/etc/apk/world"), NGINX_WORLD)
         self.assertEqual([c[1] for c in calls], ["create", "cp", "rm"])
+        self.assertEqual(calls[0][2:], ["ghcr.io/unxwares/front:1.0", "none"])
         self.assertEqual(calls[1][2:], ["0123abcd:/etc/apk/world", "-"])
+        self.assertNotIn("start", [c[1] for c in calls])
+
+    def test_pull_reads_the_current_build_of_the_tag(self):
+        calls, run = self.fake_docker()
+        with mock.patch.object(cw.subprocess, "run", run):
+            self.assertEqual(cw.read_image_file(NGINX_BASE, "/etc/apk/world", pull=True), NGINX_WORLD)
+        self.assertEqual([c[1] for c in calls], ["create", "cp", "rm"])
+        self.assertEqual(calls[0][2:], ["--pull", "always", NGINX_BASE, "none"])
         self.assertNotIn("start", [c[1] for c in calls])
 
     def test_unreadable(self):
@@ -301,8 +378,8 @@ class Main(unittest.TestCase):
     def run_watch(self, reports, worlds, blocked=""):
         read = []
 
-        def read_image_file(image, path):
-            read.append((image, path))
+        def read_image_file(image, path, pull=False):
+            read.append((image, path, pull))
             return worlds.get(image)
 
         env = {k: v for k, v in os.environ.items() if k not in ("CHARTS", "GITHUB_SERVER_URL", "GITHUB_REPOSITORY", "GITHUB_RUN_ID")}
@@ -327,35 +404,102 @@ class Main(unittest.TestCase):
         }
 
     def test_base_pin_is_reported_and_not_rebuilt(self):
-        result, read, stdout = self.run_watch(self.reports(), {self.front: NGINX_WORLD, self.back: "busybox\n"})
+        result, read, stdout = self.run_watch(self.reports(), {self.front: NGINX_WORLD, self.back: "busybox\n",
+                                                               NGINX_BASE: NGINX_WORLD})
         report = result["report.md"]
         self.assertIn(f"| `{self.front}` | nginx | 1.30.6-r1 | 1.30.8-r0 | CVE-2026-0001 (C), CVE-2026-0005 (M) | "
                       f"bump the base (`{NGINX_BASE}` pins `nginx=1.30.6-r1`) |", report)
         self.assertIn(f"| `{self.back}` | busybox | 1.37.0-r1 | 1.37.0-r2 | CVE-2026-0002 (H) | rebuild |", report)
         self.assertIn("`bump the base` when the base image named pins the installed version", report)
+        self.assertIn("`rebuild (base updated)` when the base image pins the installed version", report)
         self.assertEqual(result["rebuild.json"]["rebuild"], True)
         self.assertEqual([i["image"] for i in result["rebuild.json"]["images"]], [self.back])
         self.assertNotIn("nginx", result["rebuild.md"])
         # Still a fixable critical vulnerability for the comment on new ones.
         self.assertIn("ghcr.io/unxwares/front|nginx|CVE-2026-0001", result["state.json"])
-        self.assertEqual(sorted(read), [(self.back, "/etc/apk/world"), (self.front, "/etc/apk/world")])
+        # The current build of the base, pulled: it still pins nginx=1.30.6-r1.
+        self.assertEqual(sorted(read), [(NGINX_BASE, "/etc/apk/world", True), (self.back, "/etc/apk/world", False),
+                                        (self.front, "/etc/apk/world", False)])
         self.assertIn("rebuild: requested for ghcr.io/unxwares/back:2.0", stdout)
 
     def test_only_a_base_pin_requests_nothing(self):
         reports = self.reports()
         reports[self.back] = trivy_report("alpine")
-        result, read, stdout = self.run_watch(reports, {self.front: NGINX_WORLD})
+        result, read, stdout = self.run_watch(reports, {self.front: NGINX_WORLD, NGINX_BASE: NGINX_WORLD})
         self.assertIn("Nothing that a rebuild would fix.", result["report.md"])
         self.assertEqual(result["rebuild.json"], {"rebuild": False, "blocked": "", "images": []})
         self.assertEqual(result["rebuild.md"], "")
-        self.assertEqual(read, [(self.front, "/etc/apk/world")])
+        self.assertEqual(read, [(self.front, "/etc/apk/world", False), (NGINX_BASE, "/etc/apk/world", True)])
         self.assertIn("rebuild: nothing to rebuild", stdout)
 
+    def test_base_updated_requests_a_rebuild(self):
+        result, read, stdout = self.run_watch(self.reports(), {self.front: NGINX_WORLD, self.back: "busybox\n",
+                                                               NGINX_BASE: NGINX_WORLD_FIXED})
+        self.assertIn(f"| `{self.front}` | nginx | 1.30.6-r1 | 1.30.8-r0 | CVE-2026-0001 (C), CVE-2026-0005 (M) | "
+                      "rebuild (base updated) |", result["report.md"])
+        rebuild = result["rebuild.json"]
+        self.assertEqual(rebuild["rebuild"], True)
+        self.assertEqual([i["image"] for i in rebuild["images"]], [self.back, self.front])
+        # The critical one only, as for any rebuild.
+        self.assertEqual([v["id"] for v in rebuild["images"][1]["vulnerabilities"]], ["CVE-2026-0001"])
+        self.assertIn("**Rebuild requested**", result["report.md"])
+        self.assertIn(f"| `{self.front}` | nginx (base updated) | 1.30.6-r1 | 1.30.8-r0 | CVE-2026-0001 (C) |",
+                      result["rebuild.md"])
+        self.assertIn("rebuild: requested for ghcr.io/unxwares/back:2.0, ghcr.io/unxwares/front:1.0", stdout)
+        self.assertEqual(read.count((NGINX_BASE, "/etc/apk/world", True)), 1)
+
+    def test_base_updated_follows_the_rebuild_rule(self):
+        blocked = "an image workflow run on main started less than 20 hours ago or is still running (url)"
+        for why in (blocked, "this watch follows an image workflow run, and never starts another one"):
+            result, _, stdout = self.run_watch(self.reports(), {self.front: NGINX_WORLD, NGINX_BASE: NGINX_WORLD_FIXED},
+                                               blocked=why)
+            self.assertEqual(result["rebuild.json"]["rebuild"], False)
+            self.assertEqual(result["rebuild.json"]["blocked"], why)
+            self.assertEqual([i["image"] for i in result["rebuild.json"]["images"]], [self.back, self.front])
+            self.assertIn(f"**Rebuild not requested**: {why}.", result["report.md"])
+            self.assertEqual(result["rebuild.md"], "")
+            self.assertIn(f"rebuild: not requested ({why})", stdout)
+
+    def test_unreadable_base_keeps_bump_the_base(self):
+        reports = self.reports()
+        reports[self.back] = trivy_report("alpine")
+        result, read, _ = self.run_watch(reports, {self.front: NGINX_WORLD})
+        self.assertIn(f"| `{self.front}` | nginx | 1.30.6-r1 | 1.30.8-r0 | CVE-2026-0001 (C), CVE-2026-0005 (M) | "
+                      f"bump the base (`{NGINX_BASE}` pins `nginx=1.30.6-r1`) |", result["report.md"])
+        self.assertEqual(result["rebuild.json"], {"rebuild": False, "blocked": "", "images": []})
+        self.assertEqual(result["rebuild.md"], "")
+        self.assertIn((NGINX_BASE, "/etc/apk/world", True), read)
+
+    def test_each_base_is_pulled_once_per_run(self):
+        side = "ghcr.io/unxwares/side:3.0"
+        (self.root / "images/side").mkdir()
+        (self.root / "images/side/Dockerfile").write_text(FRONT_DOCKERFILE.replace("ARG VERSION=1.0", "ARG VERSION=3.0"))
+        workflow = self.root / ".github/workflows/images.yaml"
+        workflow.write_text(workflow.read_text() + '          - { name: side, context: images/side, suffix: "" }\n')
+        chart = self.root / "charts/app/Chart.yaml"
+        chart.write_text(chart.read_text() + f"    - name: side\n      image: {side}\n")
+        world = NGINX_WORLD + "nginx-module-njs=1.30.6.0.9.4-r1\n"
+        njs = vuln(pkg="nginx-module-njs", vid="CVE-2026-0006", installed="1.30.6.0.9.4-r1", fixed="1.30.8.0.9.4-r1")
+        reports = self.reports()
+        reports[self.front] = trivy_report("alpine", vuln(), njs)
+        reports[side] = trivy_report("alpine", vuln(vid="CVE-2026-0007", severity="HIGH"))
+        result, read, _ = self.run_watch(reports, {self.front: world, side: NGINX_WORLD, self.back: "busybox\n",
+                                                   NGINX_BASE: NGINX_WORLD_FIXED})
+        self.assertEqual(read.count((NGINX_BASE, "/etc/apk/world", True)), 1)
+        # The current base no longer lists njs: nothing says a rebuild brings its fix, so it stays `bump the base`.
+        self.assertIn(f"| `{self.front}` | nginx-module-njs | 1.30.6.0.9.4-r1 | 1.30.8.0.9.4-r1 | CVE-2026-0006 (C) | "
+                      f"bump the base (`{NGINX_BASE}` pins `nginx-module-njs=1.30.6.0.9.4-r1`) |", result["report.md"])
+        self.assertIn(f"| `{side}` | nginx | 1.30.6-r1 | 1.30.8-r0 | CVE-2026-0007 (H) | rebuild (base updated) |",
+                      result["report.md"])
+        self.assertEqual({i["image"]: [v["id"] for v in i["vulnerabilities"]] for i in result["rebuild.json"]["images"]},
+                         {self.back: ["CVE-2026-0002"], self.front: ["CVE-2026-0001"], side: ["CVE-2026-0007"]})
+
     def test_unreadable_world_keeps_the_rebuild(self):
-        result, _, _ = self.run_watch(self.reports(), {})
+        result, read, _ = self.run_watch(self.reports(), {})
         self.assertIn(f"| `{self.front}` | nginx | 1.30.6-r1 | 1.30.8-r0 | CVE-2026-0001 (C), CVE-2026-0005 (M) | rebuild |",
                       result["report.md"])
         self.assertEqual([i["image"] for i in result["rebuild.json"]["images"]], [self.back, self.front])
+        self.assertNotIn(NGINX_BASE, [r[0] for r in read])
 
     def test_world_read_only_for_alpine_images_with_a_fixable_os_package(self):
         reports = self.reports()
