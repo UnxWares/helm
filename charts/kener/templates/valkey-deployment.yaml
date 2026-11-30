@@ -16,7 +16,7 @@ spec:
   template:
     metadata:
       annotations:
-        checksum/config: {{ include (print $.Template.BasePath "/valkey-configmap.yaml") . | sha256sum }}
+        checksum/config: {{ include "kener.dataChecksum" (dict "ctx" $ "template" "/valkey-configmap.yaml") }}
         checksum/secret: {{ list .Values.redis.auth.password .Values.redis.auth.existingSecret | toJson | sha256sum }}
         {{- with .Values.redis.podAnnotations }}
         {{- toYaml . | nindent 8 }}

@@ -158,11 +158,36 @@ tests:
             configMap:
               name: shop-laravel-generic-nginx
 
-  - it: restarts the pods when the nginx configuration changes
+  # 65fcbfc9...: the SHA-256 of the data of the nginx ConfigMap rendered with the values of this suite. It changes when
+  # nginx.conf changes, never with the chart or application version.
+  - it: annotates the pods with the checksum of the data of the nginx ConfigMap
     template: deployment.yaml
     asserts:
-      - exists:
+      - equal:
           path: spec.template.metadata.annotations["checksum/config"]
+          value: 65fcbfc993f55c895ed3a1783314a3dbc8575b1dc6a03ee3ea57e1f1a66d2382
+
+  - it: keeps the checksum of the nginx configuration when only the chart and application versions change
+    template: deployment.yaml
+    chart:
+      version: 2099.1.1
+      appVersion: 9.9.9
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 65fcbfc993f55c895ed3a1783314a3dbc8575b1dc6a03ee3ea57e1f1a66d2382
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: laravel-generic-2099.1.1
+
+  - it: restarts the pods when the nginx configuration changes
+    template: deployment.yaml
+    set:
+      workload.nginx.workerProcesses: 4
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: e9fc7943ae63004ff2dd7c56fa068f5e7b77fcb1df37e84a0aa288b2cfc51279
 
   - it: renders no nginx ConfigMap with FrankenPHP
     template: configmap-nginx.yaml

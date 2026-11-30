@@ -1,6 +1,6 @@
 # Bind9 Helm Chart
 
-![Version: 2026.11.7](https://img.shields.io/badge/Version-2026.11.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 9.20.31](https://img.shields.io/badge/AppVersion-9.20.31-informational?style=flat-square)
+![Version: 2026.11.8](https://img.shields.io/badge/Version-2026.11.8-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 9.20.31](https://img.shields.io/badge/AppVersion-9.20.31-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 [ISC BIND 9](https://www.isc.org/bind/) is the reference implementation of the DNS protocol: it serves as an
@@ -18,7 +18,8 @@ built by UnxWares by default). The chart is maintained by UnxWares.
   Alpine packages, for amd64 and arm64. The official ISC image stays available (`imageProvider: upstream`).
 - Hardened: named runs as the `bind` user (uid 53) from the start, without any capability; the pods meet the
   `restricted` Pod Security Standard. Read-only root filesystem, seccomp `RuntimeDefault`, no service account token.
-- Pods restart on their own when `named.conf` or a zone file changes (checksum annotation).
+- Pods restart on their own when `named.conf` or a zone file changes (checksum annotation), and not on a chart
+  upgrade that changes neither.
 - Optional persistence for `/var/lib/bind` (dynamic zones, journals, secondary zones, DNSSEC keys).
 - Prometheus metrics through a `bind_exporter` sidecar and an optional ServiceMonitor.
 - ClusterIP, NodePort or LoadBalancer DNS Service; the metrics and rndc ports are on a separate admin Service, so
@@ -679,7 +680,8 @@ Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittes
 cluster and check the security contexts of named, the exporter and the test pod (uid 53, the port sysctl, no
 capability, with both exporter images), the image selection (UnxWares and ISC images and their tags, repository,
 digest, exporter provider, repository, tag and digest), the node selector of each image, `named.conf` and the zone
-files, persistence and the `Recreate` strategy, the DNS and admin Services and their ports, the ServiceMonitor, the
+files, the checksum of the configuration and the pod labels (the same with another chart or application version),
+persistence and the `Recreate` strategy, the DNS and admin Services and their ports, the ServiceMonitor, the
 NetworkPolicy, the HPA and PDB, the preStop hook on both sides of Kubernetes 1.30 and its grace period check, the
 release notes, and the examples of this README.
 
@@ -719,6 +721,21 @@ or digest alone were written for them. With `imageProvider: upstream`, nothing c
 print a `WARNING` for each such pin; set the repository now (see [To 2026.11.7](#to-2026117)).
 
 ## Upgrading
+
+### To 2026.11.8
+
+- **Pods restart only when what they run changes.** Up to 2026.11.7, every chart upgrade restarted the named pods:
+  the `checksum/config` annotation hashed the whole rendered ConfigMap, whose labels carry the chart version, and the
+  pod template carried the `helm.sh/chart` and `app.kubernetes.io/version` labels. The annotation now hashes the data
+  of the ConfigMap only (`named.conf` and the zones), and the pod template carries the selector labels and
+  `app.kubernetes.io/managed-by`; the Deployment and the other objects keep all their labels. A selector or a
+  dashboard that reads `helm.sh/chart` or `app.kubernetes.io/version` on the pods should read them on the Deployment,
+  or set them with `podLabels` (each change of such a label then restarts the pods, as before).
+- **This upgrade restarts the pods once**, since their annotation and labels change (with a `ReadWriteOnce` volume,
+  the `Recreate` strategy interrupts DNS for the restart). After that, a chart upgrade restarts them only when their
+  spec, `named.conf` or a zone changes.
+
+Nothing to change in your values.
 
 ### To 2026.11.7
 

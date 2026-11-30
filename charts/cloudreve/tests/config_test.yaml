@@ -157,6 +157,38 @@ tests:
           path: spec.template.metadata.annotations["checksum/secret"]
           pattern: ^[0-9a-f]{64}$
 
+  # a3e98ac9...: the SHA-256 of the data of the ConfigMap rendered with the default values. It changes when the
+  # configuration changes, never with the chart or application version.
+  - it: keeps the checksum of the configuration when only the chart and application versions change
+    template: deployment.yaml
+    chart:
+      version: 2099.1.1
+      appVersion: 9.9.9
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: a3e98ac95714ce6f3bd32c97204efd873aea30111129dc8185affde36fbf8448
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: cloudreve-2099.1.1
+
+  - it: hashes the data of the ConfigMap with the chart version of this release too
+    template: deployment.yaml
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: a3e98ac95714ce6f3bd32c97204efd873aea30111129dc8185affde36fbf8448
+
+  - it: restarts the pod when the configuration changes
+    template: deployment.yaml
+    set:
+      cloudreve:
+        proxyHeader: ""
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 8d6f96813aaf9948f57d3a2ca2c8c929aa38d1cd2fd7755593e5f22aec1c2814
+
   - it: renders no ConfigMap and mounts the user's conf.ini when confini.existingSecret is set
     set:
       confini:

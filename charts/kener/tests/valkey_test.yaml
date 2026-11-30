@@ -134,6 +134,51 @@ tests:
           path: spec.template.metadata.annotations["checksum/secret"]
           pattern: ^[0-9a-f]{64}$
 
+  # 002ae654...: the SHA-256 of the data of the ConfigMap rendered with the default values. It changes when valkey.conf
+  # changes, never with the chart or application version.
+  - it: keeps the checksum of valkey.conf and the pod labels when only the chart and application versions change
+    template: valkey-deployment.yaml
+    documentSelector:
+      path: kind
+      value: Deployment
+    chart:
+      version: 2099.1.1
+      appVersion: 9.9.9
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 002ae654deddc5643baad7db2ef1053c7ca0767fd308b2d39078e011684c7cc7
+      - notExists:
+          path: spec.template.metadata.labels["helm.sh/chart"]
+      - notExists:
+          path: spec.template.metadata.labels["app.kubernetes.io/version"]
+      - equal:
+          path: metadata.labels["helm.sh/chart"]
+          value: kener-2099.1.1
+
+  - it: hashes the data of the Valkey ConfigMap with the chart version of this release too
+    template: valkey-deployment.yaml
+    documentSelector:
+      path: kind
+      value: Deployment
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 002ae654deddc5643baad7db2ef1053c7ca0767fd308b2d39078e011684c7cc7
+
+  - it: restarts Valkey when valkey.conf changes
+    template: valkey-deployment.yaml
+    documentSelector:
+      path: kind
+      value: Deployment
+    set:
+      redis:
+        extraConfig: maxclients 100
+    asserts:
+      - equal:
+          path: spec.template.metadata.annotations["checksum/config"]
+          value: 16e5cf79c6e2cad7c8006d08d6f574b01a106d029df5fa26a83a501e78e00fc3
+
   - it: checks the TCP port for liveness and an authenticated ping for readiness
     template: valkey-deployment.yaml
     documentSelector:

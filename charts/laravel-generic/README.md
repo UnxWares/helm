@@ -1,6 +1,6 @@
 # Laravel (generic) Helm Chart
 
-![Version: 2026.11.6](https://img.shields.io/badge/Version-2026.11.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 13.x](https://img.shields.io/badge/AppVersion-13.x-informational?style=flat-square)
+![Version: 2026.11.7](https://img.shields.io/badge/Version-2026.11.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 13.x](https://img.shields.io/badge/AppVersion-13.x-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 Run **your own [Laravel](https://laravel.com) application image** on Kubernetes, packaged by UnxWares:
@@ -892,12 +892,12 @@ helm test shop --namespace shop --logs
 ```
 
 Unit tests (`tests/*_test.yaml`, [helm-unittest](https://github.com/helm-unittest/helm-unittest), run by
-`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a
-cluster and check the message of every required value, the security contexts and writable paths, FrankenPHP and
-PHP-FPM + nginx (ports, probes, nginx configuration), the nginx image with the values of the previous releases and
-the release notes warning for the `nginxinc` repository, the env with credentials through `secretKeyRef` only, the
-`APP_KEY` generated once and kept, the migrations hook, queue workers and scheduler, NetworkPolicy, HPA and PDB, and
-the examples of this README.
+`.github/workflows/unit.yaml` on pull requests, every push to main and every Tuesday) render the chart without a cluster
+and check the message of every required value, the security contexts and writable paths, FrankenPHP and PHP-FPM + nginx
+(ports, probes, nginx configuration and its checksum, the same with another chart version), the nginx image with the
+values of the previous releases and the release notes warning for the `nginxinc` repository, the env with credentials
+through `secretKeyRef` only, the `APP_KEY` generated once and kept, the migrations hook, queue workers and scheduler,
+NetworkPolicy, HPA and PDB, and the examples of this README.
 
 ## Operations
 
@@ -968,6 +968,16 @@ kubectl -n shop create job --from=cronjob/shop-laravel-generic-scheduler schedul
 
 A `helm upgrade` with a new `image.tag` runs the migrations Job first; the web, queue and scheduler pods roll out only
 when it succeeds. With SQLite, the new web pod migrates in its init container.
+
+### To 2026.11.7
+
+- **fpm runtime: the web pods roll out only when what they run changes.** Up to 2026.11.6, every chart upgrade rolled
+  them out: the `checksum/config` annotation hashed the whole rendered nginx ConfigMap, whose labels carry the chart
+  version. It now hashes the data of the ConfigMap only (`nginx.conf`).
+- **This upgrade rolls out the web pods once** (fpm runtime only), since their annotation changes. After that, a chart
+  upgrade rolls them out only when their spec, `nginx.conf` or a secret value of the chart changes.
+
+Nothing to change in your values.
 
 ### To 2026.11.6
 

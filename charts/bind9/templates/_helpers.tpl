@@ -43,6 +43,29 @@ app.kubernetes.io/managed-by: {{ .Release.Service }}
 {{- end }}
 
 {{/*
+Labels of the pod template: the common labels without the chart version (helm.sh/chart) and the application version
+(app.kubernetes.io/version), which the Deployment keeps. A change to the pod template restarts the pods: with these
+two labels, every chart release restarted them.
+*/}}
+{{- define "bind9.podLabels" -}}
+{{ include "bind9.selectorLabels" . }}
+app.kubernetes.io/managed-by: {{ .Release.Service }}
+{{- end }}
+
+{{/*
+Checksum of what the pods read from a ConfigMap of the chart, for the checksum/config annotation: its data only. Its
+metadata stays out: the labels carry the chart version, and hashing them restarted the pods on every chart release.
+Usage: include "bind9.dataChecksum" (dict "ctx" $ "template" "/configmap.yaml")
+*/}}
+{{- define "bind9.dataChecksum" -}}
+{{- $object := include (print .ctx.Template.BasePath .template) .ctx | fromYaml -}}
+{{- if hasKey $object "Error" -}}
+{{- fail (printf "bind9.dataChecksum: %s does not render one YAML object: %s" .template $object.Error) -}}
+{{- end -}}
+{{- pick $object "data" "binaryData" | toJson | sha256sum -}}
+{{- end }}
+
+{{/*
 Selector labels
 */}}
 {{- define "bind9.selectorLabels" -}}

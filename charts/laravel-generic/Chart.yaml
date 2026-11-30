@@ -2,7 +2,7 @@ apiVersion: v2
 name: laravel-generic
 description: Run your own Laravel application image on Kubernetes (FrankenPHP, or PHP-FPM with an nginx sidecar) with queue workers, scheduler, migrations and hardened defaults.
 type: application
-version: 2026.11.6
+version: 2026.11.7
 # Laravel version the chart targets (informational: the image tag is always yours, see image.tag).
 appVersion: "13.x"
 kubeVersion: ">=1.27.0-0"
@@ -50,13 +50,11 @@ annotations:
     - name: nginx-unprivileged
       image: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
   artifacthub.io/changes: |
-    - kind: security
-      description: "The nginx sidecar (fpm runtime) and the helm test pod run docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim, where NGINX now publishes its official unprivileged image, rebuilt every week. The previous default, docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim, comes from a repository that stopped receiving updates on 2026-10-23: nginx 1.30.8 fixes CVE-2026-113425, CVE-2026-121810, CVE-2026-123007 and CVE-2026-123633 (critical), CVE-2026-118899 and CVE-2026-123634 (high), and the current Alpine packages fix CVE-2026-107891 (musl) and CVE-2026-85091 (zlib)."
+    - kind: fixed
+      description: "With the fpm runtime, a chart upgrade no longer restarts the web pods when nginx.conf has not changed. The checksum/config annotation hashed the whole rendered nginx ConfigMap, labels included (with the chart version), so each chart release rolled out the web pods. It now hashes the data of the ConfigMap only. The upgrade to this version rolls out the web pods once, since the annotation changes; after that, a chart upgrade rolls them out only when their spec, nginx.conf or a secret value changes."
     - kind: changed
-      description: "workload.nginx.image.repository and workload.nginx.image.tag are empty by default and filled in by the chart (an empty value no longer fails). Values that set them keep exactly what they set: the nginxinc repository without a tag keeps 1.30.6-alpine-slim, a tag or digest without a repository keeps the nginxinc repository. The release notes warn when a pod still runs the nginxinc repository; see the Upgrading notes."
-    - kind: changed
-      description: "appVersion 13.x: the end-to-end test runs a Laravel 13 application (laravel/framework 13.44.1, which fixes the low-severity GHSA-63hm-g96r-2m2q of the version it ran), and checks the nginx release of the sidecar image."
-  artifacthub.io/containsSecurityUpdates: "true"
+      description: "Unit tests: the checksum of nginx.conf stays the same when only the chart and application versions change, and changes with nginx.conf."
+  artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc
