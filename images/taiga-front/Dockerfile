@@ -44,7 +44,7 @@ RUN set -eux; \
     mkdir -p dist/dist/plugins; \
     for p in slack github-auth gitlab-auth; do cp -r "$p/front/dist" "dist/dist/plugins/$p"; done
 
-FROM docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine3.24-slim
+FROM docker.io/nginx/nginx-unprivileged:1.30.8-alpine3.24-slim
 
 ARG VERSION=6.10.3
 LABEL org.opencontainers.image.title="taiga-front" \
