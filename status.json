@@ -3158,8 +3158,8 @@
   }
  ],
  "cve_watch": {
-  "commit": "070c2818727b5abc589a7116e6b3ce553ba77ee2",
-  "date": "2026-11-30T15:11:38Z",
+  "commit": "1aae62e50a2fff9707a75a0d30475a9770e993ef",
+  "date": "2026-11-30T15:25:32Z",
   "event": "workflow_run",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3554,6 +3554,30 @@
     },
     "total": 502
    },
+   "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
+    "charts": [
+     "official image replaced by kener:4.2.2-status"
+    ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 7,
+     "LOW": 8,
+     "MEDIUM": 22,
+     "UNKNOWN": 0
+    },
+    "image": "docker.io/rajnandan1/kener:4.2.2-status-alpine",
+    "os": "alpine 3.24.4",
+    "ours": false,
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 7,
+     "LOW": 8,
+     "MEDIUM": 22,
+     "UNKNOWN": 0
+    },
+    "total": 37
+   },
    "docker.io/taigaio/taiga-back:6.10.2": {
     "charts": [
      "official image replaced by taiga-back:6.10.2",
@@ -3924,6 +3948,15 @@
       "type": "node-pkg"
      }
     ]
+   },
+   "ghcr.io/unxwares/kener:4.2.2-status": {
+    "charts": [
+     "UnxWares image",
+     "kener"
+    ],
+    "image": "ghcr.io/unxwares/kener:4.2.2-status",
+    "ours": true,
+    "scan_failed": true
    },
    "ghcr.io/unxwares/kubectl:v1.37.3": {
     "charts": [
@@ -4850,8 +4883,8 @@
     "total": 13
    }
   },
-  "run_id": 46447079375,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/46447079375",
+  "run_id": 46449703292,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/46449703292",
   "source": "report"
  },
  "files": [
@@ -5769,7 +5802,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-11-30T15:23:04Z",
+ "latest_result": "2026-11-30T15:25:32Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
