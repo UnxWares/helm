@@ -77,8 +77,8 @@ Job or CronJob: migrations run in the backend container before the server starts
 - `upstream`: the official `docker.io/zimengxiong/excalidash-frontend` (nginx-unprivileged, uid 101, ports 80 and
   8080).
 
-The backend always runs the official image: it has no fixable critical or high vulnerability, so UnxWares does not
-rebuild it. A repository set in `frontend.image.repository` (a mirror, or the official image written in full as in
+The backend always runs the official image: UnxWares only builds its own image when an official one keeps fixable
+critical or high vulnerabilities, which the backend image has not needed so far. A repository set in `frontend.image.repository` (a mirror, or the official image written in full as in
 the previous chart versions) is used as is, whatever `imageProvider` says. Both tags default to the chart
 `appVersion`, the ExcaliDash release, which both frontend images use as their tag: keep the frontend and backend
 tags identical. All the images are published for `linux/amd64` and `linux/arm64`.
