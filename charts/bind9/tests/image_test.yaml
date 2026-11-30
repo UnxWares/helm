@@ -8,14 +8,14 @@ release:
   name: my-dns
   namespace: dns-system
 chart:
-  appVersion: "9.20.30"
+  appVersion: "9.20.31"
 tests:
   - it: runs the UnxWares image tagged with the chart appVersion (the BIND release)
     template: deployment.yaml
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: ghcr.io/unxwares/bind9:9.20.30
+          value: ghcr.io/unxwares/bind9:9.20.31
       - equal:
           path: spec.template.spec.containers[0].imagePullPolicy
           value: IfNotPresent
@@ -63,7 +63,7 @@ tests:
     template: deployment.yaml
     set:
       image:
-        tag: "9.20.30"
+        tag: "9.20.31"
         digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
     asserts:
       - equal:
@@ -78,7 +78,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: registry.example.com/mirror/bind9:9.20.30
+          value: registry.example.com/mirror/bind9:9.20.31
 
   - it: tags an explicit ISC repository with the branch (values written for the previous default)
     template: deployment.yaml
@@ -118,7 +118,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[1].image
-          value: ghcr.io/unxwares/bind-exporter:0.8.0-62-gbafd56f
+          value: ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35
       - equal:
           path: spec.template.spec.containers[1].imagePullPolicy
           value: IfNotPresent

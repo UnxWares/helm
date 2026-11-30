@@ -107,7 +107,7 @@ value accepts a digest, which takes precedence over the tag.
 
 ```yaml
 image:
-  tag: "5.1.5-20261102"
+  tag: "5.1.7-20261203"   # one dated build, from the tags of ghcr.io/unxwares/pdns-auth
 recursor:
   image:
     digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef   # your digest
@@ -119,7 +119,7 @@ backend:
 Every UnxWares tag is signed with cosign (keyless, by the image workflow of the repository). To verify an image:
 
 ```bash
-cosign verify ghcr.io/unxwares/pdns-auth:5.1.5 \
+cosign verify ghcr.io/unxwares/pdns-auth:5.1.7 \
   --certificate-identity 'https://github.com/UnxWares/helm/.github/workflows/images.yaml@refs/heads/main' \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
@@ -809,7 +809,8 @@ the recursor and the NetworkPolicy (`ci/default-values.yaml`), PostgreSQL with `
 mounted with `extraVolumes`, and MySQL; the database password holds `'`, `"`, `\n` (a backslash and an n), `#`, `;`
 and `$`. After `helm test`, for each release:
 
-- the API refuses a request without a key, a wrong key, and a zone sent with a wrong key (which is not created);
+- the API reports the PowerDNS version of the chart `appVersion`, and refuses a request without a key, a wrong key,
+  and a zone sent with a wrong key (which is not created);
 - a zone created through the API with its records is read back, and a record is added to it;
 - the authoritative server answers these records over UDP and TCP from another pod, with the authoritative flag, and
   NXDOMAIN for an unknown name, again after a restart of the server (the zones are in the database);
@@ -876,6 +877,14 @@ kubectl exec -n dns deploy/dns-powerdns-recursor -c recursor -- \
 The schema init only creates a missing schema. When a new PowerDNS version changes the database schema, apply the
 upgrade SQL given in the [PowerDNS upgrade notes](https://doc.powerdns.com/authoritative/upgrading.html) before
 upgrading the chart.
+
+### To 2026.11.6
+
+- **PowerDNS Authoritative Server 5.1.7** (`appVersion`, default image `ghcr.io/unxwares/pdns-auth:5.1.7`; 5.1.6 was
+  never published): the security fixes of
+  [PowerDNS Security Advisory 2026-14](https://doc.powerdns.com/authoritative/security-advisories/powerdns-advisory-2026-14.html),
+  nothing else. No database schema or configuration change: nothing to do. To stay on the previous release, set
+  `image.tag: "5.1.5"` (not recommended).
 
 ### To 2026.11.3
 
