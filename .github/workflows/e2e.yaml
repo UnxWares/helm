@@ -315,7 +315,8 @@ jobs:
                       echo "::endgroup::"
                   done
 
-    # The upstream Kener and Valkey images (the chart has no UnxWares image), pulled by kind.
+    # The Kener images of the commit (the root and /status builds of images/kener); the official Valkey image, pulled
+    # by kind.
     kener:
         name: kener
         needs: changes
@@ -331,16 +332,19 @@ jobs:
               with:
                   persist-credentials: false
 
-            # The image of this commit, so that a change to it is tested before it is published. Valkey is the
-            # official image, pulled by kind.
-            - name: Build the Kener image
-              run: docker build --tag local/kener:e2e images/kener
+            # The images of this commit, so that a change to them is tested before it is published: the root build
+            # and the /status one (KENER_BASE_PATH=/status, published as kener:<version>-status), which shares the
+            # layers before the build of the web application. Valkey is the official image, pulled by kind.
+            - name: Build the Kener images
+              run: |
+                  docker build --tag local/kener:e2e images/kener
+                  docker build --build-arg KENER_BASE_PATH=/status --tag local/kener:e2e-status images/kener
 
             - name: Create kind cluster
               uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
 
-            - name: Load the Kener image
-              run: kind load docker-image local/kener:e2e --name chart-testing
+            - name: Load the Kener images
+              run: kind load docker-image local/kener:e2e local/kener:e2e-status --name chart-testing
 
             - name: Install Helm
               uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
@@ -371,13 +375,30 @@ jobs:
             - name: Check what the reinstall kept
               run: .github/scripts/kener-e2e.sh "$RELEASE" "$RELEASE" after-reinstall
 
+            # A second release under the /status base path (ci/status-values.yaml) on the /status build: the same
+            # checks, every page, form and API call through /status.
+            - name: Install the chart under /status
+              run: |
+                  helm install "$RELEASE-status" "$CHART" --namespace "$RELEASE-status" --create-namespace \
+                      --values "$CHART/ci/status-values.yaml" \
+                      --set image.repository=local/kener --set image.tag=e2e-status \
+                      --wait --timeout 10m
+
+            - name: helm test under /status
+              run: helm test "$RELEASE-status" --namespace "$RELEASE-status"
+
+            - name: Sign up, log in, API key, monitor, status page, NetworkPolicies under /status
+              run: .github/scripts/kener-e2e.sh "$RELEASE-status" "$RELEASE-status"
+
             - name: Diagnostics
               if: failure()
               run: |
                   kubectl get pods --all-namespaces -o wide
-                  kubectl --namespace "$RELEASE" describe pods
-                  kubectl --namespace "$RELEASE" logs deploy/"$RELEASE" --all-containers --prefix || true
-                  kubectl --namespace "$RELEASE" logs deploy/"$RELEASE"-valkey --all-containers --prefix || true
+                  for release in "$RELEASE" "$RELEASE-status"; do
+                      kubectl --namespace "$release" describe pods || true
+                      kubectl --namespace "$release" logs deploy/"$release" --all-containers --prefix || true
+                      kubectl --namespace "$release" logs deploy/"$release"-valkey --all-containers --prefix || true
+                  done
 
     # The UnxWares frontend image of this commit, and the official backend image, pulled by kind.
     excalidash:

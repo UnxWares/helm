@@ -283,11 +283,11 @@
                     ]
                 },
                 "repository": {
-                    "description": "Kener image repository. Empty: `ghcr.io/unxwares/kener` or `docker.io/rajnandan1/kener`, from `imageProvider`, `kener.basePath` and `image.variant`.",
+                    "description": "Kener image repository. Empty: `ghcr.io/unxwares/kener` or `docker.io/rajnandan1/kener`, from `imageProvider`, `kener.basePath` and `image.variant`; under `/status`, an `image.tag` or `image.digest` set without it keeps `docker.io/rajnandan1/kener`.",
                     "type": "string"
                 },
                 "tag": {
-                    "description": "Image tag. Empty: the chart appVersion (`4.2.2`) for the UnxWares image (a repository ending in `unxwares/kener`); for any other repository, the official tag built from the appVersion, `kener.basePath` and `image.variant` (`4.2.2-alpine`, `4.2.2`, `4.2.2-status-alpine`...).",
+                    "description": "Image tag. Empty: the chart appVersion, plus `-status` under `/status` (`4.2.2`, `4.2.2-status`), for the UnxWares image (a repository ending in `unxwares/kener`); for any other repository, the official tag built from the appVersion, `kener.basePath` and `image.variant` (`4.2.2-alpine`, `4.2.2`, `4.2.2-status-alpine`...).",
                     "type": "string"
                 },
                 "variant": {
@@ -301,7 +301,7 @@
             }
         },
         "imageProvider": {
-            "description": "Kener image used when `image.repository` is empty. `unxwares`: `ghcr.io/unxwares/kener`, Kener built by UnxWares from the release sources as the upstream Alpine image (root base path), without npm and Yarn, rebuilt twice a week on current Alpine packages and published for amd64 and arm64 (https://github.com/UnxWares/helm/tree/main/images). It only exists for the root base path on Alpine: with `kener.basePath: /status` or `image.variant: debian`, the chart runs the official image. `upstream`: the official image `docker.io/rajnandan1/kener`.",
+            "description": "Kener image used when `image.repository` is empty. `unxwares`: `ghcr.io/unxwares/kener`, Kener built by UnxWares from the release sources as the upstream Alpine image, without npm and Yarn, rebuilt twice a week on current Alpine packages and published for amd64 and arm64 (https://github.com/UnxWares/helm/tree/main/images). It is built on Alpine for the root base path and for `kener.basePath: /status` (tag `\u003cversion\u003e-status`); with `image.variant: debian`, the chart runs the official image. `upstream`: the official image `docker.io/rajnandan1/kener`.",
             "type": "string",
             "enum": [
                 "unxwares",

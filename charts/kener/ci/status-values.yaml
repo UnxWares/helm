@@ -1,0 +1,6 @@
+# /status base path on the UnxWares image (ghcr.io/unxwares/kener:<version>-status), NetworkPolicies on.
+kener:
+  origin: http://localhost
+  basePath: /status
+networkPolicy:
+  enabled: true

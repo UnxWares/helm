@@ -59,14 +59,55 @@ tests:
           path: spec.template.spec.containers[0].image
           value: docker.io/rajnandan1/kener:4.2.2
 
-  - it: keeps the official -status image for the /status base path, which has no UnxWares build
+  - it: runs the -status build of the UnxWares image for the /status base path
     template: deployment.yaml
     set:
       kener.basePath: /status
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/kener:4.2.2-status
+
+  - it: follows the chart appVersion under /status too
+    template: deployment.yaml
+    chart:
+      appVersion: 9.8.7
+    set:
+      kener.basePath: /status
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/kener:9.8.7-status
+
+  - it: runs the official -status Alpine image under /status with imageProvider upstream
+    template: deployment.yaml
+    set:
+      imageProvider: upstream
+      kener.basePath: /status
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
           value: docker.io/rajnandan1/kener:4.2.2-status-alpine
+
+  - it: keeps the official repository under /status for an image.tag set without a repository, as before
+    template: deployment.yaml
+    set:
+      kener.basePath: /status
+      image.tag: 4.2.2-status-alpine
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/rajnandan1/kener:4.2.2-status-alpine
+
+  - it: keeps the official repository under /status for an image.digest set without a repository, as before
+    template: deployment.yaml
+    set:
+      kener.basePath: /status
+      image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/rajnandan1/kener@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 
   - it: picks the Debian -status image for the /status base path
     template: deployment.yaml
@@ -107,6 +148,16 @@ tests:
           path: spec.template.spec.containers[0].image
           value: registry.example.com/unxwares/kener:4.2.2
 
+  - it: tags a mirror of the UnxWares image with the -status build under /status
+    template: deployment.yaml
+    set:
+      image.repository: registry.example.com/unxwares/kener
+      kener.basePath: /status
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: registry.example.com/unxwares/kener:4.2.2-status
+
   - it: lets an explicit repository and tag override the provider, the variant and the base path
     template: deployment.yaml
     set:
@@ -137,14 +188,26 @@ tests:
           path: spec.template.spec.containers[0].image
           value: docker.io/rajnandan1/kener:4.2.2-alpine
 
-  - it: refuses the UnxWares image with the /status base path, which it is not built for
+  - it: runs the -status build of the UnxWares repository set explicitly under /status
     template: deployment.yaml
     set:
       image.repository: ghcr.io/unxwares/kener
       kener.basePath: /status
     asserts:
-      - failedTemplate:
-          errorMessage: 'image.repository ghcr.io/unxwares/kener is the UnxWares Kener image, built for the root base path on Alpine only, not for kener.basePath "/status": leave image.repository empty (the chart then runs the official image) or set image.tag to a build of your own'
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/kener:4.2.2-status
+
+  - it: pins a dated build of the UnxWares /status image with the repository and the tag
+    template: deployment.yaml
+    set:
+      image.repository: ghcr.io/unxwares/kener
+      image.tag: 4.2.2-status-20261203
+      kener.basePath: /status
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/kener:4.2.2-status-20261203
 
   - it: refuses the UnxWares image with the Debian variant
     template: deployment.yaml
@@ -153,7 +216,26 @@ tests:
       image.variant: debian
     asserts:
       - failedTemplate:
-          errorMessage: 'image.repository ghcr.io/unxwares/kener is the UnxWares Kener image, built for the root base path on Alpine only, not for image.variant debian: leave image.repository empty (the chart then runs the official image) or set image.tag to a build of your own'
+          errorMessage: 'image.repository ghcr.io/unxwares/kener is the UnxWares Kener image, built on Alpine only (for the root and /status base paths), not for image.variant debian: leave image.repository empty (the chart then runs the official image) or set image.tag to a build of your own'
+
+  - it: refuses the UnxWares image with the Debian variant under /status too
+    template: deployment.yaml
+    set:
+      image.repository: ghcr.io/unxwares/kener
+      image.variant: debian
+      kener.basePath: /status
+    asserts:
+      - failedTemplate:
+          errorMessage: 'image.repository ghcr.io/unxwares/kener is the UnxWares Kener image, built on Alpine only (for the root and /status base paths), not for image.variant debian: leave image.repository empty (the chart then runs the official image) or set image.tag to a build of your own'
+
+  - it: refuses the UnxWares image with a base path that has no published image
+    template: deployment.yaml
+    set:
+      image.repository: ghcr.io/unxwares/kener
+      kener.basePath: /uptime
+    asserts:
+      - failedTemplate:
+          errorMessage: 'kener.basePath "/uptime" is compiled into the image: published images only exist for "" and /status. Build Kener with KENER_BASE_PATH=/uptime and set image.tag (or image.digest).'
 
   - it: accepts a build of your own of the UnxWares image under /status
     template: deployment.yaml
@@ -278,6 +360,15 @@ tests:
       - equal:
           path: spec.containers[0].image
           value: ghcr.io/unxwares/kener:4.2.2
+
+  - it: runs the helm test with the UnxWares -status image under /status
+    template: tests/test-healthcheck.yaml
+    set:
+      kener.basePath: /status
+    asserts:
+      - equal:
+          path: spec.containers[0].image
+          value: ghcr.io/unxwares/kener:4.2.2-status
 
   - it: runs the helm test with the official image that the base path and the variant select
     template: tests/test-healthcheck.yaml

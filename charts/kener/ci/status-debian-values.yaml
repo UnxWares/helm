@@ -1,4 +1,4 @@
-# /status base path image on Debian, persistent Valkey, ping monitors (sysctl + NET_RAW bounding set).
+# /status base path on the official Debian image, persistent Valkey, ping monitors (sysctl + NET_RAW bounding set).
 kener:
   origin: http://localhost
   basePath: /status
