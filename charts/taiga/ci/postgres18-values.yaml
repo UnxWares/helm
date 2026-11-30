@@ -1,0 +1,20 @@
+# Same full stack as ci/default-values.yaml with the bundled database on PostgreSQL 18, the opt-in major version
+# (README, "PostgreSQL 18"): migrations, helm test and the NetworkPolicies on a new PostgreSQL 18 database.
+global:
+  scheme: http
+  websocketsScheme: ws
+  domain: localhost
+externalDatabase:
+  enabled: false
+db:
+  enabled: true
+  image:
+    tag: "18.7-alpine"
+asyncRabbitmq:
+  persistence:
+    size: 1Gi
+eventsRabbitmq:
+  persistence:
+    size: 1Gi
+networkPolicy:
+  enabled: true
