@@ -1,0 +1,80 @@
+From 246821cedd68c741289ba733a735b8a76c2ac3d7 Mon Sep 17 00:00:00 2001
+From: seralot <56048614+seralot@users.noreply.github.com>
+Date: Fri, 30 Oct 2026 10:37:32 +0100
+Subject: [PATCH] use uuid4 for invitation tokens
+
+uuid1 embeds the server MAC address and a timestamp, leaving only
+14 bits of randomness, so invitation tokens were guessable in
+theory. uuid4 provides 122 random bits, aligning invitation tokens
+with the rest of the platform tokens (email verification, etc).
+
+Existing tokens keep working until they expire: lookups compare
+strings, not UUID formats.
+
+Also drop uuid imports left unused by the token helper refactor.
+---
+ taiga/export_import/services/store.py  | 1 -
+ taiga/projects/services/invitations.py | 2 +-
+ taiga/projects/services/members.py     | 1 -
+ tests/factories.py                     | 4 ++--
+ 4 files changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/taiga/export_import/services/store.py b/taiga/export_import/services/store.py
+index 0c1125d66..ad9f0ef5d 100644
+--- a/taiga/export_import/services/store.py
++++ b/taiga/export_import/services/store.py
+@@ -9,7 +9,6 @@
+ # is not the baddest practice ;)
+ 
+ import os
+-import uuid
+ 
+ from unidecode import unidecode
+ 
+diff --git a/taiga/projects/services/invitations.py b/taiga/projects/services/invitations.py
+index e326e429c..ba9ca5e4a 100644
+--- a/taiga/projects/services/invitations.py
++++ b/taiga/projects/services/invitations.py
+@@ -29,7 +29,7 @@ def generate_invitation_token():
+     Every issuer must use this helper so the token and its
+     expiration date are always issued together.
+     """
+-    return str(uuid.uuid1()), timezone.now() + INVITATION_VALID_PERIOD
++    return str(uuid.uuid4()), timezone.now() + INVITATION_VALID_PERIOD
+ 
+ 
+ def send_invitation(invitation):
+diff --git a/taiga/projects/services/members.py b/taiga/projects/services/members.py
+index 7267a0f00..8129a5617 100644
+--- a/taiga/projects/services/members.py
++++ b/taiga/projects/services/members.py
+@@ -5,7 +5,6 @@
+ #
+ # Copyright (c) 2021-present Kaleidos INC
+ 
+-import uuid
+ 
+ from taiga.base.exceptions import ValidationError, WrongArguments
+ from taiga.base.utils import db
+diff --git a/tests/factories.py b/tests/factories.py
+index 1e68325b4..e050c97e3 100644
+--- a/tests/factories.py
++++ b/tests/factories.py
+@@ -205,7 +205,7 @@ class Meta:
+         model = "projects.Membership"
+         strategy = factory.CREATE_STRATEGY
+ 
+-    token = factory.LazyAttribute(lambda obj: str(uuid.uuid1()))
++    token = factory.LazyAttribute(lambda obj: str(uuid.uuid4()))
+     token_expires_at = factory.LazyAttribute(
+         lambda obj: timezone.now() + timedelta(days=7))
+     project = factory.SubFactory("tests.factories.ProjectFactory")
+@@ -218,7 +218,7 @@ class Meta:
+         model = "projects.Membership"
+         strategy = factory.CREATE_STRATEGY
+ 
+-    token = factory.LazyAttribute(lambda obj: str(uuid.uuid1()))
++    token = factory.LazyAttribute(lambda obj: str(uuid.uuid4()))
+     token_expires_at = factory.LazyAttribute(
+         lambda obj: timezone.now() + timedelta(days=7))
+     project = factory.SubFactory("tests.factories.ProjectFactory")

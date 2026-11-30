@@ -59,10 +59,50 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: ghcr.io/unxwares/postgres:17.11-alpine
+          value: ghcr.io/unxwares/postgres:17.12-alpine
       - equal:
           path: spec.template.spec.containers[0].imagePullPolicy
           value: IfNotPresent
+
+  # PostgreSQL 18 is opt-in (README, "PostgreSQL 18"); its data stays in the chart's PGDATA, not in the
+  # /var/lib/postgresql/18/docker default of the 18 images.
+  - it: runs PostgreSQL 18 on the same data path when db.image.tag selects it
+    template: db/deployment.yaml
+    values:
+      - values/bundled-database.yaml
+    set:
+      db:
+        image:
+          tag: 18.7-alpine
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/postgres:18.7-alpine
+      - contains:
+          path: spec.template.spec.containers[0].env
+          content:
+            name: PGDATA
+            value: /var/lib/postgresql/data/pgdata
+      - contains:
+          path: spec.template.spec.containers[0].volumeMounts
+          content:
+            name: data
+            mountPath: /var/lib/postgresql/data
+
+  - it: runs the official PostgreSQL 18 image with imageProvider upstream and db.image.tag
+    template: db/deployment.yaml
+    values:
+      - values/bundled-database.yaml
+    set:
+      global:
+        imageProvider: upstream
+      db:
+        image:
+          tag: 18.7-alpine
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/library/postgres:18.7-alpine
 
   - it: switches the Taiga components and the database to the official images with imageProvider upstream
     values:
@@ -97,7 +137,7 @@ tests:
         template: protected/deployment.yaml
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/library/postgres:17.11-alpine
+          value: docker.io/library/postgres:17.12-alpine
         template: db/deployment.yaml
 
   - it: runs the same broker, gateway and helm test images with both providers
@@ -107,19 +147,19 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/library/rabbitmq:4.4.0-management-alpine
+          value: docker.io/library/rabbitmq:4.4.1-management-alpine
         template: asyncRabbitmq/statefulset.yaml
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/library/rabbitmq:4.4.0-management-alpine
+          value: docker.io/library/rabbitmq:4.4.1-management-alpine
         template: eventsRabbitmq/statefulset.yaml
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
         template: gateway/deployment.yaml
       - equal:
           path: spec.containers[0].image
-          value: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+          value: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
         template: tests/test-gateway.yaml
 
   - it: lets an explicit repository override the provider, and each component its tag

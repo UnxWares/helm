@@ -2,7 +2,8 @@
 # shellcheck disable=SC2016 # the $names in single quotes are jq variables
 # End-to-end check of a fresh cloudreve release, through its Service: the first account signs up and becomes
 # administrator, logs in, uploads a file, finds it in the listing, downloads the same content back, and gets a
-# thumbnail generated for an uploaded image.
+# thumbnail generated for an uploaded image. Then WebDAV: a read-only account reads but cannot write (PROPPATCH
+# included), and an account scoped to a folder writes into it but cannot reach the files outside it through `..`.
 #
 # usage: cloudreve-e2e.sh <namespace> <release>
 set -euo pipefail
@@ -93,5 +94,55 @@ done
 curl -sSf -o "$WORK/thumb.bin" "$(local_url "$thumb")"
 head -c 8 "$WORK/thumb.bin" | od -An -tx1 | grep -qE '89 50 4e 47|ff d8 ff|52 49 46 46' || fail "the thumbnail is not an image"
 ok "a thumbnail is generated for an uploaded image"
+
+# WebDAV accounts of the same user: a read-only one on the whole space, a read-write one scoped to a folder.
+api -X POST "${auth[@]}" -H 'content-type: application/json' "$API/file/create" \
+  -d '{"type": "folder", "uri": "cloudreve://my/scoped"}' >/dev/null
+dav_account() { # name, root URI, read-only (true or false); prints the account password
+  api -X PUT "${auth[@]}" -H 'content-type: application/json' "$API/devices/dav" \
+    -d "$(json --arg n "$1" --arg u "$2" --argjson r "$3" '{name: $n, uri: $u, readonly: $r}')" | jq -r .password
+}
+# Prints the HTTP status of a WebDAV request (password, method, path under /dav/, extra curl arguments). The path is
+# sent as is: `%2e%2e` reaches Cloudreve, which decodes it to `..`.
+dav() {
+  local password=$1 method=$2 path=$3
+  shift 3
+  curl -sS --path-as-is -o "$WORK/dav.body" -D "$WORK/dav.headers" -w '%{http_code}' -u "$email:$password" \
+    -X "$method" "$@" "http://127.0.0.1:$PORT/dav/$path"
+}
+readonly_password=$(dav_account e2e-read-only cloudreve://my true)
+scoped_password=$(dav_account e2e-scoped cloudreve://my/scoped false)
+
+status=$(dav "$readonly_password" PROPFIND hello.txt -H 'Depth: 0')
+[ "$status" = 207 ] || fail "PROPFIND through the read-only WebDAV account answers $status"
+status=$(dav "$readonly_password" GET hello.txt)
+case $status in
+  200) cp "$WORK/dav.body" "$WORK/dav-download.bin" ;;
+  302) curl -sSf -o "$WORK/dav-download.bin" "$(local_url "$(sed -n 's/^[Ll]ocation: *//p' "$WORK/dav.headers" | tr -d '\r')")" ;;
+  *) fail "GET through the read-only WebDAV account answers $status" ;;
+esac
+cmp -s "$WORK/hello.txt" "$WORK/dav-download.bin" || fail "the file read through WebDAV differs from the uploaded one"
+ok "a read-only WebDAV account lists and reads files"
+
+status=$(dav "$readonly_password" PUT read-only.txt -H 'content-type: text/plain' --data-binary "@$WORK/hello.txt")
+[ "$status" = 403 ] || fail "PUT through the read-only WebDAV account answers $status instead of 403"
+proppatch='<?xml version="1.0" encoding="utf-8"?>
+<D:propertyupdate xmlns:D="DAV:" xmlns:E="urn:e2e"><D:set><D:prop><E:note>e2e</E:note></D:prop></D:set></D:propertyupdate>'
+status=$(dav "$readonly_password" PROPPATCH hello.txt -H 'content-type: application/xml' --data-binary "$proppatch")
+[ "$status" = 403 ] || fail "PROPPATCH through the read-only WebDAV account answers $status instead of 403"
+ok "a read-only WebDAV account cannot write, properties included"
+
+status=$(dav "$scoped_password" PUT inside.txt -H 'content-type: text/plain' --data-binary "@$WORK/hello.txt")
+[ "$status" = 201 ] || fail "PUT through the scoped WebDAV account answers $status"
+listing=$(api "${auth[@]}" "$API/file?uri=cloudreve%3A%2F%2Fmy%2Fscoped%2F&page=0&page_size=50")
+[ "$(jq -r '.files[] | select(.name == "inside.txt") | .size' <<<"$listing")" = "$(stat -c %s "$WORK/hello.txt")" ] ||
+  fail "inside.txt, written through the scoped WebDAV account, is not in its folder: $listing"
+ok "a scoped WebDAV account writes into its folder"
+
+for method in PROPFIND GET; do
+  status=$(dav "$scoped_password" "$method" '%2e%2e/hello.txt' -H 'Depth: 0')
+  [ "$status" = 403 ] || fail "$method of ../hello.txt through the scoped WebDAV account answers $status instead of 403"
+done
+ok "a scoped WebDAV account cannot reach the files outside its folder"
 
 echo "All end-to-end checks passed"

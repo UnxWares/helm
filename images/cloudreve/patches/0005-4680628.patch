@@ -1,0 +1,27 @@
+From 468062809d7e8a2bb292128718ac024f4e16b40c Mon Sep 17 00:00:00 2001
+From: Aaron Liu <abslant.liu@gmail.com>
+Date: Mon, 23 Nov 2026 17:23:12 +0800
+Subject: [PATCH] fix(passkey): correct session key deletion in
+ FinishPasskeyLoginService
+
+Ported-from: e1f0e7ec535d60b35d885eb7b0d366a5a7a10102
+---
+ service/user/passkey.go | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/service/user/passkey.go b/service/user/passkey.go
+index 4fa928d..c215e73 100644
+--- a/service/user/passkey.go
++++ b/service/user/passkey.go
+@@ -98,7 +98,7 @@ func (s *FinishPasskeyLoginService) FinishPasskeyLogin(c *gin.Context) (*ent.Use
+ 		return nil, serializer.NewError(serializer.CodeNotFound, "Session not found", nil)
+ 	}
+ 
+-	_ = kv.Delete(authnSessionKey, s.Response)
++	_ = kv.Delete(authnSessionKey, s.SessionID)
+ 
+ 	webAuthn, err := dep.WebAuthn(c)
+ 	if err != nil {
+-- 
+2.56.1
+

@@ -1,0 +1,61 @@
+name: Compatibility
+
+# The deprecation policy (CONTRIBUTING.md, "Deprecation policy"): an upgrade with the same values file keeps working.
+# .github/scripts/deprecations.py checks the charts/*/deprecations.yaml files and, against the commit a pull request
+# merges into (or the previous commit of main), fails when a values.yaml key disappears without a deprecation whose
+# removal date has come. Due deprecations are reported as warnings. Runs on every pull request, every push to main,
+# and every Tuesday, so that the deprecations that fall due show up.
+on:
+    pull_request:
+        branches:
+            - main
+    push:
+        branches:
+            - main
+    schedule:
+        - cron: "23 5 * * 2"
+    workflow_dispatch:
+
+concurrency:
+    group: compatibility-${{ github.ref }}
+    cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions: {}
+
+jobs:
+    deprecations:
+        name: Deprecation policy
+        # The system Python of ubuntu-24.04 has PyYAML.
+        runs-on: ubuntu-24.04
+        permissions:
+            contents: read
+        steps:
+            - name: Checkout
+              uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
+
+            - name: Unit tests of the checker
+              env:
+                  PYTHONDONTWRITEBYTECODE: "1"
+              run: python3 -m unittest discover -s .github/scripts/tests -v
+
+            # Pull requests: the checkout is the merge commit, whose first parent is the main commit it merges into.
+            # Pushes: the previous commit of main. Other runs check the files without a comparison.
+            - name: Check the deprecations
+              env:
+                  EVENT: ${{ github.event_name }}
+                  BEFORE: ${{ github.event.before }}
+              run: |
+                  base=""
+                  case "$EVENT" in
+                      pull_request) base=$(git rev-parse HEAD^1) ;;
+                      push)
+                          if [[ -n "$BEFORE" && ! "$BEFORE" =~ ^0+$ ]] && git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+                              base=$BEFORE
+                          fi
+                          ;;
+                  esac
+                  echo "Base: ${base:-none}"
+                  .github/scripts/deprecations.py ${base:+--base "$base"}

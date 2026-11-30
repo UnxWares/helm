@@ -1,6 +1,6 @@
 # OpenEverest Database Tools Helm Chart
 
-![Version: 2026.11.6](https://img.shields.io/badge/Version-2026.11.6-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.17.0](https://img.shields.io/badge/AppVersion-1.17.0-informational?style=flat-square)
+![Version: 2026.11.7](https://img.shields.io/badge/Version-2026.11.7-informational?style=flat-square) ![Type: application](https://img.shields.io/badge/Type-application-informational?style=flat-square) ![AppVersion: 1.17.1](https://img.shields.io/badge/AppVersion-1.17.1-informational?style=flat-square)
 [![UWOSC: maintained](https://helm.unxwares.studio/assets/uwosc/mini-maintained.svg)](https://helm.unxwares.studio/#open-source)
 
 Database initialization Jobs for [OpenEverest](https://openeverest.io) by UnxWares. Each Job waits until an
@@ -14,9 +14,10 @@ PostgreSQL, MySQL (Percona XtraDB Cluster) or MongoDB (Percona Server for MongoD
   `status.status: ready`, then the client retries until the admin user can log in.
 - **Idempotent**: databases and users are created when missing, grants are re-applied and user passwords are
   re-synced from their Secret. Running a Job twice is harmless.
-- **Small, patched images**: the UnxWares client images (`psql`, `mysql` and `mongosh` alone, rebuilt twice a week,
-  signed, see [images/](https://github.com/UnxWares/helm/tree/main/images)) and the distroless
-  `registry.k8s.io/kubectl`; nothing is installed when the Job starts, every image is scanned by Artifact Hub.
+- **Small, patched images**: the UnxWares images (`psql`, `mysql` and `mongosh` alone, and kubectl built with current
+  Go modules; distroless or Alpine, rebuilt twice a week, signed, see
+  [images/](https://github.com/UnxWares/helm/tree/main/images)); nothing is installed when the Job starts, every
+  image is scanned by Artifact Hub.
 - **Tested end to end**: in CI, the Jobs run against real PostgreSQL, MySQL and MongoDB servers, then the
   application users log in and their rights and the init scripts are checked, before and after a password rotation.
 - **Injection-safe**: usernames and passwords stay in Secrets and environment variables, never in SQL or
@@ -30,13 +31,13 @@ PostgreSQL, MySQL (Percona XtraDB Cluster) or MongoDB (Percona Server for MongoD
 
 Kubernetes: `>=1.27.0-0`
 
-- OpenEverest 1.x (tested with 1.17.0): the Jobs wait on
+- OpenEverest 1.x (tested with 1.17.1): the Jobs wait on
   `databaseclusters.everest.percona.com` (API `v1alpha1`).
 - The Jobs, their ConfigMaps and RBAC are created in `global.namespace` (default `everest-databases`), which must
   be a [namespace managed by OpenEverest](https://openeverest.io/documentation/current/administer/manage_namespaces.html)
   holding the DatabaseClusters and their credential Secrets. Leave it empty to use the release namespace.
-- The nodes must be able to pull from `ghcr.io` and `registry.k8s.io` (or your mirror, see `image.*`), on amd64 or
-  arm64.
+- The nodes must be able to pull from `ghcr.io` (or your mirror, see `image.*`), on amd64 or arm64; from
+  `registry.k8s.io` too if you run the official kubectl image.
 
 ## Installation
 
@@ -97,13 +98,21 @@ The admin credentials come from `adminCredentialsSecret`; each user comes from i
 | PostgreSQL | `ghcr.io/unxwares/postgresql-client:18` (psql of the latest PostgreSQL 18 release) | `docker.io/library/postgres:<version>-alpine` |
 | MySQL | `ghcr.io/unxwares/mysql-client:8.4` (Oracle MySQL client of the latest 8.4 release) | `docker.io/library/mysql:8.4.x` |
 | MongoDB | `ghcr.io/unxwares/mongosh:<version>` (official mongosh release) | `docker.io/library/mongo:<version>` |
-| Wait containers | `registry.k8s.io/kubectl:<version>` (distroless) | |
+| Wait containers | `ghcr.io/unxwares/kubectl:<version>` (kubectl of the Kubernetes release, built with current Go modules, distroless) | `registry.k8s.io/kubectl:<version>` |
 
 The UnxWares images hold the client alone instead of a whole database server image, run as uid 65532 and are rebuilt
 twice a week on current bases, signed with cosign (sources and verification command in
 [images/](https://github.com/UnxWares/helm/tree/main/images)). The mongosh image keeps the SBOM of the release, so
-scanners also see the dependencies mongosh bundles. Known vulnerabilities are tracked daily in the
+scanners also see the dependencies mongosh bundles. The kubectl image is built from the sources of the Kubernetes
+release with the Go module updates that the official image only gets with the next Kubernetes release; it has the
+same entrypoint (`/bin/kubectl`) and tags (`v1.37.3`). Known vulnerabilities are tracked daily in the
 [CVE watch](https://github.com/UnxWares/helm/issues?q=is%3Aissue+is%3Aopen+label%3Acve-watch) issue.
+
+`image.kubectl.repository` and `image.kubectl.tag` are empty by default: `ghcr.io/unxwares/kubectl` and the
+Kubernetes release the chart is tested with. Set the repository to `registry.k8s.io/kubectl` to run the official
+image. Values written for the releases before 2026.11.7, when the official image was the default, keep it: an
+`image.kubectl` that sets a `tag` or a `digest` without a `repository` runs `registry.k8s.io/kubectl` (the release
+notes say so). To pin the UnxWares image by digest, set its repository too.
 
 Each image is a `{repository, tag, digest}` object; the digest takes precedence over the tag. An entry can override
 its engine image with `image`; an entry that sets its own `repository` or `tag` without a `digest` does not inherit
@@ -113,7 +122,7 @@ the digest of the engine image:
 image:
   postgresql:
     repository: docker.io/library/postgres
-    tag: 18.6-alpine
+    tag: 18.7-alpine
   mysql:
     digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
 ```
@@ -311,8 +320,8 @@ on each `ci/*-values.yaml` (`default`, `compat`, `e2e`), validates the rendered 
 `ct lint` and checks the Artifact Hub metadata and the generated README and schema. chart-testing does not install
 this chart: it needs the OpenEverest operator.
 
-The end-to-end test (`.github/workflows/e2e.yaml`) installs it instead, in kind, with the client images built from the
-same commit, against real PostgreSQL 18 (with TLS), MySQL 8.4 and MongoDB 7.0 (replica set) servers and a stand-in for
+The end-to-end test (`.github/workflows/e2e.yaml`) installs it instead, in kind, with the client and kubectl images
+built from the same commit, against real PostgreSQL 18 (with TLS), MySQL 8.4 and MongoDB 7.0 (replica set) servers and a stand-in for
 the operator (a minimal `DatabaseCluster` CRD whose clusters are reported ready once their server is). The Jobs must
 complete, then the test logs in as the application users, never the admin, and checks:
 
@@ -321,7 +330,8 @@ complete, then the test logs in as the application users, never the admin, and c
 - MySQL: encrypted login, exactly the configured privileges on its database and none global, the table of the init
   script, no access to the system tables;
 - MongoDB: login and writes on its database, the unique index of the init script is enforced, no access to another
-  database.
+  database;
+- kubectl: the wait containers of every Job ran the kubectl image of the commit and saw their cluster ready.
 
 It then gives the users new passwords, runs the Jobs again and repeats the checks, which covers idempotency and
 `updateUserPasswords`. It runs on pull requests that touch the chart or its images, on every push to main and every
@@ -342,6 +352,17 @@ message, the SQL and scripts generated for each engine with the examples of this
 - **Add a database or a user**: add it to the entry and upgrade; the Job of that entry gets a new name and runs.
 
 ## Upgrading
+
+### To 2026.11.7
+
+No value to change:
+
+- The wait containers run `ghcr.io/unxwares/kubectl:v1.37.3` instead of `registry.k8s.io/kubectl:v1.37.2`: kubectl of
+  the same Kubernetes release line, built by UnxWares with the Go module updates the official image lacks, with the
+  same entrypoint. Allow pulls from `ghcr.io` if your nodes go through a mirror. To keep the official image, set
+  `image.kubectl.repository: registry.k8s.io/kubectl`. Values that set `image.kubectl.tag` or `image.kubectl.digest`
+  without a repository keep the official image, as before.
+- The Jobs get new names (the hash covers the chart version and the images) and run again, which is harmless.
 
 ### To 2026.11.1
 
@@ -379,6 +400,16 @@ No value to change, unless you pin the client images:
   user; init scripts run there unless `initScriptsDatabase` is set.
 - **MongoDB**: the Job works now (it always failed before). Init scripts run with `db` set to
   `initScriptsDatabase` (default: first entry of `databases`).
+
+## Deprecations
+
+Deprecated values still work until their removal date; the release notes (`helm install`/`helm upgrade` output)
+print a warning while they are set. The list is kept in
+[deprecations.yaml](https://github.com/UnxWares/helm/blob/main/charts/openeverest-database-tools/deprecations.yaml).
+
+| Value | Deprecated in | Removed not before | Replacement |
+|-------|---------------|--------------------|-------------|
+| `securityContext` | 2026.10.1 (2026-10-20) | 2026-11-19 | `podSecurityContext` (and `containerSecurityContext`) |
 
 ## Troubleshooting
 
@@ -432,11 +463,11 @@ cluster yourself if they are no longer needed.
 | global.waitForCluster | bool | `true` | Wait for the DatabaseCluster to exist and report `status.status: ready` (kubectl init containers) before connecting. |
 | global.waitTimeoutSeconds | int | `300` | Timeout of each wait step (creation, then readiness), in seconds. |
 | image.kubectl.digest | string | `""` | kubectl image digest (`sha256:...`). |
-| image.kubectl.repository | string | `"registry.k8s.io/kubectl"` | kubectl image repository (distroless, used by the wait init containers). |
-| image.kubectl.tag | string | `"v1.37.2"` | kubectl image tag. |
+| image.kubectl.repository | string | `""` | kubectl image repository (wait init containers). Empty: `ghcr.io/unxwares/kubectl`, kubectl built from the Kubernetes release sources with current Go modules (distroless, non-root, rebuilt twice a week); but when `tag` or `digest` is set, the official `registry.k8s.io/kubectl`, the default of the releases before 2026.11.7, for which such values were written. Set `registry.k8s.io/kubectl` to run the official image. |
+| image.kubectl.tag | string | `""` | kubectl image tag. Empty: `v1.37.3`, the Kubernetes release the chart is tested with (both images use the Kubernetes release tags). |
 | image.mongodb.digest | string | `""` | MongoDB client image digest (`sha256:...`). |
 | image.mongodb.repository | string | `"ghcr.io/unxwares/mongosh"` | MongoDB client image repository (mongosh). `docker.io/library/mongo` also works. |
-| image.mongodb.tag | string | `"2.14.2"` | MongoDB client image tag (mongosh version). |
+| image.mongodb.tag | string | `"2.14.3"` | MongoDB client image tag (mongosh version). |
 | image.mysql.digest | string | `""` | MySQL client image digest (`sha256:...`). |
 | image.mysql.repository | string | `"ghcr.io/unxwares/mysql-client"` | MySQL client image repository (mysql). `docker.io/library/mysql` also works. |
 | image.mysql.tag | string | `"8.4"` | MySQL client image tag (MySQL release series, latest client at each weekly rebuild). |
@@ -454,7 +485,7 @@ cluster yourself if they are no longer needed.
 | rbac.create | bool | `true` | Create a ServiceAccount (unless `rbac.serviceAccountName` names an existing one) and a Role/RoleBinding allowing it to read DatabaseClusters. |
 | rbac.serviceAccountName | string | `""` | Existing ServiceAccount to run the Jobs as. Empty: a dedicated `<release>-openeverest-database-tools` account is created when `rbac.create` is true, `default` otherwise. The former default value `default` is ignored when `rbac.create` is true. |
 | resources | object | `{"limits":{"memory":"512Mi"},"requests":{"cpu":"10m","memory":"64Mi"}}` | Resources of every container (overridable per entry with `resources`). |
-| securityContext | object | `{}` | DEPRECATED, use `podSecurityContext`. Still merged into the pod security context for backward compatibility. |
+| securityContext | object | `{}` | DEPRECATED since 2026.10.1 (2026-10-20), removed not before 2026-11-19: use `podSecurityContext`. Still merged into the pod security context. |
 | tolerations | list | `[]` | Tolerations. |
 
 ## License

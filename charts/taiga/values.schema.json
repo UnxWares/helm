@@ -499,7 +499,7 @@
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag.",
+                            "description": "Image tag (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or the migration of the README (a major version cannot start on the data directory of the previous one).",
                             "type": "string"
                         }
                     }
@@ -996,11 +996,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "Gateway image (unprivileged nginx, listens on 8080).",
+                            "description": "Gateway image (unprivileged nginx, listens on 8080), the same with both `global.imageProvider` values. Empty: `docker.io/nginx/nginx-unprivileged`, the official image. When `tag` is set without it: `docker.io/nginxinc/nginx-unprivileged`, as in the releases before 2026.11.6, a repository that stopped receiving updates on 2026-10-23. Set the repository whenever you set the tag.",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Image tag (nginx stable branch).",
+                            "description": "Image tag (nginx stable branch). Empty: `1.30.8-alpine-slim`, or `1.30.6-alpine-slim` (its last stable build) for a repository ending in `nginxinc/nginx-unprivileged`.",
                             "type": "string"
                         }
                     }

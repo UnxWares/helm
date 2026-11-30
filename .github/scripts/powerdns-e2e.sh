@@ -3,10 +3,11 @@
 # End-to-end check of a powerdns release: the REST API refuses a missing or wrong key, creates a zone with its
 # records and changes one; the authoritative server answers them over UDP and TCP, from another pod, and still
 # answers after a restart (the zones are in the database); with the recursor, the same records resolve through it.
-# Also checked: the server runs as uid 953 without any capability, the DNS Services only carry DNS, and with the
-# NetworkPolicy a pod outside networkPolicy.apiAllowedFrom cannot reach the API. Each run creates its own zone,
-# e2e-<timestamp>.example.test (the recursor of ci/default-values.yaml forwards example.test). The client pods
-# stop by themselves after 10 minutes: nothing is deleted.
+# Also checked: the API reports the PowerDNS version of the chart appVersion, the server runs as uid 953 without any
+# capability, the DNS Services only carry DNS, and with the NetworkPolicy a pod outside networkPolicy.apiAllowedFrom
+# cannot reach the API. Each run creates its own zone, e2e-<timestamp>.example.test (the recursor of
+# ci/default-values.yaml forwards example.test). The client pods stop by themselves after 10 minutes: nothing is
+# deleted.
 #
 # usage: powerdns-e2e.sh <namespace> <release>
 set -euo pipefail
@@ -59,6 +60,8 @@ call() { # expected HTTP status, key, curl arguments: prints the body
 }
 server=$(call 200 "$KEY" "$API")
 expect "the API answers with the key" "authoritative" "$(jq -r .daemon_type <<<"$server")"
+app_version=$(kc get deploy "$dns_service" -o jsonpath='{.metadata.labels.app\.kubernetes\.io/version}')
+expect "the server is the PowerDNS release of appVersion ($app_version)" "$app_version" "$(jq -r .version <<<"$server")"
 call 401 "" "$API" >/dev/null
 ok "the API refuses a request without a key"
 call 401 "wrong-$KEY" "$API" >/dev/null

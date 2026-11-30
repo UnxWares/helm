@@ -1,0 +1,71 @@
+Update @sveltejs/kit to 2.70.4 and fast-xml-parser to 5.12.0 in the Kener 4.2.2 lockfile (UnxWares, not upstream as
+of v4.2.2).
+
+- @sveltejs/kit 2.70.3 to 2.70.4, same dependencies and peer dependencies: fixes CVE-2026-128117
+  (GHSA-mw6w-2fmv-pvw3, medium: adapter-node crashes with an unhandled URIError when `reroute` rewrites a malformed
+  path, and Kener has a `reroute` hook in src/hooks.ts) and CVE-2026-128116 (GHSA-rqp5-r3wg-vg35, medium). Kit is a
+  build dependency, but the server bundle in build/ is compiled from it, and it stays in the production
+  node_modules as a peer dependency of @scalar/sveltekit.
+- fast-xml-parser 5.11.2 to 5.12.0 (used by gamedig), with is-unsafe 2.0.2 to 2.0.3 that 5.12.0 requires: fixes
+  CVE-2026-126066 (GHSA-474x-hrwr-fgx4, low: quadratic CPU on unterminated stop-node tags).
+
+package.json is unchanged: its ranges (^2.53.3, the ^5.5.6 override of fast-xml-parser) accept these versions.
+
+diff -u a/package-lock.json b/package-lock.json
+--- a/package-lock.json
++++ b/package-lock.json
+@@ -2377,9 +2377,9 @@
+       }
+     },
+     "node_modules/@sveltejs/kit": {
+-      "version": "2.70.3",
+-      "resolved": "https://registry.npmjs.org/@sveltejs/kit/-/kit-2.70.3.tgz",
+-      "integrity": "sha512-UDvEYuZqAMbfB/oXIoqKvbKcb7YczK5zYrzmsGV1zRJk03jntwp8dXiYoIJotxAndsKvcPFtx9H1GRSKFdSHgg==",
++      "version": "2.70.4",
++      "resolved": "https://registry.npmjs.org/@sveltejs/kit/-/kit-2.70.4.tgz",
++      "integrity": "sha512-IDfRnmSXgtlmv5Q+KyvP1HGr2XUvZooo0yBwzTnJA7CBbczy+sSMHXubfbcI9gz4EKksRSyYx44y/eCcf/B+rg==",
+       "license": "MIT",
+       "dependencies": {
+         "@standard-schema/spec": "^1.0.0",
+@@ -5537,9 +5537,9 @@
+       }
+     },
+     "node_modules/fast-xml-parser": {
+-      "version": "5.11.2",
+-      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.11.2.tgz",
+-      "integrity": "sha512-R9iDuNrQYeQut46cn2r2wHKn4HYzVDvDm5J1wW+koZewykv0yuO2HChTYeZtrULyHIDM9cj9TUXloCsueCQUog==",
++      "version": "5.12.0",
++      "resolved": "https://registry.npmjs.org/fast-xml-parser/-/fast-xml-parser-5.12.0.tgz",
++      "integrity": "sha512-/pXxRBtwxY9w8z7YbgsvIPPcPvFDsTbIkWwTQJhzNJPokj+TbN6ftmcv4j/pEQDvOCNnKGDzuk5Bo2oogIOiFg==",
+       "funding": [
+         {
+           "type": "github",
+@@ -5548,11 +5548,11 @@
+       ],
+       "license": "MIT",
+       "dependencies": {
+-        "@nodable/entities": "^3.0.1",
+-        "fast-xml-builder": "^1.2.0",
+-        "is-unsafe": "^2.0.0",
++        "@nodable/entities": "^3.1.0",
++        "fast-xml-builder": "^1.3.1",
++        "is-unsafe": "^2.0.3",
+         "path-expression-matcher": "^1.6.2",
+-        "strnum": "^2.4.2",
++        "strnum": "^2.5.1",
+         "xml-naming": "^0.3.0"
+       },
+       "bin": {
+@@ -6763,9 +6763,9 @@
+       }
+     },
+     "node_modules/is-unsafe": {
+-      "version": "2.0.2",
+-      "resolved": "https://registry.npmjs.org/is-unsafe/-/is-unsafe-2.0.2.tgz",
+-      "integrity": "sha512-HgbIHPBH0KHHCcjLfGsCvhtPTVxjaAZlXjwdz7/GQC40SjSe4sfQsar8J5VFo8JOSbarkpV0OLG95bbaNd9aAQ==",
++      "version": "2.0.3",
++      "resolved": "https://registry.npmjs.org/is-unsafe/-/is-unsafe-2.0.3.tgz",
++      "integrity": "sha512-ZBllczCCO267vgdFb6Tq3pv+LhHaCiGMdr+ZsuL+OopruAg7S+3ZDs1vD0RPC0uSrkjzbraxaGjtX1YBxjPeFQ==",
+       "funding": [
+         {
+           "type": "github",

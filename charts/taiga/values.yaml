@@ -201,8 +201,9 @@ db:
     # -- PostgreSQL image. Empty: `ghcr.io/unxwares/postgres` or `docker.io/library/postgres`, from
     # `global.imageProvider`.
     repository: ""
-    # -- Image tag.
-    tag: "17.11-alpine"
+    # -- Image tag (PostgreSQL 17). PostgreSQL 18 (`18.7-alpine`) is opt-in: a new database, or the migration of the
+    # README (a major version cannot start on the data directory of the previous one).
+    tag: "17.12-alpine"
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -452,7 +453,7 @@ asyncRabbitmq:
     # -- RabbitMQ image.
     repository: docker.io/library/rabbitmq
     # -- Image tag.
-    tag: "4.4.0-management-alpine"
+    tag: "4.4.1-management-alpine"
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -532,7 +533,7 @@ eventsRabbitmq:
     # -- RabbitMQ image.
     repository: docker.io/library/rabbitmq
     # -- Image tag.
-    tag: "4.4.0-management-alpine"
+    tag: "4.4.1-management-alpine"
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 
@@ -776,10 +777,14 @@ gateway:
   replicaCount: 1
 
   image:
-    # -- Gateway image (unprivileged nginx, listens on 8080).
-    repository: docker.io/nginxinc/nginx-unprivileged
-    # -- Image tag (nginx stable branch).
-    tag: 1.30.6-alpine-slim
+    # -- Gateway image (unprivileged nginx, listens on 8080), the same with both `global.imageProvider` values. Empty:
+    # `docker.io/nginx/nginx-unprivileged`, the official image. When `tag` is set without it:
+    # `docker.io/nginxinc/nginx-unprivileged`, as in the releases before 2026.11.6, a repository that stopped receiving
+    # updates on 2026-10-23. Set the repository whenever you set the tag.
+    repository: ""
+    # -- Image tag (nginx stable branch). Empty: `1.30.8-alpine-slim`, or `1.30.6-alpine-slim` (its last stable build)
+    # for a repository ending in `nginxinc/nginx-unprivileged`.
+    tag: ""
     # -- Image pull policy.
     pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
 

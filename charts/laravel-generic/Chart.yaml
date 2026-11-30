@@ -2,9 +2,9 @@ apiVersion: v2
 name: laravel-generic
 description: Run your own Laravel application image on Kubernetes (FrankenPHP, or PHP-FPM with an nginx sidecar) with queue workers, scheduler, migrations and hardened defaults.
 type: application
-version: 2026.11.5
+version: 2026.11.6
 # Laravel version the chart targets (informational: the image tag is always yours, see image.tag).
-appVersion: "12.x"
+appVersion: "13.x"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/laravel-generic
 icon: https://avatars.githubusercontent.com/u/958072?s=200&v=4
@@ -41,18 +41,22 @@ annotations:
     - name: Chart source
       url: https://github.com/UnxWares/helm/tree/main/charts/laravel-generic
     - name: Laravel deployment documentation
-      url: https://laravel.com/docs/12.x/deployment
+      url: https://laravel.com/docs/13.x/deployment
     - name: FrankenPHP documentation
       url: https://frankenphp.dev/docs/
     - name: Support
       url: https://github.com/UnxWares/helm/issues
   artifacthub.io/images: |
     - name: nginx-unprivileged
-      image: docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim
+      image: docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim
   artifacthub.io/changes: |
+    - kind: security
+      description: "The nginx sidecar (fpm runtime) and the helm test pod run docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim, where NGINX now publishes its official unprivileged image, rebuilt every week. The previous default, docker.io/nginxinc/nginx-unprivileged:1.30.6-alpine-slim, comes from a repository that stopped receiving updates on 2026-10-23: nginx 1.30.8 fixes CVE-2026-113425, CVE-2026-121810, CVE-2026-123007 and CVE-2026-123633 (critical), CVE-2026-118899 and CVE-2026-123634 (high), and the current Alpine packages fix CVE-2026-107891 (musl) and CVE-2026-85091 (zlib)."
     - kind: changed
-      description: "README: the UnxWares Open Source & Community (UWOSC) badge, the chart being maintained by UnxWares. The templates and values are unchanged."
-  artifacthub.io/containsSecurityUpdates: "false"
+      description: "workload.nginx.image.repository and workload.nginx.image.tag are empty by default and filled in by the chart (an empty value no longer fails). Values that set them keep exactly what they set: the nginxinc repository without a tag keeps 1.30.6-alpine-slim, a tag or digest without a repository keeps the nginxinc repository. The release notes warn when a pod still runs the nginxinc repository; see the Upgrading notes."
+    - kind: changed
+      description: "appVersion 13.x: the end-to-end test runs a Laravel 13 application (laravel/framework 13.44.1, which fixes the low-severity GHSA-63hm-g96r-2m2q of the version it ran), and checks the nginx release of the sidecar image."
+  artifacthub.io/containsSecurityUpdates: "true"
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc

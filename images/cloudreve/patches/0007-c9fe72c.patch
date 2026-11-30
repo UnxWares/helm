@@ -1,0 +1,504 @@
+From c9fe72ca4f4b17c15caaae21ff7e2a4007a9c153 Mon Sep 17 00:00:00 2001
+From: Aaron Liu <abslant.liu@gmail.com>
+Date: Mon, 23 Nov 2026 17:33:09 +0800
+Subject: [PATCH] fix: prevent remote download path traversal
+
+Ported-from: 8f68426c0d0363a3074a41b8b8d6d18f9d62a77c
+---
+ pkg/filemanager/workflows/remote_download.go  | 108 +++++---
+ .../workflows/remote_download_test.go         | 230 ++++++++++++++++++
+ pkg/filemanager/workflows/upload.go           |  24 +-
+ 3 files changed, 326 insertions(+), 36 deletions(-)
+ create mode 100644 pkg/filemanager/workflows/remote_download_test.go
+
+diff --git a/pkg/filemanager/workflows/remote_download.go b/pkg/filemanager/workflows/remote_download.go
+index 4b78afc..897ce56 100644
+--- a/pkg/filemanager/workflows/remote_download.go
++++ b/pkg/filemanager/workflows/remote_download.go
+@@ -7,7 +7,6 @@ import (
+ 	"fmt"
+ 	"os"
+ 	"path"
+-	"path/filepath"
+ 	"strings"
+ 	"sync"
+ 	"sync/atomic"
+@@ -334,15 +333,12 @@ func (m *RemoteDownloadTask) slaveTransfer(ctx context.Context, dep dependency.D
+ 		if err != nil {
+ 			return task.StatusError, fmt.Errorf("failed to parse dst uri %q: %s (%w)", m.state.Dst, err, queue.CriticalErr)
+ 		}
+-
+-		// Create slave upload task
+-		payload := &SlaveUploadTaskState{
+-			Files:       []SlaveUploadEntity{},
+-			MaxParallel: dep.SettingProvider().MaxParallelTransfer(ctx),
+-			UserID:      u.ID,
++		if m.state.Status.SavePath == "" {
++			return task.StatusError, fmt.Errorf("download save path is empty (%w)", queue.CriticalErr)
+ 		}
+ 
+ 		// Construct files to be transferred
++		files := []SlaveUploadEntity{}
+ 		for _, f := range m.state.Status.Files {
+ 			if !f.Selected {
+ 				continue
+@@ -353,9 +349,12 @@ func (m *RemoteDownloadTask) slaveTransfer(ctx context.Context, dep dependency.D
+ 				continue
+ 			}
+ 
+-			dst := dstUri.JoinRaw(sanitizeFileName(f.Name))
++			dst, err := remoteDownloadDestination(dstUri, f.Name)
++			if err != nil {
++				return task.StatusError, fmt.Errorf("invalid download file %q: %s (%w)", f.Name, err, queue.CriticalErr)
++			}
+ 			src := path.Join(m.state.Status.SavePath, f.Name)
+-			payload.Files = append(payload.Files, SlaveUploadEntity{
++			files = append(files, SlaveUploadEntity{
+ 				Src:   src,
+ 				Uri:   dst,
+ 				Size:  f.Size,
+@@ -363,6 +362,13 @@ func (m *RemoteDownloadTask) slaveTransfer(ctx context.Context, dep dependency.D
+ 			})
+ 		}
+ 
++		payload := &SlaveUploadTaskState{
++			Files:       files,
++			SourceRoot:  m.state.Status.SavePath,
++			MaxParallel: dep.SettingProvider().MaxParallelTransfer(ctx),
++			UserID:      u.ID,
++		}
++
+ 		payloadStr, err := json.Marshal(payload)
+ 		if err != nil {
+ 			return task.StatusError, fmt.Errorf("failed to marshal payload: %w", err)
+@@ -430,46 +436,56 @@ func (m *RemoteDownloadTask) masterTransfer(ctx context.Context, dep dependency.
+ 		m.state.Transferred = make(map[int]interface{})
+ 	}
+ 
+-	maxParallel := dep.SettingProvider().MaxParallelTransfer(ctx)
+-	wg := sync.WaitGroup{}
+-	worker := make(chan int, maxParallel)
+-	for i := 0; i < maxParallel; i++ {
+-		worker <- i
++	dstUri, err := fs.NewUriFromString(m.state.Dst)
++	if err != nil {
++		return task.StatusError, fmt.Errorf("failed to parse dst uri: %s (%w)", err, queue.CriticalErr)
++	}
++	if m.state.Status.SavePath == "" {
++		return task.StatusError, fmt.Errorf("download save path is empty (%w)", queue.CriticalErr)
+ 	}
+ 
+ 	// Sum up total count and select files
++	type transferFile struct {
++		downloader.TaskFile
++		dst *fs.URI
++	}
+ 	totalCount := 0
+ 	totalSize := int64(0)
+-	allFiles := make([]downloader.TaskFile, 0, len(m.state.Status.Files))
++	allFiles := make([]transferFile, 0, len(m.state.Status.Files))
+ 	for _, f := range m.state.Status.Files {
+ 		if f.Selected {
+-			allFiles = append(allFiles, f)
++			dst, err := remoteDownloadDestination(dstUri, f.Name)
++			if err != nil {
++				return task.StatusError, fmt.Errorf("invalid download file %q: %s (%w)", f.Name, err, queue.CriticalErr)
++			}
++			allFiles = append(allFiles, transferFile{TaskFile: f, dst: dst})
+ 			totalSize += f.Size
+ 			totalCount++
+ 		}
+ 	}
+ 
++	maxParallel := dep.SettingProvider().MaxParallelTransfer(ctx)
++	wg := sync.WaitGroup{}
++	worker := make(chan int, maxParallel)
++	for i := 0; i < maxParallel; i++ {
++		worker <- i
++	}
++
+ 	m.Lock()
+ 	m.progress = make(queue.Progresses)
+ 	m.progress[ProgressTypeUploadCount] = &queue.Progress{Total: int64(totalCount)}
+ 	m.progress[ProgressTypeUpload] = &queue.Progress{Total: totalSize}
+ 	m.Unlock()
+ 
+-	dstUri, err := fs.NewUriFromString(m.state.Dst)
+-	if err != nil {
+-		return task.StatusError, fmt.Errorf("failed to parse dst uri: %s (%w)", err, queue.CriticalErr)
+-	}
+-
+ 	user := inventory.UserFromContext(ctx)
+ 	fm := manager.NewFileManager(dep, user)
+ 	failed := int64(0)
+ 	ae := serializer.NewAggregateError()
+ 
+-	transferFunc := func(workerId int, file downloader.TaskFile) {
+-		sanitizedName := sanitizeFileName(file.Name)
+-		dst := dstUri.JoinRaw(sanitizedName)
+-		src := filepath.FromSlash(path.Join(m.state.Status.SavePath, file.Name))
+-		m.l.Info("Uploading file %s to %s...", src, sanitizedName, dst)
++	transferFunc := func(workerId int, file transferFile) {
++		dst := file.dst
++		src := path.Join(m.state.Status.SavePath, file.Name)
++		m.l.Info("Uploading file %s to %s...", src, dst)
+ 
+ 		progressKey := fmt.Sprintf("%s%d", ProgressTypeUploadSinglePrefix, workerId)
+ 		m.Lock()
+@@ -485,7 +501,7 @@ func (m *RemoteDownloadTask) masterTransfer(ctx context.Context, dep dependency.
+ 			wg.Done()
+ 		}()
+ 
+-		fileStream, err := os.Open(src)
++		fileStream, err := openFileInRoot(m.state.Status.SavePath, src)
+ 		if err != nil {
+ 			m.l.Warning("Failed to open file %s: %s", src, err.Error())
+ 			atomic.AddInt64(&uploadProgress.Current, file.Size)
+@@ -561,10 +577,6 @@ func (m *RemoteDownloadTask) awaitSeeding(ctx context.Context, dep dependency.De
+ }
+ 
+ func (m *RemoteDownloadTask) validateFiles(ctx context.Context, dep dependency.Dep, status *downloader.TaskStatus) error {
+-	// Validate files
+-	user := inventory.UserFromContext(ctx)
+-	fm := manager.NewFileManager(dep, user)
+-
+ 	dstUri, err := fs.NewUriFromString(m.state.Dst)
+ 	if err != nil {
+ 		return fmt.Errorf("failed to parse dst uri: %w", err)
+@@ -577,14 +589,22 @@ func (m *RemoteDownloadTask) validateFiles(ctx context.Context, dep dependency.D
+ 		return fmt.Errorf("no selected file found in download task")
+ 	}
+ 
+-	validateArgs := lo.Map(selectedFiles, func(f downloader.TaskFile, _ int) fs.PreValidateFile {
+-		return fs.PreValidateFile{
++	validateArgs := make([]fs.PreValidateFile, 0, len(selectedFiles))
++	for _, f := range selectedFiles {
++		if f.Name != "" {
++			if _, err := remoteDownloadDestination(dstUri, f.Name); err != nil {
++				return fmt.Errorf("invalid download file %q: %w", f.Name, err)
++			}
++		}
++		validateArgs = append(validateArgs, fs.PreValidateFile{
+ 			Name:     sanitizeFileName(f.Name),
+ 			Size:     f.Size,
+ 			OmitName: f.Name == "",
+-		}
+-	})
++		})
++	}
+ 
++	user := inventory.UserFromContext(ctx)
++	fm := manager.NewFileManager(dep, user)
+ 	if err := fm.PreValidateUpload(ctx, dstUri, validateArgs...); err != nil {
+ 		return fmt.Errorf("failed to pre-validate files: %w", err)
+ 	}
+@@ -682,3 +702,21 @@ func sanitizeFileName(name string) string {
+ 	r := strings.NewReplacer("\\", "_", ":", "_", "*", "_", "?", "_", "\"", "_", "<", "_", ">", "_", "|", "_")
+ 	return r.Replace(name)
+ }
++
++func remoteDownloadDestination(base *fs.URI, name string) (*fs.URI, error) {
++	if strings.ContainsRune(name, 0) {
++		return nil, fmt.Errorf("download file name contains a null byte")
++	}
++	// Torrent names may contain directories, but every component must be a filename.
++	for _, component := range strings.Split(name, fs.Separator) {
++		if component == "" || component == "." || component == ".." {
++			return nil, fmt.Errorf("download file name is not a relative file path")
++		}
++	}
++
++	dst := base.JoinRaw(sanitizeFileName(name))
++	if !dst.EqualOrIsDescendantOf(base, "") || dst.IsSame(base, "") {
++		return nil, fmt.Errorf("download destination is outside the target directory")
++	}
++	return dst, nil
++}
+diff --git a/pkg/filemanager/workflows/remote_download_test.go b/pkg/filemanager/workflows/remote_download_test.go
+new file mode 100644
+index 0000000..f0d8d44
+--- /dev/null
++++ b/pkg/filemanager/workflows/remote_download_test.go
+@@ -0,0 +1,230 @@
++package workflows
++
++import (
++	"context"
++	"encoding/json"
++	"os"
++	"path"
++	"path/filepath"
++	"runtime"
++	"testing"
++
++	"github.com/cloudreve/Cloudreve/v4/application/dependency"
++	"github.com/cloudreve/Cloudreve/v4/ent"
++	"github.com/cloudreve/Cloudreve/v4/ent/task"
++	"github.com/cloudreve/Cloudreve/v4/inventory"
++	"github.com/cloudreve/Cloudreve/v4/pkg/cluster"
++	"github.com/cloudreve/Cloudreve/v4/pkg/downloader"
++	"github.com/cloudreve/Cloudreve/v4/pkg/filemanager/fs"
++	"github.com/cloudreve/Cloudreve/v4/pkg/queue"
++	"github.com/cloudreve/Cloudreve/v4/pkg/setting"
++	"github.com/stretchr/testify/require"
++)
++
++func TestRemoteDownloadDestination(t *testing.T) {
++	tests := []struct {
++		name string
++		want string
++	}{
++		{name: "file.txt", want: "file.txt"},
++		{name: "torrent/sub/file.txt", want: "torrent/sub/file.txt"},
++		{name: `torrent/a:b\c?.txt`, want: "torrent/a_b_c_.txt"},
++		{name: ".hidden/.../file.txt", want: ".hidden/.../file.txt"},
++		{name: "%2e%2e/%2ffile.txt", want: "%2e%2e/%2ffile.txt"},
++		{name: ""},
++		{name: "."},
++		{name: ".."},
++		{name: "../outside.txt"},
++		{name: "../../outside.txt"},
++		{name: "../downloads-other/outside.txt"},
++		{name: "torrent/../outside.txt"},
++		{name: "torrent/./file.txt"},
++		{name: "/absolute.txt"},
++		{name: "torrent//file.txt"},
++		{name: "torrent/"},
++		{name: "file\x00.txt"},
++	}
++	for _, root := range []string{"cloudreve://my/downloads", "cloudreve://my/"} {
++		t.Run(root, func(t *testing.T) {
++			base, err := fs.NewUriFromString(root)
++			require.NoError(t, err)
++			for _, test := range tests {
++				t.Run(test.name, func(t *testing.T) {
++					dst, err := remoteDownloadDestination(base, test.name)
++					if test.want == "" {
++						require.Error(t, err)
++						require.Nil(t, dst)
++						return
++					}
++					require.NoError(t, err)
++					require.Equal(t, path.Join(base.Path(), test.want), dst.Path())
++					require.True(t, dst.EqualOrIsDescendantOf(base, ""))
++					require.False(t, dst.IsSame(base, ""))
++				})
++			}
++		})
++	}
++}
++
++func TestRemoteDownloadRejectsUnsafeFiles(t *testing.T) {
++	ctx := context.Background()
++	for _, name := range []string{"", "../outside.txt", "torrent/../outside.txt", "/absolute.txt"} {
++		for _, mode := range []string{"prevalidate", "master", "slave"} {
++			if mode == "prevalidate" && name == "" {
++				continue
++			}
++			t.Run(mode+"/"+name, func(t *testing.T) {
++				status := &downloader.TaskStatus{
++					SavePath: t.TempDir(),
++					Total:    2,
++					Files: []downloader.TaskFile{
++						{Index: 1, Name: "safe.txt", Selected: true, Size: 1},
++						{Index: 2, Name: name, Selected: true, Size: 1},
++					},
++				}
++				m := &RemoteDownloadTask{
++					state: &RemoteDownloadTaskState{
++						Dst:    "cloudreve://my/",
++						Status: status,
++						Phase:  RemoteDownloadTaskPhaseTransfer,
++					},
++				}
++				if mode == "prevalidate" {
++					require.Error(t, m.validateFiles(ctx, nil, status))
++					return
++				}
++				var next task.Status
++				var err error
++				if mode == "master" {
++					next, err = m.masterTransfer(ctx, nil)
++				} else {
++					next, err = m.slaveTransfer(ctx, nil)
++				}
++				require.Equal(t, task.StatusError, next)
++				require.ErrorIs(t, err, queue.CriticalErr)
++			})
++		}
++	}
++}
++
++type remoteDownloadTestSettings struct {
++	setting.Provider
++}
++
++func (remoteDownloadTestSettings) MaxParallelTransfer(context.Context) int { return 1 }
++
++type remoteDownloadTestDep struct {
++	dependency.Dep
++}
++
++func (remoteDownloadTestDep) SettingProvider() setting.Provider {
++	return remoteDownloadTestSettings{}
++}
++
++type remoteDownloadTestNode struct {
++	cluster.Node
++	state string
++}
++
++func (n *remoteDownloadTestNode) CreateTask(_ context.Context, taskType, state string) (int, error) {
++	n.state = state
++	return 1, nil
++}
++
++func TestRemoteDownloadSlaveTransferSourceRoot(t *testing.T) {
++	ctx := context.WithValue(context.Background(), inventory.UserCtx{}, &ent.User{ID: 1})
++	for _, root := range []string{"/downloads/task", "C:/downloads/task"} {
++		t.Run(root, func(t *testing.T) {
++			node := &remoteDownloadTestNode{}
++			m := &RemoteDownloadTask{
++				DBTask: &queue.DBTask{},
++				node:   node,
++				state: &RemoteDownloadTaskState{
++					Dst: "cloudreve://my/downloads",
++					Status: &downloader.TaskStatus{
++						SavePath: root,
++						Files: []downloader.TaskFile{
++							{Index: 1, Name: "torrent/sub/a:b.txt", Selected: true},
++						},
++					},
++				},
++			}
++			next, err := m.slaveTransfer(ctx, remoteDownloadTestDep{})
++			require.NoError(t, err)
++			require.Equal(t, task.StatusSuspending, next)
++			var payload SlaveUploadTaskState
++			require.NoError(t, json.Unmarshal([]byte(node.state), &payload))
++			require.Equal(t, root, payload.SourceRoot)
++			require.Len(t, payload.Files, 1)
++			require.Equal(t, root+"/torrent/sub/a:b.txt", payload.Files[0].Src)
++			require.Equal(t, "/downloads/torrent/sub/a_b.txt", payload.Files[0].Uri.Path())
++		})
++	}
++}
++
++func TestOpenFileInRoot(t *testing.T) {
++	temp := t.TempDir()
++	root := filepath.Join(temp, "download")
++	require.NoError(t, os.MkdirAll(filepath.Join(root, "torrent", "sub"), 0o700))
++	inside := filepath.Join(root, "torrent", "sub", "file.txt")
++	outside := filepath.Join(temp, "download-other", "file.txt")
++	require.NoError(t, os.MkdirAll(filepath.Dir(outside), 0o700))
++	require.NoError(t, os.WriteFile(inside, []byte("inside"), 0o600))
++	require.NoError(t, os.WriteFile(outside, []byte("outside"), 0o600))
++
++	t.Run("nested file", func(t *testing.T) {
++		handle, err := openFileInRoot(filepath.ToSlash(root), filepath.ToSlash(inside))
++		require.NoError(t, err)
++		require.NoError(t, handle.Close())
++	})
++	t.Run("outside sibling", func(t *testing.T) {
++		handle, err := openFileInRoot(filepath.ToSlash(root), filepath.ToSlash(outside))
++		require.Error(t, err)
++		require.Nil(t, handle)
++	})
++	t.Run("parent traversal", func(t *testing.T) {
++		handle, err := openFileInRoot(root, root+"/../download-other/file.txt")
++		require.Error(t, err)
++		require.Nil(t, handle)
++	})
++	t.Run("root directory", func(t *testing.T) {
++		handle, err := openFileInRoot(root, root)
++		require.Error(t, err)
++		require.Nil(t, handle)
++	})
++	t.Run("empty root", func(t *testing.T) {
++		handle, err := openFileInRoot("", outside)
++		require.Error(t, err)
++		require.Nil(t, handle)
++	})
++	t.Run("source name is not sanitized", func(t *testing.T) {
++		if runtime.GOOS == "windows" {
++			t.Skip("colon and literal backslash are not Windows filename characters")
++		}
++		src := filepath.Join(root, `a:b\c.txt`)
++		require.NoError(t, os.WriteFile(src, []byte("inside"), 0o600))
++		handle, err := openFileInRoot(root, src)
++		require.NoError(t, err)
++		require.NoError(t, handle.Close())
++	})
++	t.Run("symlink outside root", func(t *testing.T) {
++		link := filepath.Join(root, "outside.txt")
++		if err := os.Symlink(filepath.Join("..", "download-other", "file.txt"), link); err != nil {
++			if runtime.GOOS == "windows" {
++				t.Skipf("symlinks are unavailable: %v", err)
++			}
++			require.NoError(t, err)
++		}
++		handle, err := openFileInRoot(root, link)
++		require.Error(t, err)
++		require.Nil(t, handle)
++	})
++	t.Run("native Windows traversal", func(t *testing.T) {
++		if runtime.GOOS != "windows" {
++			t.Skip("backslashes are path separators only on Windows")
++		}
++		handle, err := openFileInRoot(root, root+`\..\download-other\file.txt`)
++		require.Error(t, err)
++		require.Nil(t, handle)
++	})
++}
+diff --git a/pkg/filemanager/workflows/upload.go b/pkg/filemanager/workflows/upload.go
+index b50a035..8d3320c 100644
+--- a/pkg/filemanager/workflows/upload.go
++++ b/pkg/filemanager/workflows/upload.go
+@@ -32,6 +32,7 @@ type (
+ 	SlaveUploadTaskState struct {
+ 		MaxParallel          int                 `json:"max_parallel"`
+ 		Files                []SlaveUploadEntity `json:"files"`
++		SourceRoot           string              `json:"source_root,omitempty"`
+ 		Transferred          map[int]interface{} `json:"transferred"`
+ 		UserID               int                 `json:"user_id"`
+ 		First5TransferErrors string              `json:"first_5_transfer_errors,omitempty"`
+@@ -131,7 +132,13 @@ func (t *SlaveUploadTask) Do(ctx context.Context) (task.Status, error) {
+ 			wg.Done()
+ 		}()
+ 
+-		handle, err := os.Open(filepath.FromSlash(file.Src))
++		var handle *os.File
++		var err error
++		if t.state.SourceRoot != "" {
++			handle, err = openFileInRoot(t.state.SourceRoot, file.Src)
++		} else {
++			handle, err = os.Open(filepath.FromSlash(file.Src))
++		}
+ 		if err != nil {
+ 			t.l.Warning("Failed to open file %s: %s", file.Src, err.Error())
+ 			atomic.AddInt64(&fileProgress.Current, file.Size)
+@@ -222,6 +229,21 @@ func (t *SlaveUploadTask) Do(ctx context.Context) (task.Status, error) {
+ 	return task.StatusCompleted, nil
+ }
+ 
++func openFileInRoot(root, src string) (*os.File, error) {
++	if root == "" {
++		return nil, fmt.Errorf("source root is empty")
++	}
++	root = filepath.FromSlash(root)
++	relative, err := filepath.Rel(root, filepath.FromSlash(src))
++	if err != nil {
++		return nil, fmt.Errorf("failed to resolve source path: %w", err)
++	}
++	if relative == "." || !filepath.IsLocal(relative) {
++		return nil, fmt.Errorf("source path is outside the source root")
++	}
++	return os.OpenInRoot(root, relative)
++}
++
+ func (m *SlaveUploadTask) Progress(ctx context.Context) queue.Progresses {
+ 	m.Lock()
+ 	defer m.Unlock()
+-- 
+2.56.1
+

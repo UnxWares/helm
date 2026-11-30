@@ -10,17 +10,17 @@ release:
   name: dns
   namespace: dns
 chart:
-  appVersion: 5.1.5
+  appVersion: 5.1.7
 tests:
   - it: defaults to the UnxWares server image tagged with the chart appVersion, sqlite-init included
     template: deployment.yaml
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: ghcr.io/unxwares/pdns-auth:5.1.5
+          value: ghcr.io/unxwares/pdns-auth:5.1.7
       - equal:
           path: spec.template.spec.initContainers[0].image
-          value: ghcr.io/unxwares/pdns-auth:5.1.5
+          value: ghcr.io/unxwares/pdns-auth:5.1.7
       - equal:
           path: spec.template.spec.containers[0].imagePullPolicy
           value: IfNotPresent
@@ -41,10 +41,10 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.containers[0].image
-          value: docker.io/powerdns/pdns-auth-51:5.1.5
+          value: docker.io/powerdns/pdns-auth-51:5.1.7
       - equal:
           path: spec.template.spec.initContainers[0].image
-          value: docker.io/powerdns/pdns-auth-51:5.1.5
+          value: docker.io/powerdns/pdns-auth-51:5.1.7
 
   - it: lets an explicit repository and tag override the provider
     template: deployment.yaml
@@ -99,7 +99,7 @@ tests:
     asserts:
       - equal:
           path: spec.template.spec.initContainers[0].image
-          value: ghcr.io/unxwares/pdns-auth:5.1.5
+          value: ghcr.io/unxwares/pdns-auth:5.1.7
       - equal:
           path: spec.template.spec.initContainers[1].image
           value: ghcr.io/unxwares/postgresql-client:18
@@ -177,7 +177,7 @@ tests:
     asserts:
       - equal:
           path: spec.containers[0].image
-          value: ghcr.io/unxwares/pdns-auth:5.1.5
+          value: ghcr.io/unxwares/pdns-auth:5.1.7
 
   - it: runs the helm test pod with tests.image when set
     template: tests/test-api.yaml

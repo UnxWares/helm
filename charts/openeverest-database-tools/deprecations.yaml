@@ -1,0 +1,9 @@
+# Deprecations of this chart: see CONTRIBUTING.md, "Deprecation policy".
+deprecations:
+  - id: security-context
+    what: "`securityContext`: pod security context, merged into `podSecurityContext`"
+    replacement: "`podSecurityContext`"
+    deprecatedIn: "2026.10.1"
+    deprecatedOn: "2026-10-20"
+    removeNotBefore: "2026-11-19"
+    removedIn: null

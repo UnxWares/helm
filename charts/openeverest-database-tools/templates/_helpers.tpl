@@ -135,6 +135,36 @@ would otherwise take precedence over its tag. */}}
 {{- end }}
 
 {{/*
+kubectl release the chart is tested with: the default tag of the kubectl image (the UnxWares and the official images
+are both tagged with the Kubernetes release).
+*/}}
+{{- define "openeverest-database-tools.kubectlVersion" -}}
+v1.37.3
+{{- end }}
+
+{{/*
+"true" when image.kubectl sets a tag or a digest but no repository: such values were written for the releases before
+2026.11.7, whose default repository was registry.k8s.io/kubectl, so they keep that image.
+*/}}
+{{- define "openeverest-database-tools.kubectlLegacyDefault" -}}
+{{- $image := .Values.image.kubectl }}
+{{- if and (kindIs "map" $image) (not $image.repository) (or $image.tag $image.digest) }}true{{ end }}
+{{- end }}
+
+{{/*
+kubectl image of the wait containers: a full reference string, or {repository, tag, digest}. An empty repository is
+the UnxWares image (or the official one, see kubectlLegacyDefault), an empty tag the tested kubectl release.
+*/}}
+{{- define "openeverest-database-tools.kubectlImage" -}}
+{{- $image := .Values.image.kubectl }}
+{{- if kindIs "map" $image }}
+{{- $repository := ternary "registry.k8s.io/kubectl" "ghcr.io/unxwares/kubectl" (eq (include "openeverest-database-tools.kubectlLegacyDefault" .) "true") }}
+{{- $image = dict "repository" ($image.repository | default $repository) "tag" ($image.tag | default (include "openeverest-database-tools.kubectlVersion" .)) "digest" ($image.digest | default "") }}
+{{- end }}
+{{- include "openeverest-database-tools.image" (dict "image" $image "default" $image) }}
+{{- end }}
+
+{{/*
 Name of a Job and of its ConfigMap: the entry name followed by a hash of everything that shapes the Job.
 A changed Job gets a new name, so `helm upgrade` never patches an immutable Job spec, and it runs again.
 Usage: include "openeverest-database-tools.jobName" (dict "root" $ "db" $db "engine" "postgresql")
@@ -414,7 +444,7 @@ spec:
       initContainers:
         {{- range $step := list "created" "ready" }}
         - name: wait-cluster-{{ $step }}
-          image: {{ include "openeverest-database-tools.image" (dict "image" $root.Values.image.kubectl "default" $root.Values.image.kubectl) | quote }}
+          image: {{ include "openeverest-database-tools.kubectlImage" $root | quote }}
           imagePullPolicy: {{ $root.Values.image.pullPolicy }}
           args:
             - wait

@@ -11,12 +11,15 @@ imagePullSecrets: []
 
 ## Kener
 ## https://kener.ing/docs/v4
+# -- Kener image used when `image.repository` is empty. `unxwares`: `ghcr.io/unxwares/kener`, Kener built by UnxWares from the release sources as the upstream Alpine image (root base path), without npm and Yarn, rebuilt twice a week on current Alpine packages and published for amd64 and arm64 (https://github.com/UnxWares/helm/tree/main/images). It only exists for the root base path on Alpine: with `kener.basePath: /status` or `image.variant: debian`, the chart runs the official image. `upstream`: the official image `docker.io/rajnandan1/kener`.
+imageProvider: unxwares  # @schema enum:[unxwares, upstream]
+
 image:
-  # -- Kener image repository.
-  repository: docker.io/rajnandan1/kener
-  # -- Image tag. Empty builds it from the chart appVersion, `kener.basePath` and `image.variant` (`4.2.1-alpine`, `4.2.1`, `4.2.1-status-alpine`...).
+  # -- Kener image repository. Empty: `ghcr.io/unxwares/kener` or `docker.io/rajnandan1/kener`, from `imageProvider`, `kener.basePath` and `image.variant`.
+  repository: ""
+  # -- Image tag. Empty: the chart appVersion (`4.2.2`) for the UnxWares image (a repository ending in `unxwares/kener`); for any other repository, the official tag built from the appVersion, `kener.basePath` and `image.variant` (`4.2.2-alpine`, `4.2.2`, `4.2.2-status-alpine`...).
   tag: ""
-  # -- Base of the published image when `image.tag` is empty: `alpine` (node:24-alpine, far fewer known CVEs) or `debian` (node:24-slim, the upstream default).
+  # -- Base of the image when `image.tag` is empty: `alpine` (node:24-alpine, far fewer known CVEs; the UnxWares image) or `debian` (node:24-slim, the official image only, which it then selects).
   variant: alpine  # @schema enum:[alpine, debian]
   # -- Image digest (`sha256:...`). When set, it takes precedence over the tag.
   digest: ""
@@ -41,6 +44,10 @@ kener:
   existingSecret: ""
   # -- Key of the secret key in `existingSecret`.
   existingSecretKey: secret-key
+  # -- DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `kener.secretKey`. The secret key as a value, as `kener.secretKey` (which wins when both are set).
+  key: ""  # @schema type:[string, null]
+  # -- DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `kener.existingSecret` and `kener.existingSecretKey`. `keyFrom.secretRef` names an existing Secret and `keyFrom.secretKey` its key; `kener.existingSecret`, when set, wins, with `kener.existingSecretKey`.
+  keyFrom: {}
   # -- `NODE_ENV` of the Kener process.
   nodeEnv: production
   # -- Maximum request body size (`BODY_SIZE_LIMIT`), raise it to upload larger images.
@@ -72,6 +79,10 @@ database:
     idleTimeoutMs: null  # @schema type:[integer, null]
   # -- `DATABASE_KEEPALIVE`: TCP keepalive on database connections. Null keeps the Kener default (`true`).
   keepAlive: null  # @schema type:[boolean, null]
+  # -- DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: leave `database.url` and `database.existingSecret` empty for SQLite. `false` forces SQLite; `true` (the previous default) and null change nothing.
+  enabled: null  # @schema type:[boolean, null]
+  # -- DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `database.existingSecretKey`. `secretKeys.url` is the key of the URL in `database.existingSecret`, and wins over `database.existingSecretKey`.
+  secretKeys: {}
 
 persistence:
   # -- Persist the SQLite database (`/app/database`). Without it the database lives in an emptyDir and is lost with the pod. Unused with an external database.
@@ -97,7 +108,7 @@ redis:
     # -- Valkey image repository.
     repository: docker.io/valkey/valkey
     # -- Valkey image tag (required unless `digest` is set).
-    tag: "9.1.3-alpine"
+    tag: "9.1.4-alpine"
     # -- Image digest (takes precedence over the tag).
     digest: ""
     # -- Image pull policy.
@@ -255,6 +266,10 @@ extraEnvFrom: []
 extraVolumes: []
 # -- Extra volume mounts of the Kener container. Do not mount `/app/database`: use `persistence.existingClaim`.
 extraVolumeMounts: []
+# -- DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `extraVolumes`. Added to the Kener pod after `extraVolumes`.
+volumes: []
+# -- DEPRECATED since 2026.11.8 (2026-11-30), removed not before 2026-12-30: use `extraVolumeMounts`. Added to the Kener container after `extraVolumeMounts`.
+volumeMounts: []
 
 serviceAccount:
   # -- Create a dedicated service account.
@@ -337,7 +352,7 @@ httpRoute:
             type: PathPrefix
             value: /
 
-# -- Resource requests and limits (Kener recommends 1 vCPU / 1 GiB for real workloads). Each check of an API, Ping, TCP or GameDig monitor runs its eval code (the built-in one when none is set) in a child process of the Kener container, up to 2 at a time, each about 70 MiB plus what the eval allocates. Kener 4.2.1 does not hold that process to its 256 MB eval limit: an eval that allocates without bound gets the container OOM-killed whatever the limit (see Monitor eval code in the README).
+# -- Resource requests and limits (Kener recommends 1 vCPU / 1 GiB for real workloads). Each check of an API, Ping, TCP or GameDig monitor runs its eval code (the built-in one when none is set) in a child process of the Kener container, up to 2 at a time, each about 70 MiB plus what the eval allocates. Kener 4.2.2 does not hold that process to its 256 MB eval limit: an eval that allocates without bound gets the container OOM-killed whatever the limit (see Monitor eval code in the README).
 resources:  # @schema skipProperties:true
   requests:
     cpu: 100m
@@ -405,5 +420,5 @@ affinity: {}
 topologySpreadConstraints: []
 
 tests:
-  # -- Image used by `helm test` (defaults to the Kener image, which ships curl).
+  # -- Image used by `helm test` (defaults to the Kener image, which ships curl, the UnxWares one included).
   image: ""

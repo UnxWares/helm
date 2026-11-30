@@ -105,6 +105,16 @@ Render an image reference from {repository, tag, digest}.
 {{- end }}
 
 {{/*
+Frontend image (also used by the helm test pod): an empty frontend.image.repository follows imageProvider, an empty
+tag the chart appVersion (the UnxWares and the official images are both tagged with the ExcaliDash release).
+*/}}
+{{- define "excalidash.frontend.image" -}}
+{{- $repository := .Values.frontend.image.repository | default (ternary "ghcr.io/unxwares/excalidash-frontend" "docker.io/zimengxiong/excalidash-frontend" (eq .Values.imageProvider "unxwares")) -}}
+{{- $image := dict "repository" $repository "tag" .Values.frontend.image.tag "digest" .Values.frontend.image.digest -}}
+{{- include "excalidash.image" (dict "image" $image "default" .Chart.AppVersion) -}}
+{{- end }}
+
+{{/*
 Name of the chart-managed secret.
 */}}
 {{- define "excalidash.secretName" -}}

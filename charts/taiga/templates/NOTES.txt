@@ -1,0 +1,7 @@
+{{- if include "taiga.gatewayFrozen" . }}
+WARNING: the gateway and the helm test pod run {{ include "taiga.gatewayImage" . }}.
+The nginxinc/nginx-unprivileged repository stopped receiving updates on 2026-10-23 (no new nginx release, no security
+rebuild): the official image is now published as docker.io/nginx/nginx-unprivileged. Set gateway.image.repository to
+it with a tag published there, or leave gateway.image.repository and gateway.image.tag empty for the chart default
+(docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim).
+{{- end }}

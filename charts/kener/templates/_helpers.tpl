@@ -108,24 +108,51 @@ Render an image reference from {repository, tag, digest}. Usage:
 {{- end }}
 
 {{/*
-Default Kener image tag: <appVersion>[-status][-alpine], the naming of the published images.
+Repository of the Kener image: an empty image.repository follows imageProvider. The UnxWares image is built for the
+root base path on Alpine only: a base path or the Debian variant selects the official image, as before the UnxWares
+image existed.
+*/}}
+{{- define "kener.repository" -}}
+{{- if .Values.image.repository -}}
+{{- .Values.image.repository -}}
+{{- else if and (eq .Values.imageProvider "unxwares") (not (include "kener.basePath" .)) (eq .Values.image.variant "alpine") -}}
+ghcr.io/unxwares/kener
+{{- else -}}
+docker.io/rajnandan1/kener
+{{- end -}}
+{{- end }}
+
+{{/*
+"true" when Kener runs the UnxWares image (a repository ending in unxwares/kener, a mirror included): it is tagged
+with the Kener release only.
+*/}}
+{{- define "kener.unxwaresImage" -}}
+{{- hasSuffix "unxwares/kener" (include "kener.repository" .) -}}
+{{- end }}
+
+{{/*
+Default Kener image tag: the Kener release (appVersion) for the UnxWares image, else <appVersion>[-status][-alpine],
+the naming of the official images.
 */}}
 {{- define "kener.imageTag" -}}
-{{- $tag := .Chart.AppVersion -}}
+{{- $tag := .Chart.AppVersion | toString -}}
+{{- if ne (include "kener.unxwaresImage" .) "true" -}}
 {{- if eq .Values.kener.basePath "/status" -}}
 {{- $tag = printf "%s-status" $tag -}}
 {{- end -}}
 {{- if eq .Values.image.variant "alpine" -}}
 {{- $tag = printf "%s-alpine" $tag -}}
 {{- end -}}
+{{- end -}}
 {{- $tag -}}
 {{- end }}
 
 {{/*
-Kener image reference.
+Kener image reference (also used by the helm test pod).
 */}}
 {{- define "kener.kenerImage" -}}
-{{- include "kener.image" (dict "image" .Values.image "default" (include "kener.imageTag" .)) -}}
+{{- $image := dict "repository" (include "kener.repository" .) "tag" .Values.image.tag "digest" .Values.image.digest -}}
+{{- include "kener.image" (dict "image" $image "default" (include "kener.imageTag" .)) -}}
 {{- end }}
 
 {{/*
@@ -168,11 +195,12 @@ KENER_SECRET_KEY sources. kener.key and kener.keyFrom.{secretRef,secretKey} are 
 {{- end }}
 
 {{/*
-"true" when the database is SQLite: no external URL, an explicit sqlite:// URL, or the deprecated database.enabled=false.
+"true" when the database is SQLite: no external URL, an explicit sqlite:// URL, or the deprecated database.enabled=false
+(null, the default, and true change nothing).
 */}}
 {{- define "kener.sqlite" -}}
-{{- $legacyEnabled := dig "enabled" true .Values.database -}}
-{{- if or (not $legacyEnabled) (and (not .Values.database.existingSecret) (or (not .Values.database.url) (hasPrefix "sqlite://" .Values.database.url))) -}}
+{{- $legacyEnabled := dig "enabled" nil .Values.database -}}
+{{- if or (and (kindIs "bool" $legacyEnabled) (not $legacyEnabled)) (and (not .Values.database.existingSecret) (or (not .Values.database.url) (hasPrefix "sqlite://" .Values.database.url))) -}}
 true
 {{- end -}}
 {{- end }}
@@ -459,6 +487,10 @@ Validate values that would otherwise produce a broken or insecure deployment.
 {{- end }}
 {{- if not (has .Values.image.variant (list "alpine" "debian")) }}
 {{- fail (printf "image.variant must be alpine or debian (got %q)" .Values.image.variant) }}
+{{- end }}
+{{- if and (eq (include "kener.unxwaresImage" .) "true") (or $base (eq .Values.image.variant "debian")) (not .Values.image.tag) (not .Values.image.digest) }}
+{{- $why := ternary (printf "kener.basePath %q" $base) "image.variant debian" (ne $base "") }}
+{{- fail (printf "image.repository %s is the UnxWares Kener image, built for the root base path on Alpine only, not for %s: leave image.repository empty (the chart then runs the official image) or set image.tag to a build of your own" (include "kener.repository" .) $why) }}
 {{- end }}
 {{- $secretKey := include "kener.secretKey.value" . }}
 {{- if and (not (include "kener.secretKey.existingSecret" .)) (has $secretKey (list "thesuperprivatekeytonotshare" "DUMMY_SECRET")) }}

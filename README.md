@@ -46,11 +46,11 @@ the same rules:
 |-------|-------------|----------------|--------------|
 | [bind9](charts/bind9) | ISC BIND 9.20 | UnxWares | Install (UnxWares and upstream images), `helm test` (DNS query), end to end |
 | [cloudreve](charts/cloudreve) | Cloudreve 4.19 | UnxWares | Install (UnxWares and upstream images), `helm test`, end to end |
-| [excalidash](charts/excalidash) | ExcaliDash 0.6 | Upstream | Install, `helm test` (health endpoint), end to end |
+| [excalidash](charts/excalidash) | ExcaliDash 0.7 | UnxWares (frontend), upstream (backend) | Install (UnxWares and upstream images, hybrid authentication), `helm test` (health endpoint), end to end |
 | [fossflow](charts/fossflow) | FossFLOW 1.0 | UnxWares | Install (UnxWares and upstream images), `helm test`, end to end |
-| [kener](charts/kener) | Kener 4.2 | Upstream (Kener, Valkey) | Install, `helm test` (strict health check), end to end |
-| [laravel-generic](charts/laravel-generic) | Laravel 12 | Your image, nginx-unprivileged | `helm test`, end to end (a Laravel test application built in CI, FrankenPHP and PHP-FPM) |
-| [openeverest-database-tools](charts/openeverest-database-tools) | OpenEverest 1.17 | UnxWares (database clients), kubectl | End to end |
+| [kener](charts/kener) | Kener 4.2 | UnxWares (Kener), upstream (Valkey) | Install (UnxWares and upstream images), `helm test` (strict health check), end to end |
+| [laravel-generic](charts/laravel-generic) | Laravel 13 | Your image, nginx-unprivileged | `helm test`, end to end (a Laravel test application built in CI, FrankenPHP and PHP-FPM) |
+| [openeverest-database-tools](charts/openeverest-database-tools) | OpenEverest 1.17 | UnxWares (database clients, kubectl) | End to end |
 | [powerdns](charts/powerdns) | PowerDNS Auth 5.1 / Recursor 5.4 | UnxWares | Install (UnxWares and upstream images), `helm test` (API), end to end |
 | [taiga](charts/taiga) | Taiga 6.10 | UnxWares | Install (UnxWares and upstream images), `helm test`, end to end |
 
@@ -78,14 +78,17 @@ default to our own builds, published on `ghcr.io/unxwares`:
 
 | Image | Used by | What differs from upstream |
 |-------|---------|----------------------------|
-| `cloudreve` | cloudreve | Built from the release sources with current Go modules, current Alpine, no aria2/supervisord |
+| `cloudreve` | cloudreve | Built from the release sources with current Go modules and the upstream security fixes not released yet, current Alpine, no aria2/supervisord |
 | `fossflow` | fossflow | Built from the upstream sources without the backend's unused `uuid` dependency, current Alpine, non-root, read-only root filesystem, backend on 127.0.0.1 only |
 | `pdns-auth`, `pdns-recursor` | powerdns | Alpine, built from the release tarballs with the backends the chart uses |
 | `postgres` 17, 18 | taiga | Alpine packages upgraded, `su-exec` instead of `gosu` |
 | `taiga-back`, `taiga-front`, `taiga-events`, `taiga-protected` | taiga | Current dependencies, upstream security fixes not released yet, non-root |
 | `postgresql-client`, `mysql-client`, `mongosh` | openeverest-database-tools, powerdns (schema init) | The database clients alone instead of whole server images |
+| `kubectl` | openeverest-database-tools | kubectl of the Kubernetes release built with current Go modules (`golang.org/x/net`, `golang.org/x/text`), distroless, non-root |
 | `bind-exporter` | bind9 | Built from the master sources with Go 1.27 and current `golang.org/x` modules, distroless, non-root |
 | `bind9` | bind9 | Built from the signed ISC release tarball with the options of the official image, current Alpine packages, non-root from the start |
+| `kener` | kener | Built from the release sources with SvelteKit 2.70.4 and fast-xml-parser 5.12.0, current Alpine, no npm or Yarn at runtime |
+| `excalidash-frontend` | excalidash | Built from the release sources, served by Alpine's nginx with the nginx configuration of the release, current Alpine packages, port 8080 only, no unused nginx modules |
 
 They are rebuilt every Monday and Thursday on current bases, and sooner when the CVE watch finds a critical or high
 vulnerability that a rebuild fixes; they are scanned with Trivy and signed with cosign, and each chart can still use
@@ -104,23 +107,29 @@ the upstream images. Sources, differences and the signature check are in [images
 The end-to-end tests:
 
 - **openeverest-database-tools**: real PostgreSQL, MySQL and MongoDB servers and a stand-in for the operator; the
-  Jobs run, then the application users log in, and their rights, missing rights and init scripts are checked, before
-  and after a password rotation.
+  Jobs wait for their cluster with the kubectl image of the commit and run, then the application users log in, and
+  their rights, missing rights and init scripts are checked, before and after a password rotation.
 - **cloudreve**: the first account signs up and is administrator, logs in, uploads a file, finds it in the listing,
-  downloads the same content and gets a thumbnail generated for an uploaded image.
+  downloads the same content and gets a thumbnail generated for an uploaded image; a read-only WebDAV account reads
+  but cannot write (properties included), and an account scoped to a folder writes into it but cannot reach the files
+  outside it through `..`.
 - **taiga**: a superuser created with `manage.py` logs in through the gateway, creates a project and a user story
   and reads them back, receives the change on the events websocket, uploads an attachment and downloads it through
-  its signed URL (refused without it); the periodic tasks are sent once with two workers; a pod outside the release
-  only reaches the gateway (NetworkPolicies); a reinstall starts on the kept Secret and volumes.
-- **kener**: the first account signs up (a second one is refused) and logs in, creates an API key, creates a monitor
-  and a status page through the REST API; the monitor runs and the status page shows it operational. Custom monitor
-  eval code runs in the Kener sandbox inside the hardened pod, and evals that read the environment or loop forever
-  are stopped without Kener restarting. Valkey refuses commands without its password and other pods
-  (NetworkPolicies); after a reinstall the account and API key still work.
+  its signed URL (refused without it), invites an e-mail address with a random token that is refused once expired;
+  the periodic tasks are sent once with two workers; a pod outside the release only reaches the gateway
+  (NetworkPolicies); a reinstall starts on the kept Secret and volumes.
+- **kener**: on the Kener image of the commit, the first account signs up (a second one is refused) and logs in,
+  creates an API key, creates a monitor and a status page through the REST API; the monitor runs and the status page
+  shows it operational. An incident that only affects a hidden monitor stays off the public pages until it is made
+  global. Custom monitor eval code runs in the Kener sandbox inside the hardened pod, and evals that read the
+  environment or loop forever are stopped without Kener restarting. Valkey refuses commands without its password and
+  other pods (NetworkPolicies); after a reinstall the account and API key still work.
 - **excalidash**: authentication is turned on, the first administrator registers with the setup code of the logs
   and logs in, creates a drawing, finds it in the listing, exports it and gets the export accepted by the import
   check; cookies are `Secure` behind TLS, the backend refuses other pods, and a reinstall keeps the session and the
-  drawing.
+  drawing. A second release in hybrid mode (local accounts and OIDC) issues a setup code at startup, with which its
+  first administrator registers; a third one, installed from the chart of the base commit, keeps its account,
+  session and drawing through `helm upgrade` to the new chart with the same values.
 - **fossflow**: in a namespace that enforces the `restricted` Pod Security Standard, a diagram is created, listed,
   read back, updated and still there after the pod is replaced; the browser-only mode serves the app; from other
   pods, the backend port cannot be reached and the NetworkPolicy keeps out the pods it does not allow.
@@ -171,8 +180,22 @@ See [SECURITY.md](SECURITY.md#verifying-chart-signatures) for details.
 ## Versioning
 
 Charts use calendar versioning, `year.month.number`: `2026.10.1` is the first release of October 2026, `2026.10.2`
-the second one. The number restarts at 1 every month. Breaking changes are announced in the chart's
-`artifacthub.io/changes` annotation and in the "Upgrading" section of its README.
+the second one. The number restarts at 1 every month, so it does not tell the size of a change: the
+[deprecation policy](CONTRIBUTING.md#deprecation-policy) does.
+
+- **An upgrade with the same values file keeps working.** A value that goes away or changes is deprecated first: it
+  keeps working, `helm install` and `helm upgrade` print a warning when you set it, and the chart README lists it
+  with its replacement. It is removed in a chart version published at least 30 days after the one that deprecated
+  it.
+- **New major versions of an application are opt-in**, with migration notes; patch and minor releases are the
+  default updates.
+- **Each release says what changes**: the `artifacthub.io/changes` annotation on Artifact Hub (`deprecated` and
+  `removed` entries included), the "Upgrading" notes of the chart README (with the value that keeps the old behaviour
+  when a default changes) and its "Deprecations" section. Each chart's deprecations are also listed in
+  `charts/<chart>/deprecations.yaml`, and on <https://helm.unxwares.studio>.
+
+Every pull request is checked: a value removed from a chart's `values.yaml` without a deprecation whose date has come
+fails CI ([`compatibility.yaml`](.github/workflows/compatibility.yaml)).
 
 ## Development
 
@@ -181,8 +204,13 @@ the second one. The number restarts at 1 every month. Breaking changes are annou
 helm lint --strict charts/powerdns -f charts/powerdns/ci/default-values.yaml
 helm template t charts/powerdns -f charts/powerdns/ci/default-values.yaml
 
-# Validate every chart against the Kubernetes schemas (needs kubeconform)
-.github/scripts/kubeconform.sh 1.31.0 1.34.0
+# Validate every chart against the Kubernetes schemas (needs kubeconform): the oldest supported and the current
+# Kubernetes, each rendering made for its version
+.github/scripts/kubeconform.sh 1.27.16 1.37.3
+
+# Check the deprecation policy against main, and run the checker's unit tests
+.github/scripts/deprecations.py --base origin/main
+python3 -m unittest discover -s .github/scripts/tests
 
 # Regenerate values.schema.json and README.md after editing values.yaml or README.md.gotmpl
 ./generate-schemas.sh powerdns
@@ -226,7 +254,8 @@ Every chart README carries the badge.
 
 ## Contributing
 
-Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md), and its
+[deprecation policy](CONTRIBUTING.md#deprecation-policy), which every change to a chart follows.
 
 ## License
 
