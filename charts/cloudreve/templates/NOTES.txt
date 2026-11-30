@@ -32,3 +32,11 @@ WARNING: persistence is disabled, uploaded files and the SQLite database are los
 NOTE: the session secret was generated. With GitOps tools that render offline (Argo CD...),
 set cloudreve.sessionSecret or cloudreve.existingSecret so it does not change on every sync.
 {{- end }}
+{{- /* Deprecated meaning (deprecations.yaml, image-pin-without-repository): a tag or digest without a repository
+follows imageProvider. Chart releases published from 2026-12-30 on give it the official image. */}}
+{{- if and (eq .Values.imageProvider "unxwares") (not .Values.image.repository) (or .Values.image.tag .Values.image.digest) }}
+
+WARNING: image.{{ ternary "digest" "tag" (not (empty .Values.image.digest)) }} is set without image.repository: it selects {{ include "cloudreve.image" . }} today,
+and the official docker.io/cloudreve/cloudreve in chart releases published from 2026-12-30 on. Set image.repository
+to the repository of the image you want (see Deprecations in the chart README).
+{{- end }}

@@ -146,6 +146,49 @@ tests:
           path: spec.template.spec.initContainers[1].image
           value: registry.example.com/postgres:17
 
+  # Deprecated meaning (deprecations.yaml, image-pin-without-repository): until a chart release published from
+  # 2026-12-30 on, a tag or digest set without a repository follows imageProvider.
+  - it: keeps a server tag set without a repository on the UnxWares image in this release (deprecated)
+    template: deployment.yaml
+    set:
+      image.tag: 5.1.7-20261203
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/pdns-auth:5.1.7-20261203
+
+  - it: pins a UnxWares server build with its repository and tag
+    template: deployment.yaml
+    set:
+      image.repository: ghcr.io/unxwares/pdns-auth
+      image.tag: 5.1.7-20261203
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/pdns-auth:5.1.7-20261203
+
+  - it: keeps a recursor tag set without a repository on the UnxWares image in this release (deprecated)
+    template: recursor/deployment.yaml
+    values:
+      - values/recursor.yaml
+    set:
+      recursor.image.tag: 5.4.9-20261203
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: ghcr.io/unxwares/pdns-recursor:5.4.9-20261203
+
+  - it: runs the official recursor release of the chart with imageProvider upstream
+    template: recursor/deployment.yaml
+    values:
+      - values/recursor.yaml
+    set:
+      imageProvider: upstream
+    asserts:
+      - equal:
+          path: spec.template.spec.containers[0].image
+          value: docker.io/powerdns/pdns-recursor-54:5.4.9
+
   - it: runs the UnxWares recursor image with its own tag and pull policy
     template: recursor/deployment.yaml
     values:

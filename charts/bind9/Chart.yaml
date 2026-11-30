@@ -3,7 +3,7 @@ name: bind9
 description: A flexible and production-ready Helm chart for running ISC Bind9 DNS server on Kubernetes.
 type: application
 
-version: 2026.11.6
+version: 2026.11.7
 appVersion: "9.20.31"
 kubeVersion: ">=1.27.0-0"
 home: https://github.com/UnxWares/helm/tree/main/charts/bind9
@@ -54,16 +54,10 @@ annotations:
       image: ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35
   artifacthub.io/containsSecurityUpdates: "false"
   artifacthub.io/changes: |
+    - kind: deprecated
+      description: "A tag or digest set without a repository selects the UnxWares image (imageProvider: unxwares, the default): image.tag or image.digest without image.repository gives ghcr.io/unxwares/bind9, metrics.image.tag or metrics.image.digest without metrics.image.repository gives ghcr.io/unxwares/bind-exporter. Chart releases published on or after 2026-12-30 will give them the official image instead (docker.io/internetsystemsconsortium/bind9, docker.io/prometheuscommunity/bind-exporter), the default repositories up to 2026.11.4 (named) and 2026.11.1 (exporter), for which such pins were written. This release changes nothing in what is deployed: the release notes print a WARNING when your values rely on this meaning. Set the repository of the image you run with the tag or digest (README, Upgrading, To 2026.11.7). With imageProvider: upstream, nothing changes."
     - kind: changed
-      description: "BIND 9.20.31 (ghcr.io/unxwares/bind9:9.20.31, the new appVersion), the latest 9.20 (ESV) release. ISC lists no security fix (no CVE) in it."
-    - kind: fixed
-      description: "From BIND 9.20.31: rndc no longer accepts reflected or replayed responses (GL #6101); named no longer adds data it has not validated yet to type-ANY answers from the cache (GL #5984); a secondary tries the next primary instead of aborting a zone transfer; a NOTIFY retried over TCP keeps its TSIG key; offline-KSK signing when a ZSK shares the KSK key tag; rolling the dnstap output no longer stalls the server."
-    - kind: changed
-      description: "BIND 9.20.31 deprecates NXDOMAIN redirection (nxdomain-redirect, type redirect zones) and a non-zero NSEC3 salt-length in dnssec-policy: named logs a warning for them. With minimal-any, ANY answers over TCP are now minimized as over UDP."
-    - kind: changed
-      description: "Exporter ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35: bind_exporter master at 2a8cb35 (prometheus/common v0.73.1), still with golang.org/x/net v0.62.0 (CVE-2026-78661, CVE-2026-97045: master has v0.61.0) and golang.org/x/crypto v0.59.0 (GO-2026-5932), the two commits of prometheus-community/bind_exporter#301 rebased on this master."
-    - kind: changed
-      description: "Tests: the end-to-end test checks that named is the BIND release of appVersion and that the exporter reports the version its image was built from; chart-testing builds the changed exporter image before ct install, like the BIND image."
+      description: "README: the pinning examples set the repository with the tag or digest; new Deprecations section. Unit tests for the warning (tag alone, digest alone, repository set, upstream provider, exporter disabled)."
   artifacthub.io/signKey: |
     fingerprint: 7902E52EA435EF27C6432E5378D6B532C599DA9B
     url: https://helm.unxwares.studio/pgp-public-key.asc

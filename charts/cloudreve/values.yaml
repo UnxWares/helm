@@ -7,12 +7,14 @@ imageProvider: unxwares  # @schema enum:[unxwares, upstream]
 
 image:
   # -- Cloudreve image repository. Empty: `ghcr.io/unxwares/cloudreve` or `docker.io/cloudreve/cloudreve`, from `imageProvider`.
+  # Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the official
+  # image in chart releases published from 2026-12-30 on (see Deprecations in the README).
   repository: ""
   # -- Image pull policy.
   pullPolicy: IfNotPresent  # @schema enum:[Always, IfNotPresent, Never]
-  # -- Image tag (defaults to the chart appVersion).
+  # -- Image tag (defaults to the chart appVersion). Set `repository` with it.
   tag: ""
-  # -- Image digest (`sha256:...`). When set, it takes precedence over the tag.
+  # -- Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it.
   digest: ""
 
 # -- Secrets for pulling images from a private registry.

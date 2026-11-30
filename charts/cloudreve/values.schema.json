@@ -197,7 +197,7 @@
             "type": "object",
             "properties": {
                 "digest": {
-                    "description": "Image digest (`sha256:...`). When set, it takes precedence over the tag.",
+                    "description": "Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it.",
                     "type": "string"
                 },
                 "pullPolicy": {
@@ -210,11 +210,11 @@
                     ]
                 },
                 "repository": {
-                    "description": "Cloudreve image repository. Empty: `ghcr.io/unxwares/cloudreve` or `docker.io/cloudreve/cloudreve`, from `imageProvider`.",
+                    "description": "Cloudreve image repository. Empty: `ghcr.io/unxwares/cloudreve` or `docker.io/cloudreve/cloudreve`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the official image in chart releases published from 2026-12-30 on (see Deprecations in the README).",
                     "type": "string"
                 },
                 "tag": {
-                    "description": "Image tag (defaults to the chart appVersion).",
+                    "description": "Image tag (defaults to the chart appVersion). Set `repository` with it.",
                     "type": "string"
                 }
             }

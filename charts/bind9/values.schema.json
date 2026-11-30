@@ -77,7 +77,7 @@
             "type": "object",
             "properties": {
                 "digest": {
-                    "description": "Image digest (`sha256:...`). When set, it takes precedence over the tag.",
+                    "description": "Image digest (`sha256:...`). When set, it takes precedence over the tag. Set `repository` with it.",
                     "type": "string"
                 },
                 "pullPolicy": {
@@ -90,11 +90,11 @@
                     ]
                 },
                 "repository": {
-                    "description": "Bind9 image repository. Empty: `ghcr.io/unxwares/bind9` or `docker.io/internetsystemsconsortium/bind9`, from `imageProvider`.",
+                    "description": "Bind9 image repository. Empty: `ghcr.io/unxwares/bind9` or `docker.io/internetsystemsconsortium/bind9`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the ISC image in chart releases published from 2026-12-30 on (see Deprecations in the README).",
                     "type": "string"
                 },
                 "tag": {
-                    "description": "Image tag. Empty: the chart appVersion (`9.20.31`, the BIND release) for the UnxWares image, its branch (`9.20`, which ISC moves to each patch release) for the ISC image (a repository ending in `internetsystemsconsortium/bind9`). `9.21` is ISC's development branch.",
+                    "description": "Image tag. Empty: the chart appVersion (`9.20.31`, the BIND release) for the UnxWares image, its branch (`9.20`, which ISC moves to each patch release) for the ISC image (a repository ending in `internetsystemsconsortium/bind9`). `9.21` is ISC's development branch. Set `repository` with it.",
                     "type": "string"
                 }
             }
@@ -126,7 +126,7 @@
                     "type": "object",
                     "properties": {
                         "digest": {
-                            "description": "Exporter image digest (takes precedence over the tag).",
+                            "description": "Exporter image digest (takes precedence over the tag). Set `repository` with it.",
                             "type": "string"
                         },
                         "pullPolicy": {
@@ -139,11 +139,11 @@
                             ]
                         },
                         "repository": {
-                            "description": "Exporter image repository. Empty: `ghcr.io/unxwares/bind-exporter` or `docker.io/prometheuscommunity/bind-exporter`, from `imageProvider`.",
+                            "description": "Exporter image repository. Empty: `ghcr.io/unxwares/bind-exporter` or `docker.io/prometheuscommunity/bind-exporter`, from `imageProvider`. Set it with any `tag` or `digest`: without it, they follow `imageProvider` (deprecated), and select the Prometheus community image in chart releases published from 2026-12-30 on (see Deprecations in the README).",
                             "type": "string"
                         },
                         "tag": {
-                            "description": "Exporter image tag. Empty: `0.8.0-67-g2a8cb35` (unxwares: the master commit 2a8cb35, 67 commits after v0.8.0) or `master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf` (upstream: the master build of 2026-10-14, pinned by digest). v0.8.0, the latest release (November 2024), was built with an old Go toolchain.",
+                            "description": "Exporter image tag. Empty: `0.8.0-67-g2a8cb35` (unxwares: the master commit 2a8cb35, 67 commits after v0.8.0) or `master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf` (upstream: the master build of 2026-10-14, pinned by digest). v0.8.0, the latest release (November 2024), was built with an old Go toolchain. Set `repository` with it.",
                             "type": "string"
                         }
                     }

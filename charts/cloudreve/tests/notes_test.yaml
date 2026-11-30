@@ -1,0 +1,47 @@
+suite: release notes
+templates:
+  - NOTES.txt
+release:
+  name: files
+  namespace: storage
+chart:
+  appVersion: 4.19.1
+tests:
+  # Deprecated meaning (deprecations.yaml, image-pin-without-repository): a tag or digest set without a repository
+  # follows imageProvider until a release published from 2026-12-30 on selects the official image for it.
+  - it: prints no image pin warning with the default values
+    asserts:
+      - matchRegexRaw:
+          pattern: 'Cloudreve 4\.19\.1 is deployed'
+      - notMatchRegexRaw:
+          pattern: 'is set without image\.repository'
+
+  - it: warns that a tag set without a repository selects the UnxWares image until 2026-12-30
+    set:
+      image.tag: 4.9.2
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: image\.tag is set without image\.repository: it selects ghcr\.io/unxwares/cloudreve:4\.9\.2 today,\nand the official docker\.io/cloudreve/cloudreve in chart releases published from 2026-12-30 on\. Set image\.repository\nto the repository of the image you want \(see Deprecations in the chart README\)\.'
+
+  - it: warns for a digest set without a repository
+    set:
+      image.digest: sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
+    asserts:
+      - matchRegexRaw:
+          pattern: 'WARNING: image\.digest is set without image\.repository: it selects ghcr\.io/unxwares/cloudreve@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef today,'
+
+  - it: prints no pin warning when the repository is set
+    set:
+      image.repository: ghcr.io/unxwares/cloudreve
+      image.tag: 4.19.1-20261201
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without image\.repository'
+
+  - it: prints no pin warning with imageProvider upstream (a tag alone already selects the official image)
+    set:
+      imageProvider: upstream
+      image.tag: 4.9.2
+    asserts:
+      - notMatchRegexRaw:
+          pattern: 'is set without image\.repository'

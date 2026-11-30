@@ -1,0 +1,14 @@
+# Deprecations of this chart: see CONTRIBUTING.md, "Deprecation policy".
+deprecations:
+  # A meaning, not a key (values: []): the values stay. Up to 2026.10.4, the default repositories were the official
+  # images, and values that pin a tag or digest alone were written for them. A release published on or after
+  # removeNotBefore makes a tag or digest without a repository select the official image (the rule of CONTRIBUTING.md,
+  # "Default changes") and sets removedIn.
+  - id: image-pin-without-repository
+    what: "A tag or digest set without a repository selects the UnxWares image (`imageProvider`): `image.tag` or `image.digest` without `image.repository` (authoritative server), `recursor.image.tag` or `recursor.image.digest` without `recursor.image.repository` (recursor)"
+    replacement: "set the repository with the tag or digest"
+    deprecatedIn: "2026.11.8"
+    deprecatedOn: "2026-11-30"
+    removeNotBefore: "2026-12-30"
+    removedIn: null
+    values: []
