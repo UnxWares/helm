@@ -89,14 +89,37 @@ Allow the release namespace to be overridden for multi-namespace deployments in 
 
 
 {{/*
+Image repository: image.repository, else the repository of imageProvider.
+*/}}
+{{- define "cloudreve.imageRepository" -}}
+{{- .Values.image.repository | default (ternary "ghcr.io/unxwares/cloudreve" "docker.io/cloudreve/cloudreve" (eq .Values.imageProvider "unxwares")) -}}
+{{- end }}
+
+{{/*
 Render an image reference from {repository, tag, digest}.
 */}}
 {{- define "cloudreve.image" -}}
-{{- $repository := .Values.image.repository | default (ternary "ghcr.io/unxwares/cloudreve" "docker.io/cloudreve/cloudreve" (eq .Values.imageProvider "unxwares")) -}}
+{{- $repository := include "cloudreve.imageRepository" . -}}
 {{- if .Values.image.digest -}}
 {{- printf "%s@%s" $repository .Values.image.digest -}}
 {{- else -}}
 {{- printf "%s:%s" $repository (.Values.image.tag | default .Chart.AppVersion | toString) -}}
+{{- end -}}
+{{- end }}
+
+{{/*
+"true" when the image is the official one (docker.io/cloudreve/cloudreve, or a mirror path that ends with
+cloudreve/cloudreve) in a release without the fix for GHSA-w5fv-7x5q-g8qp: every public release up to 4.19.1 at least
+(cloudreve/cloudreve#3633). A digest, or a tag that is not a plain version (latest...), cannot be compared and counts
+as one without the fix. The UnxWares image carries the fix (images/cloudreve/patches/0004-6193d04.patch).
+*/}}
+{{- define "cloudreve.officialImageWithoutWebdavFix" -}}
+{{- $repository := include "cloudreve.imageRepository" . | trimPrefix "index.docker.io/" | trimPrefix "docker.io/" -}}
+{{- if or (eq $repository "cloudreve/cloudreve") (hasSuffix "/cloudreve/cloudreve" $repository) -}}
+{{- $tag := .Values.image.tag | default .Chart.AppVersion | toString | trimPrefix "v" -}}
+{{- if or .Values.image.digest (not (regexMatch "^[0-9]+\\.[0-9]+\\.[0-9]+$" $tag)) (semverCompare "<=4.19.1" $tag) -}}
+true
+{{- end -}}
 {{- end -}}
 {{- end }}
 
