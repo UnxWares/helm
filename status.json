@@ -2065,10 +2065,10 @@
       "eosl": false,
       "fixable": 0,
       "high": 2,
-      "low": 17,
-      "medium": 37,
+      "low": 18,
+      "medium": 35,
       "open_fixable": 0,
-      "total": 58
+      "total": 57
      },
      "image": "ghcr.io/unxwares/mongosh:2.14.3",
      "name": "mongosh",
@@ -3221,8 +3221,8 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-11-30T17:11:54Z",
-  "event": "workflow_run",
+  "date": "2026-12-01T02:02:18Z",
+  "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
     "charts": [
@@ -3257,22 +3257,22 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 16,
-     "HIGH": 284,
+     "HIGH": 283,
      "LOW": 98,
-     "MEDIUM": 242,
-     "UNKNOWN": 40
+     "MEDIUM": 255,
+     "UNKNOWN": 27
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
     "os": "alpine 3.23.3",
     "ours": false,
     "severity": {
      "CRITICAL": 16,
-     "HIGH": 284,
+     "HIGH": 283,
      "LOW": 98,
-     "MEDIUM": 242,
-     "UNKNOWN": 40
+     "MEDIUM": 255,
+     "UNKNOWN": 27
     },
-    "total": 680
+    "total": 679
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3488,11 +3488,11 @@
     "severity": {
      "CRITICAL": 3,
      "HIGH": 85,
-     "LOW": 179,
-     "MEDIUM": 189,
+     "LOW": 182,
+     "MEDIUM": 187,
      "UNKNOWN": 15
     },
-    "total": 471
+    "total": 472
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3513,11 +3513,11 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 158,
-     "LOW": 169,
-     "MEDIUM": 228,
+     "LOW": 172,
+     "MEDIUM": 226,
      "UNKNOWN": 22
     },
-    "total": 577
+    "total": 578
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
@@ -3659,8 +3659,8 @@
     "severity": {
      "CRITICAL": 11,
      "HIGH": 284,
-     "LOW": 151,
-     "MEDIUM": 277,
+     "LOW": 154,
+     "MEDIUM": 274,
      "UNKNOWN": 18
     },
     "total": 741
@@ -3734,8 +3734,8 @@
     "severity": {
      "CRITICAL": 3,
      "HIGH": 120,
-     "LOW": 150,
-     "MEDIUM": 212,
+     "LOW": 153,
+     "MEDIUM": 209,
      "UNKNOWN": 18
     },
     "total": 503
@@ -4106,7 +4106,7 @@
      "CRITICAL": 0,
      "HIGH": 0,
      "LOW": 0,
-     "MEDIUM": 2,
+     "MEDIUM": 1,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -4115,11 +4115,11 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 2,
-     "LOW": 17,
-     "MEDIUM": 37,
+     "LOW": 18,
+     "MEDIUM": 35,
      "UNKNOWN": 2
     },
-    "total": 58,
+    "total": 57,
     "vulnerabilities": [
      {
       "fixed": "",
@@ -4184,14 +4184,6 @@
       "package": "gcc-14-base",
       "severity": "MEDIUM",
       "type": "debian"
-     },
-     {
-      "fixed": "14.0.2",
-      "id": "CVE-2026-118773",
-      "installed": "13.0.7",
-      "package": "glob",
-      "severity": "MEDIUM",
-      "type": "node-pkg"
      },
      {
       "fixed": "",
@@ -4332,14 +4324,6 @@
      {
       "fixed": "",
       "id": "CVE-2026-35190",
-      "installed": "3.5.9-1~deb13u1",
-      "package": "libssl3t64",
-      "severity": "MEDIUM",
-      "type": "debian"
-     },
-     {
-      "fixed": "",
-      "id": "CVE-2026-84785",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
       "severity": "MEDIUM",
@@ -4540,6 +4524,14 @@
      {
       "fixed": "",
       "id": "CVE-2026-121481",
+      "installed": "3.5.9-1~deb13u1",
+      "package": "libssl3t64",
+      "severity": "LOW",
+      "type": "debian"
+     },
+     {
+      "fixed": "",
+      "id": "CVE-2026-84785",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
       "severity": "LOW",
@@ -4995,8 +4987,8 @@
     "total": 13
    }
   },
-  "run_id": 46469832416,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/46469832416",
+  "run_id": 46557750092,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/46557750092",
   "source": "report"
  },
  "files": [
@@ -5533,10 +5525,10 @@
     "eosl": false,
     "fixable": 0,
     "high": 2,
-    "low": 17,
-    "medium": 37,
+    "low": 18,
+    "medium": 35,
     "open_fixable": 0,
-    "total": 58
+    "total": 57
    },
    "name": "mongosh",
    "ref": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -5924,7 +5916,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-11-30T17:20:54Z",
+ "latest_result": "2026-12-01T02:02:18Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
