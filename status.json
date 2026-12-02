@@ -165,12 +165,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-11-30T17:20:54Z",
-      "event": "push",
+      "date": "2026-12-02T00:20:35Z",
+      "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46469248148/job/142026698755",
-      "run_id": 46469248148,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46469248148",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46775303702/job/143099155123",
+      "run_id": 46775303702,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46775303702",
       "status": "passed",
       "steps": [
        {
@@ -435,12 +435,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-11-30T17:20:54Z",
-      "event": "push",
+      "date": "2026-12-02T00:20:35Z",
+      "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46469248148/job/142026698768",
-      "run_id": 46469248148,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46469248148",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46775303702/job/143099155070",
+      "run_id": 46775303702,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46775303702",
       "status": "passed",
       "steps": [
        {
@@ -669,168 +669,95 @@
    "name": "excalidash",
    "results": {
     "e2e": {
-     "detail": "18 checks, all passed",
-     "note": "18 checks",
+     "detail": "Step failed: Build the ExcaliDash frontend image",
+     "note": "0 checks passed before",
      "result": {
-      "checks": [
-       {
-        "name": "the frontend proxies /api/health to the backend, which reaches its database",
-        "runs": 5
-       },
-       {
-        "name": "authentication is turned on at onboarding",
-        "runs": 2
-       },
-       {
-        "name": "the backend logs a one-time setup code",
-        "runs": 2
-       },
-       {
-        "name": "the first administrator registers with the setup code, not without it",
-        "runs": 3
-       },
-       {
-        "name": "the administrator logs in",
-        "runs": 3
-       },
-       {
-        "name": "cookies are Secure behind a TLS proxy, and not over plain HTTP",
-        "runs": 2
-       },
-       {
-        "name": "an invalid drawing is refused, a valid one is created, listed and read back",
-        "runs": 2
-       },
-       {
-        "name": "the export is an .excalidash archive that the import check accepts (staged in /app/uploads)",
-        "runs": 2
-       },
-       {
-        "name": "another pod reaches the frontend but not the backend (NetworkPolicy)",
-        "runs": 2
-       },
-       {
-        "name": "the session from before the reinstall is still valid (JWT secret kept)",
-        "runs": 1
-       },
-       {
-        "name": "the administrator logs in again with the same password (database kept)",
-        "runs": 2
-       },
-       {
-        "name": "the drawing created before the reinstall is still there",
-        "runs": 1
-       },
-       {
-        "name": "hybrid mode: OIDC on, no onboarding choice, the first administrator still to be created",
-        "runs": 1
-       },
-       {
-        "name": "the backend logs a one-time setup code at startup on the new database (ZimengXiong/ExcaliDash#330)",
-        "runs": 1
-       },
-       {
-        "name": "no setup code is required any more once the administrator exists",
-        "runs": 1
-       },
-       {
-        "name": "the upgraded backend applied its database migrations at startup (20251122021659_init,20251122032308_add_preview,20251122065455_add_files_column,20251124220546_add_library_model,20260124145151_add_user_auth,20260124152839_add_password_reset_audit_refresh_tokens,20260206173000_add_auth_enabled_system_config,20260206195000_add_auth_login_rate_limit_config,20260207000000_add_query_indexes,20260210153000_add_auth_onboarding_completed,20260210190000_add_auth_identity,20260211232000_add_bootstrap_setup_code,20260217214759_drawing_sharing,20260326143103_add_collection_sharing,20260401235500_add_oidc_jit_provisioning_override,20260408060000_add_s3_files,20260415122313_add_drawing_snapshots,20260506130000_s3file_composite_pk,20260513120000_add_api_keys,20260522100000_add_user_preferences,20260710000000_add_shared_hidden,20260711000000_drawing_file_store,20260712000000_add_agent_token_drawing_scope,20260713000000_add_ai_system_config,20260714000000_add_drawing_engine,20260715000000_add_chatgpt_subscription,20260822050000_drop_ai_tldraw,20260823120000_restore_ai_agent,20261121000000_index_collection_drawings)",
-        "runs": 1
-       },
-       {
-        "name": "the session from before the upgrade is still valid (JWT secret kept)",
-        "runs": 1
-       },
-       {
-        "name": "the drawing created before the upgrade is still there",
-        "runs": 1
-       }
-      ],
+      "checks": [],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-11-30T17:20:54Z",
-      "event": "push",
-      "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46469248148/job/142026698566",
-      "run_id": 46469248148,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46469248148",
-      "status": "passed",
+      "date": "2026-12-02T00:20:35Z",
+      "event": "schedule",
+      "failed_step": "Build the ExcaliDash frontend image",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46775303702/job/143099154867",
+      "run_id": 46775303702,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46775303702",
+      "status": "failed",
       "steps": [
        {
         "conclusion": "success",
         "name": "Checkout"
        },
        {
-        "conclusion": "success",
+        "conclusion": "failure",
         "name": "Build the ExcaliDash frontend image"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Create kind cluster"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Load the frontend image"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Install Helm"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Install the chart"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "helm test"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Onboarding, log in, drawing, export, import check, cookies, NetworkPolicy"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Uninstall"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Install the chart again"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Check what the reinstall kept"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Install a release in hybrid mode"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Hybrid mode, first administrator with the setup code of the backend logs"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Install the previous chart version"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Data on the previous version"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Upgrade to this chart with the same values"
        },
        {
-        "conclusion": "success",
+        "conclusion": "skipped",
         "name": "Check what the upgrade kept"
        },
        {
-        "conclusion": "skipped",
+        "conclusion": "failure",
         "name": "Diagnostics"
        }
       ]
      },
-     "status": "passed",
-     "summary": "Passed"
+     "status": "failed",
+     "summary": "Failed"
     },
     "install": {
      "detail": "`ct lint` passed (version increment, YAML lint). Installed on kind with `default-values.yaml` and `hybrid-values.yaml` and `upstream-values.yaml`; `helm test`: 3 of 3 test pods succeeded",
@@ -1080,12 +1007,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-11-30T17:20:54Z",
-      "event": "push",
+      "date": "2026-12-02T00:20:35Z",
+      "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46469248148/job/142026698454",
-      "run_id": 46469248148,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46469248148",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46775303702/job/143099154959",
+      "run_id": 46775303702,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46775303702",
       "status": "passed",
       "steps": [
        {
@@ -1466,12 +1393,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-11-30T17:20:54Z",
-      "event": "push",
+      "date": "2026-12-02T00:20:35Z",
+      "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46469248148/job/142026698623",
-      "run_id": 46469248148,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46469248148",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46775303702/job/143099155039",
+      "run_id": 46775303702,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46775303702",
       "status": "passed",
       "steps": [
        {
@@ -1844,12 +1771,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-11-30T17:20:54Z",
-      "event": "push",
+      "date": "2026-12-02T00:20:35Z",
+      "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46469248148/job/142026698715",
-      "run_id": 46469248148,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46469248148",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46775303702/job/143099154885",
+      "run_id": 46775303702,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46775303702",
       "status": "passed",
       "steps": [
        {
@@ -2197,12 +2124,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-11-30T17:20:54Z",
-      "event": "push",
+      "date": "2026-12-02T00:20:35Z",
+      "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46469248148/job/142026698635",
-      "run_id": 46469248148,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46469248148",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46775303702/job/143099155192",
+      "run_id": 46775303702,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46775303702",
       "status": "passed",
       "steps": [
        {
@@ -2584,12 +2511,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-11-30T17:20:54Z",
-      "event": "push",
+      "date": "2026-12-02T00:20:35Z",
+      "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46469248148/job/142026698702",
-      "run_id": 46469248148,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46469248148",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46775303702/job/143099154863",
+      "run_id": 46775303702,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46775303702",
       "status": "passed",
       "steps": [
        {
@@ -3006,12 +2933,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-11-30T17:20:54Z",
-      "event": "push",
+      "date": "2026-12-02T00:20:35Z",
+      "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/46469248148/job/142026698374",
-      "run_id": 46469248148,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/46469248148",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/46775303702/job/143099154961",
+      "run_id": 46775303702,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/46775303702",
       "status": "passed",
       "steps": [
        {
@@ -5916,7 +5843,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-02T00:02:50Z",
+ "latest_result": "2026-12-02T00:20:35Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
