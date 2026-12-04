@@ -33,8 +33,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 6,
+      "low": 6,
+      "medium": 4,
       "open_fixable": 7,
       "total": 17
      },
@@ -373,11 +373,11 @@
       "accepted": 0,
       "critical": 8,
       "eosl": false,
-      "fixable": 143,
-      "high": 135,
-      "low": 268,
-      "medium": 703,
-      "open_fixable": 143,
+      "fixable": 151,
+      "high": 143,
+      "low": 270,
+      "medium": 701,
+      "open_fixable": 151,
       "total": 1130
      },
      "image": "ghcr.io/unxwares/cloudreve:4.19.1",
@@ -635,8 +635,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 6,
+      "low": 6,
+      "medium": 4,
       "open_fixable": 7,
       "total": 17
      },
@@ -649,12 +649,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 11,
-      "high": 11,
-      "low": 6,
-      "medium": 11,
-      "open_fixable": 11,
-      "total": 28
+      "fixable": 12,
+      "high": 12,
+      "low": 9,
+      "medium": 9,
+      "open_fixable": 12,
+      "total": 30
      },
      "image": "docker.io/zimengxiong/excalidash-backend:0.7.0",
      "name": "excalidash-backend",
@@ -931,8 +931,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 6,
+      "low": 6,
+      "medium": 4,
       "open_fixable": 7,
       "total": 17
      },
@@ -1271,12 +1271,12 @@
       "accepted": 1,
       "critical": 1,
       "eosl": false,
-      "fixable": 10,
-      "high": 9,
-      "low": 6,
-      "medium": 10,
-      "open_fixable": 9,
-      "total": 26
+      "fixable": 12,
+      "high": 11,
+      "low": 8,
+      "medium": 9,
+      "open_fixable": 11,
+      "total": 29
      },
      "image": "ghcr.io/unxwares/kener:4.2.2",
      "name": "kener",
@@ -1287,12 +1287,12 @@
       "accepted": 1,
       "critical": 1,
       "eosl": false,
-      "fixable": 10,
-      "high": 9,
-      "low": 6,
-      "medium": 10,
-      "open_fixable": 9,
-      "total": 26
+      "fixable": 12,
+      "high": 11,
+      "low": 8,
+      "medium": 9,
+      "open_fixable": 11,
+      "total": 29
      },
      "image": "ghcr.io/unxwares/kener:4.2.2-status",
      "name": "kener-status",
@@ -1305,8 +1305,8 @@
       "eosl": false,
       "fixable": 9,
       "high": 9,
-      "low": 12,
-      "medium": 19,
+      "low": 15,
+      "medium": 16,
       "open_fixable": 9,
       "total": 40
      },
@@ -1639,8 +1639,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 7,
+      "low": 6,
+      "medium": 5,
       "open_fixable": 7,
       "total": 18
      },
@@ -1960,8 +1960,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 6,
+      "low": 6,
+      "medium": 4,
       "open_fixable": 7,
       "total": 17
      },
@@ -1977,9 +1977,9 @@
       "fixable": 9,
       "high": 9,
       "low": 0,
-      "medium": 0,
+      "medium": 3,
       "open_fixable": 9,
-      "total": 9
+      "total": 12
      },
      "image": "ghcr.io/unxwares/mysql-client:8.4",
      "name": "mysql-client",
@@ -1990,12 +1990,12 @@
       "accepted": 0,
       "critical": 1,
       "eosl": false,
-      "fixable": 20,
-      "high": 21,
-      "low": 18,
-      "medium": 41,
-      "open_fixable": 20,
-      "total": 81
+      "fixable": 23,
+      "high": 22,
+      "low": 19,
+      "medium": 40,
+      "open_fixable": 23,
+      "total": 82
      },
      "image": "ghcr.io/unxwares/mongosh:2.14.3",
      "name": "mongosh",
@@ -2307,8 +2307,8 @@
       "eosl": false,
       "fixable": 9,
       "high": 9,
-      "low": 6,
-      "medium": 9,
+      "low": 9,
+      "medium": 6,
       "open_fixable": 9,
       "total": 24
      },
@@ -2323,8 +2323,8 @@
       "eosl": false,
       "fixable": 9,
       "high": 9,
-      "low": 6,
-      "medium": 9,
+      "low": 9,
+      "medium": 6,
       "open_fixable": 9,
       "total": 24
      },
@@ -2339,8 +2339,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 6,
+      "low": 6,
+      "medium": 4,
       "open_fixable": 7,
       "total": 17
      },
@@ -2356,9 +2356,9 @@
       "fixable": 9,
       "high": 9,
       "low": 0,
-      "medium": 0,
+      "medium": 3,
       "open_fixable": 9,
-      "total": 9
+      "total": 12
      },
      "image": "ghcr.io/unxwares/mysql-client:8.4",
      "name": "mysql-client",
@@ -2729,8 +2729,8 @@
       "eosl": false,
       "fixable": 11,
       "high": 10,
-      "low": 9,
-      "medium": 12,
+      "low": 11,
+      "medium": 10,
       "open_fixable": 7,
       "total": 32
      },
@@ -2745,8 +2745,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 6,
+      "low": 6,
+      "medium": 4,
       "open_fixable": 7,
       "total": 17
      },
@@ -2761,8 +2761,8 @@
       "eosl": false,
       "fixable": 8,
       "high": 8,
-      "low": 4,
-      "medium": 6,
+      "low": 6,
+      "medium": 4,
       "open_fixable": 8,
       "total": 18
      },
@@ -2777,8 +2777,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 6,
+      "low": 6,
+      "medium": 4,
       "open_fixable": 7,
       "total": 17
      },
@@ -2793,8 +2793,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 6,
+      "low": 6,
+      "medium": 4,
       "open_fixable": 7,
       "total": 17
      },
@@ -2809,8 +2809,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 8,
-      "medium": 13,
+      "low": 10,
+      "medium": 11,
       "open_fixable": 7,
       "total": 28
      },
@@ -2825,8 +2825,8 @@
       "eosl": false,
       "fixable": 7,
       "high": 7,
-      "low": 4,
-      "medium": 7,
+      "low": 6,
+      "medium": 5,
       "open_fixable": 7,
       "total": 18
      },
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-03T07:21:19Z",
+  "date": "2026-12-04T07:58:44Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3160,8 +3160,8 @@
     "fixable": {
      "CRITICAL": 4,
      "HIGH": 11,
-     "LOW": 12,
-     "MEDIUM": 24,
+     "LOW": 15,
+     "MEDIUM": 21,
      "UNKNOWN": 0
     },
     "image": "docker.io/abrar74774/fossflow:master-b06baad",
@@ -3170,8 +3170,8 @@
     "severity": {
      "CRITICAL": 4,
      "HIGH": 11,
-     "LOW": 12,
-     "MEDIUM": 24,
+     "LOW": 15,
+     "MEDIUM": 21,
      "UNKNOWN": 0
     },
     "total": 51
@@ -3184,20 +3184,20 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 16,
-     "HIGH": 290,
-     "LOW": 102,
-     "MEDIUM": 261,
-     "UNKNOWN": 27
+     "HIGH": 291,
+     "LOW": 104,
+     "MEDIUM": 260,
+     "UNKNOWN": 25
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
     "os": "alpine 3.23.3",
     "ours": false,
     "severity": {
      "CRITICAL": 16,
-     "HIGH": 290,
-     "LOW": 102,
-     "MEDIUM": 261,
-     "UNKNOWN": 27
+     "HIGH": 291,
+     "LOW": 104,
+     "MEDIUM": 260,
+     "UNKNOWN": 25
     },
     "total": 696
    },
@@ -3210,8 +3210,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 14,
-     "LOW": 11,
-     "MEDIUM": 15,
+     "LOW": 13,
+     "MEDIUM": 13,
      "UNKNOWN": 0
     },
     "image": "docker.io/internetsystemsconsortium/bind9:9.20",
@@ -3220,8 +3220,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 14,
-     "LOW": 11,
-     "MEDIUM": 15,
+     "LOW": 13,
+     "MEDIUM": 13,
      "UNKNOWN": 0
     },
     "total": 40
@@ -3233,9 +3233,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 28,
+     "HIGH": 29,
      "LOW": 3,
-     "MEDIUM": 36,
+     "MEDIUM": 50,
      "UNKNOWN": 2
     },
     "image": "docker.io/library/mongo:8.0",
@@ -3243,12 +3243,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 28,
+     "HIGH": 29,
      "LOW": 10,
-     "MEDIUM": 75,
+     "MEDIUM": 80,
      "UNKNOWN": 2
     },
-    "total": 116
+    "total": 122
    },
    "docker.io/library/mysql:8.4": {
     "charts": [
@@ -3257,9 +3257,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 32,
+     "HIGH": 33,
      "LOW": 7,
-     "MEDIUM": 40,
+     "MEDIUM": 42,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/mysql:8.4",
@@ -3267,12 +3267,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 32,
+     "HIGH": 33,
      "LOW": 7,
-     "MEDIUM": 40,
+     "MEDIUM": 42,
      "UNKNOWN": 1
     },
-    "total": 82
+    "total": 85
    },
    "docker.io/library/postgres:17.12-alpine": {
     "charts": [
@@ -3282,9 +3282,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 38,
-     "LOW": 14,
-     "MEDIUM": 47,
+     "HIGH": 39,
+     "LOW": 16,
+     "MEDIUM": 44,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:17.12-alpine",
@@ -3292,9 +3292,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 38,
-     "LOW": 14,
-     "MEDIUM": 47,
+     "HIGH": 39,
+     "LOW": 16,
+     "MEDIUM": 44,
      "UNKNOWN": 1
     },
     "total": 101
@@ -3306,9 +3306,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 38,
-     "LOW": 14,
-     "MEDIUM": 47,
+     "HIGH": 39,
+     "LOW": 16,
+     "MEDIUM": 44,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:18-alpine",
@@ -3316,9 +3316,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 38,
-     "LOW": 14,
-     "MEDIUM": 47,
+     "HIGH": 39,
+     "LOW": 16,
+     "MEDIUM": 44,
      "UNKNOWN": 1
     },
     "total": 101
@@ -3330,9 +3330,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 38,
-     "LOW": 14,
-     "MEDIUM": 47,
+     "HIGH": 39,
+     "LOW": 16,
+     "MEDIUM": 44,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:18.7-alpine",
@@ -3340,9 +3340,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 38,
-     "LOW": 14,
-     "MEDIUM": 47,
+     "HIGH": 39,
+     "LOW": 16,
+     "MEDIUM": 44,
      "UNKNOWN": 1
     },
     "total": 101
@@ -3355,8 +3355,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 8,
-     "MEDIUM": 13,
+     "LOW": 10,
+     "MEDIUM": 11,
      "UNKNOWN": 0
     },
     "image": "docker.io/library/rabbitmq:4.4.1-management-alpine",
@@ -3365,8 +3365,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 8,
-     "MEDIUM": 13,
+     "LOW": 10,
+     "MEDIUM": 11,
      "UNKNOWN": 0
     },
     "total": 28
@@ -3380,8 +3380,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 7,
+     "LOW": 6,
+     "MEDIUM": 5,
      "UNKNOWN": 0
     },
     "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
@@ -3390,8 +3390,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 7,
+     "LOW": 6,
+     "MEDIUM": 5,
      "UNKNOWN": 0
     },
     "total": 18
@@ -3404,9 +3404,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 0,
-     "LOW": 0,
-     "MEDIUM": 0,
+     "HIGH": 6,
+     "LOW": 15,
+     "MEDIUM": 18,
      "UNKNOWN": 0
     },
     "image": "docker.io/powerdns/pdns-auth-51:5.1.7",
@@ -3414,12 +3414,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 86,
-     "LOW": 182,
-     "MEDIUM": 193,
-     "UNKNOWN": 13
+     "HIGH": 92,
+     "LOW": 185,
+     "MEDIUM": 210,
+     "UNKNOWN": 16
     },
-    "total": 477
+    "total": 506
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3429,9 +3429,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 74,
-     "LOW": 4,
-     "MEDIUM": 48,
+     "HIGH": 80,
+     "LOW": 19,
+     "MEDIUM": 66,
      "UNKNOWN": 0
     },
     "image": "docker.io/powerdns/pdns-recursor-54:5.4.9",
@@ -3440,11 +3440,11 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 159,
-     "LOW": 174,
-     "MEDIUM": 232,
-     "UNKNOWN": 18
+     "LOW": 177,
+     "MEDIUM": 229,
+     "UNKNOWN": 21
     },
-    "total": 583
+    "total": 586
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
@@ -3502,9 +3502,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 34,
-     "LOW": 12,
-     "MEDIUM": 33,
+     "HIGH": 36,
+     "LOW": 14,
+     "MEDIUM": 32,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-alpine",
@@ -3512,12 +3512,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 34,
-     "LOW": 12,
-     "MEDIUM": 33,
+     "HIGH": 36,
+     "LOW": 14,
+     "MEDIUM": 32,
      "UNKNOWN": 0
     },
-    "total": 80
+    "total": 83
    },
    "docker.io/rajnandan1/kener:4.2.2-status": {
     "charts": [
@@ -3526,9 +3526,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 33,
+     "HIGH": 35,
      "LOW": 4,
-     "MEDIUM": 25,
+     "MEDIUM": 26,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status",
@@ -3536,12 +3536,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 4,
-     "HIGH": 134,
-     "LOW": 176,
+     "HIGH": 128,
+     "LOW": 183,
      "MEDIUM": 198,
-     "UNKNOWN": 9
+     "UNKNOWN": 12
     },
-    "total": 521
+    "total": 525
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3550,9 +3550,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 34,
-     "LOW": 12,
-     "MEDIUM": 33,
+     "HIGH": 36,
+     "LOW": 14,
+     "MEDIUM": 32,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status-alpine",
@@ -3560,12 +3560,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 34,
-     "LOW": 12,
-     "MEDIUM": 33,
+     "HIGH": 36,
+     "LOW": 14,
+     "MEDIUM": 32,
      "UNKNOWN": 0
     },
-    "total": 80
+    "total": 83
    },
    "docker.io/taigaio/taiga-back:6.10.2": {
     "charts": [
@@ -3575,9 +3575,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 11,
-     "HIGH": 231,
-     "LOW": 53,
-     "MEDIUM": 188,
+     "HIGH": 228,
+     "LOW": 77,
+     "MEDIUM": 206,
      "UNKNOWN": 3
     },
     "image": "docker.io/taigaio/taiga-back:6.10.2",
@@ -3585,12 +3585,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 11,
-     "HIGH": 284,
-     "LOW": 156,
-     "MEDIUM": 281,
-     "UNKNOWN": 12
+     "HIGH": 275,
+     "LOW": 168,
+     "MEDIUM": 278,
+     "UNKNOWN": 15
     },
-    "total": 744
+    "total": 747
    },
    "docker.io/taigaio/taiga-events:6.10.0": {
     "charts": [
@@ -3650,9 +3650,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 3,
-     "HIGH": 67,
-     "LOW": 71,
-     "MEDIUM": 133,
+     "HIGH": 64,
+     "LOW": 95,
+     "MEDIUM": 151,
      "UNKNOWN": 3
     },
     "image": "docker.io/taigaio/taiga-protected:6.10.1",
@@ -3660,12 +3660,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 120,
-     "LOW": 155,
-     "MEDIUM": 216,
-     "UNKNOWN": 12
+     "HIGH": 111,
+     "LOW": 167,
+     "MEDIUM": 213,
+     "UNKNOWN": 15
     },
-    "total": 506
+    "total": 509
    },
    "docker.io/valkey/valkey:9.1.4-alpine": {
     "charts": [
@@ -3675,8 +3675,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 9,
-     "LOW": 12,
-     "MEDIUM": 19,
+     "LOW": 15,
+     "MEDIUM": 16,
      "UNKNOWN": 0
     },
     "image": "docker.io/valkey/valkey:9.1.4-alpine",
@@ -3685,8 +3685,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 9,
-     "LOW": 12,
-     "MEDIUM": 19,
+     "LOW": 15,
+     "MEDIUM": 16,
      "UNKNOWN": 0
     },
     "total": 40
@@ -3698,9 +3698,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 11,
-     "LOW": 6,
-     "MEDIUM": 11,
+     "HIGH": 12,
+     "LOW": 9,
+     "MEDIUM": 9,
      "UNKNOWN": 0
     },
     "image": "docker.io/zimengxiong/excalidash-backend:0.7.0",
@@ -3708,12 +3708,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 11,
-     "LOW": 6,
-     "MEDIUM": 11,
+     "HIGH": 12,
+     "LOW": 9,
+     "MEDIUM": 9,
      "UNKNOWN": 0
     },
-    "total": 28
+    "total": 30
    },
    "docker.io/zimengxiong/excalidash-frontend:0.7.0": {
     "charts": [
@@ -3724,8 +3724,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 13,
-     "LOW": 7,
-     "MEDIUM": 12,
+     "LOW": 9,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
     "image": "docker.io/zimengxiong/excalidash-frontend:0.7.0",
@@ -3734,8 +3734,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 13,
-     "LOW": 7,
-     "MEDIUM": 12,
+     "LOW": 9,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
     "total": 32
@@ -3775,8 +3775,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/bind9:9.20.31",
@@ -3785,8 +3785,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "total": 17,
@@ -3849,14 +3849,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -3868,14 +3860,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -3898,6 +3882,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -3914,6 +3906,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -3937,20 +3937,20 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 8,
-     "HIGH": 135,
-     "LOW": 268,
-     "MEDIUM": 703,
-     "UNKNOWN": 16
+     "HIGH": 143,
+     "LOW": 270,
+     "MEDIUM": 701,
+     "UNKNOWN": 8
     },
     "image": "ghcr.io/unxwares/cloudreve:4.19.1",
     "os": "alpine 3.24.4",
     "ours": true,
     "severity": {
      "CRITICAL": 8,
-     "HIGH": 135,
-     "LOW": 268,
-     "MEDIUM": 703,
-     "UNKNOWN": 16
+     "HIGH": 143,
+     "LOW": 270,
+     "MEDIUM": 701,
+     "UNKNOWN": 8
     },
     "total": 1130,
     "vulnerabilities": [
@@ -4156,6 +4156,14 @@
      },
      {
       "fixed": "8.1.4-r0",
+      "id": "CVE-2026-135742",
+      "installed": "8.1.3-r0",
+      "package": "ffmpeg",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "8.1.4-r0",
       "id": "CVE-2026-135743",
       "installed": "8.1.3-r0",
       "package": "ffmpeg",
@@ -4284,6 +4292,14 @@
      },
      {
       "fixed": "8.1.4-r0",
+      "id": "CVE-2026-135742",
+      "installed": "8.1.3-r0",
+      "package": "ffmpeg-libavcodec",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "8.1.4-r0",
       "id": "CVE-2026-135743",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libavcodec",
@@ -4412,6 +4428,14 @@
      },
      {
       "fixed": "8.1.4-r0",
+      "id": "CVE-2026-135742",
+      "installed": "8.1.3-r0",
+      "package": "ffmpeg-libavdevice",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "8.1.4-r0",
       "id": "CVE-2026-135743",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libavdevice",
@@ -4540,6 +4564,14 @@
      },
      {
       "fixed": "8.1.4-r0",
+      "id": "CVE-2026-135742",
+      "installed": "8.1.3-r0",
+      "package": "ffmpeg-libavfilter",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "8.1.4-r0",
       "id": "CVE-2026-135743",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libavfilter",
@@ -4668,6 +4700,14 @@
      },
      {
       "fixed": "8.1.4-r0",
+      "id": "CVE-2026-135742",
+      "installed": "8.1.3-r0",
+      "package": "ffmpeg-libavformat",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "8.1.4-r0",
       "id": "CVE-2026-135743",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libavformat",
@@ -4796,6 +4836,14 @@
      },
      {
       "fixed": "8.1.4-r0",
+      "id": "CVE-2026-135742",
+      "installed": "8.1.3-r0",
+      "package": "ffmpeg-libavutil",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "8.1.4-r0",
       "id": "CVE-2026-135743",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libavutil",
@@ -4924,6 +4972,14 @@
      },
      {
       "fixed": "8.1.4-r0",
+      "id": "CVE-2026-135742",
+      "installed": "8.1.3-r0",
+      "package": "ffmpeg-libswresample",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "8.1.4-r0",
       "id": "CVE-2026-135743",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libswresample",
@@ -5045,6 +5101,14 @@
      {
       "fixed": "8.1.4-r0",
       "id": "CVE-2026-135740",
+      "installed": "8.1.3-r0",
+      "package": "ffmpeg-libswscale",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "8.1.4-r0",
+      "id": "CVE-2026-135742",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libswscale",
       "severity": "HIGH",
@@ -10676,14 +10740,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -10695,14 +10751,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -12844,6 +12892,14 @@
      },
      {
       "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
       "id": "CVE-2026-84785",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -12860,6 +12916,14 @@
      },
      {
       "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
       "id": "CVE-2026-84785",
       "installed": "3.5.9-r1",
       "package": "libssl3",
@@ -12868,25 +12932,9 @@
      },
      {
       "fixed": "8.1.4-r0",
-      "id": "CVE-2026-135742",
-      "installed": "8.1.3-r0",
-      "package": "ffmpeg",
-      "severity": "UNKNOWN",
-      "type": "alpine"
-     },
-     {
-      "fixed": "8.1.4-r0",
       "id": "CVE-2026-137908",
       "installed": "8.1.3-r0",
       "package": "ffmpeg",
-      "severity": "UNKNOWN",
-      "type": "alpine"
-     },
-     {
-      "fixed": "8.1.4-r0",
-      "id": "CVE-2026-135742",
-      "installed": "8.1.3-r0",
-      "package": "ffmpeg-libavcodec",
       "severity": "UNKNOWN",
       "type": "alpine"
      },
@@ -12900,25 +12948,9 @@
      },
      {
       "fixed": "8.1.4-r0",
-      "id": "CVE-2026-135742",
-      "installed": "8.1.3-r0",
-      "package": "ffmpeg-libavdevice",
-      "severity": "UNKNOWN",
-      "type": "alpine"
-     },
-     {
-      "fixed": "8.1.4-r0",
       "id": "CVE-2026-137908",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libavdevice",
-      "severity": "UNKNOWN",
-      "type": "alpine"
-     },
-     {
-      "fixed": "8.1.4-r0",
-      "id": "CVE-2026-135742",
-      "installed": "8.1.3-r0",
-      "package": "ffmpeg-libavfilter",
       "severity": "UNKNOWN",
       "type": "alpine"
      },
@@ -12932,25 +12964,9 @@
      },
      {
       "fixed": "8.1.4-r0",
-      "id": "CVE-2026-135742",
-      "installed": "8.1.3-r0",
-      "package": "ffmpeg-libavformat",
-      "severity": "UNKNOWN",
-      "type": "alpine"
-     },
-     {
-      "fixed": "8.1.4-r0",
       "id": "CVE-2026-137908",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libavformat",
-      "severity": "UNKNOWN",
-      "type": "alpine"
-     },
-     {
-      "fixed": "8.1.4-r0",
-      "id": "CVE-2026-135742",
-      "installed": "8.1.3-r0",
-      "package": "ffmpeg-libavutil",
       "severity": "UNKNOWN",
       "type": "alpine"
      },
@@ -12964,25 +12980,9 @@
      },
      {
       "fixed": "8.1.4-r0",
-      "id": "CVE-2026-135742",
-      "installed": "8.1.3-r0",
-      "package": "ffmpeg-libswresample",
-      "severity": "UNKNOWN",
-      "type": "alpine"
-     },
-     {
-      "fixed": "8.1.4-r0",
       "id": "CVE-2026-137908",
       "installed": "8.1.3-r0",
       "package": "ffmpeg-libswresample",
-      "severity": "UNKNOWN",
-      "type": "alpine"
-     },
-     {
-      "fixed": "8.1.4-r0",
-      "id": "CVE-2026-135742",
-      "installed": "8.1.3-r0",
-      "package": "ffmpeg-libswscale",
       "severity": "UNKNOWN",
       "type": "alpine"
      },
@@ -13005,8 +13005,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/excalidash-frontend:0.7.0",
@@ -13015,8 +13015,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "total": 17,
@@ -13079,14 +13079,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -13098,14 +13090,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -13128,6 +13112,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -13144,6 +13136,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -13168,8 +13168,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/fossflow:1.0.6",
@@ -13178,8 +13178,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "total": 17,
@@ -13242,14 +13242,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -13261,14 +13253,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -13291,6 +13275,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -13307,6 +13299,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -13330,9 +13330,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 9,
-     "LOW": 6,
-     "MEDIUM": 10,
+     "HIGH": 11,
+     "LOW": 8,
+     "MEDIUM": 9,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kener:4.2.2",
@@ -13340,12 +13340,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 9,
-     "LOW": 6,
-     "MEDIUM": 10,
+     "HIGH": 11,
+     "LOW": 8,
+     "MEDIUM": 9,
      "UNKNOWN": 0
     },
-    "total": 26,
+    "total": 29,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -13378,6 +13378,22 @@
       "package": "busybox-binsh",
       "severity": "HIGH",
       "type": "alpine"
+     },
+     {
+      "fixed": "7.1.0, 6.0.7",
+      "id": "CVE-2026-137198",
+      "installed": "6.0.6",
+      "package": "cross-spawn",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.5.0",
+      "id": "CVE-2026-144292",
+      "installed": "3.4.17",
+      "package": "dompurify",
+      "severity": "HIGH",
+      "type": "node-pkg"
      },
      {
       "fixed": "3.5.10-r0",
@@ -13436,20 +13452,20 @@
       "type": "node-pkg"
      },
      {
+      "fixed": "3.4.18",
+      "id": "CVE-2026-140391",
+      "installed": "3.4.17",
+      "package": "dompurify",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
       "fixed": "14.0.6",
       "id": "CVE-2026-137196",
       "installed": "14.0.3",
       "package": "glob",
       "severity": "MEDIUM",
       "type": "node-pkg"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
      },
      {
       "fixed": "3.5.10-r0",
@@ -13464,14 +13480,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -13533,6 +13541,14 @@
      },
      {
       "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
       "id": "CVE-2026-84785",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -13542,6 +13558,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -13565,9 +13589,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 9,
-     "LOW": 6,
-     "MEDIUM": 10,
+     "HIGH": 11,
+     "LOW": 8,
+     "MEDIUM": 9,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kener:4.2.2-status",
@@ -13575,12 +13599,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 9,
-     "LOW": 6,
-     "MEDIUM": 10,
+     "HIGH": 11,
+     "LOW": 8,
+     "MEDIUM": 9,
      "UNKNOWN": 0
     },
-    "total": 26,
+    "total": 29,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -13613,6 +13637,22 @@
       "package": "busybox-binsh",
       "severity": "HIGH",
       "type": "alpine"
+     },
+     {
+      "fixed": "7.1.0, 6.0.7",
+      "id": "CVE-2026-137198",
+      "installed": "6.0.6",
+      "package": "cross-spawn",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.5.0",
+      "id": "CVE-2026-144292",
+      "installed": "3.4.17",
+      "package": "dompurify",
+      "severity": "HIGH",
+      "type": "node-pkg"
      },
      {
       "fixed": "3.5.10-r0",
@@ -13671,20 +13711,20 @@
       "type": "node-pkg"
      },
      {
+      "fixed": "3.4.18",
+      "id": "CVE-2026-140391",
+      "installed": "3.4.17",
+      "package": "dompurify",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
       "fixed": "14.0.6",
       "id": "CVE-2026-137196",
       "installed": "14.0.3",
       "package": "glob",
       "severity": "MEDIUM",
       "type": "node-pkg"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
      },
      {
       "fixed": "3.5.10-r0",
@@ -13699,14 +13739,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -13768,6 +13800,14 @@
      },
      {
       "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
       "id": "CVE-2026-84785",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -13777,6 +13817,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -13826,9 +13874,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 19,
-     "LOW": 0,
-     "MEDIUM": 4,
+     "HIGH": 22,
+     "LOW": 5,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -13836,12 +13884,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 21,
-     "LOW": 18,
-     "MEDIUM": 41,
+     "HIGH": 22,
+     "LOW": 19,
+     "MEDIUM": 40,
      "UNKNOWN": 0
     },
-    "total": 81,
+    "total": 82,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -13852,7 +13900,15 @@
       "type": "node-pkg"
      },
      {
-      "fixed": "",
+      "fixed": "7.1.0, 6.0.7",
+      "id": "CVE-2026-137198",
+      "installed": "7.0.6",
+      "package": "cross-spawn",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-107494",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -13860,7 +13916,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-124709",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14212,7 +14268,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-107496",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14220,15 +14276,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-1~deb13u1",
-      "package": "libssl3t64",
-      "severity": "MEDIUM",
-      "type": "debian"
-     },
-     {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14236,7 +14284,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-35190",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14244,7 +14292,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-84786",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14260,7 +14308,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-95691",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14268,7 +14316,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-95692",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14444,8 +14492,16 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-1~deb13u1",
+      "package": "libssl3t64",
+      "severity": "LOW",
+      "type": "debian"
+     },
+     {
+      "fixed": "3.5.10-1~deb13u1",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
       "severity": "LOW",
@@ -14460,7 +14516,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-84785",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14468,7 +14524,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-88822",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14476,7 +14532,7 @@
       "type": "debian"
      },
      {
-      "fixed": "",
+      "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-88823",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
@@ -14504,7 +14560,7 @@
      "CRITICAL": 0,
      "HIGH": 9,
      "LOW": 0,
-     "MEDIUM": 0,
+     "MEDIUM": 3,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/mysql-client:8.4",
@@ -14514,10 +14570,10 @@
      "CRITICAL": 0,
      "HIGH": 9,
      "LOW": 0,
-     "MEDIUM": 0,
+     "MEDIUM": 3,
      "UNKNOWN": 0
     },
-    "total": 9,
+    "total": 12,
     "vulnerabilities": [
      {
       "fixed": "3.34.1-12.el9_9",
@@ -14590,6 +14646,30 @@
       "package": "sqlite-libs",
       "severity": "HIGH",
       "type": "oracle"
+     },
+     {
+      "fixed": "2.13.0-3.el9_9",
+      "id": "CVE-2026-92822",
+      "installed": "2.13.0-2.el9",
+      "package": "libmodulemd",
+      "severity": "MEDIUM",
+      "type": "oracle"
+     },
+     {
+      "fixed": "2.13.0-3.el9_9",
+      "id": "CVE-2026-92823",
+      "installed": "2.13.0-2.el9",
+      "package": "libmodulemd",
+      "severity": "MEDIUM",
+      "type": "oracle"
+     },
+     {
+      "fixed": "2.13.0-3.el9_9",
+      "id": "CVE-2026-92824",
+      "installed": "2.13.0-2.el9",
+      "package": "libmodulemd",
+      "severity": "MEDIUM",
+      "type": "oracle"
      }
     ]
    },
@@ -14602,8 +14682,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 9,
-     "LOW": 6,
-     "MEDIUM": 9,
+     "LOW": 9,
+     "MEDIUM": 6,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/pdns-auth:5.1.7",
@@ -14612,8 +14692,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 9,
-     "LOW": 6,
-     "MEDIUM": 9,
+     "LOW": 9,
+     "MEDIUM": 6,
      "UNKNOWN": 0
     },
     "total": 24,
@@ -14692,14 +14772,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -14716,14 +14788,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libssl3",
@@ -14735,14 +14799,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libssl3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "openssl",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -14765,6 +14821,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -14788,6 +14852,14 @@
      },
      {
       "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
       "id": "CVE-2026-84785",
       "installed": "3.5.9-r1",
       "package": "libssl3",
@@ -14797,6 +14869,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "openssl",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "openssl",
       "severity": "LOW",
@@ -14821,8 +14901,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 9,
-     "LOW": 6,
-     "MEDIUM": 9,
+     "LOW": 9,
+     "MEDIUM": 6,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/pdns-recursor:5.4.9",
@@ -14831,8 +14911,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 9,
-     "LOW": 6,
-     "MEDIUM": 9,
+     "LOW": 9,
+     "MEDIUM": 6,
      "UNKNOWN": 0
     },
     "total": 24,
@@ -14911,14 +14991,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -14935,14 +15007,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libssl3",
@@ -14954,14 +15018,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libssl3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "openssl",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -14984,6 +15040,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -15007,6 +15071,14 @@
      },
      {
       "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
       "id": "CVE-2026-84785",
       "installed": "3.5.9-r1",
       "package": "libssl3",
@@ -15016,6 +15088,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "openssl",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "openssl",
       "severity": "LOW",
@@ -15040,8 +15120,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/postgres:17.12-alpine",
@@ -15050,8 +15130,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "total": 17,
@@ -15114,14 +15194,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -15133,14 +15205,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -15163,6 +15227,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -15179,6 +15251,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -15203,8 +15283,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/postgres:18.7-alpine",
@@ -15213,8 +15293,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "total": 17,
@@ -15277,14 +15357,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -15296,14 +15368,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -15326,6 +15390,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -15342,6 +15414,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -15367,8 +15447,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/postgresql-client:18",
@@ -15377,8 +15457,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "total": 17,
@@ -15441,14 +15521,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -15460,14 +15532,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -15490,6 +15554,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -15506,6 +15578,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -15530,8 +15610,8 @@
     "fixable": {
      "CRITICAL": 1,
      "HIGH": 10,
-     "LOW": 9,
-     "MEDIUM": 12,
+     "LOW": 11,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/taiga-back:6.10.2",
@@ -15540,8 +15620,8 @@
     "severity": {
      "CRITICAL": 1,
      "HIGH": 10,
-     "LOW": 9,
-     "MEDIUM": 12,
+     "LOW": 11,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
     "total": 32,
@@ -15684,14 +15764,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -15703,14 +15775,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -15780,6 +15844,14 @@
      },
      {
       "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
       "id": "CVE-2026-84785",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -15789,6 +15861,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -15813,8 +15893,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 8,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/taiga-events:6.10.0",
@@ -15823,8 +15903,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 8,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "total": 18,
@@ -15895,14 +15975,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -15914,14 +15986,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -15944,6 +16008,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -15960,6 +16032,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -15984,8 +16064,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/taiga-front:6.10.3",
@@ -15994,8 +16074,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "total": 17,
@@ -16058,14 +16138,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -16077,14 +16149,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -16107,6 +16171,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -16123,6 +16195,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -16147,8 +16227,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/taiga-protected:6.10.1",
@@ -16157,8 +16237,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 7,
-     "LOW": 4,
-     "MEDIUM": 6,
+     "LOW": 6,
+     "MEDIUM": 4,
      "UNKNOWN": 0
     },
     "total": 17,
@@ -16221,14 +16301,6 @@
      },
      {
       "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
@@ -16240,14 +16312,6 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.5.10-r0",
-      "id": "CVE-2026-120666",
-      "installed": "3.5.9-r1",
-      "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -16270,6 +16334,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libcrypto3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libcrypto3",
       "severity": "LOW",
@@ -16286,6 +16358,14 @@
      {
       "fixed": "3.5.9-r2",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-r1",
+      "package": "libssl3",
+      "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.5.10-r0",
+      "id": "CVE-2026-120666",
       "installed": "3.5.9-r1",
       "package": "libssl3",
       "severity": "LOW",
@@ -16326,8 +16406,8 @@
     "total": 13
    }
   },
-  "run_id": 47056759917,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/47056759917",
+  "run_id": 47293111727,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/47293111727",
   "source": "report"
  },
  "files": [
@@ -16381,8 +16461,8 @@
     "eosl": false,
     "fixable": 7,
     "high": 7,
-    "low": 4,
-    "medium": 6,
+    "low": 6,
+    "medium": 4,
     "open_fixable": 7,
     "total": 17
    },
@@ -16423,8 +16503,8 @@
     "eosl": false,
     "fixable": 7,
     "high": 7,
-    "low": 4,
-    "medium": 6,
+    "low": 6,
+    "medium": 4,
     "open_fixable": 7,
     "total": 17
    },
@@ -16484,8 +16564,8 @@
     "eosl": false,
     "fixable": 11,
     "high": 10,
-    "low": 9,
-    "medium": 12,
+    "low": 11,
+    "medium": 10,
     "open_fixable": 7,
     "total": 32
    },
@@ -16526,8 +16606,8 @@
     "eosl": false,
     "fixable": 8,
     "high": 8,
-    "low": 4,
-    "medium": 6,
+    "low": 6,
+    "medium": 4,
     "open_fixable": 8,
     "total": 18
    },
@@ -16568,8 +16648,8 @@
     "eosl": false,
     "fixable": 7,
     "high": 7,
-    "low": 4,
-    "medium": 6,
+    "low": 6,
+    "medium": 4,
     "open_fixable": 7,
     "total": 17
    },
@@ -16610,8 +16690,8 @@
     "eosl": false,
     "fixable": 7,
     "high": 7,
-    "low": 4,
-    "medium": 6,
+    "low": 6,
+    "medium": 4,
     "open_fixable": 7,
     "total": 17
    },
@@ -16652,8 +16732,8 @@
     "eosl": false,
     "fixable": 9,
     "high": 9,
-    "low": 6,
-    "medium": 9,
+    "low": 9,
+    "medium": 6,
     "open_fixable": 9,
     "total": 24
    },
@@ -16694,8 +16774,8 @@
     "eosl": false,
     "fixable": 9,
     "high": 9,
-    "low": 6,
-    "medium": 9,
+    "low": 9,
+    "medium": 6,
     "open_fixable": 9,
     "total": 24
    },
@@ -16736,8 +16816,8 @@
     "eosl": false,
     "fixable": 7,
     "high": 7,
-    "low": 4,
-    "medium": 6,
+    "low": 6,
+    "medium": 4,
     "open_fixable": 7,
     "total": 17
    },
@@ -16779,9 +16859,9 @@
     "fixable": 9,
     "high": 9,
     "low": 0,
-    "medium": 0,
+    "medium": 3,
     "open_fixable": 9,
-    "total": 9
+    "total": 12
    },
    "name": "mysql-client",
    "ref": "ghcr.io/unxwares/mysql-client:8.4",
@@ -16818,12 +16898,12 @@
     "accepted": 0,
     "critical": 1,
     "eosl": false,
-    "fixable": 20,
-    "high": 21,
-    "low": 18,
-    "medium": 41,
-    "open_fixable": 20,
-    "total": 81
+    "fixable": 23,
+    "high": 22,
+    "low": 19,
+    "medium": 40,
+    "open_fixable": 23,
+    "total": 82
    },
    "name": "mongosh",
    "ref": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -16904,11 +16984,11 @@
     "accepted": 0,
     "critical": 8,
     "eosl": false,
-    "fixable": 143,
-    "high": 135,
-    "low": 268,
-    "medium": 703,
-    "open_fixable": 143,
+    "fixable": 151,
+    "high": 143,
+    "low": 270,
+    "medium": 701,
+    "open_fixable": 151,
     "total": 1130
    },
    "name": "cloudreve",
@@ -16948,8 +17028,8 @@
     "eosl": false,
     "fixable": 7,
     "high": 7,
-    "low": 4,
-    "medium": 6,
+    "low": 6,
+    "medium": 4,
     "open_fixable": 7,
     "total": 17
    },
@@ -17032,8 +17112,8 @@
     "eosl": false,
     "fixable": 7,
     "high": 7,
-    "low": 4,
-    "medium": 6,
+    "low": 6,
+    "medium": 4,
     "open_fixable": 7,
     "total": 17
    },
@@ -17077,12 +17157,12 @@
     "accepted": 1,
     "critical": 1,
     "eosl": false,
-    "fixable": 10,
-    "high": 9,
-    "low": 6,
-    "medium": 10,
-    "open_fixable": 9,
-    "total": 26
+    "fixable": 12,
+    "high": 11,
+    "low": 8,
+    "medium": 9,
+    "open_fixable": 11,
+    "total": 29
    },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2",
@@ -17124,12 +17204,12 @@
     "accepted": 1,
     "critical": 1,
     "eosl": false,
-    "fixable": 10,
-    "high": 9,
-    "low": 6,
-    "medium": 10,
-    "open_fixable": 9,
-    "total": 26
+    "fixable": 12,
+    "high": 11,
+    "low": 8,
+    "medium": 9,
+    "open_fixable": 11,
+    "total": 29
    },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2-status",
@@ -17168,8 +17248,8 @@
     "eosl": false,
     "fixable": 7,
     "high": 7,
-    "low": 4,
-    "medium": 6,
+    "low": 6,
+    "medium": 4,
     "open_fixable": 7,
     "total": 17
    },
@@ -17179,7 +17259,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-04T04:56:49Z",
+ "latest_result": "2026-12-04T07:58:44Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
