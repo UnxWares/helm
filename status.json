@@ -1303,12 +1303,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 9,
-      "high": 9,
-      "low": 15,
-      "medium": 16,
-      "open_fixable": 9,
-      "total": 40
+      "fixable": 3,
+      "high": 3,
+      "low": 0,
+      "medium": 1,
+      "open_fixable": 3,
+      "total": 4
      },
      "image": "docker.io/valkey/valkey:9.1.4-alpine",
      "name": "valkey",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-04T20:54:00Z",
+  "date": "2026-12-05T07:48:10Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3245,10 +3245,10 @@
      "CRITICAL": 1,
      "HIGH": 29,
      "LOW": 10,
-     "MEDIUM": 80,
+     "MEDIUM": 98,
      "UNKNOWN": 2
     },
-    "total": 122
+    "total": 140
    },
    "docker.io/library/mysql:8.4": {
     "charts": [
@@ -3414,9 +3414,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 92,
+     "HIGH": 96,
      "LOW": 185,
-     "MEDIUM": 210,
+     "MEDIUM": 206,
      "UNKNOWN": 16
     },
     "total": 506
@@ -3439,9 +3439,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 159,
+     "HIGH": 163,
      "LOW": 177,
-     "MEDIUM": 229,
+     "MEDIUM": 225,
      "UNKNOWN": 21
     },
     "total": 586
@@ -3674,9 +3674,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 9,
-     "LOW": 15,
-     "MEDIUM": 16,
+     "HIGH": 3,
+     "LOW": 0,
+     "MEDIUM": 1,
      "UNKNOWN": 0
     },
     "image": "docker.io/valkey/valkey:9.1.4-alpine",
@@ -3684,12 +3684,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 9,
-     "LOW": 15,
-     "MEDIUM": 16,
+     "HIGH": 3,
+     "LOW": 0,
+     "MEDIUM": 1,
      "UNKNOWN": 0
     },
-    "total": 40
+    "total": 4
    },
    "docker.io/zimengxiong/excalidash-backend:0.7.0": {
     "charts": [
@@ -16438,8 +16438,8 @@
     "total": 13
    }
   },
-  "run_id": 47422570894,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/47422570894",
+  "run_id": 47495564937,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/47495564937",
   "source": "report"
  },
  "files": [
@@ -17291,7 +17291,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-04T20:54:00Z",
+ "latest_result": "2026-12-05T07:48:10Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
