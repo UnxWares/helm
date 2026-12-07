@@ -16523,22 +16523,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481346",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905891",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481777",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905976",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Alpine packages upgraded, `su-exec` instead of `gosu` (built with an old Go toolchain)",
@@ -16565,22 +16565,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481711",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905874",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481732",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905942",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Alpine packages upgraded, `su-exec` instead of `gosu` (built with an old Go toolchain)",
@@ -16626,22 +16626,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481663",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905856",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481687",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905401",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Alpine, non-root (uid 999), dependencies bumped for known vulnerabilities, upstream security fixes not released yet (`patches/`), Django 3.2 security fixes backported by Debian (`django-patches/`), OIDC plugin built in",
@@ -16668,22 +16668,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481885",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905900",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481685",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906400",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Node.js 24, current dependencies, no npm, non-root, read-only root filesystem",
@@ -16710,22 +16710,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481666",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906055",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481787",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905898",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "`docker.io/nginx/nginx-unprivileged` slim (latest nginx 1.30.x at each rebuild), non-root, port 8080, read-only root filesystem, OIDC plugin built in",
@@ -16752,22 +16752,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481913",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906070",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481681",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694941870",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Python 3.12 Alpine, current gunicorn and Werkzeug, non-root, read-only root filesystem",
@@ -16794,22 +16794,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481785",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905827",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481880",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905876",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Alpine, built from the release tarball (checked against its SHA-256 and the OpenPGP signature of a PowerDNS release key) with the backends the chart uses (bind, gsqlite3, gpgsql, gmysql), no vim or curl",
@@ -16836,22 +16836,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481749",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694907685",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481753",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905882",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Alpine, built from the release tarball, checked against its SHA-256 and the OpenPGP signature of a PowerDNS release key",
@@ -16878,22 +16878,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481719",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905758",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481795",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906208",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "The PostgreSQL client only, from Alpine packages, instead of a whole server image; latest 18.x at each rebuild, never older than `MIN_VERSION` (18.7)",
@@ -16920,22 +16920,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481689",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906143",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481668",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906132",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "The MySQL client only, from the signed packages of the official MySQL repository on Oracle Linux 9 slim; latest 8.4.x at each rebuild, never older than `MIN_VERSION` (8.4.13)",
@@ -16962,22 +16962,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481692",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906121",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481705",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905955",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "The official mongosh release, checked against its SHA-256, on a distroless base; its SBOM stays in the image so that scanners see the bundled dependencies",
@@ -17004,22 +17004,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481993",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906035",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481818",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906003",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "kubectl of the Kubernetes release (its `cmd/kubectl`, checked against its SHA-256, and the published `k8s.io/*` modules of the release), built with a current Go toolchain and the Go module updates of `go.mod` (`golang.org/x/net`, `golang.org/x/text`, OpenTelemetry) that the official image does not have yet; same build tags, static binary, path and entrypoint (`/bin/kubectl`), on distroless static, as uid 65532",
@@ -17048,22 +17048,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481932",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906326",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481948",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906521",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Built from the release sources with the Go module updates (cloudreve/cloudreve#3618) and the security fixes of the master branch not released yet (among them WebDAV accounts scoped to a folder kept inside it, GHSA-w5fv-7x5q-g8qp), from `patches/`, current Alpine, same thumbnail tools (libvips, FFmpeg, LibreOffice, libheif, libraw); no aria2 or supervisord, no default time zone, non-root (uid 1000)",
@@ -17090,22 +17090,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481951",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906180",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481701",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694905927",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Built from the upstream sources (commit `b06baad`, release v1.0.6) without the unused `uuid` dependency of the backend (`patches/`), current Alpine, no npm, su-exec or openssl; nginx on port 8080 and the backend run as uid 1000 with a read-only root filesystem, the backend listens on 127.0.0.1 only and its CORS headers (any origin) are dropped",
@@ -17132,22 +17132,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490482117",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906004",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490482047",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906039",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Built from the sources of the master branch (commit `2a8cb35`, 67 commits after v0.8.0) with Go 1.27 and the `golang.org/x` module updates of `patches/` (prometheus-community/bind_exporter#301), static binary on distroless, same path, flags, port and user (`nobody`)",
@@ -17174,22 +17174,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481844",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694910864",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481907",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906018",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Built from the release tarball, checked against its SHA-256 and the OpenPGP signature of an ISC code-signing key, with the base (Alpine 3.24), build options, paths, ports and user (`bind`, uid 53) of the official image; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per BIND release); starts as `bind` instead of root, logs to stderr, no procps, headers or static libraries",
@@ -17221,22 +17221,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481884",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906010",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481920",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906023",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Built from the release tarball with the steps of the upstream Dockerfile (Alpine variant, no documentation), for the root base path and, as `-status`, with `KENER_BASE_PATH=/status` (a matrix entry with `args` in `images.yaml`), with the lockfile of rajnandan1/kener#957 (`@sveltejs/kit` 2.70.4, `@sveltejs/adapter-node` 5.5.8, `fast-xml-parser` 5.12.1; `patches/`), current Alpine; no npm, npx, corepack or Yarn at runtime (their bundled dependencies carry the known vulnerabilities of the upstream image), application files owned by root, `ping` without its setuid bit; same paths, port, environment, entrypoint and user (`node`, uid 1000)",
@@ -17268,22 +17268,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481884",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906010",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481920",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906023",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "passed"
    },
    "changes": "Built from the release tarball with the steps of the upstream Dockerfile (Alpine variant, no documentation), for the root base path and, as `-status`, with `KENER_BASE_PATH=/status` (a matrix entry with `args` in `images.yaml`), with the lockfile of rajnandan1/kener#957 (`@sveltejs/kit` 2.70.4, `@sveltejs/adapter-node` 5.5.8, `fast-xml-parser` 5.12.1; `patches/`), current Alpine; no npm, npx, corepack or Yarn at runtime (their bundled dependencies carry the known vulnerabilities of the upstream image), application files owned by root, `ping` without its setuid bit; same paths, port, environment, entrypoint and user (`node`, uid 1000)",
@@ -17310,22 +17310,22 @@
     "arch": {
      "amd64": {
       "failed_step": "Build",
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490482106",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694908729",
       "scan_findings": null,
       "status": "failed"
      },
      "arm64": {
       "failed_step": "Build",
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/47778199308/job/146490481939",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/47838287098/job/146694906108",
       "scan_findings": null,
       "status": "failed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-07T08:20:56Z",
-    "event": "workflow_dispatch",
-    "run_id": 47778199308,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/47778199308",
+    "date": "2026-12-07T14:17:16Z",
+    "event": "schedule",
+    "run_id": 47838287098,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/47838287098",
     "status": "failed"
    },
    "changes": "The web application built from the release tarball (checked against its SHA-256) as the official image builds it, served by Alpine's nginx with the nginx configuration template and the entrypoint of the release (same paths, `BACKEND_URL`, proxying of `/api/` and `/socket.io/`, headers); uid 101 as in the official image, port 8080 only; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per ExcaliDash release, on nginx-unprivileged with the GeoIP, image filter, njs and XSLT modules, their libraries and curl, which this one leaves out)",
@@ -17347,7 +17347,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-07T08:20:56Z",
+ "latest_result": "2026-12-07T14:17:16Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
