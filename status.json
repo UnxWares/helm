@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-07T08:12:15Z",
+  "date": "2026-12-08T02:02:34Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -16494,8 +16494,8 @@
     "total": 13
    }
   },
-  "run_id": 47777618915,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/47777618915",
+  "run_id": 47967042729,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/47967042729",
   "source": "report"
  },
  "files": [
@@ -17347,7 +17347,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-07T14:17:16Z",
+ "latest_result": "2026-12-08T02:02:34Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
