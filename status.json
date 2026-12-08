@@ -1990,12 +1990,12 @@
       "accepted": 0,
       "critical": 1,
       "eosl": false,
-      "fixable": 25,
-      "high": 24,
+      "fixable": 27,
+      "high": 26,
       "low": 19,
       "medium": 41,
-      "open_fixable": 25,
-      "total": 85
+      "open_fixable": 27,
+      "total": 87
      },
      "image": "ghcr.io/unxwares/mongosh:2.14.3",
      "name": "mongosh",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-08T02:02:34Z",
+  "date": "2026-12-08T18:27:45Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3186,7 +3186,7 @@
      "CRITICAL": 18,
      "HIGH": 291,
      "LOW": 104,
-     "MEDIUM": 260,
+     "MEDIUM": 261,
      "UNKNOWN": 23
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3196,10 +3196,10 @@
      "CRITICAL": 18,
      "HIGH": 291,
      "LOW": 104,
-     "MEDIUM": 260,
+     "MEDIUM": 261,
      "UNKNOWN": 23
     },
-    "total": 696
+    "total": 697
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3235,7 +3235,7 @@
      "CRITICAL": 1,
      "HIGH": 29,
      "LOW": 3,
-     "MEDIUM": 50,
+     "MEDIUM": 51,
      "UNKNOWN": 2
     },
     "image": "docker.io/library/mongo:8.0",
@@ -3259,7 +3259,7 @@
      "CRITICAL": 2,
      "HIGH": 33,
      "LOW": 7,
-     "MEDIUM": 46,
+     "MEDIUM": 39,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/mysql:8.4",
@@ -3269,10 +3269,10 @@
      "CRITICAL": 2,
      "HIGH": 33,
      "LOW": 7,
-     "MEDIUM": 46,
+     "MEDIUM": 39,
      "UNKNOWN": 1
     },
-    "total": 89
+    "total": 82
    },
    "docker.io/library/postgres:17.12-alpine": {
     "charts": [
@@ -3282,22 +3282,22 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 39,
-     "LOW": 16,
-     "MEDIUM": 44,
+     "HIGH": 25,
+     "LOW": 3,
+     "MEDIUM": 31,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:17.12-alpine",
-    "os": "alpine 3.24.4",
+    "os": "alpine 3.25.0",
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 39,
-     "LOW": 16,
-     "MEDIUM": 44,
+     "HIGH": 25,
+     "LOW": 3,
+     "MEDIUM": 31,
      "UNKNOWN": 1
     },
-    "total": 101
+    "total": 61
    },
    "docker.io/library/postgres:18-alpine": {
     "charts": [
@@ -3306,22 +3306,22 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 39,
-     "LOW": 16,
-     "MEDIUM": 44,
+     "HIGH": 25,
+     "LOW": 3,
+     "MEDIUM": 31,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:18-alpine",
-    "os": "alpine 3.24.4",
+    "os": "alpine 3.25.0",
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 39,
-     "LOW": 16,
-     "MEDIUM": 44,
+     "HIGH": 25,
+     "LOW": 3,
+     "MEDIUM": 31,
      "UNKNOWN": 1
     },
-    "total": 101
+    "total": 61
    },
    "docker.io/library/postgres:18.7-alpine": {
     "charts": [
@@ -3330,22 +3330,22 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 39,
-     "LOW": 16,
-     "MEDIUM": 44,
+     "HIGH": 25,
+     "LOW": 3,
+     "MEDIUM": 31,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:18.7-alpine",
-    "os": "alpine 3.24.4",
+    "os": "alpine 3.25.0",
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 39,
-     "LOW": 16,
-     "MEDIUM": 44,
+     "HIGH": 25,
+     "LOW": 3,
+     "MEDIUM": 31,
      "UNKNOWN": 1
     },
-    "total": 101
+    "total": 61
    },
    "docker.io/library/rabbitmq:4.4.1-management-alpine": {
     "charts": [
@@ -3416,10 +3416,10 @@
      "CRITICAL": 3,
      "HIGH": 96,
      "LOW": 185,
-     "MEDIUM": 209,
-     "UNKNOWN": 17
+     "MEDIUM": 211,
+     "UNKNOWN": 16
     },
-    "total": 510
+    "total": 511
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3441,8 +3441,8 @@
      "CRITICAL": 0,
      "HIGH": 163,
      "LOW": 177,
-     "MEDIUM": 231,
-     "UNKNOWN": 17
+     "MEDIUM": 233,
+     "UNKNOWN": 15
     },
     "total": 588
    },
@@ -3502,7 +3502,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 38,
+     "HIGH": 40,
      "LOW": 14,
      "MEDIUM": 33,
      "UNKNOWN": 0
@@ -3512,12 +3512,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 38,
+     "HIGH": 40,
      "LOW": 14,
      "MEDIUM": 33,
      "UNKNOWN": 0
     },
-    "total": 86
+    "total": 88
    },
    "docker.io/rajnandan1/kener:4.2.2-status": {
     "charts": [
@@ -3526,7 +3526,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 37,
+     "HIGH": 39,
      "LOW": 4,
      "MEDIUM": 27,
      "UNKNOWN": 0
@@ -3536,12 +3536,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 4,
-     "HIGH": 130,
+     "HIGH": 132,
      "LOW": 183,
      "MEDIUM": 199,
      "UNKNOWN": 14
     },
-    "total": 530
+    "total": 532
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3550,7 +3550,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 38,
+     "HIGH": 40,
      "LOW": 14,
      "MEDIUM": 33,
      "UNKNOWN": 0
@@ -3560,12 +3560,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 38,
+     "HIGH": 40,
      "LOW": 14,
      "MEDIUM": 33,
      "UNKNOWN": 0
     },
-    "total": 86
+    "total": 88
    },
    "docker.io/taigaio/taiga-back:6.10.2": {
     "charts": [
@@ -3600,7 +3600,7 @@
     "eosl": true,
     "fixable": {
      "CRITICAL": 3,
-     "HIGH": 46,
+     "HIGH": 48,
      "LOW": 18,
      "MEDIUM": 34,
      "UNKNOWN": 0
@@ -3610,12 +3610,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 47,
+     "HIGH": 49,
      "LOW": 18,
      "MEDIUM": 34,
      "UNKNOWN": 0
     },
-    "total": 102
+    "total": 104
    },
    "docker.io/taigaio/taiga-front:6.10.3": {
     "charts": [
@@ -13906,7 +13906,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 24,
+     "HIGH": 26,
      "LOW": 5,
      "MEDIUM": 11,
      "UNKNOWN": 0
@@ -13916,12 +13916,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 24,
+     "HIGH": 26,
      "LOW": 19,
      "MEDIUM": 41,
      "UNKNOWN": 0
     },
-    "total": 85,
+    "total": 87,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -13962,6 +13962,22 @@
       "package": "libssl3t64",
       "severity": "HIGH",
       "type": "debian"
+     },
+     {
+      "fixed": "8.0.0",
+      "id": "CVE-2026-140118",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.0.0",
+      "id": "CVE-2026-140119",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "HIGH",
+      "type": "node-pkg"
      },
      {
       "fixed": "8.0.0",
@@ -16494,8 +16510,8 @@
     "total": 13
    }
   },
-  "run_id": 47967042729,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/47967042729",
+  "run_id": 48129706261,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/48129706261",
   "source": "report"
  },
  "files": [
@@ -16986,12 +17002,12 @@
     "accepted": 0,
     "critical": 1,
     "eosl": false,
-    "fixable": 25,
-    "high": 24,
+    "fixable": 27,
+    "high": 26,
     "low": 19,
     "medium": 41,
-    "open_fixable": 25,
-    "total": 85
+    "open_fixable": 27,
+    "total": 87
    },
    "name": "mongosh",
    "ref": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -17347,7 +17363,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-08T17:09:33Z",
+ "latest_result": "2026-12-08T18:27:45Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
