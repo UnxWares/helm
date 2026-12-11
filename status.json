@@ -636,9 +636,9 @@
       "fixable": 7,
       "high": 7,
       "low": 6,
-      "medium": 4,
+      "medium": 10,
       "open_fixable": 7,
-      "total": 17
+      "total": 23
      },
      "image": "ghcr.io/unxwares/excalidash-frontend:0.7.0",
      "name": "excalidash-frontend",
@@ -932,9 +932,9 @@
       "fixable": 7,
       "high": 7,
       "low": 6,
-      "medium": 4,
+      "medium": 10,
       "open_fixable": 7,
-      "total": 17
+      "total": 23
      },
      "image": "ghcr.io/unxwares/fossflow:1.0.6",
      "name": "fossflow",
@@ -1640,9 +1640,9 @@
       "fixable": 3,
       "high": 3,
       "low": 0,
-      "medium": 1,
+      "medium": 7,
       "open_fixable": 3,
-      "total": 4
+      "total": 10
      },
      "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
      "name": "nginx-unprivileged",
@@ -1993,9 +1993,9 @@
       "fixable": 30,
       "high": 28,
       "low": 19,
-      "medium": 41,
+      "medium": 42,
       "open_fixable": 30,
-      "total": 93
+      "total": 94
      },
      "image": "ghcr.io/unxwares/mongosh:2.14.3",
      "name": "mongosh",
@@ -2746,9 +2746,9 @@
       "fixable": 7,
       "high": 7,
       "low": 6,
-      "medium": 4,
+      "medium": 10,
       "open_fixable": 7,
-      "total": 17
+      "total": 23
      },
      "image": "ghcr.io/unxwares/taiga-front:6.10.3",
      "name": "taiga-front",
@@ -2826,9 +2826,9 @@
       "fixable": 3,
       "high": 3,
       "low": 0,
-      "medium": 1,
+      "medium": 7,
       "open_fixable": 3,
-      "total": 4
+      "total": 10
      },
      "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
      "name": "nginx-unprivileged",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-10T22:44:31Z",
+  "date": "2026-12-11T15:08:51Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3161,7 +3161,7 @@
      "CRITICAL": 4,
      "HIGH": 11,
      "LOW": 15,
-     "MEDIUM": 21,
+     "MEDIUM": 27,
      "UNKNOWN": 0
     },
     "image": "docker.io/abrar74774/fossflow:master-b06baad",
@@ -3171,10 +3171,10 @@
      "CRITICAL": 4,
      "HIGH": 11,
      "LOW": 15,
-     "MEDIUM": 21,
+     "MEDIUM": 27,
      "UNKNOWN": 0
     },
-    "total": 51
+    "total": 57
    },
    "docker.io/cloudreve/cloudreve:4.19.1": {
     "charts": [
@@ -3184,9 +3184,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 18,
-     "HIGH": 292,
+     "HIGH": 293,
      "LOW": 104,
-     "MEDIUM": 270,
+     "MEDIUM": 271,
      "UNKNOWN": 27
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3194,12 +3194,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 18,
-     "HIGH": 292,
+     "HIGH": 293,
      "LOW": 104,
-     "MEDIUM": 270,
+     "MEDIUM": 271,
      "UNKNOWN": 27
     },
-    "total": 711
+    "total": 713
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3245,10 +3245,10 @@
      "CRITICAL": 1,
      "HIGH": 31,
      "LOW": 10,
-     "MEDIUM": 100,
+     "MEDIUM": 104,
      "UNKNOWN": 10
     },
-    "total": 152
+    "total": 156
    },
    "docker.io/library/mysql:8.4": {
     "charts": [
@@ -3381,7 +3381,7 @@
      "CRITICAL": 0,
      "HIGH": 3,
      "LOW": 0,
-     "MEDIUM": 1,
+     "MEDIUM": 7,
      "UNKNOWN": 0
     },
     "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
@@ -3391,10 +3391,10 @@
      "CRITICAL": 0,
      "HIGH": 3,
      "LOW": 0,
-     "MEDIUM": 1,
+     "MEDIUM": 7,
      "UNKNOWN": 0
     },
-    "total": 4
+    "total": 10
    },
    "docker.io/powerdns/pdns-auth-51:5.1.7": {
     "charts": [
@@ -3416,8 +3416,8 @@
      "CRITICAL": 3,
      "HIGH": 98,
      "LOW": 186,
-     "MEDIUM": 213,
-     "UNKNOWN": 33
+     "MEDIUM": 215,
+     "UNKNOWN": 31
     },
     "total": 533
    },
@@ -3441,8 +3441,8 @@
      "CRITICAL": 0,
      "HIGH": 165,
      "LOW": 178,
-     "MEDIUM": 236,
-     "UNKNOWN": 34
+     "MEDIUM": 237,
+     "UNKNOWN": 33
     },
     "total": 613
    },
@@ -3536,12 +3536,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 4,
-     "HIGH": 134,
+     "HIGH": 132,
      "LOW": 185,
-     "MEDIUM": 204,
-     "UNKNOWN": 25
+     "MEDIUM": 206,
+     "UNKNOWN": 23
     },
-    "total": 552
+    "total": 550
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3587,8 +3587,8 @@
      "CRITICAL": 11,
      "HIGH": 277,
      "LOW": 168,
-     "MEDIUM": 281,
-     "UNKNOWN": 21
+     "MEDIUM": 282,
+     "UNKNOWN": 20
     },
     "total": 758
    },
@@ -3662,8 +3662,8 @@
      "CRITICAL": 3,
      "HIGH": 113,
      "LOW": 167,
-     "MEDIUM": 216,
-     "UNKNOWN": 21
+     "MEDIUM": 217,
+     "UNKNOWN": 20
     },
     "total": 520
    },
@@ -13495,7 +13495,7 @@
      "CRITICAL": 0,
      "HIGH": 7,
      "LOW": 6,
-     "MEDIUM": 4,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/excalidash-frontend:0.7.0",
@@ -13505,10 +13505,10 @@
      "CRITICAL": 0,
      "HIGH": 7,
      "LOW": 6,
-     "MEDIUM": 4,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
-    "total": 17,
+    "total": 23,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r32",
@@ -13595,6 +13595,54 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libssl3",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-137663",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141128",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141132",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141133",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141135",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141138",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -13658,7 +13706,7 @@
      "CRITICAL": 0,
      "HIGH": 7,
      "LOW": 6,
-     "MEDIUM": 4,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/fossflow:1.0.6",
@@ -13668,10 +13716,10 @@
      "CRITICAL": 0,
      "HIGH": 7,
      "LOW": 6,
-     "MEDIUM": 4,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
-    "total": 17,
+    "total": 23,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r32",
@@ -13758,6 +13806,54 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libssl3",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-137663",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141128",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141132",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141133",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141135",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141138",
+      "installed": "1.30.8-r0",
+      "package": "nginx",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -14670,7 +14766,7 @@
      "CRITICAL": 2,
      "HIGH": 28,
      "LOW": 7,
-     "MEDIUM": 16,
+     "MEDIUM": 17,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -14680,10 +14776,10 @@
      "CRITICAL": 2,
      "HIGH": 28,
      "LOW": 19,
-     "MEDIUM": 41,
+     "MEDIUM": 42,
      "UNKNOWN": 3
     },
-    "total": 93,
+    "total": 94,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -15242,6 +15338,14 @@
       "id": "CVE-2026-140006",
       "installed": "10.2.6",
       "package": "minimatch",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "7.9.0",
+      "id": "CVE-2026-126835",
+      "installed": "7.5.0",
+      "package": "mongodb",
       "severity": "MEDIUM",
       "type": "node-pkg"
      },
@@ -17875,7 +17979,7 @@
      "CRITICAL": 0,
      "HIGH": 7,
      "LOW": 6,
-     "MEDIUM": 4,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/taiga-front:6.10.3",
@@ -17885,10 +17989,10 @@
      "CRITICAL": 0,
      "HIGH": 7,
      "LOW": 6,
-     "MEDIUM": 4,
+     "MEDIUM": 10,
      "UNKNOWN": 0
     },
-    "total": 17,
+    "total": 23,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r32",
@@ -17975,6 +18079,54 @@
       "id": "CVE-2026-84786",
       "installed": "3.5.9-r1",
       "package": "libssl3",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-137663",
+      "installed": "1.30.8-r1",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141128",
+      "installed": "1.30.8-r1",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141132",
+      "installed": "1.30.8-r1",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141133",
+      "installed": "1.30.8-r1",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141135",
+      "installed": "1.30.8-r1",
+      "package": "nginx",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.30.9-r0",
+      "id": "CVE-2026-141138",
+      "installed": "1.30.8-r1",
+      "package": "nginx",
       "severity": "MEDIUM",
       "type": "alpine"
      },
@@ -18296,8 +18448,8 @@
     "total": 21
    }
   },
-  "run_id": 48665016376,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/48665016376",
+  "run_id": 48809291324,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/48809291324",
   "source": "report"
  },
  "files": [
@@ -18539,9 +18691,9 @@
     "fixable": 7,
     "high": 7,
     "low": 6,
-    "medium": 4,
+    "medium": 10,
     "open_fixable": 7,
-    "total": 17
+    "total": 23
    },
    "name": "taiga-front",
    "ref": "ghcr.io/unxwares/taiga-front:6.10.3",
@@ -18791,9 +18943,9 @@
     "fixable": 30,
     "high": 28,
     "low": 19,
-    "medium": 41,
+    "medium": 42,
     "open_fixable": 30,
-    "total": 93
+    "total": 94
    },
    "name": "mongosh",
    "ref": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -18919,9 +19071,9 @@
     "fixable": 7,
     "high": 7,
     "low": 6,
-    "medium": 4,
+    "medium": 10,
     "open_fixable": 7,
-    "total": 17
+    "total": 23
    },
    "name": "fossflow",
    "ref": "ghcr.io/unxwares/fossflow:1.0.6",
@@ -19139,9 +19291,9 @@
     "fixable": 7,
     "high": 7,
     "low": 6,
-    "medium": 4,
+    "medium": 10,
     "open_fixable": 7,
-    "total": 17
+    "total": 23
    },
    "name": "excalidash-frontend",
    "ref": "ghcr.io/unxwares/excalidash-frontend:0.7.0",
@@ -19149,7 +19301,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-10T22:44:31Z",
+ "latest_result": "2026-12-11T15:08:51Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
