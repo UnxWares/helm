@@ -373,12 +373,12 @@
       "accepted": 0,
       "critical": 8,
       "eosl": false,
-      "fixable": 159,
-      "high": 151,
+      "fixable": 155,
+      "high": 147,
       "low": 275,
-      "medium": 740,
-      "open_fixable": 159,
-      "total": 1183
+      "medium": 744,
+      "open_fixable": 155,
+      "total": 1182
      },
      "image": "ghcr.io/unxwares/cloudreve:4.19.1",
      "name": "cloudreve",
@@ -1974,12 +1974,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 10,
-      "high": 10,
+      "fixable": 23,
+      "high": 23,
       "low": 0,
       "medium": 22,
-      "open_fixable": 10,
-      "total": 32
+      "open_fixable": 23,
+      "total": 45
      },
      "image": "ghcr.io/unxwares/mysql-client:8.4",
      "name": "mysql-client",
@@ -1993,7 +1993,7 @@
       "fixable": 30,
       "high": 28,
       "low": 19,
-      "medium": 42,
+      "medium": 43,
       "open_fixable": 30,
       "total": 94
      },
@@ -2305,11 +2305,11 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 19,
-      "high": 19,
+      "fixable": 15,
+      "high": 15,
       "low": 15,
-      "medium": 38,
-      "open_fixable": 19,
+      "medium": 42,
+      "open_fixable": 15,
       "total": 72
      },
      "image": "ghcr.io/unxwares/pdns-auth:5.1.7",
@@ -2321,11 +2321,11 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 16,
-      "high": 16,
+      "fixable": 12,
+      "high": 12,
       "low": 14,
-      "medium": 32,
-      "open_fixable": 16,
+      "medium": 36,
+      "open_fixable": 12,
       "total": 62
      },
      "image": "ghcr.io/unxwares/pdns-recursor:5.4.9",
@@ -2353,12 +2353,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 10,
-      "high": 10,
+      "fixable": 23,
+      "high": 23,
       "low": 0,
       "medium": 22,
-      "open_fixable": 10,
-      "total": 32
+      "open_fixable": 23,
+      "total": 45
      },
      "image": "ghcr.io/unxwares/mysql-client:8.4",
      "name": "mysql-client",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-11T15:08:51Z",
+  "date": "2026-12-12T09:51:21Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3186,8 +3186,8 @@
      "CRITICAL": 18,
      "HIGH": 293,
      "LOW": 104,
-     "MEDIUM": 271,
-     "UNKNOWN": 27
+     "MEDIUM": 278,
+     "UNKNOWN": 19
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
     "os": "alpine 3.23.3",
@@ -3196,10 +3196,10 @@
      "CRITICAL": 18,
      "HIGH": 293,
      "LOW": 104,
-     "MEDIUM": 271,
-     "UNKNOWN": 27
+     "MEDIUM": 278,
+     "UNKNOWN": 19
     },
-    "total": 713
+    "total": 712
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3235,7 +3235,7 @@
      "CRITICAL": 1,
      "HIGH": 31,
      "LOW": 3,
-     "MEDIUM": 55,
+     "MEDIUM": 58,
      "UNKNOWN": 10
     },
     "image": "docker.io/library/mongo:8.0",
@@ -3245,10 +3245,10 @@
      "CRITICAL": 1,
      "HIGH": 31,
      "LOW": 10,
-     "MEDIUM": 104,
+     "MEDIUM": 110,
      "UNKNOWN": 10
     },
-    "total": 156
+    "total": 162
    },
    "docker.io/library/mysql:8.4": {
     "charts": [
@@ -3257,7 +3257,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 35,
+     "HIGH": 61,
      "LOW": 7,
      "MEDIUM": 48,
      "UNKNOWN": 6
@@ -3267,12 +3267,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 35,
+     "HIGH": 61,
      "LOW": 7,
      "MEDIUM": 48,
      "UNKNOWN": 6
     },
-    "total": 98
+    "total": 124
    },
    "docker.io/library/postgres:17.12-alpine": {
     "charts": [
@@ -3414,12 +3414,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 98,
+     "HIGH": 94,
      "LOW": 186,
-     "MEDIUM": 215,
-     "UNKNOWN": 31
+     "MEDIUM": 234,
+     "UNKNOWN": 20
     },
-    "total": 533
+    "total": 537
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3439,12 +3439,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 165,
+     "HIGH": 161,
      "LOW": 178,
-     "MEDIUM": 237,
-     "UNKNOWN": 33
+     "MEDIUM": 258,
+     "UNKNOWN": 20
     },
-    "total": 613
+    "total": 617
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
@@ -3538,8 +3538,8 @@
      "CRITICAL": 4,
      "HIGH": 132,
      "LOW": 185,
-     "MEDIUM": 206,
-     "UNKNOWN": 23
+     "MEDIUM": 215,
+     "UNKNOWN": 14
     },
     "total": 550
    },
@@ -3587,8 +3587,8 @@
      "CRITICAL": 11,
      "HIGH": 277,
      "LOW": 168,
-     "MEDIUM": 282,
-     "UNKNOWN": 20
+     "MEDIUM": 285,
+     "UNKNOWN": 17
     },
     "total": 758
    },
@@ -3662,8 +3662,8 @@
      "CRITICAL": 3,
      "HIGH": 113,
      "LOW": 167,
-     "MEDIUM": 217,
-     "UNKNOWN": 20
+     "MEDIUM": 220,
+     "UNKNOWN": 17
     },
     "total": 520
    },
@@ -4002,22 +4002,22 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 8,
-     "HIGH": 151,
+     "HIGH": 147,
      "LOW": 275,
-     "MEDIUM": 740,
-     "UNKNOWN": 9
+     "MEDIUM": 744,
+     "UNKNOWN": 8
     },
     "image": "ghcr.io/unxwares/cloudreve:4.19.1",
     "os": "alpine 3.24.4",
     "ours": true,
     "severity": {
      "CRITICAL": 8,
-     "HIGH": 151,
+     "HIGH": 147,
      "LOW": 275,
-     "MEDIUM": 740,
-     "UNKNOWN": 9
+     "MEDIUM": 744,
+     "UNKNOWN": 8
     },
-    "total": 1183,
+    "total": 1182,
     "vulnerabilities": [
      {
       "fixed": "8.1.4-r0",
@@ -5224,38 +5224,6 @@
       "id": "CVE-2026-124709",
       "installed": "3.5.9-r1",
       "package": "libssl3",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "pyc",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "python3",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "python3-pyc",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "python3-pycache-pyc0",
       "severity": "HIGH",
       "type": "alpine"
      },
@@ -11013,6 +10981,14 @@
      },
      {
       "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
+      "installed": "3.14.10-r2",
+      "package": "pyc",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
       "id": "CVE-2026-116566",
       "installed": "3.14.10-r2",
       "package": "pyc",
@@ -11053,6 +11029,14 @@
      },
      {
       "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
+      "installed": "3.14.10-r2",
+      "package": "python3",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
       "id": "CVE-2026-116566",
       "installed": "3.14.10-r2",
       "package": "python3",
@@ -11093,6 +11077,14 @@
      },
      {
       "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
+      "installed": "3.14.10-r2",
+      "package": "python3-pyc",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
       "id": "CVE-2026-116566",
       "installed": "3.14.10-r2",
       "package": "python3-pyc",
@@ -11126,6 +11118,14 @@
      {
       "fixed": "3.14.11-r0",
       "id": "CVE-2026-107784",
+      "installed": "3.14.10-r2",
+      "package": "python3-pycache-pyc0",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
       "installed": "3.14.10-r2",
       "package": "python3-pycache-pyc0",
       "severity": "MEDIUM",
@@ -13468,14 +13468,6 @@
       "type": "gobinary"
      },
      {
-      "fixed": "1.27.5",
-      "id": "CVE-2026-97050",
-      "installed": "v1.26.11",
-      "package": "stdlib",
-      "severity": "UNKNOWN",
-      "type": "gobinary"
-     },
-     {
       "fixed": "1.26.12, 1.27.5",
       "id": "CVE-2026-97053",
       "installed": "v1.26.11",
@@ -14776,8 +14768,8 @@
      "CRITICAL": 2,
      "HIGH": 28,
      "LOW": 19,
-     "MEDIUM": 42,
-     "UNKNOWN": 3
+     "MEDIUM": 43,
+     "UNKNOWN": 2
     },
     "total": 94,
     "vulnerabilities": [
@@ -15112,6 +15104,14 @@
      {
       "fixed": "2.41-12+deb13u6",
       "id": "CVE-2026-124024",
+      "installed": "2.41-12+deb13u5",
+      "package": "libc6",
+      "severity": "MEDIUM",
+      "type": "debian"
+     },
+     {
+      "fixed": "",
+      "id": "CVE-2026-145112",
       "installed": "2.41-12+deb13u5",
       "package": "libc6",
       "severity": "MEDIUM",
@@ -15511,14 +15511,6 @@
      },
      {
       "fixed": "",
-      "id": "CVE-2026-145112",
-      "installed": "2.41-12+deb13u5",
-      "package": "libc6",
-      "severity": "UNKNOWN",
-      "type": "debian"
-     },
-     {
-      "fixed": "",
       "id": "CVE-2026-146837",
       "installed": "2.41-12+deb13u5",
       "package": "libc6",
@@ -15544,7 +15536,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 10,
+     "HIGH": 23,
      "LOW": 0,
      "MEDIUM": 22,
      "UNKNOWN": 0
@@ -15554,18 +15546,122 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 10,
+     "HIGH": 23,
      "LOW": 0,
      "MEDIUM": 22,
      "UNKNOWN": 0
     },
-    "total": 32,
+    "total": 45,
     "vulnerabilities": [
      {
       "fixed": "1.5.5-1.el9_9.1",
       "id": "CVE-2026-124851",
       "installed": "1.5.5-1.el9",
       "package": "libzstd",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-107493",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-107494",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-107496",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-121482",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-124709",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-35190",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-84785",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-84786",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-88822",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-88823",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-95690",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-95691",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "1:3.5.10-1.0.1.el9_9",
+      "id": "CVE-2026-95692",
+      "installed": "1:3.5.9-1.0.1.el9_9",
+      "package": "openssl-libs",
       "severity": "HIGH",
       "type": "oracle"
      },
@@ -15827,9 +15923,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 19,
+     "HIGH": 15,
      "LOW": 15,
-     "MEDIUM": 38,
+     "MEDIUM": 42,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/pdns-auth:5.1.7",
@@ -15837,9 +15933,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 19,
+     "HIGH": 15,
      "LOW": 15,
-     "MEDIUM": 38,
+     "MEDIUM": 42,
      "UNKNOWN": 0
     },
     "total": 72,
@@ -15905,38 +16001,6 @@
       "id": "CVE-2026-124709",
       "installed": "3.5.9-r1",
       "package": "openssl",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "pyc",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "python3",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "python3-pyc",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "python3-pycache-pyc0",
       "severity": "HIGH",
       "type": "alpine"
      },
@@ -16054,6 +16118,14 @@
      },
      {
       "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
+      "installed": "3.14.10-r2",
+      "package": "pyc",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
       "id": "CVE-2026-116566",
       "installed": "3.14.10-r2",
       "package": "pyc",
@@ -16094,6 +16166,14 @@
      },
      {
       "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
+      "installed": "3.14.10-r2",
+      "package": "python3",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
       "id": "CVE-2026-116566",
       "installed": "3.14.10-r2",
       "package": "python3",
@@ -16134,6 +16214,14 @@
      },
      {
       "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
+      "installed": "3.14.10-r2",
+      "package": "python3-pyc",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
       "id": "CVE-2026-116566",
       "installed": "3.14.10-r2",
       "package": "python3-pyc",
@@ -16167,6 +16255,14 @@
      {
       "fixed": "3.14.11-r0",
       "id": "CVE-2026-107784",
+      "installed": "3.14.10-r2",
+      "package": "python3-pycache-pyc0",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
       "installed": "3.14.10-r2",
       "package": "python3-pycache-pyc0",
       "severity": "MEDIUM",
@@ -16430,9 +16526,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 16,
+     "HIGH": 12,
      "LOW": 14,
-     "MEDIUM": 32,
+     "MEDIUM": 36,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/pdns-recursor:5.4.9",
@@ -16440,9 +16536,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 16,
+     "HIGH": 12,
      "LOW": 14,
-     "MEDIUM": 32,
+     "MEDIUM": 36,
      "UNKNOWN": 0
     },
     "total": 62,
@@ -16508,38 +16604,6 @@
       "id": "CVE-2026-124709",
       "installed": "3.5.9-r1",
       "package": "openssl",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "pyc",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "python3",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "python3-pyc",
-      "severity": "HIGH",
-      "type": "alpine"
-     },
-     {
-      "fixed": "3.14.11-r0",
-      "id": "CVE-2026-115791",
-      "installed": "3.14.10-r2",
-      "package": "python3-pycache-pyc0",
       "severity": "HIGH",
       "type": "alpine"
      },
@@ -16633,6 +16697,14 @@
      },
      {
       "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
+      "installed": "3.14.10-r2",
+      "package": "pyc",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
       "id": "CVE-2026-116566",
       "installed": "3.14.10-r2",
       "package": "pyc",
@@ -16673,6 +16745,14 @@
      },
      {
       "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
+      "installed": "3.14.10-r2",
+      "package": "python3",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
       "id": "CVE-2026-116566",
       "installed": "3.14.10-r2",
       "package": "python3",
@@ -16713,6 +16793,14 @@
      },
      {
       "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
+      "installed": "3.14.10-r2",
+      "package": "python3-pyc",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
       "id": "CVE-2026-116566",
       "installed": "3.14.10-r2",
       "package": "python3-pyc",
@@ -16746,6 +16834,14 @@
      {
       "fixed": "3.14.11-r0",
       "id": "CVE-2026-107784",
+      "installed": "3.14.10-r2",
+      "package": "python3-pycache-pyc0",
+      "severity": "MEDIUM",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.14.11-r0",
+      "id": "CVE-2026-115791",
       "installed": "3.14.10-r2",
       "package": "python3-pycache-pyc0",
       "severity": "MEDIUM",
@@ -18433,7 +18529,7 @@
      "HIGH": 3,
      "LOW": 0,
      "MEDIUM": 6,
-     "UNKNOWN": 12
+     "UNKNOWN": 11
     },
     "image": "registry.k8s.io/kubectl:v1.37.3",
     "os": "debian 12.15",
@@ -18443,13 +18539,13 @@
      "HIGH": 3,
      "LOW": 0,
      "MEDIUM": 6,
-     "UNKNOWN": 12
+     "UNKNOWN": 11
     },
-    "total": 21
+    "total": 20
    }
   },
-  "run_id": 48809291324,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/48809291324",
+  "run_id": 48958311582,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/48958311582",
   "source": "report"
  },
  "files": [
@@ -18772,11 +18868,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 19,
-    "high": 19,
+    "fixable": 15,
+    "high": 15,
     "low": 15,
-    "medium": 38,
-    "open_fixable": 19,
+    "medium": 42,
+    "open_fixable": 15,
     "total": 72
    },
    "name": "pdns-auth",
@@ -18814,11 +18910,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 16,
-    "high": 16,
+    "fixable": 12,
+    "high": 12,
     "low": 14,
-    "medium": 32,
-    "open_fixable": 16,
+    "medium": 36,
+    "open_fixable": 12,
     "total": 62
    },
    "name": "pdns-recursor",
@@ -18898,12 +18994,12 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 10,
-    "high": 10,
+    "fixable": 23,
+    "high": 23,
     "low": 0,
     "medium": 22,
-    "open_fixable": 10,
-    "total": 32
+    "open_fixable": 23,
+    "total": 45
    },
    "name": "mysql-client",
    "ref": "ghcr.io/unxwares/mysql-client:8.4",
@@ -18943,7 +19039,7 @@
     "fixable": 30,
     "high": 28,
     "low": 19,
-    "medium": 42,
+    "medium": 43,
     "open_fixable": 30,
     "total": 94
    },
@@ -19026,12 +19122,12 @@
     "accepted": 0,
     "critical": 8,
     "eosl": false,
-    "fixable": 159,
-    "high": 151,
+    "fixable": 155,
+    "high": 147,
     "low": 275,
-    "medium": 740,
-    "open_fixable": 159,
-    "total": 1183
+    "medium": 744,
+    "open_fixable": 155,
+    "total": 1182
    },
    "name": "cloudreve",
    "ref": "ghcr.io/unxwares/cloudreve:4.19.1",
@@ -19301,7 +19397,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-11T15:17:49Z",
+ "latest_result": "2026-12-12T09:51:21Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
