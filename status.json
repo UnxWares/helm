@@ -1995,7 +1995,7 @@
       "low": 19,
       "medium": 43,
       "open_fixable": 30,
-      "total": 94
+      "total": 95
      },
      "image": "ghcr.io/unxwares/mongosh:2.14.3",
      "name": "mongosh",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-12T09:51:21Z",
+  "date": "2026-12-13T04:28:40Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3417,9 +3417,9 @@
      "HIGH": 94,
      "LOW": 186,
      "MEDIUM": 234,
-     "UNKNOWN": 20
+     "UNKNOWN": 22
     },
-    "total": 537
+    "total": 539
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3442,9 +3442,9 @@
      "HIGH": 161,
      "LOW": 178,
      "MEDIUM": 258,
-     "UNKNOWN": 20
+     "UNKNOWN": 22
     },
-    "total": 617
+    "total": 619
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
@@ -3539,9 +3539,9 @@
      "HIGH": 132,
      "LOW": 185,
      "MEDIUM": 215,
-     "UNKNOWN": 14
+     "UNKNOWN": 16
     },
-    "total": 550
+    "total": 552
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3588,9 +3588,9 @@
      "HIGH": 277,
      "LOW": 168,
      "MEDIUM": 285,
-     "UNKNOWN": 17
+     "UNKNOWN": 19
     },
-    "total": 758
+    "total": 760
    },
    "docker.io/taigaio/taiga-events:6.10.0": {
     "charts": [
@@ -3663,9 +3663,9 @@
      "HIGH": 113,
      "LOW": 167,
      "MEDIUM": 220,
-     "UNKNOWN": 17
+     "UNKNOWN": 19
     },
-    "total": 520
+    "total": 522
    },
    "docker.io/valkey/valkey:9.1.4-alpine": {
     "charts": [
@@ -14769,9 +14769,9 @@
      "HIGH": 28,
      "LOW": 19,
      "MEDIUM": 43,
-     "UNKNOWN": 2
+     "UNKNOWN": 3
     },
-    "total": 94,
+    "total": 95,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -15520,6 +15520,14 @@
      {
       "fixed": "",
       "id": "CVE-2026-146838",
+      "installed": "2.41-12+deb13u5",
+      "package": "libc6",
+      "severity": "UNKNOWN",
+      "type": "debian"
+     },
+     {
+      "fixed": "",
+      "id": "CVE-2026-148716",
       "installed": "2.41-12+deb13u5",
       "package": "libc6",
       "severity": "UNKNOWN",
@@ -18544,8 +18552,8 @@
     "total": 20
    }
   },
-  "run_id": 48958311582,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/48958311582",
+  "run_id": 49066483303,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/49066483303",
   "source": "report"
  },
  "files": [
@@ -19041,7 +19049,7 @@
     "low": 19,
     "medium": 43,
     "open_fixable": 30,
-    "total": 94
+    "total": 95
    },
    "name": "mongosh",
    "ref": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -19397,7 +19405,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-12T09:51:21Z",
+ "latest_result": "2026-12-13T04:28:40Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
