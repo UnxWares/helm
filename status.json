@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-13T21:37:16Z",
+  "date": "2026-12-14T14:06:29Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3417,9 +3417,9 @@
      "HIGH": 94,
      "LOW": 186,
      "MEDIUM": 234,
-     "UNKNOWN": 22
+     "UNKNOWN": 25
     },
-    "total": 539
+    "total": 542
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -18552,8 +18552,8 @@
     "total": 20
    }
   },
-  "run_id": 49166807180,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/49166807180",
+  "run_id": 49303853953,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/49303853953",
   "source": "report"
  },
  "files": [
@@ -19405,7 +19405,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-13T21:37:16Z",
+ "latest_result": "2026-12-14T14:06:29Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
