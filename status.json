@@ -47,11 +47,11 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 7,
-      "high": 7,
+      "fixable": 8,
+      "high": 8,
       "low": 0,
       "medium": 0,
-      "open_fixable": 7,
+      "open_fixable": 8,
       "total": 8
      },
      "image": "ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35",
@@ -645,7 +645,17 @@
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 13,
+      "high": 13,
+      "low": 9,
+      "medium": 10,
+      "open_fixable": 13,
+      "total": 32
+     },
      "image": "docker.io/zimengxiong/excalidash-backend:0.7.0",
      "name": "excalidash-backend",
      "ours": false
@@ -1289,7 +1299,17 @@
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 3,
+      "high": 3,
+      "low": 0,
+      "medium": 1,
+      "open_fixable": 3,
+      "total": 4
+     },
      "image": "docker.io/valkey/valkey:9.1.4-alpine",
      "name": "valkey",
      "ours": false
@@ -1613,7 +1633,17 @@
    "description": "Run your own Laravel application image on Kubernetes (FrankenPHP, or PHP-FPM with an nginx sidecar) with queue workers, scheduler, migrations and hardened defaults.",
    "images": [
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 3,
+      "high": 3,
+      "low": 0,
+      "medium": 7,
+      "open_fixable": 3,
+      "total": 10
+     },
      "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
      "name": "nginx-unprivileged",
      "ours": false
@@ -1976,11 +2006,11 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 7,
-      "high": 7,
+      "fixable": 8,
+      "high": 8,
       "low": 0,
       "medium": 0,
-      "open_fixable": 7,
+      "open_fixable": 8,
       "total": 8
      },
      "image": "ghcr.io/unxwares/kubectl:v1.37.3",
@@ -2773,13 +2803,33 @@
      "ours": true
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 0,
+      "high": 0,
+      "low": 0,
+      "medium": 3,
+      "open_fixable": 0,
+      "total": 3
+     },
      "image": "docker.io/library/rabbitmq:4.4.1-management-alpine",
      "name": "rabbitmq",
      "ours": false
     },
     {
-     "cve": null,
+     "cve": {
+      "accepted": 0,
+      "critical": 0,
+      "eosl": false,
+      "fixable": 3,
+      "high": 3,
+      "low": 0,
+      "medium": 7,
+      "open_fixable": 3,
+      "total": 10
+     },
      "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
      "name": "nginx-unprivileged",
      "ours": false
@@ -3098,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-16T21:07:27Z",
+  "date": "2026-12-17T05:54:26Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3106,205 +3156,589 @@
      "fossflow",
      "official image replaced by fossflow:1.0.6"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 4,
+     "HIGH": 11,
+     "LOW": 15,
+     "MEDIUM": 27,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/abrar74774/fossflow:master-b06baad",
+    "os": "alpine 3.24.4",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 4,
+     "HIGH": 11,
+     "LOW": 15,
+     "MEDIUM": 27,
+     "UNKNOWN": 0
+    },
+    "total": 57
    },
    "docker.io/cloudreve/cloudreve:4.19.1": {
     "charts": [
      "cloudreve",
      "official image replaced by cloudreve:4.19.1"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 18,
+     "HIGH": 304,
+     "LOW": 105,
+     "MEDIUM": 283,
+     "UNKNOWN": 12
+    },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
+    "os": "alpine 3.23.3",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 18,
+     "HIGH": 304,
+     "LOW": 105,
+     "MEDIUM": 283,
+     "UNKNOWN": 12
+    },
+    "total": 722
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
      "bind9",
      "official image replaced by bind9:9.20.31"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 0,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/internetsystemsconsortium/bind9:9.20",
+    "os": "alpine 3.24.4",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 0,
+     "UNKNOWN": 0
+    },
+    "total": 0
    },
    "docker.io/library/mongo:8.0": {
     "charts": [
      "official image replaced by mongosh:2.14.3"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 1,
+     "HIGH": 37,
+     "LOW": 4,
+     "MEDIUM": 38,
+     "UNKNOWN": 1
+    },
     "image": "docker.io/library/mongo:8.0",
+    "os": "ubuntu 24.04",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 1,
+     "HIGH": 39,
+     "LOW": 12,
+     "MEDIUM": 87,
+     "UNKNOWN": 1
+    },
+    "total": 140
    },
    "docker.io/library/mysql:8.4": {
     "charts": [
      "official image replaced by mysql-client:8.4"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 2,
+     "HIGH": 38,
+     "LOW": 9,
+     "MEDIUM": 39,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/library/mysql:8.4",
+    "os": "oracle 9.9",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 2,
+     "HIGH": 38,
+     "LOW": 9,
+     "MEDIUM": 39,
+     "UNKNOWN": 0
+    },
+    "total": 88
    },
    "docker.io/library/postgres:17.12-alpine": {
     "charts": [
      "official image replaced by postgres:17.12-alpine",
      "taiga"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 1,
+     "HIGH": 30,
+     "LOW": 4,
+     "MEDIUM": 34,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/library/postgres:17.12-alpine",
+    "os": "alpine 3.25.1",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 1,
+     "HIGH": 30,
+     "LOW": 4,
+     "MEDIUM": 34,
+     "UNKNOWN": 0
+    },
+    "total": 69
    },
    "docker.io/library/postgres:18-alpine": {
     "charts": [
      "official image replaced by postgresql-client:18"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 1,
+     "HIGH": 30,
+     "LOW": 4,
+     "MEDIUM": 34,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/library/postgres:18-alpine",
+    "os": "alpine 3.25.1",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 1,
+     "HIGH": 30,
+     "LOW": 4,
+     "MEDIUM": 34,
+     "UNKNOWN": 0
+    },
+    "total": 69
    },
    "docker.io/library/postgres:18.7-alpine": {
     "charts": [
      "official image replaced by postgres:18.7-alpine"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 1,
+     "HIGH": 30,
+     "LOW": 4,
+     "MEDIUM": 34,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/library/postgres:18.7-alpine",
+    "os": "alpine 3.25.1",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 1,
+     "HIGH": 30,
+     "LOW": 4,
+     "MEDIUM": 34,
+     "UNKNOWN": 0
+    },
+    "total": 69
    },
    "docker.io/library/rabbitmq:4.4.1-management-alpine": {
     "charts": [
      "taiga"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 3,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/library/rabbitmq:4.4.1-management-alpine",
+    "os": "alpine 3.25.0",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 0,
+     "LOW": 0,
+     "MEDIUM": 3,
+     "UNKNOWN": 0
+    },
+    "total": 3
    },
    "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim": {
     "charts": [
      "laravel-generic",
      "taiga"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 3,
+     "LOW": 0,
+     "MEDIUM": 7,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/nginx/nginx-unprivileged:1.30.8-alpine-slim",
+    "os": "alpine 3.24.4",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 3,
+     "LOW": 0,
+     "MEDIUM": 7,
+     "UNKNOWN": 0
+    },
+    "total": 10
    },
    "docker.io/powerdns/pdns-auth-51:5.1.7": {
     "charts": [
      "official image replaced by pdns-auth:5.1.7",
      "powerdns"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 10,
+     "LOW": 19,
+     "MEDIUM": 28,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/powerdns/pdns-auth-51:5.1.7",
+    "os": "debian 13.8",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 3,
+     "HIGH": 104,
+     "LOW": 193,
+     "MEDIUM": 261,
+     "UNKNOWN": 28
+    },
+    "total": 589
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
      "official image replaced by pdns-recursor:5.4.9",
      "powerdns"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 84,
+     "LOW": 23,
+     "MEDIUM": 76,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/powerdns/pdns-recursor-54:5.4.9",
+    "os": "debian 13.7",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 170,
+     "LOW": 185,
+     "MEDIUM": 282,
+     "UNKNOWN": 45
+    },
+    "total": 682
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
      "official image replaced by bind-exporter:0.8.0-67-g2a8cb35"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 11,
+     "LOW": 0,
+     "MEDIUM": 6,
+     "UNKNOWN": 1
+    },
     "image": "docker.io/prometheuscommunity/bind-exporter:master",
+    "os": "",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 11,
+     "LOW": 0,
+     "MEDIUM": 6,
+     "UNKNOWN": 1
+    },
+    "total": 18
    },
    "docker.io/prometheuscommunity/bind-exporter:master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf": {
     "charts": [
      "bind9"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 11,
+     "LOW": 0,
+     "MEDIUM": 6,
+     "UNKNOWN": 1
+    },
     "image": "docker.io/prometheuscommunity/bind-exporter:master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf",
+    "os": "",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 11,
+     "LOW": 0,
+     "MEDIUM": 6,
+     "UNKNOWN": 1
+    },
+    "total": 18
    },
    "docker.io/rajnandan1/kener:4.2.2-alpine": {
     "charts": [
      "kener",
      "official image replaced by kener:4.2.2"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 2,
+     "HIGH": 44,
+     "LOW": 15,
+     "MEDIUM": 43,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/rajnandan1/kener:4.2.2-alpine",
+    "os": "alpine 3.24.4",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 2,
+     "HIGH": 44,
+     "LOW": 15,
+     "MEDIUM": 43,
+     "UNKNOWN": 0
+    },
+    "total": 104
    },
    "docker.io/rajnandan1/kener:4.2.2-status": {
     "charts": [
      "kener"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 2,
+     "HIGH": 51,
+     "LOW": 14,
+     "MEDIUM": 51,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/rajnandan1/kener:4.2.2-status",
+    "os": "debian 12.15",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 5,
+     "HIGH": 141,
+     "LOW": 191,
+     "MEDIUM": 231,
+     "UNKNOWN": 26
+    },
+    "total": 594
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
      "official image replaced by kener:4.2.2-status"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 2,
+     "HIGH": 44,
+     "LOW": 15,
+     "MEDIUM": 43,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/rajnandan1/kener:4.2.2-status-alpine",
+    "os": "alpine 3.24.4",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 2,
+     "HIGH": 44,
+     "LOW": 15,
+     "MEDIUM": 43,
+     "UNKNOWN": 0
+    },
+    "total": 104
    },
    "docker.io/taigaio/taiga-back:6.10.2": {
     "charts": [
      "official image replaced by taiga-back:6.10.2",
      "taiga"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 11,
+     "HIGH": 232,
+     "LOW": 81,
+     "MEDIUM": 216,
+     "UNKNOWN": 3
+    },
     "image": "docker.io/taigaio/taiga-back:6.10.2",
+    "os": "debian 13.5",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 11,
+     "HIGH": 285,
+     "LOW": 168,
+     "MEDIUM": 306,
+     "UNKNOWN": 28
+    },
+    "total": 798
    },
    "docker.io/taigaio/taiga-events:6.10.0": {
     "charts": [
      "official image replaced by taiga-events:6.10.0",
      "taiga"
     ],
+    "eosl": true,
+    "fixable": {
+     "CRITICAL": 3,
+     "HIGH": 48,
+     "LOW": 18,
+     "MEDIUM": 35,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/taigaio/taiga-events:6.10.0",
+    "os": "alpine 3.18.3",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 3,
+     "HIGH": 49,
+     "LOW": 18,
+     "MEDIUM": 35,
+     "UNKNOWN": 0
+    },
+    "total": 105
    },
    "docker.io/taigaio/taiga-front:6.10.3": {
     "charts": [
      "official image replaced by taiga-front:6.10.3",
      "taiga"
     ],
+    "eosl": true,
+    "fixable": {
+     "CRITICAL": 4,
+     "HIGH": 27,
+     "LOW": 34,
+     "MEDIUM": 55,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/taigaio/taiga-front:6.10.3",
+    "os": "alpine 3.17.3",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 4,
+     "HIGH": 27,
+     "LOW": 34,
+     "MEDIUM": 55,
+     "UNKNOWN": 0
+    },
+    "total": 120
    },
    "docker.io/taigaio/taiga-protected:6.10.1": {
     "charts": [
      "official image replaced by taiga-protected:6.10.1",
      "taiga"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 3,
+     "HIGH": 68,
+     "LOW": 99,
+     "MEDIUM": 161,
+     "UNKNOWN": 3
+    },
     "image": "docker.io/taigaio/taiga-protected:6.10.1",
+    "os": "debian 13.4",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 3,
+     "HIGH": 117,
+     "LOW": 167,
+     "MEDIUM": 221,
+     "UNKNOWN": 24
+    },
+    "total": 532
    },
    "docker.io/valkey/valkey:9.1.4-alpine": {
     "charts": [
      "kener"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 3,
+     "LOW": 0,
+     "MEDIUM": 1,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/valkey/valkey:9.1.4-alpine",
+    "os": "alpine 3.24.4",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 3,
+     "LOW": 0,
+     "MEDIUM": 1,
+     "UNKNOWN": 0
+    },
+    "total": 4
    },
    "docker.io/zimengxiong/excalidash-backend:0.7.0": {
     "charts": [
      "excalidash"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 13,
+     "LOW": 9,
+     "MEDIUM": 10,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/zimengxiong/excalidash-backend:0.7.0",
+    "os": "alpine 3.24.3",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 13,
+     "LOW": 9,
+     "MEDIUM": 10,
+     "UNKNOWN": 0
+    },
+    "total": 32
    },
    "docker.io/zimengxiong/excalidash-frontend:0.7.0": {
     "charts": [
      "excalidash",
      "official image replaced by excalidash-frontend:0.7.0"
     ],
+    "eosl": false,
+    "fixable": {
+     "CRITICAL": 0,
+     "HIGH": 13,
+     "LOW": 9,
+     "MEDIUM": 10,
+     "UNKNOWN": 0
+    },
     "image": "docker.io/zimengxiong/excalidash-frontend:0.7.0",
+    "os": "alpine 3.24.2",
     "ours": false,
-    "scan_failed": true
+    "severity": {
+     "CRITICAL": 0,
+     "HIGH": 13,
+     "LOW": 9,
+     "MEDIUM": 10,
+     "UNKNOWN": 0
+    },
+    "total": 32
    },
    "ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35": {
     "charts": [
@@ -3314,20 +3748,20 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 7,
+     "HIGH": 8,
      "LOW": 0,
      "MEDIUM": 0,
-     "UNKNOWN": 1
+     "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35",
     "os": "debian 13.8",
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 7,
+     "HIGH": 8,
      "LOW": 0,
      "MEDIUM": 0,
-     "UNKNOWN": 1
+     "UNKNOWN": 0
     },
     "total": 8,
     "vulnerabilities": [
@@ -3380,19 +3814,19 @@
       "type": "gobinary"
      },
      {
-      "fixed": "1.26.12, 1.27.5",
-      "id": "CVE-2026-97053",
+      "fixed": "1.27.5",
+      "id": "CVE-2026-97050",
       "installed": "v1.27.4",
       "package": "stdlib",
       "severity": "HIGH",
       "type": "gobinary"
      },
      {
-      "fixed": "1.27.5",
-      "id": "CVE-2026-97050",
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97053",
       "installed": "v1.27.4",
       "package": "stdlib",
-      "severity": "UNKNOWN",
+      "severity": "HIGH",
       "type": "gobinary"
      }
     ]
@@ -14343,20 +14777,20 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 7,
+     "HIGH": 8,
      "LOW": 0,
      "MEDIUM": 0,
-     "UNKNOWN": 1
+     "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kubectl:v1.37.3",
     "os": "debian 13.8",
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 7,
+     "HIGH": 8,
      "LOW": 0,
      "MEDIUM": 0,
-     "UNKNOWN": 1
+     "UNKNOWN": 0
     },
     "total": 8,
     "vulnerabilities": [
@@ -14409,19 +14843,19 @@
       "type": "gobinary"
      },
      {
-      "fixed": "1.26.12, 1.27.5",
-      "id": "CVE-2026-97053",
+      "fixed": "1.27.5",
+      "id": "CVE-2026-97050",
       "installed": "v1.27.4",
       "package": "stdlib",
       "severity": "HIGH",
       "type": "gobinary"
      },
      {
-      "fixed": "1.27.5",
-      "id": "CVE-2026-97050",
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97053",
       "installed": "v1.27.4",
       "package": "stdlib",
-      "severity": "UNKNOWN",
+      "severity": "HIGH",
       "type": "gobinary"
      }
     ]
@@ -18518,8 +18952,8 @@
     "total": 20
    }
   },
-  "run_id": 49904188750,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/49904188750",
+  "run_id": 49986960455,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/49986960455",
   "source": "report"
  },
  "files": [
@@ -19052,11 +19486,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 7,
-    "high": 7,
+    "fixable": 8,
+    "high": 8,
     "low": 0,
     "medium": 0,
-    "open_fixable": 7,
+    "open_fixable": 8,
     "total": 8
    },
    "name": "kubectl",
@@ -19180,11 +19614,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 7,
-    "high": 7,
+    "fixable": 8,
+    "high": 8,
     "low": 0,
     "medium": 0,
-    "open_fixable": 7,
+    "open_fixable": 8,
     "total": 8
    },
    "name": "bind-exporter",
@@ -19371,7 +19805,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-16T21:07:27Z",
+ "latest_result": "2026-12-17T05:54:26Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
