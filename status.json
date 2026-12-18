@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-18T05:24:47Z",
+  "date": "2026-12-18T12:48:20Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3186,7 +3186,7 @@
      "CRITICAL": 18,
      "HIGH": 311,
      "LOW": 111,
-     "MEDIUM": 295,
+     "MEDIUM": 294,
      "UNKNOWN": 13
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3196,10 +3196,10 @@
      "CRITICAL": 18,
      "HIGH": 311,
      "LOW": 111,
-     "MEDIUM": 295,
+     "MEDIUM": 294,
      "UNKNOWN": 13
     },
-    "total": 748
+    "total": 747
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3417,9 +3417,9 @@
      "HIGH": 104,
      "LOW": 193,
      "MEDIUM": 268,
-     "UNKNOWN": 21
+     "UNKNOWN": 25
     },
-    "total": 589
+    "total": 593
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3575,9 +3575,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 11,
-     "HIGH": 231,
+     "HIGH": 232,
      "LOW": 82,
-     "MEDIUM": 222,
+     "MEDIUM": 221,
      "UNKNOWN": 3
     },
     "image": "docker.io/taigaio/taiga-back:6.10.2",
@@ -3585,9 +3585,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 11,
-     "HIGH": 284,
+     "HIGH": 285,
      "LOW": 169,
-     "MEDIUM": 318,
+     "MEDIUM": 317,
      "UNKNOWN": 22
     },
     "total": 804
@@ -3650,9 +3650,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 3,
-     "HIGH": 67,
+     "HIGH": 68,
      "LOW": 99,
-     "MEDIUM": 162,
+     "MEDIUM": 161,
      "UNKNOWN": 3
     },
     "image": "docker.io/taigaio/taiga-protected:6.10.1",
@@ -3660,9 +3660,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 116,
+     "HIGH": 117,
      "LOW": 167,
-     "MEDIUM": 228,
+     "MEDIUM": 227,
      "UNKNOWN": 18
     },
     "total": 532
@@ -20880,8 +20880,8 @@
     "total": 20
    }
   },
-  "run_id": 50231587987,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/50231587987",
+  "run_id": 50297801977,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/50297801977",
   "source": "report"
  },
  "files": [
@@ -21733,7 +21733,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-18T05:24:47Z",
+ "latest_result": "2026-12-18T12:48:20Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
