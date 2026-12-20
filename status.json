@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-20T17:25:00Z",
+  "date": "2026-12-20T21:39:25Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3186,7 +3186,7 @@
      "CRITICAL": 18,
      "HIGH": 311,
      "LOW": 111,
-     "MEDIUM": 294,
+     "MEDIUM": 295,
      "UNKNOWN": 13
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3196,10 +3196,10 @@
      "CRITICAL": 18,
      "HIGH": 311,
      "LOW": 111,
-     "MEDIUM": 294,
+     "MEDIUM": 295,
      "UNKNOWN": 13
     },
-    "total": 747
+    "total": 748
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3415,9 +3415,9 @@
     "severity": {
      "CRITICAL": 3,
      "HIGH": 111,
-     "LOW": 189,
-     "MEDIUM": 288,
-     "UNKNOWN": 25
+     "LOW": 205,
+     "MEDIUM": 278,
+     "UNKNOWN": 19
     },
     "total": 616
    },
@@ -3440,8 +3440,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 172,
-     "LOW": 181,
-     "MEDIUM": 322,
+     "LOW": 185,
+     "MEDIUM": 318,
      "UNKNOWN": 11
     },
     "total": 686
@@ -3537,8 +3537,8 @@
     "severity": {
      "CRITICAL": 5,
      "HIGH": 145,
-     "LOW": 187,
-     "MEDIUM": 253,
+     "LOW": 191,
+     "MEDIUM": 249,
      "UNKNOWN": 12
     },
     "total": 602
@@ -20984,8 +20984,8 @@
     "total": 20
    }
   },
-  "run_id": 50656062646,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/50656062646",
+  "run_id": 50683106904,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/50683106904",
   "source": "report"
  },
  "files": [
@@ -21837,7 +21837,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-20T17:25:00Z",
+ "latest_result": "2026-12-20T21:39:25Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
