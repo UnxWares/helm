@@ -36,7 +36,7 @@
       "low": 9,
       "medium": 16,
       "open_fixable": 14,
-      "total": 39
+      "total": 40
      },
      "image": "ghcr.io/unxwares/bind9:9.20.31",
      "name": "bind9",
@@ -2732,7 +2732,7 @@
       "low": 16,
       "medium": 33,
       "open_fixable": 18,
-      "total": 71
+      "total": 72
      },
      "image": "ghcr.io/unxwares/taiga-back:6.10.2",
      "name": "taiga-back",
@@ -2780,7 +2780,7 @@
       "low": 10,
       "medium": 22,
       "open_fixable": 18,
-      "total": 50
+      "total": 51
      },
      "image": "ghcr.io/unxwares/taiga-protected:6.10.1",
      "name": "taiga-protected",
@@ -2796,7 +2796,7 @@
       "low": 9,
       "medium": 16,
       "open_fixable": 14,
-      "total": 39
+      "total": 40
      },
      "image": "ghcr.io/unxwares/postgres:17.12-alpine",
      "name": "postgres",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-19T21:19:53Z",
+  "date": "2026-12-20T05:02:36Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3186,7 +3186,7 @@
      "CRITICAL": 18,
      "HIGH": 311,
      "LOW": 111,
-     "MEDIUM": 294,
+     "MEDIUM": 295,
      "UNKNOWN": 13
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3196,10 +3196,10 @@
      "CRITICAL": 18,
      "HIGH": 311,
      "LOW": 111,
-     "MEDIUM": 294,
+     "MEDIUM": 295,
      "UNKNOWN": 13
     },
-    "total": 747
+    "total": 748
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3212,7 +3212,7 @@
      "HIGH": 6,
      "LOW": 3,
      "MEDIUM": 6,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
     "image": "docker.io/internetsystemsconsortium/bind9:9.20",
     "os": "alpine 3.24.4",
@@ -3222,9 +3222,9 @@
      "HIGH": 6,
      "LOW": 3,
      "MEDIUM": 6,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
-    "total": 15
+    "total": 16
    },
    "docker.io/library/mongo:8.0": {
     "charts": [
@@ -3285,7 +3285,7 @@
      "HIGH": 33,
      "LOW": 7,
      "MEDIUM": 37,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:17.12-alpine",
     "os": "alpine 3.25.1",
@@ -3295,9 +3295,9 @@
      "HIGH": 33,
      "LOW": 7,
      "MEDIUM": 37,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
-    "total": 78
+    "total": 79
    },
    "docker.io/library/postgres:18-alpine": {
     "charts": [
@@ -3309,7 +3309,7 @@
      "HIGH": 33,
      "LOW": 7,
      "MEDIUM": 37,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:18-alpine",
     "os": "alpine 3.25.1",
@@ -3319,9 +3319,9 @@
      "HIGH": 33,
      "LOW": 7,
      "MEDIUM": 37,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
-    "total": 78
+    "total": 79
    },
    "docker.io/library/postgres:18.7-alpine": {
     "charts": [
@@ -3333,7 +3333,7 @@
      "HIGH": 33,
      "LOW": 7,
      "MEDIUM": 37,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:18.7-alpine",
     "os": "alpine 3.25.1",
@@ -3343,9 +3343,9 @@
      "HIGH": 33,
      "LOW": 7,
      "MEDIUM": 37,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
-    "total": 78
+    "total": 79
    },
    "docker.io/library/rabbitmq:4.4.1-management-alpine": {
     "charts": [
@@ -3842,7 +3842,7 @@
      "HIGH": 14,
      "LOW": 9,
      "MEDIUM": 16,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/bind9:9.20.31",
     "os": "alpine 3.24.4",
@@ -3852,9 +3852,9 @@
      "HIGH": 14,
      "LOW": 9,
      "MEDIUM": 16,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
-    "total": 39,
+    "total": 40,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r35",
@@ -4166,6 +4166,14 @@
       "installed": "1.37.0-r31",
       "package": "ssl_client",
       "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.22.5-r0",
+      "id": "CVE-2026-155441",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "UNKNOWN",
       "type": "alpine"
      }
     ]
@@ -18316,7 +18324,7 @@
      "HIGH": 14,
      "LOW": 9,
      "MEDIUM": 16,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/postgres:17.12-alpine",
     "os": "alpine 3.24.4",
@@ -18326,9 +18334,9 @@
      "HIGH": 14,
      "LOW": 9,
      "MEDIUM": 16,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
-    "total": 39,
+    "total": 40,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r35",
@@ -18640,6 +18648,14 @@
       "installed": "1.37.0-r31",
       "package": "ssl_client",
       "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.22.5-r0",
+      "id": "CVE-2026-155441",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "UNKNOWN",
       "type": "alpine"
      }
     ]
@@ -18655,7 +18671,7 @@
      "HIGH": 14,
      "LOW": 9,
      "MEDIUM": 16,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/postgres:18.7-alpine",
     "os": "alpine 3.24.4",
@@ -18665,9 +18681,9 @@
      "HIGH": 14,
      "LOW": 9,
      "MEDIUM": 16,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
-    "total": 39,
+    "total": 40,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r35",
@@ -18979,6 +18995,14 @@
       "installed": "1.37.0-r31",
       "package": "ssl_client",
       "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.22.5-r0",
+      "id": "CVE-2026-155441",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "UNKNOWN",
       "type": "alpine"
      }
     ]
@@ -19278,7 +19302,7 @@
      "HIGH": 21,
      "LOW": 16,
      "MEDIUM": 33,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/taiga-back:6.10.2",
     "os": "alpine 3.24.4",
@@ -19288,9 +19312,9 @@
      "HIGH": 21,
      "LOW": 16,
      "MEDIUM": 33,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
-    "total": 71,
+    "total": 72,
     "vulnerabilities": [
      {
       "fixed": "5.2.8, 5.1.14, 4.2.26",
@@ -19858,6 +19882,14 @@
       "installed": "1.37.0-r31",
       "package": "ssl_client",
       "severity": "LOW",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.22.5-r0",
+      "id": "CVE-2026-155441",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "UNKNOWN",
       "type": "alpine"
      }
     ]
@@ -20503,7 +20535,7 @@
      "HIGH": 18,
      "LOW": 10,
      "MEDIUM": 22,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/taiga-protected:6.10.1",
     "os": "alpine 3.24.4",
@@ -20513,9 +20545,9 @@
      "HIGH": 18,
      "LOW": 10,
      "MEDIUM": 22,
-     "UNKNOWN": 0
+     "UNKNOWN": 1
     },
-    "total": 50,
+    "total": 51,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r35",
@@ -20916,6 +20948,14 @@
       "package": "ssl_client",
       "severity": "LOW",
       "type": "alpine"
+     },
+     {
+      "fixed": "1.22.5-r0",
+      "id": "CVE-2026-155441",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "UNKNOWN",
+      "type": "alpine"
      }
     ]
    },
@@ -20944,8 +20984,8 @@
     "total": 20
    }
   },
-  "run_id": 50540825536,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/50540825536",
+  "run_id": 50583438369,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/50583438369",
   "source": "report"
  },
  "files": [
@@ -21002,7 +21042,7 @@
     "low": 9,
     "medium": 16,
     "open_fixable": 14,
-    "total": 39
+    "total": 40
    },
    "name": "postgres",
    "ref": "ghcr.io/unxwares/postgres:17.12-alpine",
@@ -21044,7 +21084,7 @@
     "low": 9,
     "medium": 16,
     "open_fixable": 14,
-    "total": 39
+    "total": 40
    },
    "name": "postgres",
    "ref": "ghcr.io/unxwares/postgres:18.7-alpine",
@@ -21105,7 +21145,7 @@
     "low": 16,
     "medium": 33,
     "open_fixable": 18,
-    "total": 71
+    "total": 72
    },
    "name": "taiga-back",
    "ref": "ghcr.io/unxwares/taiga-back:6.10.2",
@@ -21231,7 +21271,7 @@
     "low": 10,
     "medium": 22,
     "open_fixable": 18,
-    "total": 50
+    "total": 51
    },
    "name": "taiga-protected",
    "ref": "ghcr.io/unxwares/taiga-protected:6.10.1",
@@ -21653,7 +21693,7 @@
     "low": 9,
     "medium": 16,
     "open_fixable": 14,
-    "total": 39
+    "total": 40
    },
    "name": "bind9",
    "ref": "ghcr.io/unxwares/bind9:9.20.31",
@@ -21797,7 +21837,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-19T21:19:53Z",
+ "latest_result": "2026-12-20T05:02:36Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
