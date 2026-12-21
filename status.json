@@ -47,11 +47,11 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 8,
-      "high": 8,
+      "fixable": 6,
+      "high": 6,
       "low": 0,
-      "medium": 0,
-      "open_fixable": 8,
+      "medium": 2,
+      "open_fixable": 6,
       "total": 8
      },
      "image": "ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35",
@@ -373,11 +373,11 @@
       "accepted": 0,
       "critical": 8,
       "eosl": false,
-      "fixable": 170,
-      "high": 162,
+      "fixable": 168,
+      "high": 160,
       "low": 281,
-      "medium": 755,
-      "open_fixable": 170,
+      "medium": 757,
+      "open_fixable": 168,
       "total": 1208
      },
      "image": "ghcr.io/unxwares/cloudreve:4.19.1",
@@ -2006,11 +2006,11 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 8,
-      "high": 8,
+      "fixable": 6,
+      "high": 6,
       "low": 0,
-      "medium": 0,
-      "open_fixable": 8,
+      "medium": 2,
+      "open_fixable": 6,
       "total": 8
      },
      "image": "ghcr.io/unxwares/kubectl:v1.37.3",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-21T05:42:49Z",
+  "date": "2026-12-21T15:21:28Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3184,9 +3184,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 18,
-     "HIGH": 311,
+     "HIGH": 309,
      "LOW": 111,
-     "MEDIUM": 294,
+     "MEDIUM": 297,
      "UNKNOWN": 13
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3194,12 +3194,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 18,
-     "HIGH": 311,
+     "HIGH": 309,
      "LOW": 111,
-     "MEDIUM": 294,
+     "MEDIUM": 297,
      "UNKNOWN": 13
     },
-    "total": 747
+    "total": 748
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3233,9 +3233,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 39,
+     "HIGH": 37,
      "LOW": 5,
-     "MEDIUM": 46,
+     "MEDIUM": 48,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/mongo:8.0",
@@ -3243,9 +3243,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 39,
+     "HIGH": 37,
      "LOW": 12,
-     "MEDIUM": 129,
+     "MEDIUM": 131,
      "UNKNOWN": 1
     },
     "total": 182
@@ -3257,9 +3257,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 46,
+     "HIGH": 45,
      "LOW": 9,
-     "MEDIUM": 39,
+     "MEDIUM": 40,
      "UNKNOWN": 0
     },
     "image": "docker.io/library/mysql:8.4",
@@ -3267,9 +3267,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 46,
+     "HIGH": 45,
      "LOW": 9,
-     "MEDIUM": 39,
+     "MEDIUM": 40,
      "UNKNOWN": 0
     },
     "total": 96
@@ -3282,9 +3282,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 33,
+     "HIGH": 32,
      "LOW": 7,
-     "MEDIUM": 37,
+     "MEDIUM": 38,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:17.12-alpine",
@@ -3292,9 +3292,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 33,
+     "HIGH": 32,
      "LOW": 7,
-     "MEDIUM": 37,
+     "MEDIUM": 38,
      "UNKNOWN": 1
     },
     "total": 79
@@ -3306,9 +3306,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 33,
+     "HIGH": 32,
      "LOW": 7,
-     "MEDIUM": 37,
+     "MEDIUM": 38,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:18-alpine",
@@ -3316,9 +3316,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 33,
+     "HIGH": 32,
      "LOW": 7,
-     "MEDIUM": 37,
+     "MEDIUM": 38,
      "UNKNOWN": 1
     },
     "total": 79
@@ -3330,9 +3330,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 33,
+     "HIGH": 32,
      "LOW": 7,
-     "MEDIUM": 37,
+     "MEDIUM": 38,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/postgres:18.7-alpine",
@@ -3340,9 +3340,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 33,
+     "HIGH": 32,
      "LOW": 7,
-     "MEDIUM": 37,
+     "MEDIUM": 38,
      "UNKNOWN": 1
     },
     "total": 79
@@ -3453,9 +3453,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 11,
+     "HIGH": 9,
      "LOW": 0,
-     "MEDIUM": 6,
+     "MEDIUM": 8,
      "UNKNOWN": 1
     },
     "image": "docker.io/prometheuscommunity/bind-exporter:master",
@@ -3463,9 +3463,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 11,
+     "HIGH": 9,
      "LOW": 0,
-     "MEDIUM": 6,
+     "MEDIUM": 8,
      "UNKNOWN": 1
     },
     "total": 18
@@ -3477,9 +3477,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 11,
+     "HIGH": 9,
      "LOW": 0,
-     "MEDIUM": 6,
+     "MEDIUM": 8,
      "UNKNOWN": 1
     },
     "image": "docker.io/prometheuscommunity/bind-exporter:master@sha256:a1f46e6abf8d284a158a1ba0e3275bc2e17f9119ec227f18bdb20019d24b3bcf",
@@ -3487,9 +3487,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 11,
+     "HIGH": 9,
      "LOW": 0,
-     "MEDIUM": 6,
+     "MEDIUM": 8,
      "UNKNOWN": 1
     },
     "total": 18
@@ -3537,11 +3537,11 @@
     "severity": {
      "CRITICAL": 5,
      "HIGH": 145,
-     "LOW": 191,
-     "MEDIUM": 249,
+     "LOW": 195,
+     "MEDIUM": 251,
      "UNKNOWN": 30
     },
-    "total": 620
+    "total": 626
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3748,9 +3748,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 8,
+     "HIGH": 6,
      "LOW": 0,
-     "MEDIUM": 0,
+     "MEDIUM": 2,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/bind-exporter:0.8.0-67-g2a8cb35",
@@ -3758,9 +3758,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 8,
+     "HIGH": 6,
      "LOW": 0,
-     "MEDIUM": 0,
+     "MEDIUM": 2,
      "UNKNOWN": 0
     },
     "total": 8,
@@ -3774,24 +3774,8 @@
       "type": "gobinary"
      },
      {
-      "fixed": "0.64.0",
-      "id": "CVE-2026-97047",
-      "installed": "v0.62.0",
-      "package": "golang.org/x/net",
-      "severity": "HIGH",
-      "type": "gobinary"
-     },
-     {
       "fixed": "1.26.12, 1.27.5",
       "id": "CVE-2026-97044",
-      "installed": "v1.27.4",
-      "package": "stdlib",
-      "severity": "HIGH",
-      "type": "gobinary"
-     },
-     {
-      "fixed": "1.26.12, 1.27.5",
-      "id": "CVE-2026-97047",
       "installed": "v1.27.4",
       "package": "stdlib",
       "severity": "HIGH",
@@ -3827,6 +3811,22 @@
       "installed": "v1.27.4",
       "package": "stdlib",
       "severity": "HIGH",
+      "type": "gobinary"
+     },
+     {
+      "fixed": "0.64.0",
+      "id": "CVE-2026-97047",
+      "installed": "v0.62.0",
+      "package": "golang.org/x/net",
+      "severity": "MEDIUM",
+      "type": "gobinary"
+     },
+     {
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97047",
+      "installed": "v1.27.4",
+      "package": "stdlib",
+      "severity": "MEDIUM",
       "type": "gobinary"
      }
     ]
@@ -4186,9 +4186,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 8,
-     "HIGH": 162,
+     "HIGH": 160,
      "LOW": 281,
-     "MEDIUM": 755,
+     "MEDIUM": 757,
      "UNKNOWN": 2
     },
     "image": "ghcr.io/unxwares/cloudreve:4.19.1",
@@ -4196,9 +4196,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 8,
-     "HIGH": 162,
+     "HIGH": 160,
      "LOW": 281,
-     "MEDIUM": 755,
+     "MEDIUM": 757,
      "UNKNOWN": 2
     },
     "total": 1208,
@@ -5428,14 +5428,6 @@
       "type": "gobinary"
      },
      {
-      "fixed": "0.64.0",
-      "id": "CVE-2026-97047",
-      "installed": "v0.62.0",
-      "package": "golang.org/x/net",
-      "severity": "HIGH",
-      "type": "gobinary"
-     },
-     {
       "fixed": "3.5.10-r0",
       "id": "CVE-2026-107494",
       "installed": "3.5.9-r1",
@@ -5526,14 +5518,6 @@
      {
       "fixed": "1.26.12, 1.27.5",
       "id": "CVE-2026-97044",
-      "installed": "v1.26.11",
-      "package": "stdlib",
-      "severity": "HIGH",
-      "type": "gobinary"
-     },
-     {
-      "fixed": "1.26.12, 1.27.5",
-      "id": "CVE-2026-97047",
       "installed": "v1.26.11",
       "package": "stdlib",
       "severity": "HIGH",
@@ -11316,6 +11300,14 @@
       "type": "gobinary"
      },
      {
+      "fixed": "0.64.0",
+      "id": "CVE-2026-97047",
+      "installed": "v0.62.0",
+      "package": "golang.org/x/net",
+      "severity": "MEDIUM",
+      "type": "gobinary"
+     },
+     {
       "fixed": "3.5.10-r0",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-r1",
@@ -11602,6 +11594,14 @@
       "package": "ssl_client",
       "severity": "MEDIUM",
       "type": "alpine"
+     },
+     {
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97047",
+      "installed": "v1.26.11",
+      "package": "stdlib",
+      "severity": "MEDIUM",
+      "type": "gobinary"
      },
      {
       "fixed": "1.37.0-r35",
@@ -15585,9 +15585,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 8,
+     "HIGH": 6,
      "LOW": 0,
-     "MEDIUM": 0,
+     "MEDIUM": 2,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kubectl:v1.37.3",
@@ -15595,9 +15595,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 8,
+     "HIGH": 6,
      "LOW": 0,
-     "MEDIUM": 0,
+     "MEDIUM": 2,
      "UNKNOWN": 0
     },
     "total": 8,
@@ -15611,24 +15611,8 @@
       "type": "gobinary"
      },
      {
-      "fixed": "0.64.0",
-      "id": "CVE-2026-97047",
-      "installed": "v0.63.0",
-      "package": "golang.org/x/net",
-      "severity": "HIGH",
-      "type": "gobinary"
-     },
-     {
       "fixed": "1.26.12, 1.27.5",
       "id": "CVE-2026-97044",
-      "installed": "v1.27.4",
-      "package": "stdlib",
-      "severity": "HIGH",
-      "type": "gobinary"
-     },
-     {
-      "fixed": "1.26.12, 1.27.5",
-      "id": "CVE-2026-97047",
       "installed": "v1.27.4",
       "package": "stdlib",
       "severity": "HIGH",
@@ -15664,6 +15648,22 @@
       "installed": "v1.27.4",
       "package": "stdlib",
       "severity": "HIGH",
+      "type": "gobinary"
+     },
+     {
+      "fixed": "0.64.0",
+      "id": "CVE-2026-97047",
+      "installed": "v0.63.0",
+      "package": "golang.org/x/net",
+      "severity": "MEDIUM",
+      "type": "gobinary"
+     },
+     {
+      "fixed": "1.26.12, 1.27.5",
+      "id": "CVE-2026-97047",
+      "installed": "v1.27.4",
+      "package": "stdlib",
+      "severity": "MEDIUM",
       "type": "gobinary"
      }
     ]
@@ -20966,9 +20966,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 10,
+     "HIGH": 8,
      "LOW": 0,
-     "MEDIUM": 6,
+     "MEDIUM": 8,
      "UNKNOWN": 4
     },
     "image": "registry.k8s.io/kubectl:v1.37.3",
@@ -20976,16 +20976,16 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 10,
+     "HIGH": 8,
      "LOW": 0,
-     "MEDIUM": 6,
+     "MEDIUM": 8,
      "UNKNOWN": 4
     },
     "total": 20
    }
   },
-  "run_id": 50736822566,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/50736822566",
+  "run_id": 50832078303,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/50832078303",
   "source": "report"
  },
  "files": [
@@ -21518,11 +21518,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 8,
-    "high": 8,
+    "fixable": 6,
+    "high": 6,
     "low": 0,
-    "medium": 0,
-    "open_fixable": 8,
+    "medium": 2,
+    "open_fixable": 6,
     "total": 8
    },
    "name": "kubectl",
@@ -21562,11 +21562,11 @@
     "accepted": 0,
     "critical": 8,
     "eosl": false,
-    "fixable": 170,
-    "high": 162,
+    "fixable": 168,
+    "high": 160,
     "low": 281,
-    "medium": 755,
-    "open_fixable": 170,
+    "medium": 757,
+    "open_fixable": 168,
     "total": 1208
    },
    "name": "cloudreve",
@@ -21646,11 +21646,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 8,
-    "high": 8,
+    "fixable": 6,
+    "high": 6,
     "low": 0,
-    "medium": 0,
-    "open_fixable": 8,
+    "medium": 2,
+    "open_fixable": 6,
     "total": 8
    },
    "name": "bind-exporter",
@@ -21837,7 +21837,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-21T11:18:32Z",
+ "latest_result": "2026-12-21T15:21:28Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
