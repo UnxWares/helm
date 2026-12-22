@@ -31,11 +31,11 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 14,
-      "high": 14,
+      "fixable": 15,
+      "high": 15,
       "low": 9,
-      "medium": 16,
-      "open_fixable": 14,
+      "medium": 15,
+      "open_fixable": 15,
       "total": 40
      },
      "image": "ghcr.io/unxwares/bind9:9.20.31",
@@ -649,12 +649,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 19,
-      "high": 19,
+      "fixable": 20,
+      "high": 20,
       "low": 12,
       "medium": 16,
-      "open_fixable": 19,
-      "total": 47
+      "open_fixable": 20,
+      "total": 48
      },
      "image": "docker.io/zimengxiong/excalidash-backend:0.7.0",
      "name": "excalidash-backend",
@@ -1271,12 +1271,12 @@
       "accepted": 1,
       "critical": 2,
       "eosl": false,
-      "fixable": 24,
-      "high": 22,
+      "fixable": 27,
+      "high": 25,
       "low": 12,
-      "medium": 26,
-      "open_fixable": 23,
-      "total": 62
+      "medium": 27,
+      "open_fixable": 26,
+      "total": 66
      },
      "image": "ghcr.io/unxwares/kener:4.2.2",
      "name": "kener",
@@ -1287,12 +1287,12 @@
       "accepted": 1,
       "critical": 2,
       "eosl": false,
-      "fixable": 24,
-      "high": 22,
+      "fixable": 27,
+      "high": 25,
       "low": 12,
-      "medium": 26,
-      "open_fixable": 23,
-      "total": 62
+      "medium": 27,
+      "open_fixable": 26,
+      "total": 66
      },
      "image": "ghcr.io/unxwares/kener:4.2.2-status",
      "name": "kener-status",
@@ -1974,12 +1974,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 31,
-      "high": 31,
-      "low": 1,
+      "fixable": 35,
+      "high": 35,
+      "low": 3,
       "medium": 22,
-      "open_fixable": 31,
-      "total": 54
+      "open_fixable": 35,
+      "total": 60
      },
      "image": "ghcr.io/unxwares/mysql-client:8.4",
      "name": "mysql-client",
@@ -1991,9 +1991,9 @@
       "critical": 2,
       "eosl": false,
       "fixable": 30,
-      "high": 28,
+      "high": 29,
       "low": 19,
-      "medium": 46,
+      "medium": 45,
       "open_fixable": 30,
       "total": 95
      },
@@ -2353,12 +2353,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 31,
-      "high": 31,
-      "low": 1,
+      "fixable": 35,
+      "high": 35,
+      "low": 3,
       "medium": 22,
-      "open_fixable": 31,
-      "total": 54
+      "open_fixable": 35,
+      "total": 60
      },
      "image": "ghcr.io/unxwares/mysql-client:8.4",
      "name": "mysql-client",
@@ -2727,12 +2727,12 @@
       "accepted": 4,
       "critical": 1,
       "eosl": false,
-      "fixable": 22,
-      "high": 21,
+      "fixable": 23,
+      "high": 22,
       "low": 16,
       "medium": 33,
-      "open_fixable": 18,
-      "total": 72
+      "open_fixable": 19,
+      "total": 73
      },
      "image": "ghcr.io/unxwares/taiga-back:6.10.2",
      "name": "taiga-back",
@@ -2775,11 +2775,11 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 18,
-      "high": 18,
+      "fixable": 19,
+      "high": 19,
       "low": 10,
-      "medium": 22,
-      "open_fixable": 18,
+      "medium": 21,
+      "open_fixable": 19,
       "total": 51
      },
      "image": "ghcr.io/unxwares/taiga-protected:6.10.1",
@@ -2791,11 +2791,11 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 14,
-      "high": 14,
+      "fixable": 15,
+      "high": 15,
       "low": 9,
-      "medium": 16,
-      "open_fixable": 14,
+      "medium": 15,
+      "open_fixable": 15,
       "total": 40
      },
      "image": "ghcr.io/unxwares/postgres:17.12-alpine",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-22T00:37:48Z",
+  "date": "2026-12-22T14:02:43Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3234,8 +3234,8 @@
     "fixable": {
      "CRITICAL": 1,
      "HIGH": 37,
-     "LOW": 5,
-     "MEDIUM": 48,
+     "LOW": 7,
+     "MEDIUM": 86,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/mongo:8.0",
@@ -3257,8 +3257,8 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 45,
-     "LOW": 9,
+     "HIGH": 41,
+     "LOW": 10,
      "MEDIUM": 40,
      "UNKNOWN": 0
     },
@@ -3267,12 +3267,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 45,
-     "LOW": 9,
+     "HIGH": 41,
+     "LOW": 10,
      "MEDIUM": 40,
      "UNKNOWN": 0
     },
-    "total": 96
+    "total": 93
    },
    "docker.io/library/postgres:17.12-alpine": {
     "charts": [
@@ -3414,9 +3414,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 111,
+     "HIGH": 118,
      "LOW": 205,
-     "MEDIUM": 280,
+     "MEDIUM": 273,
      "UNKNOWN": 35
     },
     "total": 634
@@ -3439,9 +3439,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 172,
+     "HIGH": 179,
      "LOW": 185,
-     "MEDIUM": 319,
+     "MEDIUM": 312,
      "UNKNOWN": 19
     },
     "total": 695
@@ -3502,9 +3502,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 50,
+     "HIGH": 53,
      "LOW": 18,
-     "MEDIUM": 49,
+     "MEDIUM": 50,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-alpine",
@@ -3512,12 +3512,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 50,
+     "HIGH": 54,
      "LOW": 18,
-     "MEDIUM": 49,
+     "MEDIUM": 50,
      "UNKNOWN": 0
     },
-    "total": 119
+    "total": 124
    },
    "docker.io/rajnandan1/kener:4.2.2-status": {
     "charts": [
@@ -3526,9 +3526,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 51,
+     "HIGH": 54,
      "LOW": 14,
-     "MEDIUM": 51,
+     "MEDIUM": 52,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status",
@@ -3536,12 +3536,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 5,
-     "HIGH": 145,
+     "HIGH": 155,
      "LOW": 195,
-     "MEDIUM": 253,
+     "MEDIUM": 248,
      "UNKNOWN": 28
     },
-    "total": 626
+    "total": 631
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3550,9 +3550,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 50,
+     "HIGH": 53,
      "LOW": 18,
-     "MEDIUM": 49,
+     "MEDIUM": 50,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status-alpine",
@@ -3560,12 +3560,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 50,
+     "HIGH": 54,
      "LOW": 18,
-     "MEDIUM": 49,
+     "MEDIUM": 50,
      "UNKNOWN": 0
     },
-    "total": 119
+    "total": 124
    },
    "docker.io/taigaio/taiga-back:6.10.2": {
     "charts": [
@@ -3585,12 +3585,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 11,
-     "HIGH": 287,
+     "HIGH": 293,
      "LOW": 169,
-     "MEDIUM": 328,
+     "MEDIUM": 323,
      "UNKNOWN": 22
     },
-    "total": 817
+    "total": 818
    },
    "docker.io/taigaio/taiga-events:6.10.0": {
     "charts": [
@@ -3600,7 +3600,7 @@
     "eosl": true,
     "fixable": {
      "CRITICAL": 3,
-     "HIGH": 48,
+     "HIGH": 49,
      "LOW": 18,
      "MEDIUM": 34,
      "UNKNOWN": 0
@@ -3610,12 +3610,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 49,
+     "HIGH": 51,
      "LOW": 18,
      "MEDIUM": 34,
      "UNKNOWN": 0
     },
-    "total": 104
+    "total": 106
    },
    "docker.io/taigaio/taiga-front:6.10.3": {
     "charts": [
@@ -3660,9 +3660,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 119,
+     "HIGH": 121,
      "LOW": 167,
-     "MEDIUM": 234,
+     "MEDIUM": 232,
      "UNKNOWN": 22
     },
     "total": 545
@@ -3698,7 +3698,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 19,
+     "HIGH": 20,
      "LOW": 12,
      "MEDIUM": 16,
      "UNKNOWN": 0
@@ -3708,12 +3708,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 19,
+     "HIGH": 20,
      "LOW": 12,
      "MEDIUM": 16,
      "UNKNOWN": 0
     },
-    "total": 47
+    "total": 48
    },
    "docker.io/zimengxiong/excalidash-frontend:0.7.0": {
     "charts": [
@@ -3839,9 +3839,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 14,
+     "HIGH": 15,
      "LOW": 9,
-     "MEDIUM": 16,
+     "MEDIUM": 15,
      "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/bind9:9.20.31",
@@ -3849,9 +3849,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 14,
+     "HIGH": 15,
      "LOW": 9,
-     "MEDIUM": 16,
+     "MEDIUM": 15,
      "UNKNOWN": 1
     },
     "total": 40,
@@ -3907,6 +3907,14 @@
      {
       "fixed": "1.22.4-r0",
       "id": "CVE-2026-137717",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.22.4-r0",
+      "id": "CVE-2026-144713",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
       "severity": "HIGH",
@@ -4019,14 +4027,6 @@
      {
       "fixed": "1.22.4-r0",
       "id": "CVE-2026-138338",
-      "installed": "1.22.3-r0",
-      "package": "krb5-libs",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.22.4-r0",
-      "id": "CVE-2026-144713",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
       "severity": "MEDIUM",
@@ -14547,9 +14547,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 22,
+     "HIGH": 25,
      "LOW": 12,
-     "MEDIUM": 26,
+     "MEDIUM": 27,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kener:4.2.2",
@@ -14557,12 +14557,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 22,
+     "HIGH": 25,
      "LOW": 12,
-     "MEDIUM": 26,
+     "MEDIUM": 27,
      "UNKNOWN": 0
     },
-    "total": 62,
+    "total": 66,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -14661,6 +14661,14 @@
       "type": "node-pkg"
      },
      {
+      "fixed": "4.3.0",
+      "id": "CVE-2026-93750",
+      "installed": "4.2.0",
+      "package": "http-cache-semantics",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
       "fixed": "3.5.10-r0",
       "id": "CVE-2026-107494",
       "installed": "3.5.9-r1",
@@ -14697,6 +14705,22 @@
       "id": "CVE-2026-140008",
       "installed": "11.0.4",
       "package": "minimatch",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.25.0",
+      "id": "CVE-2026-139877",
+      "installed": "3.24.6",
+      "package": "mysql2",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.1.1",
+      "id": "CVE-2026-133245",
+      "installed": "7.3.0",
+      "package": "parse5",
       "severity": "HIGH",
       "type": "node-pkg"
      },
@@ -14795,6 +14819,14 @@
       "package": "busybox-binsh",
       "severity": "MEDIUM",
       "type": "alpine"
+     },
+     {
+      "fixed": "5.10.1",
+      "id": "CVE-2026-137058",
+      "installed": "4.9.0",
+      "package": "cron-parser",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
      },
      {
       "fixed": "8.1.0",
@@ -15070,9 +15102,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 22,
+     "HIGH": 25,
      "LOW": 12,
-     "MEDIUM": 26,
+     "MEDIUM": 27,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kener:4.2.2-status",
@@ -15080,12 +15112,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 22,
+     "HIGH": 25,
      "LOW": 12,
-     "MEDIUM": 26,
+     "MEDIUM": 27,
      "UNKNOWN": 0
     },
-    "total": 62,
+    "total": 66,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -15184,6 +15216,14 @@
       "type": "node-pkg"
      },
      {
+      "fixed": "4.3.0",
+      "id": "CVE-2026-93750",
+      "installed": "4.2.0",
+      "package": "http-cache-semantics",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
       "fixed": "3.5.10-r0",
       "id": "CVE-2026-107494",
       "installed": "3.5.9-r1",
@@ -15220,6 +15260,22 @@
       "id": "CVE-2026-140008",
       "installed": "11.0.4",
       "package": "minimatch",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "3.25.0",
+      "id": "CVE-2026-139877",
+      "installed": "3.24.6",
+      "package": "mysql2",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.1.1",
+      "id": "CVE-2026-133245",
+      "installed": "7.3.0",
+      "package": "parse5",
       "severity": "HIGH",
       "type": "node-pkg"
      },
@@ -15318,6 +15374,14 @@
       "package": "busybox-binsh",
       "severity": "MEDIUM",
       "type": "alpine"
+     },
+     {
+      "fixed": "5.10.1",
+      "id": "CVE-2026-137058",
+      "installed": "4.9.0",
+      "package": "cron-parser",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
      },
      {
       "fixed": "8.1.0",
@@ -15694,9 +15758,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 28,
+     "HIGH": 29,
      "LOW": 19,
-     "MEDIUM": 46,
+     "MEDIUM": 45,
      "UNKNOWN": 0
     },
     "total": 95,
@@ -15736,6 +15800,14 @@
      {
       "fixed": "2.41-12+deb13u6",
       "id": "CVE-2026-136270",
+      "installed": "2.41-12+deb13u5",
+      "package": "libc6",
+      "severity": "HIGH",
+      "type": "debian"
+     },
+     {
+      "fixed": "",
+      "id": "CVE-2026-146838",
       "installed": "2.41-12+deb13u5",
       "package": "libc6",
       "severity": "HIGH",
@@ -16040,14 +16112,6 @@
      {
       "fixed": "",
       "id": "CVE-2026-146837",
-      "installed": "2.41-12+deb13u5",
-      "package": "libc6",
-      "severity": "MEDIUM",
-      "type": "debian"
-     },
-     {
-      "fixed": "",
-      "id": "CVE-2026-146838",
       "installed": "2.41-12+deb13u5",
       "package": "libc6",
       "severity": "MEDIUM",
@@ -16472,8 +16536,8 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 31,
-     "LOW": 1,
+     "HIGH": 35,
+     "LOW": 3,
      "MEDIUM": 22,
      "UNKNOWN": 0
     },
@@ -16482,12 +16546,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 31,
-     "LOW": 1,
+     "HIGH": 35,
+     "LOW": 3,
      "MEDIUM": 22,
      "UNKNOWN": 0
     },
-    "total": 54,
+    "total": 60,
     "vulnerabilities": [
      {
       "fixed": "2.34-290.0.1.el9_9.3",
@@ -16738,6 +16802,38 @@
       "type": "oracle"
      },
      {
+      "fixed": "3.34.1-13.el9_9",
+      "id": "CVE-2026-154739",
+      "installed": "3.34.1-11.el9_8",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "3.34.1-13.el9_9",
+      "id": "CVE-2026-154740",
+      "installed": "3.34.1-11.el9_8",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "3.34.1-13.el9_9",
+      "id": "CVE-2026-154741",
+      "installed": "3.34.1-11.el9_8",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
+      "fixed": "3.34.1-13.el9_9",
+      "id": "CVE-2026-154742",
+      "installed": "3.34.1-11.el9_8",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "oracle"
+     },
+     {
       "fixed": "2.68.4-29.el9_9.2",
       "id": "CVE-2026-86469",
       "installed": "2.68.4-29.el9_9.1",
@@ -16918,6 +17014,22 @@
       "id": "CVE-2026-105712",
       "installed": "2.3.3-5.el9_7",
       "package": "gnupg2",
+      "severity": "LOW",
+      "type": "oracle"
+     },
+     {
+      "fixed": "3.8.10-10.el9_9",
+      "id": "CVE-2026-127039",
+      "installed": "3.8.10-9.el9_8",
+      "package": "gnutls",
+      "severity": "LOW",
+      "type": "oracle"
+     },
+     {
+      "fixed": "3.8.10-10.el9_9",
+      "id": "CVE-2026-127040",
+      "installed": "3.8.10-9.el9_8",
+      "package": "gnutls",
       "severity": "LOW",
       "type": "oracle"
      }
@@ -18321,9 +18433,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 14,
+     "HIGH": 15,
      "LOW": 9,
-     "MEDIUM": 16,
+     "MEDIUM": 15,
      "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/postgres:17.12-alpine",
@@ -18331,9 +18443,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 14,
+     "HIGH": 15,
      "LOW": 9,
-     "MEDIUM": 16,
+     "MEDIUM": 15,
      "UNKNOWN": 1
     },
     "total": 40,
@@ -18389,6 +18501,14 @@
      {
       "fixed": "1.22.4-r0",
       "id": "CVE-2026-137717",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.22.4-r0",
+      "id": "CVE-2026-144713",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
       "severity": "HIGH",
@@ -18501,14 +18621,6 @@
      {
       "fixed": "1.22.4-r0",
       "id": "CVE-2026-138338",
-      "installed": "1.22.3-r0",
-      "package": "krb5-libs",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.22.4-r0",
-      "id": "CVE-2026-144713",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
       "severity": "MEDIUM",
@@ -18668,9 +18780,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 14,
+     "HIGH": 15,
      "LOW": 9,
-     "MEDIUM": 16,
+     "MEDIUM": 15,
      "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/postgres:18.7-alpine",
@@ -18678,9 +18790,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 14,
+     "HIGH": 15,
      "LOW": 9,
-     "MEDIUM": 16,
+     "MEDIUM": 15,
      "UNKNOWN": 1
     },
     "total": 40,
@@ -18736,6 +18848,14 @@
      {
       "fixed": "1.22.4-r0",
       "id": "CVE-2026-137717",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.22.4-r0",
+      "id": "CVE-2026-144713",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
       "severity": "HIGH",
@@ -18848,14 +18968,6 @@
      {
       "fixed": "1.22.4-r0",
       "id": "CVE-2026-138338",
-      "installed": "1.22.3-r0",
-      "package": "krb5-libs",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.22.4-r0",
-      "id": "CVE-2026-144713",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
       "severity": "MEDIUM",
@@ -19299,9 +19411,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 21,
+     "HIGH": 22,
      "LOW": 16,
-     "MEDIUM": 33,
+     "MEDIUM": 32,
      "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/taiga-back:6.10.2",
@@ -19309,12 +19421,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 21,
+     "HIGH": 22,
      "LOW": 16,
      "MEDIUM": 33,
      "UNKNOWN": 1
     },
-    "total": 72,
+    "total": 73,
     "vulnerabilities": [
      {
       "fixed": "5.2.8, 5.1.14, 4.2.26",
@@ -19399,6 +19511,14 @@
      {
       "fixed": "1.22.4-r0",
       "id": "CVE-2026-137717",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.22.4-r0",
+      "id": "CVE-2026-144713",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
       "severity": "HIGH",
@@ -19638,14 +19758,6 @@
      },
      {
       "fixed": "1.22.4-r0",
-      "id": "CVE-2026-144713",
-      "installed": "1.22.3-r0",
-      "package": "krb5-libs",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.22.4-r0",
       "id": "CVE-2026-144714",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
@@ -19691,6 +19803,14 @@
       "package": "libssl3",
       "severity": "MEDIUM",
       "type": "alpine"
+     },
+     {
+      "fixed": "",
+      "id": "CVE-2026-137940",
+      "installed": "13.0.0",
+      "package": "pillow",
+      "severity": "MEDIUM",
+      "type": "python-pkg"
      },
      {
       "fixed": "3.54.1-r0",
@@ -20532,9 +20652,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 18,
+     "HIGH": 19,
      "LOW": 10,
-     "MEDIUM": 22,
+     "MEDIUM": 21,
      "UNKNOWN": 1
     },
     "image": "ghcr.io/unxwares/taiga-protected:6.10.1",
@@ -20542,9 +20662,9 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 18,
+     "HIGH": 19,
      "LOW": 10,
-     "MEDIUM": 22,
+     "MEDIUM": 21,
      "UNKNOWN": 1
     },
     "total": 51,
@@ -20600,6 +20720,14 @@
      {
       "fixed": "1.22.4-r0",
       "id": "CVE-2026-137717",
+      "installed": "1.22.3-r0",
+      "package": "krb5-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "1.22.4-r0",
+      "id": "CVE-2026-144713",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
       "severity": "HIGH",
@@ -20744,14 +20872,6 @@
      {
       "fixed": "1.22.4-r0",
       "id": "CVE-2026-138338",
-      "installed": "1.22.3-r0",
-      "package": "krb5-libs",
-      "severity": "MEDIUM",
-      "type": "alpine"
-     },
-     {
-      "fixed": "1.22.4-r0",
-      "id": "CVE-2026-144713",
       "installed": "1.22.3-r0",
       "package": "krb5-libs",
       "severity": "MEDIUM",
@@ -20984,8 +21104,8 @@
     "total": 20
    }
   },
-  "run_id": 50936282316,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/50936282316",
+  "run_id": 51075949808,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/51075949808",
   "source": "report"
  },
  "files": [
@@ -21037,11 +21157,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 14,
-    "high": 14,
+    "fixable": 15,
+    "high": 15,
     "low": 9,
-    "medium": 16,
-    "open_fixable": 14,
+    "medium": 15,
+    "open_fixable": 15,
     "total": 40
    },
    "name": "postgres",
@@ -21079,11 +21199,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 14,
-    "high": 14,
+    "fixable": 15,
+    "high": 15,
     "low": 9,
-    "medium": 16,
-    "open_fixable": 14,
+    "medium": 15,
+    "open_fixable": 15,
     "total": 40
    },
    "name": "postgres",
@@ -21140,12 +21260,12 @@
     "accepted": 4,
     "critical": 1,
     "eosl": false,
-    "fixable": 22,
-    "high": 21,
+    "fixable": 23,
+    "high": 22,
     "low": 16,
     "medium": 33,
-    "open_fixable": 18,
-    "total": 72
+    "open_fixable": 19,
+    "total": 73
    },
    "name": "taiga-back",
    "ref": "ghcr.io/unxwares/taiga-back:6.10.2",
@@ -21266,11 +21386,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 18,
-    "high": 18,
+    "fixable": 19,
+    "high": 19,
     "low": 10,
-    "medium": 22,
-    "open_fixable": 18,
+    "medium": 21,
+    "open_fixable": 19,
     "total": 51
    },
    "name": "taiga-protected",
@@ -21434,12 +21554,12 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 31,
-    "high": 31,
-    "low": 1,
+    "fixable": 35,
+    "high": 35,
+    "low": 3,
     "medium": 22,
-    "open_fixable": 31,
-    "total": 54
+    "open_fixable": 35,
+    "total": 60
    },
    "name": "mysql-client",
    "ref": "ghcr.io/unxwares/mysql-client:8.4",
@@ -21477,9 +21597,9 @@
     "critical": 2,
     "eosl": false,
     "fixable": 30,
-    "high": 28,
+    "high": 29,
     "low": 19,
-    "medium": 46,
+    "medium": 45,
     "open_fixable": 30,
     "total": 95
    },
@@ -21688,11 +21808,11 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 14,
-    "high": 14,
+    "fixable": 15,
+    "high": 15,
     "low": 9,
-    "medium": 16,
-    "open_fixable": 14,
+    "medium": 15,
+    "open_fixable": 15,
     "total": 40
    },
    "name": "bind9",
@@ -21735,12 +21855,12 @@
     "accepted": 1,
     "critical": 2,
     "eosl": false,
-    "fixable": 24,
-    "high": 22,
+    "fixable": 27,
+    "high": 25,
     "low": 12,
-    "medium": 26,
-    "open_fixable": 23,
-    "total": 62
+    "medium": 27,
+    "open_fixable": 26,
+    "total": 66
    },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2",
@@ -21782,12 +21902,12 @@
     "accepted": 1,
     "critical": 2,
     "eosl": false,
-    "fixable": 24,
-    "high": 22,
+    "fixable": 27,
+    "high": 25,
     "low": 12,
-    "medium": 26,
-    "open_fixable": 23,
-    "total": 62
+    "medium": 27,
+    "open_fixable": 26,
+    "total": 66
    },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2-status",
@@ -21837,7 +21957,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-22T13:07:12Z",
+ "latest_result": "2026-12-22T14:02:43Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
