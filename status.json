@@ -1274,9 +1274,9 @@
       "fixable": 29,
       "high": 27,
       "low": 12,
-      "medium": 31,
+      "medium": 32,
       "open_fixable": 28,
-      "total": 72
+      "total": 73
      },
      "image": "ghcr.io/unxwares/kener:4.2.2",
      "name": "kener",
@@ -1290,9 +1290,9 @@
       "fixable": 29,
       "high": 27,
       "low": 12,
-      "medium": 31,
+      "medium": 32,
       "open_fixable": 28,
-      "total": 72
+      "total": 73
      },
      "image": "ghcr.io/unxwares/kener:4.2.2-status",
      "name": "kener-status",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-23T22:58:36Z",
+  "date": "2026-12-24T06:05:42Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3504,7 +3504,7 @@
      "CRITICAL": 2,
      "HIGH": 55,
      "LOW": 18,
-     "MEDIUM": 55,
+     "MEDIUM": 56,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-alpine",
@@ -3514,10 +3514,10 @@
      "CRITICAL": 2,
      "HIGH": 56,
      "LOW": 18,
-     "MEDIUM": 55,
+     "MEDIUM": 56,
      "UNKNOWN": 0
     },
-    "total": 131
+    "total": 132
    },
    "docker.io/rajnandan1/kener:4.2.2-status": {
     "charts": [
@@ -3528,7 +3528,7 @@
      "CRITICAL": 2,
      "HIGH": 56,
      "LOW": 14,
-     "MEDIUM": 57,
+     "MEDIUM": 58,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status",
@@ -3538,10 +3538,10 @@
      "CRITICAL": 5,
      "HIGH": 161,
      "LOW": 195,
-     "MEDIUM": 253,
+     "MEDIUM": 254,
      "UNKNOWN": 29
     },
-    "total": 643
+    "total": 644
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3552,7 +3552,7 @@
      "CRITICAL": 2,
      "HIGH": 55,
      "LOW": 18,
-     "MEDIUM": 55,
+     "MEDIUM": 56,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status-alpine",
@@ -3562,10 +3562,10 @@
      "CRITICAL": 2,
      "HIGH": 56,
      "LOW": 18,
-     "MEDIUM": 55,
+     "MEDIUM": 56,
      "UNKNOWN": 0
     },
-    "total": 131
+    "total": 132
    },
    "docker.io/taigaio/taiga-back:6.10.2": {
     "charts": [
@@ -14549,7 +14549,7 @@
      "CRITICAL": 2,
      "HIGH": 27,
      "LOW": 12,
-     "MEDIUM": 31,
+     "MEDIUM": 32,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kener:4.2.2",
@@ -14559,10 +14559,10 @@
      "CRITICAL": 2,
      "HIGH": 27,
      "LOW": 12,
-     "MEDIUM": 31,
+     "MEDIUM": 32,
      "UNKNOWN": 0
     },
-    "total": 72,
+    "total": 73,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -14801,6 +14801,14 @@
       "id": "CVE-2026-128119",
       "installed": "2.70.4",
       "package": "@sveltejs/kit",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "0.36.0, 1.22.0",
+      "id": "CVE-2026-144616",
+      "installed": "1.21.0",
+      "package": "axios",
       "severity": "MEDIUM",
       "type": "node-pkg"
      },
@@ -15152,7 +15160,7 @@
      "CRITICAL": 2,
      "HIGH": 27,
      "LOW": 12,
-     "MEDIUM": 31,
+     "MEDIUM": 32,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kener:4.2.2-status",
@@ -15162,10 +15170,10 @@
      "CRITICAL": 2,
      "HIGH": 27,
      "LOW": 12,
-     "MEDIUM": 31,
+     "MEDIUM": 32,
      "UNKNOWN": 0
     },
-    "total": 72,
+    "total": 73,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -15404,6 +15412,14 @@
       "id": "CVE-2026-128119",
       "installed": "2.70.4",
       "package": "@sveltejs/kit",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "0.36.0, 1.22.0",
+      "id": "CVE-2026-144616",
+      "installed": "1.21.0",
+      "package": "axios",
       "severity": "MEDIUM",
       "type": "node-pkg"
      },
@@ -21272,8 +21288,8 @@
     "total": 20
    }
   },
-  "run_id": 51458060198,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/51458060198",
+  "run_id": 51522803470,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/51522803470",
   "source": "report"
  },
  "files": [
@@ -22026,9 +22042,9 @@
     "fixable": 29,
     "high": 27,
     "low": 12,
-    "medium": 31,
+    "medium": 32,
     "open_fixable": 28,
-    "total": 72
+    "total": 73
    },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2",
@@ -22073,9 +22089,9 @@
     "fixable": 29,
     "high": 27,
     "low": 12,
-    "medium": 31,
+    "medium": 32,
     "open_fixable": 28,
-    "total": 72
+    "total": 73
    },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2-status",
@@ -22125,7 +22141,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-23T22:58:36Z",
+ "latest_result": "2026-12-24T06:05:42Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
