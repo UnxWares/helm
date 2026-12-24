@@ -1976,8 +1976,8 @@
       "eosl": false,
       "fixable": 42,
       "high": 42,
-      "low": 3,
-      "medium": 22,
+      "low": 1,
+      "medium": 24,
       "open_fixable": 42,
       "total": 67
      },
@@ -1993,7 +1993,7 @@
       "fixable": 30,
       "high": 29,
       "low": 19,
-      "medium": 45,
+      "medium": 46,
       "open_fixable": 30,
       "total": 96
      },
@@ -2355,8 +2355,8 @@
       "eosl": false,
       "fixable": 42,
       "high": 42,
-      "low": 3,
-      "medium": 22,
+      "low": 1,
+      "medium": 24,
       "open_fixable": 42,
       "total": 67
      },
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-24T06:05:42Z",
+  "date": "2026-12-24T13:55:21Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3186,7 +3186,7 @@
      "CRITICAL": 18,
      "HIGH": 309,
      "LOW": 112,
-     "MEDIUM": 296,
+     "MEDIUM": 297,
      "UNKNOWN": 12
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3196,10 +3196,10 @@
      "CRITICAL": 18,
      "HIGH": 309,
      "LOW": 112,
-     "MEDIUM": 296,
+     "MEDIUM": 297,
      "UNKNOWN": 12
     },
-    "total": 747
+    "total": 748
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3235,7 +3235,7 @@
      "CRITICAL": 1,
      "HIGH": 37,
      "LOW": 7,
-     "MEDIUM": 86,
+     "MEDIUM": 92,
      "UNKNOWN": 1
     },
     "image": "docker.io/library/mongo:8.0",
@@ -3245,10 +3245,10 @@
      "CRITICAL": 1,
      "HIGH": 37,
      "LOW": 12,
-     "MEDIUM": 131,
+     "MEDIUM": 133,
      "UNKNOWN": 1
     },
-    "total": 182
+    "total": 184
    },
    "docker.io/library/mysql:8.4": {
     "charts": [
@@ -3258,8 +3258,8 @@
     "fixable": {
      "CRITICAL": 2,
      "HIGH": 42,
-     "LOW": 10,
-     "MEDIUM": 40,
+     "LOW": 8,
+     "MEDIUM": 42,
      "UNKNOWN": 0
     },
     "image": "docker.io/library/mysql:8.4",
@@ -3268,8 +3268,8 @@
     "severity": {
      "CRITICAL": 2,
      "HIGH": 42,
-     "LOW": 10,
-     "MEDIUM": 40,
+     "LOW": 8,
+     "MEDIUM": 42,
      "UNKNOWN": 0
     },
     "total": 94
@@ -3416,8 +3416,8 @@
      "CRITICAL": 3,
      "HIGH": 123,
      "LOW": 205,
-     "MEDIUM": 273,
-     "UNKNOWN": 38
+     "MEDIUM": 276,
+     "UNKNOWN": 35
     },
     "total": 642
    },
@@ -3441,8 +3441,8 @@
      "CRITICAL": 0,
      "HIGH": 184,
      "LOW": 185,
-     "MEDIUM": 312,
-     "UNKNOWN": 22
+     "MEDIUM": 315,
+     "UNKNOWN": 19
     },
     "total": 703
    },
@@ -3538,8 +3538,8 @@
      "CRITICAL": 5,
      "HIGH": 161,
      "LOW": 195,
-     "MEDIUM": 254,
-     "UNKNOWN": 29
+     "MEDIUM": 255,
+     "UNKNOWN": 28
     },
     "total": 644
    },
@@ -3587,8 +3587,8 @@
      "CRITICAL": 11,
      "HIGH": 297,
      "LOW": 169,
-     "MEDIUM": 324,
-     "UNKNOWN": 25
+     "MEDIUM": 327,
+     "UNKNOWN": 22
     },
     "total": 826
    },
@@ -3662,8 +3662,8 @@
      "CRITICAL": 3,
      "HIGH": 121,
      "LOW": 167,
-     "MEDIUM": 232,
-     "UNKNOWN": 25
+     "MEDIUM": 235,
+     "UNKNOWN": 22
     },
     "total": 548
    },
@@ -15872,8 +15872,8 @@
      "CRITICAL": 2,
      "HIGH": 29,
      "LOW": 19,
-     "MEDIUM": 45,
-     "UNKNOWN": 1
+     "MEDIUM": 46,
+     "UNKNOWN": 0
     },
     "total": 96,
     "vulnerabilities": [
@@ -16350,6 +16350,14 @@
       "type": "debian"
      },
      {
+      "fixed": "",
+      "id": "CVE-2026-120664",
+      "installed": "3.5.9-1~deb13u1",
+      "package": "libssl3t64",
+      "severity": "MEDIUM",
+      "type": "debian"
+     },
+     {
       "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-1~deb13u1",
@@ -16636,14 +16644,6 @@
       "package": "libstdc++6",
       "severity": "LOW",
       "type": "debian"
-     },
-     {
-      "fixed": "",
-      "id": "CVE-2026-120664",
-      "installed": "3.5.9-1~deb13u1",
-      "package": "libssl3t64",
-      "severity": "UNKNOWN",
-      "type": "debian"
      }
     ]
    },
@@ -16657,8 +16657,8 @@
     "fixable": {
      "CRITICAL": 0,
      "HIGH": 42,
-     "LOW": 3,
-     "MEDIUM": 22,
+     "LOW": 1,
+     "MEDIUM": 24,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/mysql-client:8.4",
@@ -16667,8 +16667,8 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 42,
-     "LOW": 3,
-     "MEDIUM": 22,
+     "LOW": 1,
+     "MEDIUM": 24,
      "UNKNOWN": 0
     },
     "total": 67,
@@ -17018,6 +17018,22 @@
       "type": "oracle"
      },
      {
+      "fixed": "3.8.10-10.el9_9",
+      "id": "CVE-2026-127039",
+      "installed": "3.8.10-9.el9_8",
+      "package": "gnutls",
+      "severity": "MEDIUM",
+      "type": "oracle"
+     },
+     {
+      "fixed": "3.8.10-10.el9_9",
+      "id": "CVE-2026-127040",
+      "installed": "3.8.10-9.el9_8",
+      "package": "gnutls",
+      "severity": "MEDIUM",
+      "type": "oracle"
+     },
+     {
       "fixed": "11.5.0-17.0.1.el9_9",
       "id": "CVE-2026-102010",
       "installed": "11.5.0-15.0.1.el9",
@@ -17190,22 +17206,6 @@
       "id": "CVE-2026-105712",
       "installed": "2.3.3-5.el9_7",
       "package": "gnupg2",
-      "severity": "LOW",
-      "type": "oracle"
-     },
-     {
-      "fixed": "3.8.10-10.el9_9",
-      "id": "CVE-2026-127039",
-      "installed": "3.8.10-9.el9_8",
-      "package": "gnutls",
-      "severity": "LOW",
-      "type": "oracle"
-     },
-     {
-      "fixed": "3.8.10-10.el9_9",
-      "id": "CVE-2026-127040",
-      "installed": "3.8.10-9.el9_8",
-      "package": "gnutls",
       "severity": "LOW",
       "type": "oracle"
      }
@@ -21288,8 +21288,8 @@
     "total": 20
    }
   },
-  "run_id": 51522803470,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/51522803470",
+  "run_id": 51598599228,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/51598599228",
   "source": "report"
  },
  "files": [
@@ -21740,8 +21740,8 @@
     "eosl": false,
     "fixable": 42,
     "high": 42,
-    "low": 3,
-    "medium": 22,
+    "low": 1,
+    "medium": 24,
     "open_fixable": 42,
     "total": 67
    },
@@ -21783,7 +21783,7 @@
     "fixable": 30,
     "high": 29,
     "low": 19,
-    "medium": 45,
+    "medium": 46,
     "open_fixable": 30,
     "total": 96
    },
@@ -22141,7 +22141,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-24T11:04:57Z",
+ "latest_result": "2026-12-24T13:55:21Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
