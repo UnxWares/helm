@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-25T06:00:56Z",
+  "date": "2026-12-25T13:48:01Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3186,7 +3186,7 @@
      "CRITICAL": 18,
      "HIGH": 309,
      "LOW": 112,
-     "MEDIUM": 296,
+     "MEDIUM": 297,
      "UNKNOWN": 12
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3196,10 +3196,10 @@
      "CRITICAL": 18,
      "HIGH": 309,
      "LOW": 112,
-     "MEDIUM": 296,
+     "MEDIUM": 297,
      "UNKNOWN": 12
     },
-    "total": 747
+    "total": 748
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3417,9 +3417,9 @@
      "HIGH": 123,
      "LOW": 205,
      "MEDIUM": 279,
-     "UNKNOWN": 38
+     "UNKNOWN": 70
     },
-    "total": 648
+    "total": 680
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3442,9 +3442,9 @@
      "HIGH": 184,
      "LOW": 185,
      "MEDIUM": 315,
-     "UNKNOWN": 22
+     "UNKNOWN": 38
     },
-    "total": 706
+    "total": 722
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
@@ -3539,9 +3539,9 @@
      "HIGH": 161,
      "LOW": 195,
      "MEDIUM": 255,
-     "UNKNOWN": 34
+     "UNKNOWN": 66
     },
-    "total": 650
+    "total": 682
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3588,9 +3588,9 @@
      "HIGH": 297,
      "LOW": 169,
      "MEDIUM": 327,
-     "UNKNOWN": 25
+     "UNKNOWN": 41
     },
-    "total": 829
+    "total": 845
    },
    "docker.io/taigaio/taiga-events:6.10.0": {
     "charts": [
@@ -3663,9 +3663,9 @@
      "HIGH": 121,
      "LOW": 167,
      "MEDIUM": 235,
-     "UNKNOWN": 25
+     "UNKNOWN": 41
     },
-    "total": 551
+    "total": 567
    },
    "docker.io/valkey/valkey:9.1.4-alpine": {
     "charts": [
@@ -21288,8 +21288,8 @@
     "total": 20
    }
   },
-  "run_id": 51735773036,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/51735773036",
+  "run_id": 51794441886,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/51794441886",
   "source": "report"
  },
  "files": [
@@ -22141,7 +22141,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-25T06:00:56Z",
+ "latest_result": "2026-12-25T13:48:01Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
