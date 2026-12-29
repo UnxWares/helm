@@ -165,12 +165,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-12-22T13:07:12Z",
+      "date": "2026-12-29T14:04:22Z",
       "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/51061862146/job/157660087310",
-      "run_id": 51061862146,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/51061862146",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52533601307/job/162533196091",
+      "run_id": 52533601307,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/52533601307",
       "status": "passed",
       "steps": [
        {
@@ -435,12 +435,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-12-22T13:07:12Z",
+      "date": "2026-12-29T14:04:22Z",
       "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/51061862146/job/157660087184",
-      "run_id": 51061862146,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/51061862146",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52533601307/job/162533195940",
+      "run_id": 52533601307,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/52533601307",
       "status": "passed",
       "steps": [
        {
@@ -674,12 +674,12 @@
      "result": {
       "checks": [],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-12-22T13:07:12Z",
+      "date": "2026-12-29T14:04:22Z",
       "event": "schedule",
       "failed_step": "Build the ExcaliDash frontend image",
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/51061862146/job/157660087375",
-      "run_id": 51061862146,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/51061862146",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52533601307/job/162533195839",
+      "run_id": 52533601307,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/52533601307",
       "status": "failed",
       "steps": [
        {
@@ -1007,12 +1007,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-12-22T13:07:12Z",
+      "date": "2026-12-29T14:04:22Z",
       "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/51061862146/job/157660087253",
-      "run_id": 51061862146,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/51061862146",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52533601307/job/162533195954",
+      "run_id": 52533601307,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/52533601307",
       "status": "passed",
       "steps": [
        {
@@ -1393,12 +1393,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-12-22T13:07:12Z",
+      "date": "2026-12-29T14:04:22Z",
       "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/51061862146/job/157660087113",
-      "run_id": 51061862146,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/51061862146",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52533601307/job/162533195742",
+      "run_id": 52533601307,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/52533601307",
       "status": "passed",
       "steps": [
        {
@@ -1771,12 +1771,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-12-22T13:07:12Z",
+      "date": "2026-12-29T14:04:22Z",
       "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/51061862146/job/157660087254",
-      "run_id": 51061862146,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/51061862146",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52533601307/job/162533195878",
+      "run_id": 52533601307,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/52533601307",
       "status": "passed",
       "steps": [
        {
@@ -2124,12 +2124,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-12-22T13:07:12Z",
+      "date": "2026-12-29T14:04:22Z",
       "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/51061862146/job/157660087299",
-      "run_id": 51061862146,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/51061862146",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52533601307/job/162533195823",
+      "run_id": 52533601307,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/52533601307",
       "status": "passed",
       "steps": [
        {
@@ -2511,12 +2511,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-12-22T13:07:12Z",
+      "date": "2026-12-29T14:04:22Z",
       "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/51061862146/job/157660087475",
-      "run_id": 51061862146,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/51061862146",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52533601307/job/162533195825",
+      "run_id": 52533601307,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/52533601307",
       "status": "passed",
       "steps": [
        {
@@ -2933,12 +2933,12 @@
        }
       ],
       "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-      "date": "2026-12-22T13:07:12Z",
+      "date": "2026-12-29T14:04:22Z",
       "event": "schedule",
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/51061862146/job/157660087235",
-      "run_id": 51061862146,
-      "run_url": "https://github.com/UnxWares/helm/actions/runs/51061862146",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52533601307/job/162533195802",
+      "run_id": 52533601307,
+      "run_url": "https://github.com/UnxWares/helm/actions/runs/52533601307",
       "status": "passed",
       "steps": [
        {
@@ -22141,7 +22141,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-29T13:45:54Z",
+ "latest_result": "2026-12-29T14:04:22Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
