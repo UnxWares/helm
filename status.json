@@ -1992,8 +1992,8 @@
       "eosl": false,
       "fixable": 30,
       "high": 29,
-      "low": 19,
-      "medium": 46,
+      "low": 20,
+      "medium": 45,
       "open_fixable": 30,
       "total": 96
      },
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-29T07:08:37Z",
+  "date": "2026-12-29T20:00:51Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3184,9 +3184,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 18,
-     "HIGH": 309,
+     "HIGH": 308,
      "LOW": 112,
-     "MEDIUM": 296,
+     "MEDIUM": 297,
      "UNKNOWN": 12
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
@@ -3194,9 +3194,9 @@
     "ours": false,
     "severity": {
      "CRITICAL": 18,
-     "HIGH": 309,
+     "HIGH": 308,
      "LOW": 112,
-     "MEDIUM": 296,
+     "MEDIUM": 297,
      "UNKNOWN": 12
     },
     "total": 747
@@ -3415,11 +3415,11 @@
     "severity": {
      "CRITICAL": 3,
      "HIGH": 129,
-     "LOW": 205,
-     "MEDIUM": 312,
-     "UNKNOWN": 54
+     "LOW": 208,
+     "MEDIUM": 309,
+     "UNKNOWN": 58
     },
-    "total": 703
+    "total": 707
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3440,11 +3440,11 @@
     "severity": {
      "CRITICAL": 0,
      "HIGH": 184,
-     "LOW": 185,
-     "MEDIUM": 324,
-     "UNKNOWN": 37
+     "LOW": 188,
+     "MEDIUM": 321,
+     "UNKNOWN": 39
     },
-    "total": 730
+    "total": 732
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
@@ -3537,11 +3537,11 @@
     "severity": {
      "CRITICAL": 5,
      "HIGH": 161,
-     "LOW": 195,
-     "MEDIUM": 273,
-     "UNKNOWN": 50
+     "LOW": 196,
+     "MEDIUM": 272,
+     "UNKNOWN": 54
     },
-    "total": 684
+    "total": 688
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3586,11 +3586,11 @@
     "severity": {
      "CRITICAL": 11,
      "HIGH": 297,
-     "LOW": 169,
-     "MEDIUM": 336,
-     "UNKNOWN": 34
+     "LOW": 172,
+     "MEDIUM": 333,
+     "UNKNOWN": 36
     },
-    "total": 847
+    "total": 849
    },
    "docker.io/taigaio/taiga-events:6.10.0": {
     "charts": [
@@ -3661,11 +3661,11 @@
     "severity": {
      "CRITICAL": 3,
      "HIGH": 121,
-     "LOW": 167,
-     "MEDIUM": 244,
-     "UNKNOWN": 34
+     "LOW": 170,
+     "MEDIUM": 241,
+     "UNKNOWN": 36
     },
-    "total": 569
+    "total": 571
    },
    "docker.io/valkey/valkey:9.1.4-alpine": {
     "charts": [
@@ -15871,8 +15871,8 @@
     "severity": {
      "CRITICAL": 2,
      "HIGH": 29,
-     "LOW": 19,
-     "MEDIUM": 46,
+     "LOW": 20,
+     "MEDIUM": 45,
      "UNKNOWN": 0
     },
     "total": 96,
@@ -16350,14 +16350,6 @@
       "type": "debian"
      },
      {
-      "fixed": "",
-      "id": "CVE-2026-120664",
-      "installed": "3.5.9-1~deb13u1",
-      "package": "libssl3t64",
-      "severity": "MEDIUM",
-      "type": "debian"
-     },
-     {
       "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-121482",
       "installed": "3.5.9-1~deb13u1",
@@ -16592,6 +16584,14 @@
      {
       "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-107493",
+      "installed": "3.5.9-1~deb13u1",
+      "package": "libssl3t64",
+      "severity": "LOW",
+      "type": "debian"
+     },
+     {
+      "fixed": "",
+      "id": "CVE-2026-120664",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
       "severity": "LOW",
@@ -21288,8 +21288,8 @@
     "total": 20
    }
   },
-  "run_id": 52469699545,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/52469699545",
+  "run_id": 52601611363,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/52601611363",
   "source": "report"
  },
  "files": [
@@ -21782,8 +21782,8 @@
     "eosl": false,
     "fixable": 30,
     "high": 29,
-    "low": 19,
-    "medium": 46,
+    "low": 20,
+    "medium": 45,
     "open_fixable": 30,
     "total": 96
    },
@@ -22141,7 +22141,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-29T14:04:22Z",
+ "latest_result": "2026-12-29T20:00:51Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
