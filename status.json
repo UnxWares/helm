@@ -375,7 +375,7 @@
       "eosl": false,
       "fixable": 169,
       "high": 160,
-      "low": 282,
+      "low": 281,
       "medium": 757,
       "open_fixable": 169,
       "total": 1209
@@ -1992,10 +1992,10 @@
       "eosl": false,
       "fixable": 30,
       "high": 29,
-      "low": 20,
-      "medium": 45,
+      "low": 23,
+      "medium": 52,
       "open_fixable": 30,
-      "total": 96
+      "total": 106
      },
      "image": "ghcr.io/unxwares/mongosh:2.14.3",
      "name": "mongosh",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-29T20:00:51Z",
+  "date": "2026-12-30T06:27:46Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3184,22 +3184,22 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 18,
-     "HIGH": 308,
+     "HIGH": 309,
      "LOW": 112,
      "MEDIUM": 297,
-     "UNKNOWN": 12
+     "UNKNOWN": 13
     },
     "image": "docker.io/cloudreve/cloudreve:4.19.1",
     "os": "alpine 3.23.3",
     "ours": false,
     "severity": {
      "CRITICAL": 18,
-     "HIGH": 308,
+     "HIGH": 309,
      "LOW": 112,
      "MEDIUM": 297,
-     "UNKNOWN": 12
+     "UNKNOWN": 13
     },
-    "total": 747
+    "total": 749
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3503,8 +3503,8 @@
     "fixable": {
      "CRITICAL": 2,
      "HIGH": 55,
-     "LOW": 18,
-     "MEDIUM": 56,
+     "LOW": 21,
+     "MEDIUM": 63,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-alpine",
@@ -3513,11 +3513,11 @@
     "severity": {
      "CRITICAL": 2,
      "HIGH": 56,
-     "LOW": 18,
-     "MEDIUM": 56,
+     "LOW": 21,
+     "MEDIUM": 63,
      "UNKNOWN": 0
     },
-    "total": 132
+    "total": 142
    },
    "docker.io/rajnandan1/kener:4.2.2-status": {
     "charts": [
@@ -3527,8 +3527,8 @@
     "fixable": {
      "CRITICAL": 2,
      "HIGH": 56,
-     "LOW": 14,
-     "MEDIUM": 58,
+     "LOW": 17,
+     "MEDIUM": 65,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status",
@@ -3537,11 +3537,11 @@
     "severity": {
      "CRITICAL": 5,
      "HIGH": 161,
-     "LOW": 196,
-     "MEDIUM": 272,
+     "LOW": 199,
+     "MEDIUM": 279,
      "UNKNOWN": 54
     },
-    "total": 688
+    "total": 698
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3551,8 +3551,8 @@
     "fixable": {
      "CRITICAL": 2,
      "HIGH": 55,
-     "LOW": 18,
-     "MEDIUM": 56,
+     "LOW": 21,
+     "MEDIUM": 63,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status-alpine",
@@ -3561,11 +3561,11 @@
     "severity": {
      "CRITICAL": 2,
      "HIGH": 56,
-     "LOW": 18,
-     "MEDIUM": 56,
+     "LOW": 21,
+     "MEDIUM": 63,
      "UNKNOWN": 0
     },
-    "total": 132
+    "total": 142
    },
    "docker.io/taigaio/taiga-back:6.10.2": {
     "charts": [
@@ -3601,8 +3601,8 @@
     "fixable": {
      "CRITICAL": 3,
      "HIGH": 49,
-     "LOW": 18,
-     "MEDIUM": 35,
+     "LOW": 21,
+     "MEDIUM": 41,
      "UNKNOWN": 0
     },
     "image": "docker.io/taigaio/taiga-events:6.10.0",
@@ -3611,11 +3611,11 @@
     "severity": {
      "CRITICAL": 3,
      "HIGH": 51,
-     "LOW": 18,
-     "MEDIUM": 35,
+     "LOW": 21,
+     "MEDIUM": 41,
      "UNKNOWN": 0
     },
-    "total": 107
+    "total": 116
    },
    "docker.io/taigaio/taiga-front:6.10.3": {
     "charts": [
@@ -4187,9 +4187,9 @@
     "fixable": {
      "CRITICAL": 9,
      "HIGH": 160,
-     "LOW": 282,
+     "LOW": 281,
      "MEDIUM": 757,
-     "UNKNOWN": 1
+     "UNKNOWN": 2
     },
     "image": "ghcr.io/unxwares/cloudreve:4.19.1",
     "os": "alpine 3.24.4",
@@ -4197,9 +4197,9 @@
     "severity": {
      "CRITICAL": 9,
      "HIGH": 160,
-     "LOW": 282,
+     "LOW": 281,
      "MEDIUM": 757,
-     "UNKNOWN": 1
+     "UNKNOWN": 2
     },
     "total": 1209,
     "vulnerabilities": [
@@ -11652,14 +11652,6 @@
       "type": "alpine"
      },
      {
-      "fixed": "1.16.6-r0",
-      "id": "CVE-2026-129257",
-      "installed": "1.16.2-r2",
-      "package": "dbus-libs",
-      "severity": "LOW",
-      "type": "alpine"
-     },
-     {
       "fixed": "8.1.4-r0",
       "id": "CVE-2026-107676",
       "installed": "8.1.3-r0",
@@ -13874,6 +13866,14 @@
       "package": "cups-libs",
       "severity": "UNKNOWN",
       "type": "alpine"
+     },
+     {
+      "fixed": "1.16.6-r0",
+      "id": "CVE-2026-129257",
+      "installed": "1.16.2-r2",
+      "package": "dbus-libs",
+      "severity": "UNKNOWN",
+      "type": "alpine"
      }
     ]
    },
@@ -15861,8 +15861,8 @@
     "fixable": {
      "CRITICAL": 2,
      "HIGH": 28,
-     "LOW": 7,
-     "MEDIUM": 17,
+     "LOW": 10,
+     "MEDIUM": 24,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -15871,11 +15871,11 @@
     "severity": {
      "CRITICAL": 2,
      "HIGH": 29,
-     "LOW": 20,
-     "MEDIUM": 45,
+     "LOW": 23,
+     "MEDIUM": 52,
      "UNKNOWN": 0
     },
-    "total": 96,
+    "total": 106,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -16486,6 +16486,62 @@
       "type": "node-pkg"
      },
      {
+      "fixed": "8.0.0",
+      "id": "CVE-2026-161993",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.1.4",
+      "id": "CVE-2026-162093",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.0.5",
+      "id": "CVE-2026-162097",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.0.5",
+      "id": "CVE-2026-162099",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.0.5",
+      "id": "CVE-2026-162100",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.0.4",
+      "id": "CVE-2026-162101",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.0.3",
+      "id": "CVE-2026-162102",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
       "fixed": "",
       "id": "CVE-2026-115456",
       "installed": "14.2.0-19",
@@ -16644,6 +16700,30 @@
       "package": "libstdc++6",
       "severity": "LOW",
       "type": "debian"
+     },
+     {
+      "fixed": "8.1.6",
+      "id": "CVE-2026-162021",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "LOW",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.1.3",
+      "id": "CVE-2026-162094",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "LOW",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "8.1.1",
+      "id": "CVE-2026-162095",
+      "installed": "7.5.22",
+      "package": "tar",
+      "severity": "LOW",
+      "type": "node-pkg"
      }
     ]
    },
@@ -21288,8 +21368,8 @@
     "total": 20
    }
   },
-  "run_id": 52601611363,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/52601611363",
+  "run_id": 52694270613,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/52694270613",
   "source": "report"
  },
  "files": [
@@ -21782,10 +21862,10 @@
     "eosl": false,
     "fixable": 30,
     "high": 29,
-    "low": 20,
-    "medium": 45,
+    "low": 23,
+    "medium": 52,
     "open_fixable": 30,
-    "total": 96
+    "total": 106
    },
    "name": "mongosh",
    "ref": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -21868,7 +21948,7 @@
     "eosl": false,
     "fixable": 169,
     "high": 160,
-    "low": 282,
+    "low": 281,
     "medium": 757,
     "open_fixable": 169,
     "total": 1209
@@ -22141,7 +22221,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-29T20:10:28Z",
+ "latest_result": "2026-12-30T06:27:46Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
