@@ -373,12 +373,12 @@
       "accepted": 0,
       "critical": 9,
       "eosl": false,
-      "fixable": 169,
-      "high": 160,
+      "fixable": 171,
+      "high": 162,
       "low": 282,
       "medium": 757,
-      "open_fixable": 169,
-      "total": 1209
+      "open_fixable": 171,
+      "total": 1211
      },
      "image": "ghcr.io/unxwares/cloudreve:4.19.1",
      "name": "cloudreve",
@@ -649,12 +649,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 20,
-      "high": 20,
+      "fixable": 22,
+      "high": 22,
       "low": 12,
       "medium": 16,
-      "open_fixable": 20,
-      "total": 48
+      "open_fixable": 22,
+      "total": 50
      },
      "image": "docker.io/zimengxiong/excalidash-backend:0.7.0",
      "name": "excalidash-backend",
@@ -1271,12 +1271,12 @@
       "accepted": 1,
       "critical": 2,
       "eosl": false,
-      "fixable": 29,
-      "high": 27,
-      "low": 12,
-      "medium": 33,
-      "open_fixable": 28,
-      "total": 74
+      "fixable": 32,
+      "high": 30,
+      "low": 13,
+      "medium": 35,
+      "open_fixable": 31,
+      "total": 80
      },
      "image": "ghcr.io/unxwares/kener:4.2.2",
      "name": "kener",
@@ -1287,12 +1287,12 @@
       "accepted": 1,
       "critical": 2,
       "eosl": false,
-      "fixable": 29,
-      "high": 27,
-      "low": 12,
-      "medium": 33,
-      "open_fixable": 28,
-      "total": 74
+      "fixable": 32,
+      "high": 30,
+      "low": 13,
+      "medium": 35,
+      "open_fixable": 31,
+      "total": 80
      },
      "image": "ghcr.io/unxwares/kener:4.2.2-status",
      "name": "kener-status",
@@ -1993,9 +1993,9 @@
       "fixable": 30,
       "high": 29,
       "low": 24,
-      "medium": 52,
+      "medium": 57,
       "open_fixable": 30,
-      "total": 111
+      "total": 112
      },
      "image": "ghcr.io/unxwares/mongosh:2.14.3",
      "name": "mongosh",
@@ -2305,12 +2305,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 23,
-      "high": 23,
+      "fixable": 27,
+      "high": 27,
       "low": 18,
       "medium": 48,
-      "open_fixable": 23,
-      "total": 89
+      "open_fixable": 27,
+      "total": 93
      },
      "image": "ghcr.io/unxwares/pdns-auth:5.1.7",
      "name": "pdns-auth",
@@ -2321,12 +2321,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 19,
-      "high": 19,
+      "fixable": 21,
+      "high": 21,
       "low": 17,
       "medium": 42,
-      "open_fixable": 19,
-      "total": 78
+      "open_fixable": 21,
+      "total": 80
      },
      "image": "ghcr.io/unxwares/pdns-recursor:5.4.9",
      "name": "pdns-recursor",
@@ -2727,12 +2727,12 @@
       "accepted": 4,
       "critical": 1,
       "eosl": false,
-      "fixable": 23,
-      "high": 22,
+      "fixable": 25,
+      "high": 24,
       "low": 16,
       "medium": 34,
-      "open_fixable": 19,
-      "total": 74
+      "open_fixable": 21,
+      "total": 76
      },
      "image": "ghcr.io/unxwares/taiga-back:6.10.2",
      "name": "taiga-back",
@@ -2759,12 +2759,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 14,
-      "high": 14,
+      "fixable": 16,
+      "high": 16,
       "low": 9,
       "medium": 11,
-      "open_fixable": 14,
-      "total": 34
+      "open_fixable": 16,
+      "total": 36
      },
      "image": "ghcr.io/unxwares/taiga-events:6.10.0",
      "name": "taiga-events",
@@ -2775,12 +2775,12 @@
       "accepted": 0,
       "critical": 0,
       "eosl": false,
-      "fixable": 19,
-      "high": 19,
+      "fixable": 21,
+      "high": 21,
       "low": 10,
       "medium": 21,
-      "open_fixable": 19,
-      "total": 51
+      "open_fixable": 21,
+      "total": 53
      },
      "image": "ghcr.io/unxwares/taiga-protected:6.10.1",
      "name": "taiga-protected",
@@ -3148,7 +3148,7 @@
  ],
  "cve_watch": {
   "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-  "date": "2026-12-30T23:36:53Z",
+  "date": "2026-12-31T06:22:48Z",
   "event": "schedule",
   "images": {
    "docker.io/abrar74774/fossflow:master-b06baad": {
@@ -3184,7 +3184,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 18,
-     "HIGH": 309,
+     "HIGH": 311,
      "LOW": 113,
      "MEDIUM": 296,
      "UNKNOWN": 12
@@ -3194,12 +3194,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 18,
-     "HIGH": 309,
+     "HIGH": 311,
      "LOW": 113,
      "MEDIUM": 296,
      "UNKNOWN": 12
     },
-    "total": 748
+    "total": 750
    },
    "docker.io/internetsystemsconsortium/bind9:9.20": {
     "charts": [
@@ -3233,7 +3233,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 37,
+     "HIGH": 38,
      "LOW": 8,
      "MEDIUM": 92,
      "UNKNOWN": 1
@@ -3243,12 +3243,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 37,
+     "HIGH": 38,
      "LOW": 13,
      "MEDIUM": 133,
      "UNKNOWN": 1
     },
-    "total": 185
+    "total": 186
    },
    "docker.io/library/mysql:8.4": {
     "charts": [
@@ -3416,10 +3416,10 @@
      "CRITICAL": 3,
      "HIGH": 131,
      "LOW": 208,
-     "MEDIUM": 339,
-     "UNKNOWN": 46
+     "MEDIUM": 351,
+     "UNKNOWN": 38
     },
-    "total": 727
+    "total": 731
    },
    "docker.io/powerdns/pdns-recursor-54:5.4.9": {
     "charts": [
@@ -3441,10 +3441,10 @@
      "CRITICAL": 0,
      "HIGH": 185,
      "LOW": 188,
-     "MEDIUM": 336,
-     "UNKNOWN": 39
+     "MEDIUM": 348,
+     "UNKNOWN": 29
     },
-    "total": 748
+    "total": 750
    },
    "docker.io/prometheuscommunity/bind-exporter:master": {
     "charts": [
@@ -3502,9 +3502,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 55,
-     "LOW": 22,
-     "MEDIUM": 64,
+     "HIGH": 58,
+     "LOW": 23,
+     "MEDIUM": 66,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-alpine",
@@ -3512,12 +3512,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 56,
-     "LOW": 22,
-     "MEDIUM": 64,
+     "HIGH": 59,
+     "LOW": 23,
+     "MEDIUM": 66,
      "UNKNOWN": 0
     },
-    "total": 144
+    "total": 150
    },
    "docker.io/rajnandan1/kener:4.2.2-status": {
     "charts": [
@@ -3526,9 +3526,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 56,
-     "LOW": 18,
-     "MEDIUM": 66,
+     "HIGH": 57,
+     "LOW": 19,
+     "MEDIUM": 68,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status",
@@ -3536,12 +3536,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 5,
-     "HIGH": 163,
-     "LOW": 200,
-     "MEDIUM": 310,
+     "HIGH": 164,
+     "LOW": 201,
+     "MEDIUM": 316,
      "UNKNOWN": 34
     },
-    "total": 712
+    "total": 720
    },
    "docker.io/rajnandan1/kener:4.2.2-status-alpine": {
     "charts": [
@@ -3550,9 +3550,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 55,
-     "LOW": 22,
-     "MEDIUM": 64,
+     "HIGH": 58,
+     "LOW": 23,
+     "MEDIUM": 66,
      "UNKNOWN": 0
     },
     "image": "docker.io/rajnandan1/kener:4.2.2-status-alpine",
@@ -3560,12 +3560,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 56,
-     "LOW": 22,
-     "MEDIUM": 64,
+     "HIGH": 59,
+     "LOW": 23,
+     "MEDIUM": 66,
      "UNKNOWN": 0
     },
-    "total": 144
+    "total": 150
    },
    "docker.io/taigaio/taiga-back:6.10.2": {
     "charts": [
@@ -3587,10 +3587,10 @@
      "CRITICAL": 11,
      "HIGH": 298,
      "LOW": 172,
-     "MEDIUM": 348,
-     "UNKNOWN": 36
+     "MEDIUM": 360,
+     "UNKNOWN": 26
     },
-    "total": 865
+    "total": 867
    },
    "docker.io/taigaio/taiga-events:6.10.0": {
     "charts": [
@@ -3600,7 +3600,7 @@
     "eosl": true,
     "fixable": {
      "CRITICAL": 3,
-     "HIGH": 49,
+     "HIGH": 51,
      "LOW": 22,
      "MEDIUM": 41,
      "UNKNOWN": 0
@@ -3610,12 +3610,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 3,
-     "HIGH": 51,
+     "HIGH": 53,
      "LOW": 22,
      "MEDIUM": 41,
      "UNKNOWN": 0
     },
-    "total": 117
+    "total": 119
    },
    "docker.io/taigaio/taiga-front:6.10.3": {
     "charts": [
@@ -3662,10 +3662,10 @@
      "CRITICAL": 3,
      "HIGH": 122,
      "LOW": 170,
-     "MEDIUM": 256,
-     "UNKNOWN": 36
+     "MEDIUM": 268,
+     "UNKNOWN": 26
     },
-    "total": 587
+    "total": 589
    },
    "docker.io/valkey/valkey:9.1.4-alpine": {
     "charts": [
@@ -3698,7 +3698,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 20,
+     "HIGH": 22,
      "LOW": 12,
      "MEDIUM": 16,
      "UNKNOWN": 0
@@ -3708,12 +3708,12 @@
     "ours": false,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 20,
+     "HIGH": 22,
      "LOW": 12,
      "MEDIUM": 16,
      "UNKNOWN": 0
     },
-    "total": 48
+    "total": 50
    },
    "docker.io/zimengxiong/excalidash-frontend:0.7.0": {
     "charts": [
@@ -4186,7 +4186,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 9,
-     "HIGH": 160,
+     "HIGH": 162,
      "LOW": 282,
      "MEDIUM": 757,
      "UNKNOWN": 1
@@ -4196,12 +4196,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 9,
-     "HIGH": 160,
+     "HIGH": 162,
      "LOW": 282,
      "MEDIUM": 757,
      "UNKNOWN": 1
     },
-    "total": 1209,
+    "total": 1211,
     "vulnerabilities": [
      {
       "fixed": "8.1.4-r0",
@@ -5494,6 +5494,22 @@
      {
       "fixed": "3.54.1-r1",
       "id": "CVE-2026-119586",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154739",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154740",
       "installed": "3.53.4-r0",
       "package": "sqlite-libs",
       "severity": "HIGH",
@@ -14547,9 +14563,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 27,
-     "LOW": 12,
-     "MEDIUM": 33,
+     "HIGH": 30,
+     "LOW": 13,
+     "MEDIUM": 35,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kener:4.2.2",
@@ -14557,12 +14573,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 27,
-     "LOW": 12,
-     "MEDIUM": 33,
+     "HIGH": 30,
+     "LOW": 13,
+     "MEDIUM": 35,
      "UNKNOWN": 0
     },
-    "total": 74,
+    "total": 80,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -14685,6 +14701,14 @@
       "type": "node-pkg"
      },
      {
+      "fixed": "3.15.3, 4.3.3",
+      "id": "CVE-2026-162278",
+      "installed": "3.15.2",
+      "package": "js-yaml",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
       "fixed": "3.5.10-r0",
       "id": "CVE-2026-107494",
       "installed": "3.5.9-r1",
@@ -14767,6 +14791,22 @@
      {
       "fixed": "3.54.1-r1",
       "id": "CVE-2026-119586",
+      "installed": "3.53.4-r0",
+      "package": "sqlite",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154739",
+      "installed": "3.53.4-r0",
+      "package": "sqlite",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154740",
       "installed": "3.53.4-r0",
       "package": "sqlite",
       "severity": "HIGH",
@@ -14927,6 +14967,22 @@
      {
       "fixed": "14.0.6",
       "id": "CVE-2026-144291",
+      "installed": "14.0.3",
+      "package": "glob",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "15.0.5",
+      "id": "CVE-2026-162270",
+      "installed": "14.0.3",
+      "package": "glob",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "14.0.9, 15.0.3",
+      "id": "CVE-2026-162274",
       "installed": "14.0.3",
       "package": "glob",
       "severity": "MEDIUM",
@@ -15139,6 +15195,14 @@
       "package": "libssl3",
       "severity": "LOW",
       "type": "alpine"
+     },
+     {
+      "fixed": "11.0.12",
+      "id": "CVE-2026-162211",
+      "installed": "11.0.4",
+      "package": "minimatch",
+      "severity": "LOW",
+      "type": "node-pkg"
      },
      {
       "fixed": "3.54.1-r0",
@@ -15166,9 +15230,9 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 2,
-     "HIGH": 27,
-     "LOW": 12,
-     "MEDIUM": 33,
+     "HIGH": 30,
+     "LOW": 13,
+     "MEDIUM": 35,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/kener:4.2.2-status",
@@ -15176,12 +15240,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 2,
-     "HIGH": 27,
-     "LOW": 12,
-     "MEDIUM": 33,
+     "HIGH": 30,
+     "LOW": 13,
+     "MEDIUM": 35,
      "UNKNOWN": 0
     },
-    "total": 74,
+    "total": 80,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -15304,6 +15368,14 @@
       "type": "node-pkg"
      },
      {
+      "fixed": "3.15.3, 4.3.3",
+      "id": "CVE-2026-162278",
+      "installed": "3.15.2",
+      "package": "js-yaml",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
       "fixed": "3.5.10-r0",
       "id": "CVE-2026-107494",
       "installed": "3.5.9-r1",
@@ -15386,6 +15458,22 @@
      {
       "fixed": "3.54.1-r1",
       "id": "CVE-2026-119586",
+      "installed": "3.53.4-r0",
+      "package": "sqlite",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154739",
+      "installed": "3.53.4-r0",
+      "package": "sqlite",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154740",
       "installed": "3.53.4-r0",
       "package": "sqlite",
       "severity": "HIGH",
@@ -15546,6 +15634,22 @@
      {
       "fixed": "14.0.6",
       "id": "CVE-2026-144291",
+      "installed": "14.0.3",
+      "package": "glob",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "15.0.5",
+      "id": "CVE-2026-162270",
+      "installed": "14.0.3",
+      "package": "glob",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "14.0.9, 15.0.3",
+      "id": "CVE-2026-162274",
       "installed": "14.0.3",
       "package": "glob",
       "severity": "MEDIUM",
@@ -15758,6 +15862,14 @@
       "package": "libssl3",
       "severity": "LOW",
       "type": "alpine"
+     },
+     {
+      "fixed": "11.0.12",
+      "id": "CVE-2026-162211",
+      "installed": "11.0.4",
+      "package": "minimatch",
+      "severity": "LOW",
+      "type": "node-pkg"
      },
      {
       "fixed": "3.54.1-r0",
@@ -15878,7 +15990,7 @@
      "CRITICAL": 2,
      "HIGH": 28,
      "LOW": 11,
-     "MEDIUM": 24,
+     "MEDIUM": 25,
      "UNKNOWN": 0
     },
     "image": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -15888,10 +16000,10 @@
      "CRITICAL": 2,
      "HIGH": 29,
      "LOW": 24,
-     "MEDIUM": 52,
-     "UNKNOWN": 4
+     "MEDIUM": 57,
+     "UNKNOWN": 0
     },
-    "total": 111,
+    "total": 112,
     "vulnerabilities": [
      {
       "fixed": "7.1.0, 6.0.7",
@@ -16198,6 +16310,14 @@
       "type": "node-pkg"
      },
      {
+      "fixed": "15.0.5",
+      "id": "CVE-2026-162270",
+      "installed": "13.0.7",
+      "package": "glob",
+      "severity": "MEDIUM",
+      "type": "node-pkg"
+     },
+     {
       "fixed": "2.41-12+deb13u6",
       "id": "CVE-2026-115819",
       "installed": "2.41-12+deb13u5",
@@ -16358,6 +16478,14 @@
       "type": "debian"
      },
      {
+      "fixed": "",
+      "id": "CVE-2026-107495",
+      "installed": "3.5.9-1~deb13u1",
+      "package": "libssl3t64",
+      "severity": "MEDIUM",
+      "type": "debian"
+     },
+     {
       "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-107496",
       "installed": "3.5.9-1~deb13u1",
@@ -16374,8 +16502,32 @@
       "type": "debian"
      },
      {
+      "fixed": "",
+      "id": "CVE-2026-133887",
+      "installed": "3.5.9-1~deb13u1",
+      "package": "libssl3t64",
+      "severity": "MEDIUM",
+      "type": "debian"
+     },
+     {
+      "fixed": "",
+      "id": "CVE-2026-136763",
+      "installed": "3.5.9-1~deb13u1",
+      "package": "libssl3t64",
+      "severity": "MEDIUM",
+      "type": "debian"
+     },
+     {
       "fixed": "3.5.10-1~deb13u1",
       "id": "CVE-2026-35190",
+      "installed": "3.5.9-1~deb13u1",
+      "package": "libssl3t64",
+      "severity": "MEDIUM",
+      "type": "debian"
+     },
+     {
+      "fixed": "",
+      "id": "CVE-2026-72896",
       "installed": "3.5.9-1~deb13u1",
       "package": "libssl3t64",
       "severity": "MEDIUM",
@@ -16748,38 +16900,6 @@
       "package": "tar",
       "severity": "LOW",
       "type": "node-pkg"
-     },
-     {
-      "fixed": "",
-      "id": "CVE-2026-107495",
-      "installed": "3.5.9-1~deb13u1",
-      "package": "libssl3t64",
-      "severity": "UNKNOWN",
-      "type": "debian"
-     },
-     {
-      "fixed": "",
-      "id": "CVE-2026-133887",
-      "installed": "3.5.9-1~deb13u1",
-      "package": "libssl3t64",
-      "severity": "UNKNOWN",
-      "type": "debian"
-     },
-     {
-      "fixed": "",
-      "id": "CVE-2026-136763",
-      "installed": "3.5.9-1~deb13u1",
-      "package": "libssl3t64",
-      "severity": "UNKNOWN",
-      "type": "debian"
-     },
-     {
-      "fixed": "",
-      "id": "CVE-2026-72896",
-      "installed": "3.5.9-1~deb13u1",
-      "package": "libssl3t64",
-      "severity": "UNKNOWN",
-      "type": "debian"
      }
     ]
    },
@@ -17355,7 +17475,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 23,
+     "HIGH": 27,
      "LOW": 18,
      "MEDIUM": 48,
      "UNKNOWN": 0
@@ -17365,12 +17485,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 23,
+     "HIGH": 27,
      "LOW": 18,
      "MEDIUM": 48,
      "UNKNOWN": 0
     },
-    "total": 89,
+    "total": 93,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r35",
@@ -17501,6 +17621,22 @@
       "type": "alpine"
      },
      {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154739",
+      "installed": "3.53.4-r0",
+      "package": "sqlite",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154740",
+      "installed": "3.53.4-r0",
+      "package": "sqlite",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
       "fixed": "3.54.1-r0",
       "id": "CVE-2026-119373",
       "installed": "3.53.4-r0",
@@ -17527,6 +17663,22 @@
      {
       "fixed": "3.54.1-r1",
       "id": "CVE-2026-119586",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154739",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154740",
       "installed": "3.53.4-r0",
       "package": "sqlite-libs",
       "severity": "HIGH",
@@ -18094,7 +18246,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 19,
+     "HIGH": 21,
      "LOW": 17,
      "MEDIUM": 42,
      "UNKNOWN": 0
@@ -18104,12 +18256,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 19,
+     "HIGH": 21,
      "LOW": 17,
      "MEDIUM": 42,
      "UNKNOWN": 0
     },
-    "total": 78,
+    "total": 80,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r35",
@@ -18234,6 +18386,22 @@
      {
       "fixed": "3.54.1-r1",
       "id": "CVE-2026-119586",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154739",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154740",
       "installed": "3.53.4-r0",
       "package": "sqlite-libs",
       "severity": "HIGH",
@@ -19723,7 +19891,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 1,
-     "HIGH": 22,
+     "HIGH": 24,
      "LOW": 16,
      "MEDIUM": 33,
      "UNKNOWN": 1
@@ -19733,12 +19901,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 1,
-     "HIGH": 22,
+     "HIGH": 24,
      "LOW": 16,
      "MEDIUM": 34,
      "UNKNOWN": 1
     },
-    "total": 74,
+    "total": 76,
     "vulnerabilities": [
      {
       "fixed": "5.2.8, 5.1.14, 4.2.26",
@@ -19895,6 +20063,22 @@
      {
       "fixed": "3.54.1-r1",
       "id": "CVE-2026-119586",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154739",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154740",
       "installed": "3.53.4-r0",
       "package": "sqlite-libs",
       "severity": "HIGH",
@@ -20342,7 +20526,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 14,
+     "HIGH": 16,
      "LOW": 9,
      "MEDIUM": 11,
      "UNKNOWN": 0
@@ -20352,12 +20536,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 14,
+     "HIGH": 16,
      "LOW": 9,
      "MEDIUM": 11,
      "UNKNOWN": 0
     },
-    "total": 34,
+    "total": 36,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r35",
@@ -20466,6 +20650,22 @@
      {
       "fixed": "5.2.8, 6.2.7, 7.5.14, 8.23.0",
       "id": "CVE-2026-140009",
+      "installed": "8.22.0",
+      "package": "ws",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+      "id": "CVE-2026-162252",
+      "installed": "8.22.0",
+      "package": "ws",
+      "severity": "HIGH",
+      "type": "node-pkg"
+     },
+     {
+      "fixed": "5.2.9, 6.2.8, 7.5.15, 8.23.2",
+      "id": "CVE-2026-162253",
       "installed": "8.22.0",
       "package": "ws",
       "severity": "HIGH",
@@ -20972,7 +21172,7 @@
     "eosl": false,
     "fixable": {
      "CRITICAL": 0,
-     "HIGH": 19,
+     "HIGH": 21,
      "LOW": 10,
      "MEDIUM": 21,
      "UNKNOWN": 1
@@ -20982,12 +21182,12 @@
     "ours": true,
     "severity": {
      "CRITICAL": 0,
-     "HIGH": 19,
+     "HIGH": 21,
      "LOW": 10,
      "MEDIUM": 21,
      "UNKNOWN": 1
     },
-    "total": 51,
+    "total": 53,
     "vulnerabilities": [
      {
       "fixed": "1.37.0-r35",
@@ -21112,6 +21312,22 @@
      {
       "fixed": "3.54.1-r1",
       "id": "CVE-2026-119586",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154739",
+      "installed": "3.53.4-r0",
+      "package": "sqlite-libs",
+      "severity": "HIGH",
+      "type": "alpine"
+     },
+     {
+      "fixed": "3.54.1-r2",
+      "id": "CVE-2026-154740",
       "installed": "3.53.4-r0",
       "package": "sqlite-libs",
       "severity": "HIGH",
@@ -21424,8 +21640,8 @@
     "total": 20
    }
   },
-  "run_id": 52823895209,
-  "run_url": "https://github.com/UnxWares/helm/actions/runs/52823895209",
+  "run_id": 52914889343,
+  "run_url": "https://github.com/UnxWares/helm/actions/runs/52914889343",
   "source": "report"
  },
  "files": [
@@ -21453,22 +21669,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038074",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283912",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038083",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283840",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Alpine packages upgraded, `su-exec` instead of `gosu` (built with an old Go toolchain)",
@@ -21495,22 +21711,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038193",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283948",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038439",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284000",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Alpine packages upgraded, `su-exec` instead of `gosu` (built with an old Go toolchain)",
@@ -21556,22 +21772,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771037595",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283938",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038292",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284065",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Alpine, non-root (uid 999), dependencies bumped for known vulnerabilities, upstream security fixes not released yet (`patches/`), Django 3.2 security fixes backported by Debian (`django-patches/`), OIDC plugin built in",
@@ -21580,12 +21796,12 @@
     "accepted": 4,
     "critical": 1,
     "eosl": false,
-    "fixable": 23,
-    "high": 22,
+    "fixable": 25,
+    "high": 24,
     "low": 16,
     "medium": 34,
-    "open_fixable": 19,
-    "total": 74
+    "open_fixable": 21,
+    "total": 76
    },
    "name": "taiga-back",
    "ref": "ghcr.io/unxwares/taiga-back:6.10.2",
@@ -21598,22 +21814,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038021",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283884",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038145",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284072",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Node.js 24, current dependencies, no npm, non-root, read-only root filesystem",
@@ -21622,12 +21838,12 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 14,
-    "high": 14,
+    "fixable": 16,
+    "high": 16,
     "low": 9,
     "medium": 11,
-    "open_fixable": 14,
-    "total": 34
+    "open_fixable": 16,
+    "total": 36
    },
    "name": "taiga-events",
    "ref": "ghcr.io/unxwares/taiga-events:6.10.0",
@@ -21640,22 +21856,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038370",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283927",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038153",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283710",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "`docker.io/nginx/nginx-unprivileged` slim (latest nginx 1.30.x at each rebuild), non-root, port 8080, read-only root filesystem, OIDC plugin built in",
@@ -21682,22 +21898,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038067",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284142",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771040030",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283949",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Python 3.12 Alpine, current gunicorn and Werkzeug, non-root, read-only root filesystem",
@@ -21706,12 +21922,12 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 19,
-    "high": 19,
+    "fixable": 21,
+    "high": 21,
     "low": 10,
     "medium": 21,
-    "open_fixable": 19,
-    "total": 51
+    "open_fixable": 21,
+    "total": 53
    },
    "name": "taiga-protected",
    "ref": "ghcr.io/unxwares/taiga-protected:6.10.1",
@@ -21724,22 +21940,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038401",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283823",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038211",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283913",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Alpine, built from the release tarball (checked against its SHA-256 and the OpenPGP signature of a PowerDNS release key) with the backends the chart uses (bind, gsqlite3, gpgsql, gmysql), no vim or curl",
@@ -21748,12 +21964,12 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 23,
-    "high": 23,
+    "fixable": 27,
+    "high": 27,
     "low": 18,
     "medium": 48,
-    "open_fixable": 23,
-    "total": 89
+    "open_fixable": 27,
+    "total": 93
    },
    "name": "pdns-auth",
    "ref": "ghcr.io/unxwares/pdns-auth:5.1.7",
@@ -21766,22 +21982,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038624",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283919",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038096",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284350",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Alpine, built from the release tarball, checked against its SHA-256 and the OpenPGP signature of a PowerDNS release key",
@@ -21790,12 +22006,12 @@
     "accepted": 0,
     "critical": 0,
     "eosl": false,
-    "fixable": 19,
-    "high": 19,
+    "fixable": 21,
+    "high": 21,
     "low": 17,
     "medium": 42,
-    "open_fixable": 19,
-    "total": 78
+    "open_fixable": 21,
+    "total": 80
    },
    "name": "pdns-recursor",
    "ref": "ghcr.io/unxwares/pdns-recursor:5.4.9",
@@ -21808,22 +22024,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038036",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283805",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038408",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283952",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "The PostgreSQL client only, from Alpine packages, instead of a whole server image; latest 18.x at each rebuild, never older than `MIN_VERSION` (18.7)",
@@ -21850,22 +22066,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038330",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283917",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038397",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283906",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "The MySQL client only, from the signed packages of the official MySQL repository on Oracle Linux 9 slim; latest 8.4.x at each rebuild, never older than `MIN_VERSION` (8.4.13)",
@@ -21892,22 +22108,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038393",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283907",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038134",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283824",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "The official mongosh release, checked against its SHA-256, on a distroless base; its SBOM stays in the image so that scanners see the bundled dependencies",
@@ -21919,9 +22135,9 @@
     "fixable": 30,
     "high": 29,
     "low": 24,
-    "medium": 52,
+    "medium": 57,
     "open_fixable": 30,
-    "total": 111
+    "total": 112
    },
    "name": "mongosh",
    "ref": "ghcr.io/unxwares/mongosh:2.14.3",
@@ -21934,22 +22150,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038087",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283999",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038717",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650283751",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "kubectl of the Kubernetes release (its `cmd/kubectl`, checked against its SHA-256, and the published `k8s.io/*` modules of the release), built with a current Go toolchain and the Go module updates of `go.mod` (`golang.org/x/net`, `golang.org/x/text`, OpenTelemetry) that the official image does not have yet; same build tags, static binary, path and entrypoint (`/bin/kubectl`), on distroless static, as uid 65532",
@@ -21978,22 +22194,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038071",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284391",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038259",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284187",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Built from the release sources with the Go module updates (cloudreve/cloudreve#3618) and the security fixes of the master branch not released yet (among them WebDAV accounts scoped to a folder kept inside it, GHSA-w5fv-7x5q-g8qp), from `patches/`, current Alpine, same thumbnail tools (libvips, FFmpeg, LibreOffice, libheif, libraw); no aria2 or supervisord, no default time zone, non-root (uid 1000)",
@@ -22002,12 +22218,12 @@
     "accepted": 0,
     "critical": 9,
     "eosl": false,
-    "fixable": 169,
-    "high": 160,
+    "fixable": 171,
+    "high": 162,
     "low": 282,
     "medium": 757,
-    "open_fixable": 169,
-    "total": 1209
+    "open_fixable": 171,
+    "total": 1211
    },
    "name": "cloudreve",
    "ref": "ghcr.io/unxwares/cloudreve:4.19.1",
@@ -22020,22 +22236,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038522",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284158",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038527",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284169",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Built from the upstream sources (commit `b06baad`, release v1.0.6) without the unused `uuid` dependency of the backend (`patches/`), current Alpine, no npm, su-exec or openssl; nginx on port 8080 and the backend run as uid 1000 with a read-only root filesystem, the backend listens on 127.0.0.1 only and its CORS headers (any origin) are dropped",
@@ -22062,22 +22278,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038376",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284329",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038178",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284396",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Built from the sources of the master branch (commit `2a8cb35`, 67 commits after v0.8.0) with Go 1.27 and the `golang.org/x` module updates of `patches/` (prometheus-community/bind_exporter#301), static binary on distroless, same path, flags, port and user (`nobody`)",
@@ -22104,22 +22320,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038458",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284190",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038601",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284178",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Built from the release tarball, checked against its SHA-256 and the OpenPGP signature of an ISC code-signing key, with the base (Alpine 3.24), build options, paths, ports and user (`bind`, uid 53) of the official image; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per BIND release); starts as `bind` instead of root, logs to stderr, no procps, headers or static libraries",
@@ -22151,22 +22367,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038120",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284215",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038269",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284472",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Built from the release tarball with the steps of the upstream Dockerfile (Alpine variant, no documentation), for the root base path and, as `-status`, with `KENER_BASE_PATH=/status` (a matrix entry with `args` in `images.yaml`), with the lockfile of rajnandan1/kener#957 (`@sveltejs/kit` 2.70.4, `@sveltejs/adapter-node` 5.5.8, `fast-xml-parser` 5.12.1; `patches/`), current Alpine; no npm, npx, corepack or Yarn at runtime (their bundled dependencies carry the known vulnerabilities of the upstream image), application files owned by root, `ping` without its setuid bit; same paths, port, environment, entrypoint and user (`node`, uid 1000)",
@@ -22175,12 +22391,12 @@
     "accepted": 1,
     "critical": 2,
     "eosl": false,
-    "fixable": 29,
-    "high": 27,
-    "low": 12,
-    "medium": 33,
-    "open_fixable": 28,
-    "total": 74
+    "fixable": 32,
+    "high": 30,
+    "low": 13,
+    "medium": 35,
+    "open_fixable": 31,
+    "total": 80
    },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2",
@@ -22198,22 +22414,22 @@
     "arch": {
      "amd64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038120",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284215",
       "scan_findings": 0,
       "status": "passed"
      },
      "arm64": {
       "failed_step": null,
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038269",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284472",
       "scan_findings": 0,
       "status": "passed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "passed"
    },
    "changes": "Built from the release tarball with the steps of the upstream Dockerfile (Alpine variant, no documentation), for the root base path and, as `-status`, with `KENER_BASE_PATH=/status` (a matrix entry with `args` in `images.yaml`), with the lockfile of rajnandan1/kener#957 (`@sveltejs/kit` 2.70.4, `@sveltejs/adapter-node` 5.5.8, `fast-xml-parser` 5.12.1; `patches/`), current Alpine; no npm, npx, corepack or Yarn at runtime (their bundled dependencies carry the known vulnerabilities of the upstream image), application files owned by root, `ping` without its setuid bit; same paths, port, environment, entrypoint and user (`node`, uid 1000)",
@@ -22222,12 +22438,12 @@
     "accepted": 1,
     "critical": 2,
     "eosl": false,
-    "fixable": 29,
-    "high": 27,
-    "low": 12,
-    "medium": 33,
-    "open_fixable": 28,
-    "total": 74
+    "fixable": 32,
+    "high": 30,
+    "low": 13,
+    "medium": 35,
+    "open_fixable": 31,
+    "total": 80
    },
    "name": "kener",
    "ref": "ghcr.io/unxwares/kener:4.2.2-status",
@@ -22240,22 +22456,22 @@
     "arch": {
      "amd64": {
       "failed_step": "Build",
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038633",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284230",
       "scan_findings": null,
       "status": "failed"
      },
      "arm64": {
       "failed_step": "Build",
-      "job_url": "https://github.com/UnxWares/helm/actions/runs/52602298749/job/162771038528",
+      "job_url": "https://github.com/UnxWares/helm/actions/runs/52863367983/job/163650284538",
       "scan_findings": null,
       "status": "failed"
      }
     },
     "commit": "c87da6dcd55a1cfdfc1c2949a19d4f913ead01dd",
-    "date": "2026-12-29T20:10:28Z",
+    "date": "2026-12-30T23:45:47Z",
     "event": "workflow_dispatch",
-    "run_id": 52602298749,
-    "run_url": "https://github.com/UnxWares/helm/actions/runs/52602298749",
+    "run_id": 52863367983,
+    "run_url": "https://github.com/UnxWares/helm/actions/runs/52863367983",
     "status": "failed"
    },
    "changes": "The web application built from the release tarball (checked against its SHA-256) as the official image builds it, served by Alpine's nginx with the nginx configuration template and the entrypoint of the release (same paths, `BACKEND_URL`, proxying of `/api/` and `/socket.io/`, headers); uid 101 as in the official image, port 8080 only; rebuilt twice a week on current Alpine packages (the official image is rebuilt once per ExcaliDash release, on nginx-unprivileged with the GeoIP, image filter, njs and XSLT modules, their libraries and curl, which this one leaves out)",
@@ -22277,7 +22493,7 @@
    "upstream": "`docker.io/zimengxiong/excalidash-frontend`"
   }
  ],
- "latest_result": "2026-12-30T23:36:53Z",
+ "latest_result": "2026-12-31T06:22:48Z",
  "repository": "UnxWares/helm",
  "signing_key": "7902E52EA435EF27C6432E5378D6B532C599DA9B",
  "site": "https://helm.unxwares.studio"
